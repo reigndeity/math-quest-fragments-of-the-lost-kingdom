@@ -2,22 +2,23 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace MathQuest.Bootstrap
 {
     /// <summary>
-    /// The loading transition: a black circle grows from the middle of the screen until it covers everything (with
-    /// a logo in the middle), whatever has to change is changed while the screen is covered, then the circle shrinks
-    /// away again.
+    /// The game's loading transition: pixel squares cover the screen (Pixel Ripple unless another style is asked
+    /// for), whatever has to change is changed while the screen is covered, then the squares uncover it again.
     ///
     /// Use it from anywhere:
     ///   ScreenTransition.Run(() => panel.SetActive(true));                  // change something while covered
     ///   ScreenTransition.Run(() => LoadSomething());                        // or a coroutine to wait for
+    ///   ScreenTransition.Run(() => LoadSomething(), WipeStyle.PixelWave);   // with another look
     ///   SceneLoader.Replace("Battle", scene, true);                         // swap scenes behind it
     ///
     /// The transition lives in a prefab at Resources/ScreenTransition. It is created the first time it is needed and
-    /// stays for the whole game, so it works from every scene, including when a scene is played on its own.
+    /// stays for the whole game, so it works from every scene, including when a scene is played on its own. The
+    /// squares are drawn by a <see cref="ScreenWipe"/>; put one on the prefab to tune its colors and timing, or leave
+    /// it out and a default one is added.
     /// </summary>
     public sealed class ScreenTransition : MonoBehaviour
     {
@@ -25,43 +26,20 @@ namespace MathQuest.Bootstrap
 
         private static ScreenTransition instance;
 
-        [Header("Pieces")]
-        [Tooltip("The black circle. It is scaled up until it covers the whole screen.")]
-        [SerializeField] private RectTransform circle;
-        [Tooltip("The logo in the middle of the circle. Leave its sprite empty to show no logo.")]
-        [SerializeField] private Image logo;
-        [Tooltip("The CanvasGroup on the root. It blocks taps while the transition runs.")]
-        [SerializeField] private CanvasGroup blocker;
+        [Tooltip("The look used by every Run that does not ask for one.")]
+        [SerializeField] private WipeStyle defaultStyle = WipeStyle.PixelRipple;
+        [Tooltip("The ScreenWipe that draws the squares. Empty: the one on this object, or a new one.")]
+        [SerializeField] private ScreenWipe wipe;
 
-        [Header("Timing (seconds)")]
-        [SerializeField, Min(0.05f)] private float coverDuration = 0.5f;
-        [Tooltip("How long the screen stays covered after the change, so the new screen is ready before it is shown.")]
-        [SerializeField, Min(0f)] private float holdDuration = 0.25f;
-        [SerializeField, Min(0.05f)] private float revealDuration = 0.5f;
-
-        private readonly List<Func<IEnumerator>> pending = new();
-        private RectTransform canvasRect;
+        private readonly List<Func<IEnumerator>> pending = new List<Func<IEnumerator>>();
         private bool running;
         private bool covered;
 
-        /// <summary>True from the moment the circle starts growing until it has fully shrunk away.</summary>
+        /// <summary>True from the first square appearing until the last one has gone.</summary>
         public static bool IsRunning => instance != null && instance.running;
-
-        public float CoverDuration => coverDuration;
-        public float HoldDuration => holdDuration;
-        public float RevealDuration => revealDuration;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => instance = null;
-
-        /// <summary>Shows the transition at one point, 0 (nothing) to 1 (covered). The editor window uses this for its preview.</summary>
-        public void ShowProgress(float progress)
-        {
-            if (canvasRect == null)
-                canvasRect = GetComponent<RectTransform>();
-
-            Apply(progress);
-        }
 
         /// <summary>Covers the screen, runs the action while it is covered, then uncovers.</summary>
         public static void Run(Action whileCovered)
@@ -69,8 +47,25 @@ namespace MathQuest.Bootstrap
             Run(() => Wrap(whileCovered));
         }
 
+        /// <summary>The same, with a transition style for this one run.</summary>
+        public static void Run(Action whileCovered, WipeStyle style)
+        {
+            Run(() => Wrap(whileCovered), style);
+        }
+
         /// <summary>Covers the screen, runs the coroutine (and waits for it) while covered, then uncovers.</summary>
         public static void Run(Func<IEnumerator> whileCovered)
+        {
+            Run(whileCovered, null);
+        }
+
+        /// <summary>The same, with a transition style for this one run.</summary>
+        public static void Run(Func<IEnumerator> whileCovered, WipeStyle style)
+        {
+            Run(whileCovered, (WipeStyle?)style);
+        }
+
+        private static void Run(Func<IEnumerator> whileCovered, WipeStyle? style)
         {
             ScreenTransition transition = Get();
             if (transition == null)
@@ -80,7 +75,7 @@ namespace MathQuest.Bootstrap
                 return;
             }
 
-            transition.Begin(whileCovered);
+            transition.Begin(whileCovered, style ?? transition.defaultStyle);
         }
 
         private static IEnumerator Wrap(Action action)
@@ -120,11 +115,21 @@ namespace MathQuest.Bootstrap
 
         private void Awake()
         {
-            canvasRect = GetComponent<RectTransform>();
-            SetIdle();
+            if (wipe == null)
+                wipe = GetComponent<ScreenWipe>();
+            if (wipe == null)
+                wipe = gameObject.AddComponent<ScreenWipe>();
+
+            // The circle this transition used to have (and its logo) are no longer part of it.
+            foreach (string old in new[] { "Circle", "Logo" })
+            {
+                Transform leftover = transform.Find(old);
+                if (leftover != null)
+                    leftover.gameObject.SetActive(false);
+            }
         }
 
-        private void Begin(Func<IEnumerator> work)
+        private void Begin(Func<IEnumerator> work, WipeStyle style)
         {
             if (running)
             {
@@ -138,95 +143,34 @@ namespace MathQuest.Bootstrap
             }
 
             pending.Add(work);
-            StartCoroutine(Sequence());
+            StartCoroutine(Sequence(style));
         }
 
-        private IEnumerator Sequence()
+        private IEnumerator Sequence(WipeStyle style)
         {
             running = true;
             covered = false;
-            blocker.blocksRaycasts = true;
-            blocker.interactable = true;
 
-            yield return Animate(0f, 1f, coverDuration);
+            // The wipe covers the screen, calls RunPending, holds a moment, then uncovers.
+            yield return wipe.Play(style, RunPending);
+
+            covered = false;
+            running = false;
+        }
+
+        // Everything that was asked for runs while nothing can be seen.
+        private IEnumerator RunPending()
+        {
             covered = true;
 
-            // Everything that was asked for runs while nothing can be seen.
             for (int i = 0; i < pending.Count; i++)
             {
                 IEnumerator routine = pending[i]?.Invoke();
                 if (routine != null)
                     yield return StartCoroutine(routine);
             }
+
             pending.Clear();
-
-            // Give the new screen a couple of frames to start, and a moment to be seen as ready.
-            yield return null;
-            yield return null;
-            if (holdDuration > 0f)
-                yield return new WaitForSecondsRealtime(holdDuration);
-
-            yield return Animate(1f, 0f, revealDuration);
-
-            covered = false;
-            running = false;
-            SetIdle();
-        }
-
-        private IEnumerator Animate(float from, float to, float duration)
-        {
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                Apply(Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration))));
-                yield return null;
-            }
-
-            Apply(to);
-        }
-
-        // progress 0: nothing on screen. 1: the screen is covered.
-        private void Apply(float progress)
-        {
-            bool visible = progress > 0.001f;
-            circle.gameObject.SetActive(visible);
-            if (!visible)
-            {
-                logo.gameObject.SetActive(false);
-                return;
-            }
-
-            // The circle must reach the corners: its diameter has to be as long as the screen's diagonal.
-            Vector2 screen = canvasRect.rect.size;
-            if (screen.sqrMagnitude < 1f)
-                screen = new Vector2(Screen.width, Screen.height); // the canvas has not been laid out yet
-            float full = screen.magnitude / Mathf.Max(1f, circle.rect.width);
-            circle.localScale = Vector3.one * (full * 1.02f * progress);
-
-            if (logo != null)
-            {
-                bool hasLogo = logo.sprite != null;
-                logo.gameObject.SetActive(hasLogo);
-                if (hasLogo)
-                {
-                    // The logo appears once the circle is big enough to hold it, and goes first when it shrinks.
-                    float show = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.7f, progress));
-                    logo.color = new Color(1f, 1f, 1f, show);
-                    logo.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, show);
-                }
-            }
-        }
-
-        private void SetIdle()
-        {
-            if (circle != null) circle.gameObject.SetActive(false);
-            if (logo != null) logo.gameObject.SetActive(false);
-            if (blocker != null)
-            {
-                blocker.blocksRaycasts = false;
-                blocker.interactable = false;
-            }
         }
     }
 }

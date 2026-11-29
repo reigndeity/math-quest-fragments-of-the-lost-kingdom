@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using MathQuest.Data;
 using TMPro;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace MathQuest.UI
@@ -33,8 +35,9 @@ namespace MathQuest.UI
         [SerializeField] private string numberTextName = "CurrentLevelText";
         [Tooltip("Optional. Its sprite is set to the act's background when the act is shown (for example CurrentActLevelBackground).")]
         [SerializeField] private Image actBackground;
-        [Tooltip("When the map is shown, scroll to the bottom (level 1).")]
-        [SerializeField] private bool startAtBottom = true;
+        [Tooltip("Whenever the map is shown (also when coming back from a battle), scroll so the current level, the newest open one, is in the middle. Levels near the start or the end of the map stop at the edge.")]
+        [FormerlySerializedAs("startAtBottom")]
+        [SerializeField] private bool centerOnCurrentLevel = true;
         [SerializeField] private float scrollSensitivity = 30f;
         [Tooltip("How far, in UI units, levels fade out at the top and bottom edges of the scroll area instead of being cut off. 0 is a hard edge.")]
         [SerializeField, Min(0)] private int edgeFade = 120;
@@ -127,8 +130,18 @@ namespace MathQuest.UI
             ApplyProgress();
             Select(CurrentLevel());
 
-            if (startAtBottom)
-                ScrollToBottom();
+            if (editorPreview)
+            {
+                ScrollToBottom(); // the Act Level Designer preview always starts at level 1
+            }
+            else if (centerOnCurrentLevel)
+            {
+                CenterOnCurrentLevel();
+
+                // The layout of a map that was just built (or just switched on) can still settle for a frame.
+                if (isActiveAndEnabled)
+                    StartCoroutine(CenterNextFrame());
+            }
         }
 
         /// <summary>Selects this level (and unselects the last one). Locked levels and null are ignored.</summary>
@@ -197,6 +210,10 @@ namespace MathQuest.UI
         {
             SaveSystem.Changed += RefreshProgress;
             RefreshProgress(); // coming back to the map after a battle
+
+            // The map is on screen again (for example after a battle): scroll to where the player is up to.
+            if (centerOnCurrentLevel && nodes.Count > 0)
+                StartCoroutine(CenterNextFrame());
         }
 
         private void OnDisable()
@@ -247,6 +264,46 @@ namespace MathQuest.UI
                     }
                 }
             }
+        }
+
+        private IEnumerator CenterNextFrame()
+        {
+            yield return null; // after the canvas has laid the map out
+            CenterOnCurrentLevel();
+        }
+
+        /// <summary>Scrolls so the current level (the newest open one, or the last finished one) is in the middle.</summary>
+        public void CenterOnCurrentLevel()
+        {
+            LevelNode current = CurrentLevel();
+            if (current != null)
+                CenterOn(current);
+        }
+
+        /// <summary>Scrolls so this level is in the middle of the scroll area (it stops at the edge near the ends of the map).</summary>
+        public void CenterOn(LevelNode node)
+        {
+            if (node == null || content == null || !TryGetComponent(out ScrollRect scroll))
+                return;
+
+            Canvas.ForceUpdateCanvases();
+
+            float areaHeight = Area.rect.height;
+            float scrollable = content.rect.height - areaHeight; // how far the map can move
+            scroll.StopMovement();
+
+            if (scrollable <= 0.01f)
+            {
+                scroll.verticalNormalizedPosition = 0f; // the whole map fits: nothing to scroll
+                return;
+            }
+
+            // The level's middle, measured up from the bottom of the map.
+            RectTransform rect = (RectTransform)node.transform;
+            float fromBottom = content.InverseTransformPoint(rect.TransformPoint(rect.rect.center)).y - content.rect.yMin;
+
+            // 0 is the bottom of the map, 1 the top. The visible window is areaHeight tall.
+            scroll.verticalNormalizedPosition = Mathf.Clamp01((fromBottom - areaHeight * 0.5f) / scrollable);
         }
 
         public void ScrollToBottom()

@@ -70,6 +70,15 @@ namespace MathQuest.Bootstrap
         /// </summary>
         public static void Replace(string targetSceneName, Scene sceneToUnload, bool withTransition)
         {
+            Replace(targetSceneName, sceneToUnload, withTransition, null);
+        }
+
+        /// <summary>
+        /// Same, but with a transition style of your choosing for this one scene change (for example
+        /// <see cref="WipeStyle.PixelWave"/>). Pass null for the game's usual transition.
+        /// </summary>
+        public static void Replace(string targetSceneName, Scene sceneToUnload, bool withTransition, WipeStyle? style)
+        {
             if (!withTransition)
             {
                 Replace(targetSceneName, sceneToUnload);
@@ -79,7 +88,10 @@ namespace MathQuest.Bootstrap
             if (isLoading || ScreenTransition.IsRunning)
                 return;
 
-            ScreenTransition.Run(() => ReplaceRoutine(targetSceneName, sceneToUnload));
+            if (style.HasValue)
+                ScreenTransition.Run(() => ReplaceRoutine(targetSceneName, sceneToUnload), style.Value);
+            else
+                ScreenTransition.Run(() => ReplaceRoutine(targetSceneName, sceneToUnload));
         }
 
         private static IEnumerator ReplaceRoutine(string targetSceneName, Scene sceneToUnload)
