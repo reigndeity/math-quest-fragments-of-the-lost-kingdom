@@ -43,6 +43,10 @@ namespace MathQuest.Battle
         [SerializeField] private TMP_Text twoStarTimeText;
         [SerializeField] private TMP_Text threeStarTimeText;
 
+        [Header("Tutorial (optional)")]
+        [Tooltip("The TutorialController on TutorialPanel. The tutorial is hidden while paused and comes back on resume. It uses the same fade time as the question.")]
+        [SerializeField] private TutorialController tutorial;
+
         [Header("Settings")]
         [SerializeField] private Button settingsButton;
         [SerializeField] private GameObject settingsHolder;
@@ -102,6 +106,9 @@ namespace MathQuest.Battle
             if (hideQuestionWhilePaused && battle != null)
                 battle.SetQuestionHiddenByPause(true, questionHideDuration);
 
+            if (tutorial != null)
+                tutorial.SetHiddenByPause(true, questionHideDuration);
+
             // Paused again while the panel was still closing: stop that and start the opening over.
             if (closeRoutine != null)
             {
@@ -158,6 +165,9 @@ namespace MathQuest.Battle
 
             if (hideQuestionWhilePaused && battle != null)
                 battle.SetQuestionHiddenByPause(false, questionHideDuration);
+
+            if (tutorial != null)
+                tutorial.SetHiddenByPause(false, questionHideDuration);
 
             // The panel plays its closing animation (the game is already running again), then switches off.
             if (pauseAnimator != null && pausePanel != null && pausePanel.activeInHierarchy)

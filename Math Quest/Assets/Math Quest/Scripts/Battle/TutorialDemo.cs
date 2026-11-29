@@ -88,11 +88,11 @@ namespace MathQuest.Battle
         private IEnumerator RunCountdown()
         {
             float total = Mathf.Max(0.1f, startDelay + PlannedSeconds);
-            float began = Time.unscaledTime;
+            float began = Time.time;
 
             while (!contacted)
             {
-                progress?.Invoke(Mathf.Min(0.999f, (Time.unscaledTime - began) / total));
+                progress?.Invoke(Mathf.Min(0.999f, (Time.time - began) / total));
                 yield return null;
             }
 
@@ -113,7 +113,7 @@ namespace MathQuest.Battle
 
         private IEnumerator Run()
         {
-            yield return new WaitForSecondsRealtime(startDelay);
+            yield return new WaitForSeconds(startDelay);
 
             if (hand != null)
             {
@@ -134,7 +134,7 @@ namespace MathQuest.Battle
                 });
 
                 index++;
-                yield return new WaitForSecondsRealtime(pauseBeforeLoop);
+                yield return new WaitForSeconds(pauseBeforeLoop);
             }
         }
 
@@ -163,7 +163,7 @@ namespace MathQuest.Battle
                 yield break;
 
             Vector3 from = hand.position;
-            for (float time = 0f; time < moveTime; time += Time.unscaledDeltaTime)
+            for (float time = 0f; time < moveTime; time += Time.deltaTime)
             {
                 float t = time / moveTime;
                 hand.position = Vector3.LerpUnclamped(from, worldTarget, t * t * (3f - 2f * t));
@@ -182,7 +182,7 @@ namespace MathQuest.Battle
         protected IEnumerator PressHand(Action onContact, Action<float> step = null)
         {
             bool touched = false;
-            for (float time = 0f; time < pressTime; time += Time.unscaledDeltaTime)
+            for (float time = 0f; time < pressTime; time += Time.deltaTime)
             {
                 float t = time / pressTime;
 
@@ -228,7 +228,7 @@ namespace MathQuest.Battle
 
             Vector3 from = hand.position;
             Vector3 carriedFrom = carried != null ? carried.position : Vector3.zero;
-            for (float time = 0f; time < moveTime; time += Time.unscaledDeltaTime)
+            for (float time = 0f; time < moveTime; time += Time.deltaTime)
             {
                 float t = time / moveTime;
                 Vector3 position = Vector3.LerpUnclamped(from, worldTarget, t * t * (3f - 2f * t));
@@ -260,7 +260,7 @@ namespace MathQuest.Battle
 
             image.color = pressedColor;
             image.rectTransform.localScale = scale * pressedButtonScale;
-            yield return new WaitForSecondsRealtime(seconds);
+            yield return new WaitForSeconds(seconds);
             image.color = normal;
             image.rectTransform.localScale = scale;
         }
@@ -272,7 +272,7 @@ namespace MathQuest.Battle
 
             handRipple.gameObject.SetActive(true);
             const float duration = 0.4f;
-            for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+            for (float time = 0f; time < duration; time += Time.deltaTime)
             {
                 float t = time / duration;
                 handRipple.localScale = Vector3.one * Mathf.Lerp(0.4f, 1.4f, t);

@@ -14,7 +14,9 @@ namespace MathQuest.Battle
     /// fades away and the close button becomes tappable. The demo keeps looping for as long as the player wants to
     /// watch. Closing remembers that the player has seen this method, so it never shows again (not even on a replay).
     ///
-    /// There are no open or close animations yet: the panel simply appears and disappears.
+    /// The entrance animations (the holder sliding in, the countdown fading in, the close button sliding in) live in
+    /// their own Animator controllers on those objects and start by themselves whenever this panel is switched on.
+    /// The panel is hidden while the game is paused, and the demo stops with the game (it runs on game time).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class TutorialController : MonoBehaviour
@@ -37,10 +39,12 @@ namespace MathQuest.Battle
         [SerializeField] private RectTransform handPrefab;
 
         [Header("Countdown and close button")]
-        [Tooltip("The CanvasGroup on TutorialDemoCountdown. It fades out when the countdown is empty.")]
-        [SerializeField] private CanvasGroup countdownGroup;
         [Tooltip("The Image of CountdownFill (type Filled). Its fill amount runs from 1 down to 0.")]
         [SerializeField] private Image countdownFill;
+        [Tooltip("The Animator on TutorialDemoCountdown. Its Done bool plays the fade out when the countdown is empty.")]
+        [SerializeField] private Animator countdownAnimator;
+        [SerializeField] private string doneParameter = "Done";
+        [Tooltip("Seconds the countdown's fade out takes (the length of its Out clip). The close button becomes tappable after it.")]
         [SerializeField, Min(0.01f)] private float countdownFadeDuration = 0.35f;
         [SerializeField] private Button closeButton;
 
@@ -48,11 +52,17 @@ namespace MathQuest.Battle
         [Tooltip("On: the tutorial shows every time, even if the player has seen it. Turn off for the real game.")]
         [SerializeField] private bool alwaysShow;
 
+        private CanvasGroup panelGroup;
+        private Coroutine hideRoutine;
         private bool closeRequested;
         private bool countdownDone;
 
         private void Awake()
         {
+            panelGroup = GetComponent<CanvasGroup>();
+            if (panelGroup == null)
+                panelGroup = gameObject.AddComponent<CanvasGroup>();
+
             if (closeButton != null)
                 closeButton.onClick.AddListener(() => closeRequested = true);
 
@@ -81,12 +91,13 @@ namespace MathQuest.Battle
 
             if (countdownFill != null)
                 countdownFill.fillAmount = 1f;
-            if (countdownGroup != null)
-                countdownGroup.alpha = 1f;
             if (closeButton != null)
                 closeButton.interactable = false;
 
+            // Switching the panel on starts the entrance animations of the holder, the countdown and the button.
             gameObject.SetActive(true);
+            if (countdownAnimator != null)
+                countdownAnimator.SetBool(doneParameter, false);
 
             TutorialDemo demo = Instantiate(prefab, holder, false);
             demo.name = prefab.name;
@@ -105,6 +116,48 @@ namespace MathQuest.Battle
             gameObject.SetActive(false);
         }
 
+        /// <summary>
+        /// The pause button hides the tutorial while the game is paused and brings it back on resume. It fades on
+        /// real time, because the game is frozen while paused.
+        /// </summary>
+        public void SetHiddenByPause(bool hidden, float duration)
+        {
+            if (panelGroup == null)
+                return;
+
+            if (hideRoutine != null)
+                StopCoroutine(hideRoutine);
+
+            if (!gameObject.activeInHierarchy)
+            {
+                panelGroup.alpha = hidden ? 0f : 1f;
+                panelGroup.blocksRaycasts = !hidden;
+                return;
+            }
+
+            hideRoutine = StartCoroutine(HideRoutine(hidden, Mathf.Max(0.01f, duration)));
+        }
+
+        private IEnumerator HideRoutine(bool hidden, float duration)
+        {
+            float from = panelGroup.alpha;
+            float target = hidden ? 0f : 1f;
+
+            // Hidden means untouchable straight away; shown means touchable once it is back.
+            if (hidden)
+                panelGroup.blocksRaycasts = false;
+
+            for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+            {
+                panelGroup.alpha = Mathf.Lerp(from, target, Mathf.SmoothStep(0f, 1f, time / duration));
+                yield return null;
+            }
+
+            panelGroup.alpha = target;
+            panelGroup.blocksRaycasts = !hidden;
+            hideRoutine = null;
+        }
+
         private void OnProgress(float progress)
         {
             if (countdownFill != null)
@@ -117,20 +170,14 @@ namespace MathQuest.Battle
             }
         }
 
-        // The bar is empty: it fades away, and only once it has gone can the player close the tutorial.
+        // The bar is empty: it fades away (its Animator plays the Out clip), and only once it has gone can the
+        // player close the tutorial.
         private IEnumerator FinishCountdown()
         {
-            if (countdownGroup != null)
-            {
-                float from = countdownGroup.alpha;
-                for (float time = 0f; time < countdownFadeDuration; time += Time.unscaledDeltaTime)
-                {
-                    countdownGroup.alpha = Mathf.Lerp(from, 0f, time / countdownFadeDuration);
-                    yield return null;
-                }
+            if (countdownAnimator != null)
+                countdownAnimator.SetBool(doneParameter, true);
 
-                countdownGroup.alpha = 0f;
-            }
+            yield return new WaitForSeconds(countdownFadeDuration);
 
             if (closeButton != null)
                 closeButton.interactable = true;

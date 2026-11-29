@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 72726902}
   - component: {fileID: 72726901}
   - component: {fileID: 72726900}
+  - component: {fileID: 72726904}
   m_Layer: 5
   m_Name: CloseTutorialButton
   m_TagString: Untagged
@@ -253,6 +254,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 72726897}
   m_CullTransparentMesh: 1
+--- !u!95 &72726904
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 72726897}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7a47687b5a329a3418003af4847f3d75, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &73587640
 GameObject:
   m_ObjectHideFlags: 0
@@ -2380,7 +2403,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &497840414
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3477,6 +3500,7 @@ GameObject:
   - component: {fileID: 608741226}
   - component: {fileID: 608741225}
   - component: {fileID: 608741227}
+  - component: {fileID: 608741228}
   m_Layer: 5
   m_Name: TutorialPanel
   m_TagString: Untagged
@@ -3520,7 +3544,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3565,11 +3589,24 @@ MonoBehaviour:
   - method: 2
     prefab: {fileID: 5036690611257219402, guid: 211d90a664d980c4393472ef8b0ec009, type: 3}
   handPrefab: {fileID: 530903787510410037, guid: 39c246467243482499ad1012b9dc4532, type: 3}
-  countdownGroup: {fileID: 903642409}
   countdownFill: {fileID: 1673884466}
+  countdownAnimator: {fileID: 903642410}
+  doneParameter: Done
   countdownFadeDuration: 0.35
   closeButton: {fileID: 72726901}
   alwaysShow: 0
+--- !u!225 &608741228
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608741223}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &620349977
 GameObject:
   m_ObjectHideFlags: 0
@@ -4743,6 +4780,7 @@ GameObject:
   m_Component:
   - component: {fileID: 903642408}
   - component: {fileID: 903642409}
+  - component: {fileID: 903642410}
   m_Layer: 5
   m_Name: TutorialDemoCountdown
   m_TagString: Untagged
@@ -4782,6 +4820,28 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!95 &903642410
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903642407}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e4c934177ddc60b47a13c0f3022c3518, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &922169049
 GameObject:
   m_ObjectHideFlags: 0
@@ -6865,6 +6925,7 @@ MonoBehaviour:
   questionHideDuration: 0.25
   twoStarTimeText: {fileID: 1473819354}
   threeStarTimeText: {fileID: 641115185}
+  tutorial: {fileID: 608741227}
   settingsButton: {fileID: 287776237}
   settingsHolder: {fileID: 976446397}
   menuButton: {fileID: 1793515791}
@@ -7141,6 +7202,8 @@ GameObject:
   - component: {fileID: 1395977783}
   - component: {fileID: 1395977786}
   - component: {fileID: 1395977785}
+  - component: {fileID: 1395977788}
+  - component: {fileID: 1395977787}
   m_Layer: 5
   m_Name: TutorialHolder
   m_TagString: Untagged
@@ -7205,6 +7268,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1395977782}
   m_CullTransparentMesh: 1
+--- !u!95 &1395977787
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395977782}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 38cbecfb13ca4ba41b30aae23b0ba9d2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!225 &1395977788
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395977782}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1396674478
 GameObject:
   m_ObjectHideFlags: 0
