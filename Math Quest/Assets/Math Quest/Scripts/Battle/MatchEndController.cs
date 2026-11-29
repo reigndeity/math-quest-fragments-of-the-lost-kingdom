@@ -1,3 +1,4 @@
+using System.Collections;
 using MathQuest.Bootstrap;
 using MathQuest.Data;
 using MathQuest.UI;
@@ -30,10 +31,31 @@ namespace MathQuest.Battle
         [Header("Times")]
         [SerializeField] private TMP_Text currentTimeValue;
         [SerializeField] private TMP_Text bestTimeValue;
+        [Tooltip("Seconds after the panel opens before the current time starts counting (the length of the panel's own entrance).")]
+        [SerializeField, Min(0f)] private float countStartDelay = 0.5f;
+        [Tooltip("Seconds the current time takes to count up from 00:00.")]
+        [SerializeField, Min(0.01f)] private float currentCountDuration = 1.2f;
+        [Tooltip("Seconds the best time takes to count down to the new best (only when the run beat it).")]
+        [SerializeField, Min(0.01f)] private float bestCountDuration = 1f;
+
+        [Header("New best time")]
+        [Tooltip("The NewHighscoreText. It is switched on when a new best time is set, and its Animator slides it in and then pulses it.")]
+        [SerializeField] private GameObject newHighscoreText;
+        [Tooltip("The Animator on BestTimeText. Its Shift bool makes room for the NewHighscoreText.")]
+        [SerializeField] private Animator bestTimeTextAnimator;
+        [SerializeField] private string shiftParameter = "Shift";
 
         [Header("Stars")]
         [Tooltip("One per star, star 1 first. Each is turned on when that star is earned.")]
         [SerializeField] private GameObject[] starFills = System.Array.Empty<GameObject>();
+        [Tooltip("Seconds to wait after the current time has finished counting before the first star pops in.")]
+        [SerializeField, Min(0f)] private float starsStartDelay = 0.15f;
+        [Tooltip("Seconds between one star popping in and the next one starting.")]
+        [SerializeField, Min(0f)] private float starInterval = 0.3f;
+        [Tooltip("How long one star takes to settle.")]
+        [SerializeField, Min(0.01f)] private float starPopDuration = 0.25f;
+        [Tooltip("The scale an earned star starts at when it pops in. It then eases down to its normal size.")]
+        [SerializeField, Min(1f)] private float starPopStartScale = 1.5f;
 
         [Header("Buttons")]
         [SerializeField] private Button restartButton;
@@ -67,26 +89,111 @@ namespace MathQuest.Battle
 
             int stars = playerWon && level != null ? level.StarsForTime(answeringTime) : 0;
 
+            // The best time as it was before this run, to tell whether this run beats it.
+            LevelRecord before = SaveSystem.GetLevel(level);
+            bool hadBest = before != null && before.bestTime > 0f;
+            float previousBest = hadBest ? before.bestTime : 0f;
+            bool newBest = playerWon && level != null && (!hadBest || answeringTime < previousBest);
+
             // A win is saved (a better result replaces the old one), and it opens the next level on the map.
             if (playerWon && level != null)
                 SaveSystem.RecordWin(level, stars, answeringTime);
 
-            LevelRecord record = SaveSystem.GetLevel(level);
-            bool hasBest = record != null && record.bestTime > 0f;
-            float best = hasBest ? record.bestTime : 0f;
-
             if (title != null) title.text = playerWon ? victoryText : defeatText;
-            if (currentTimeValue != null) currentTimeValue.text = Format(answeringTime);
-            if (bestTimeValue != null) bestTimeValue.text = hasBest ? Format(best) : "--:--";
 
-            for (int i = 0; i < starFills.Length; i++)
+            // The current time starts at zero and counts up. The best time stands still: the old best, or the empty
+            // text when there is none yet. If this run beats it, the sequence below counts it down.
+            if (currentTimeValue != null) currentTimeValue.text = Format(0f);
+            if (bestTimeValue != null) bestTimeValue.text = hadBest ? Format(previousBest) : "--:--";
+
+            // The earned stars and the new best marker are not shown yet.
+            foreach (GameObject fill in starFills)
             {
-                if (starFills[i] != null)
-                    starFills[i].SetActive(i < stars);
+                if (fill != null)
+                    fill.SetActive(false);
             }
+
+            if (newHighscoreText != null) newHighscoreText.SetActive(false);
 
             if (blur != null && !blur.IsBlurred) blur.FadeIn();
             if (matchEndPanel != null) matchEndPanel.SetActive(true);
+
+            StartCoroutine(ResultSequence(answeringTime, stars, hadBest, previousBest, newBest));
+        }
+
+        // The panel is up: the current time counts up, then the stars pop in, and a new best time counts the old one
+        // down to it and announces itself.
+        private IEnumerator ResultSequence(float answeringTime, int stars, bool hadBest, float previousBest, bool newBest)
+        {
+            yield return new WaitForSecondsRealtime(countStartDelay);
+
+            yield return CountTime(currentTimeValue, 0f, answeringTime, currentCountDuration);
+
+            if (stars > 0)
+                StartCoroutine(PopInStars(stars));
+
+            if (!newBest)
+                yield break;
+
+            // Beaten: the old best counts down to this run's time. With no old best it simply takes the new time.
+            if (hadBest)
+                yield return CountTime(bestTimeValue, previousBest, answeringTime, bestCountDuration);
+            else if (bestTimeValue != null)
+                bestTimeValue.text = Format(answeringTime);
+
+            // Then "Best Time:" moves aside while the NewHighscoreText slides in (both play from their Animators).
+            if (bestTimeTextAnimator != null) bestTimeTextAnimator.SetBool(shiftParameter, true);
+            if (newHighscoreText != null) newHighscoreText.SetActive(true);
+        }
+
+        // A time that counts from one value to another and slows down as it arrives.
+        private static IEnumerator CountTime(TMP_Text text, float from, float to, float duration)
+        {
+            if (text == null)
+                yield break;
+
+            for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+            {
+                float t = time / duration;
+                float eased = 1f - (1f - t) * (1f - t);
+                text.text = Format(Mathf.Lerp(from, to, eased));
+                yield return null;
+            }
+
+            text.text = Format(to);
+        }
+
+        // Cascade: each earned star switches on at a bigger size and eases down to its normal one; the next star
+        // starts a moment later, so they overlap a little.
+        private IEnumerator PopInStars(int stars)
+        {
+            yield return new WaitForSecondsRealtime(starsStartDelay);
+
+            for (int i = 0; i < starFills.Length && i < stars; i++)
+            {
+                if (starFills[i] != null)
+                    StartCoroutine(PopIn(starFills[i].transform));
+
+                if (i < stars - 1)
+                    yield return new WaitForSecondsRealtime(starInterval);
+            }
+        }
+
+        private IEnumerator PopIn(Transform star)
+        {
+            Vector3 normal = Vector3.one;
+            star.localScale = normal * starPopStartScale;
+            star.gameObject.SetActive(true);
+
+            for (float time = 0f; time < starPopDuration; time += Time.unscaledDeltaTime)
+            {
+                float t = time / starPopDuration;
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t); // eases out: quick at first, then settles
+                star.localScale = Vector3.LerpUnclamped(normal * starPopStartScale, normal, eased);
+                yield return null;
+            }
+
+            star.localScale = normal;
         }
 
         private void Restart()
