@@ -21,6 +21,9 @@ namespace MathQuest.Data
 
         /// <summary>One entry for every level the player has won at least once.</summary>
         public System.Collections.Generic.List<LevelRecord> levels = new();
+
+        /// <summary>The answer methods whose tutorial the player has finished (AnswerMethod names), so each shows once.</summary>
+        public System.Collections.Generic.List<string> seenTutorials = new();
     }
 
     /// <summary>What the player achieved on one level. A level has a record once it has been won.</summary>
@@ -123,6 +126,25 @@ namespace MathQuest.Data
 
             Save();
             Changed?.Invoke();
+        }
+
+        /// <summary>True when the player has already finished the tutorial of this answer method.</summary>
+        public static bool HasSeenTutorial(AnswerMethod method)
+        {
+            return Data.seenTutorials != null && Data.seenTutorials.Contains(method.ToString());
+        }
+
+        /// <summary>Remembers that the player finished the tutorial of this answer method.</summary>
+        public static void MarkTutorialSeen(AnswerMethod method)
+        {
+            if (HasSeenTutorial(method))
+                return;
+
+            if (Data.seenTutorials == null)
+                Data.seenTutorials = new System.Collections.Generic.List<string>();
+
+            Data.seenTutorials.Add(method.ToString());
+            Save();
         }
 
         /// <summary>The record of a level, or null if it has not been won yet.</summary>

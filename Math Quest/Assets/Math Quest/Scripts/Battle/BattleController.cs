@@ -62,6 +62,10 @@ namespace MathQuest.Battle
         [Tooltip("The QuestionIndicator inside QuestionBox. Shows who is asking and slides in once the question box has appeared. Optional.")]
         [SerializeField] private QuestionIndicator questionIndicator;
 
+        [Header("Tutorial")]
+        [Tooltip("The TutorialController on TutorialPanel. The first time the player meets an answer method it shows how that method works, right before the answer panel opens. Optional.")]
+        [SerializeField] private TutorialController tutorial;
+
         [Header("Submit")]
         [Tooltip("The one submit button used by every answer input. Only interactable while the player has an answer to submit.")]
         [SerializeField] private Button submitButton;
@@ -329,6 +333,7 @@ namespace MathQuest.Battle
         private IEnumerator OpenAnswerPanel(QuestionResource question)
         {
             // In practice the guide is already on screen over the blur, so there is nothing to wait for or capture.
+            bool blurShown = false;
             if (!practiceMode)
             {
                 // The question has finished typing; give the player a moment to read it.
@@ -336,6 +341,15 @@ namespace MathQuest.Battle
 
                 // The snapshot must be taken while the panel's contents are still hidden.
                 yield return blur.Capture();
+
+                // The first time the player meets this kind of answer, a tutorial shows over the blur first.
+                if (tutorial != null && question.answer != null && tutorial.NeedsTutorial(question.answer.Method))
+                {
+                    blur.FadeIn();
+                    blurShown = true;
+                    yield return new WaitForSeconds(blur.FadeInDuration);
+                    yield return tutorial.Show(question.answer.Method);
+                }
             }
 
             // 1. Prepare everything while it is invisible, so nothing re-lays out later.
@@ -353,7 +367,7 @@ namespace MathQuest.Battle
             questionBox.Conceal();
 
             // 2. The blur, then the holder, then the question box, then the options.
-            if (!practiceMode)
+            if (!practiceMode && !blurShown)
                 blur.FadeIn();
             yield return new WaitForSeconds(holderFadeDelay);
 

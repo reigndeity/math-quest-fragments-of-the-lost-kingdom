@@ -16,21 +16,21 @@ MonoBehaviour:
   enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
   startDialogue:
   - speaker: 1
-    text: "Halt, traveler! Nobody passes this gate without a little test."
+    text: Halt, traveler! Nobody passes this gate without a little test.
   - speaker: 0
-    text: "A test? Fine. What do I need to know?"
+    text: A test? Fine. What do I need to know?
   - speaker: 1
-    text: "The parts of an algebraic expression: variables, constants and coefficients."
+    text: 'The parts of an algebraic expression: variables, constants and coefficients.'
   victoryDialogue:
   - speaker: 1
-    text: "Hmph... you know your parts."
+    text: Hmph... you know your parts.
   - speaker: 0
-    text: "One gate down. Onward!"
+    text: One gate down. Onward!
   defeatDialogue:
   - speaker: 1
-    text: "Even the basics slip away from you! Go and study."
+    text: Even the basics slip away from you! Go and study.
   - speaker: 0
-    text: "I'll be back..."
+    text: I'll be back...
   questionPools:
   - pool: {fileID: 11400000, guid: c59061f84431478b8c5edf9ebe147b96, type: 2}
     overrideCount: 1
