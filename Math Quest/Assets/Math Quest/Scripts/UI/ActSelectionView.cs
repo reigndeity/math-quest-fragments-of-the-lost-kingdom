@@ -25,6 +25,8 @@ namespace MathQuest.UI
         [SerializeField] private SwipeHandler swipe;
         [Tooltip("Can only be pressed while the current act is unlocked.")]
         [SerializeField] private Button proceedButton;
+        [Tooltip("The About button (the i). It can only be pressed while the shown act has something to tell: an ActResource with a story or lessons.")]
+        [SerializeField] private Button aboutButton;
 
         [Header("Indicator dots (one per act, in order)")]
         [SerializeField] private Image[] indicators;
@@ -56,6 +58,36 @@ namespace MathQuest.UI
         public ActId CurrentAct => Acts[index];
 
         public bool IsCurrentActLocked => index >= unlockedActCount;
+
+        // An act that is not set up yet (no ActResource, or nothing written on it) has nothing to show on the About panel.
+        private static bool HasAboutInfo(ActResource act)
+        {
+            if (act == null)
+                return false;
+
+            if (!string.IsNullOrWhiteSpace(act.story))
+                return true;
+
+            if (act.lessons != null)
+            {
+                foreach (string lesson in act.lessons)
+                {
+                    if (!string.IsNullOrWhiteSpace(lesson))
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The ActResource of the act shown, or null if that act has not been made yet.</summary>
+        public ActResource CurrentActResource
+        {
+            get
+            {
+                return acts != null && index >= 0 && index < acts.Length ? acts[index] : null;
+            }
+        }
 
         /// <summary>Raised whenever the shown act changes.</summary>
         public event Action<ActId> ActChanged;
@@ -144,6 +176,7 @@ namespace MathQuest.UI
             if (lockedTint != null) lockedTint.SetActive(IsCurrentActLocked);
 
             if (proceedButton != null) proceedButton.interactable = !IsCurrentActLocked;
+            if (aboutButton != null) aboutButton.interactable = HasAboutInfo(CurrentActResource);
             if (previousButton != null) previousButton.interactable = index > 0;
             if (nextButton != null) nextButton.interactable = index < Acts.Length - 1;
 

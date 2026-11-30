@@ -31,6 +31,16 @@ namespace MathQuest.Data
 
         public string displayName;
 
+        [Header("About (shown on the About Act panel)")]
+        [Tooltip("The name of the place, for example The Overgrown Valley of Variables.")]
+        public string areaName;
+
+        [Tooltip("A few short sentences about the act. Keep it to about 250 characters so it fits the panel.")]
+        [TextArea(3, 8)] public string story;
+
+        [Tooltip("What the player learns in this act, one line each.")]
+        public List<string> lessons = new();
+
         [Tooltip("The levels of this act in play order, level 1 first, each with its place on the level map. Edit them in Math Quest > Act Level Designer.")]
         public List<ActLevelSlot> levels = new();
 

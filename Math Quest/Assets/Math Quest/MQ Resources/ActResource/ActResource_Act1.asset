@@ -14,6 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ActResource
   act: 1
   displayName: Act I
+  areaName: The Overgrown Valley of Variables
+  story: Once, the Academy of Beginnings taught young minds to count and measure.
+    Now vines have buried its halls, and nothing in the valley stays one shape for
+    long. The first Crystal Seal is hidden somewhere in the thicket.
+  lessons:
+  - Understanding the Components of Algebraic Expressions
+  - Translating Verbal Phrases into Algebraic Expressions
+  - Evaluating Algebraic Expressions
   levels:
   - level: {fileID: 11400000, guid: cb5716dfddd64895a4b8f2c17eedf822, type: 2}
     mapPosition: {x: -160, y: 460}
