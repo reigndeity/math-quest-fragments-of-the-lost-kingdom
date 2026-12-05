@@ -49,6 +49,8 @@ namespace MathQuest.Battle
         [Tooltip("The guide book's part of the screen (GuideBookHolder). It fades in only while the guide speaks.")]
         [SerializeField] private GuideStage guideStage;
         [SerializeField] private BlurBackdropController blur;
+        [Tooltip("Optional. Lets the player swap the answers for a calculator during a question.")]
+        [SerializeField] private CalculatorToggle calculator;
 
         [Header("Answer panel (AnswerPanel itself stays active; only its contents come and go)")]
         [Tooltip("The CanvasGroup on QuestionAndAnswerHolder. Faded in and out as a whole.")]
@@ -359,6 +361,8 @@ namespace MathQuest.Battle
 
             // 1. Prepare everything while it is invisible, so nothing re-lays out later.
             SetGroup(0f, false);
+            if (calculator != null)
+                calculator.ResetForQuestion(); // a new question: back to answering, calculator cleared
             questionAndAnswer.gameObject.SetActive(true); // may be inactive in the scene; its children need it on
             answerArea.gameObject.SetActive(true);
             if (submitArea != null)
@@ -377,6 +381,8 @@ namespace MathQuest.Battle
             yield return new WaitForSeconds(holderFadeDelay);
 
             FadeGroup(1f, holderFadeDuration, true);
+            if (calculator != null)
+                calculator.ShowButton(); // fades in with the holder
             answerStartedAt = practiceMode ? -1f : Time.time; // the player can start answering now (practice time is not counted)
             yield return new WaitForSeconds(questionBoxDelay);
 
@@ -694,6 +700,8 @@ namespace MathQuest.Battle
 
             readAnswer = null;
             submitButton.interactable = false;
+            if (calculator != null)
+                calculator.HideButton();
             if (answerUi != null && answerUi.TryGetComponent(out MultipleChoicePanel panel))
                 panel.Lock();
             else if (answerUi != null && answerUi.TryGetComponent(out NumberKeypadPanel pad))
@@ -1225,6 +1233,9 @@ namespace MathQuest.Battle
 
         private void HidePanelContents()
         {
+            if (calculator != null)
+                calculator.ResetForQuestion();
+
             if (answerUi != null)
                 Destroy(answerUi);
 
