@@ -24,26 +24,26 @@ MonoBehaviour:
   - Evaluating Algebraic Expressions
   levels:
   - level: {fileID: 11400000, guid: cb5716dfddd64895a4b8f2c17eedf822, type: 2}
-    mapPosition: {x: -160, y: 460}
+    mapPosition: {x: -240, y: 400}
   - level: {fileID: 11400000, guid: 9a9e6c8199f045108ced953c23e44e9c, type: 2}
-    mapPosition: {x: 220, y: 800}
+    mapPosition: {x: 200, y: 660}
   - level: {fileID: 11400000, guid: 3a9dcdda9a584b889c31bd679efeb2e4, type: 2}
-    mapPosition: {x: 200, y: 1260}
+    mapPosition: {x: 340, y: 1080}
   - level: {fileID: 11400000, guid: 34168fc2d0d747279965497b0a1eae7e, type: 2}
-    mapPosition: {x: -160, y: 1560}
+    mapPosition: {x: 20, y: 1440}
   - level: {fileID: 11400000, guid: 18b1fc268af144d3bc89749539e9c912, type: 2}
-    mapPosition: {x: -280, y: 1960}
+    mapPosition: {x: -300, y: 1760}
   - level: {fileID: 11400000, guid: de5f506f990b4042ace5418812a0d84d, type: 2}
-    mapPosition: {x: 80, y: 2260}
+    mapPosition: {x: -80, y: 2160}
   - level: {fileID: 11400000, guid: efc13072e0ce41fe92b880ea3f39c7ef, type: 2}
-    mapPosition: {x: 220, y: 2720}
+    mapPosition: {x: 300, y: 2500}
   - level: {fileID: 11400000, guid: bfcb2207620a4ef9856a7eae94266202, type: 2}
-    mapPosition: {x: -240, y: 3080}
+    mapPosition: {x: 20, y: 2880}
   - level: {fileID: 11400000, guid: b341e99bd5624a788a9b040257d32c9d, type: 2}
-    mapPosition: {x: -200, y: 3500}
+    mapPosition: {x: -240, y: 3320}
   - level: {fileID: 11400000, guid: fa65a4e6c4d44319934844a9f2ec279e, type: 2}
-    mapPosition: {x: 100, y: 3800}
-  mapTopPadding: 400
+    mapPosition: {x: 140, y: 3720}
+  mapTopPadding: 600
   levelSelectionBackground: {fileID: 0}
   background3: {fileID: 532808523598318773, guid: f592a81957bf1824496565054f45724e, type: 3}
   background2: {fileID: 6629812147117271838, guid: a1118b91548173c4797c8e33ed5dcb75, type: 3}

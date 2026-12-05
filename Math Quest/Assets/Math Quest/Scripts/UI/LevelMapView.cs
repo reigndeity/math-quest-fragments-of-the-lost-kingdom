@@ -41,6 +41,9 @@ namespace MathQuest.UI
         [SerializeField] private float scrollSensitivity = 30f;
         [Tooltip("How far, in UI units, levels fade out at the top and bottom edges of the scroll area instead of being cut off. 0 is a hard edge.")]
         [SerializeField, Min(0)] private int edgeFade = 120;
+        [Tooltip("Optional, only for the Act Level Designer: UI drawn over the scroll area, like the act banner "
+                 + "(LevelEnvironmentHolder). The designer shades where each one covers the map, so levels can be placed clear of it.")]
+        [SerializeField] private RectTransform[] coveredBy = new RectTransform[0];
 
         private readonly List<GameObject> spawned = new();
         private readonly List<LevelNode> nodes = new();
@@ -53,6 +56,9 @@ namespace MathQuest.UI
         public RectTransform Area => rectTransform != null ? rectTransform : rectTransform = (RectTransform)transform;
 
         public IReadOnlyList<GameObject> SpawnedLevels => spawned;
+
+        /// <summary>UI drawn over the scroll area (like the act banner), for the Act Level Designer.</summary>
+        public IReadOnlyList<RectTransform> CoveredBy => coveredBy;
         public IReadOnlyList<LevelNode> Nodes => nodes;
 
         /// <summary>The selected level, or null. Always an unlocked or completed one.</summary>

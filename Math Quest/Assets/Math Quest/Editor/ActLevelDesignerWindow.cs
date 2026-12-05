@@ -136,6 +136,9 @@ namespace MathQuest.Editor
                 return;
             }
 
+            // A script reload keeps the act but not its SerializedObject.
+            if (serializedAct == null || serializedAct.targetObject != act)
+                serializedAct = new SerializedObject(act);
             serializedAct.Update();
 
             EditorGUILayout.BeginVertical();
@@ -276,6 +279,9 @@ namespace MathQuest.Editor
                 EditorGUI.DrawRect(new Rect(mapRect.x, limit - 1f, mapRect.width, 3f), new Color(1f, 0.3f, 0.3f, 0.9f));
                 GUI.Label(new Rect(mapRect.x + 4f, limit - 17f, 220f, 16f), "scroll limit (top of the map)", MiniLabel(new Color(1f, 0.45f, 0.45f)));
             }
+
+            // What the banner (or other UI over the scroll area) hides.
+            PaintCovers(mapRect, height);
 
             // Path between levels.
             var points = new List<Vector3>();
@@ -572,6 +578,89 @@ namespace MathQuest.Editor
             Vector2 size = view != null ? view.Area.rect.size : Vector2.zero;
             areaFromScene = size.x > 1f && size.y > 1f;
             area = areaFromScene ? size : FallbackArea;
+            ReadCovers(areaFromScene ? view : null);
+        }
+
+        // Where UI over the scroll area (the act banner) sits, measured in the area: x in map units from the middle,
+        // y down from the area's top edge. Only the part inside the area counts.
+        private readonly struct Cover
+        {
+            public readonly string name;
+            public readonly float xMin, xMax, top, bottom;
+
+            public Cover(string name, float xMin, float xMax, float top, float bottom)
+            {
+                this.name = name;
+                this.xMin = xMin;
+                this.xMax = xMax;
+                this.top = top;
+                this.bottom = bottom;
+            }
+        }
+
+        private readonly List<Cover> covers = new();
+        private readonly Vector3[] corners = new Vector3[4];
+
+        private void ReadCovers(LevelMapView view)
+        {
+            covers.Clear();
+            if (view == null)
+                return;
+
+            RectTransform areaRect = view.Area;
+            Rect inArea = areaRect.rect;
+            foreach (RectTransform cover in view.CoveredBy)
+            {
+                // Only the cover itself has to be on: its panel is often switched off while editing other screens.
+                if (cover == null || !cover.gameObject.activeSelf)
+                    continue;
+
+                cover.GetWorldCorners(corners); // 0 bottom left, 2 top right
+                Vector3 min = areaRect.InverseTransformPoint(corners[0]);
+                Vector3 max = areaRect.InverseTransformPoint(corners[2]);
+
+                float top = Mathf.Max(0f, inArea.yMax - max.y);
+                float bottom = Mathf.Min(inArea.height, inArea.yMax - min.y);
+                if (bottom <= top)
+                    continue; // does not reach into the area
+
+                float xMin = Mathf.Max(min.x, inArea.xMin) - inArea.center.x;
+                float xMax = Mathf.Min(max.x, inArea.xMax) - inArea.center.x;
+                covers.Add(new Cover(cover.name, xMin / AreaScale, xMax / AreaScale, top, bottom));
+            }
+        }
+
+        // Shades what the covering UI hides when the map is scrolled all the way up, and all the way down.
+        private void PaintCovers(Rect mapRect, float height)
+        {
+            if (covers.Count == 0)
+                return;
+
+            float mapTop = Mathf.Max(act.MapHeight, area.y); // the content's height, as LevelMapView sizes it
+            bool sameWindow = mapTop - area.y < 1f;
+
+            foreach (Cover cover in covers)
+            {
+                PaintCover(cover, mapTop, height, "covers this when scrolled to the top");
+                if (!sameWindow)
+                    PaintCover(cover, area.y, height, "covers this at the bottom (level 1's screen)");
+            }
+        }
+
+        // windowTop: the map height at the top edge of the visible window.
+        private void PaintCover(Cover cover, float windowTop, float height, string where)
+        {
+            Vector2 a = MapToGui(new Vector2(cover.xMin, windowTop - cover.top), height);
+            Vector2 b = MapToGui(new Vector2(cover.xMax, windowTop - cover.bottom), height);
+            var rect = Rect.MinMaxRect(a.x, a.y, b.x, b.y);
+
+            var fill = new Color(1f, 0.6f, 0.15f, 0.18f);
+            var edge = new Color(1f, 0.6f, 0.15f, 0.85f);
+            EditorGUI.DrawRect(rect, fill);
+            EditorGUI.DrawRect(new Rect(rect.x, rect.yMax - 2f, rect.width, 2f), edge); // its bottom edge matters most
+            EditorGUI.DrawRect(new Rect(rect.x, rect.y, rect.width, 1f), edge * new Color(1f, 1f, 1f, 0.5f));
+            GUI.Label(new Rect(rect.x + 4f, rect.yMax - 18f, Mathf.Max(rect.width - 8f, 200f), 16f),
+                $"{cover.name} {where}", MiniLabel(edge));
         }
 
         // Fills the window like a stretched Image would (CurrentActLevelBackground).
