@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 19838980}
   - component: {fileID: 19901644}
   m_Layer: 0
-  m_Name: AreaDustCalm_Nature
+  m_Name: Act1_Ambience_Firefly_Orange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187,7 +187,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0, g: 1, b: 0.023376703, a: 0.49019608}
+      maxColor: {r: 1, g: 0.5615012, b: 0, a: 0.49019608}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}

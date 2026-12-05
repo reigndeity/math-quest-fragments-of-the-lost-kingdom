@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace MathQuest.Data
 {
@@ -13,6 +14,22 @@ namespace MathQuest.Data
 
         [Tooltip("Where the level sits on the map, in UI units: x from the middle of a 1080-wide map, y up from the bottom.")]
         public Vector2 mapPosition;
+    }
+
+    /// <summary>One ambience effect of an act and how deep in the battle scene it draws.</summary>
+    [Serializable]
+    public sealed class ActAmbience
+    {
+        [Tooltip("A particle effect (a Pixel Arsenal Environment effect or your own), or a UI prefab.")]
+        public GameObject prefab;
+
+        [Tooltip("Where its particles draw (ignored for UI prefabs). The Battle scene's layers are:\n"
+                 + "-40 Background-3   -30 Background-2   -20 FillerGround   -10 Background-1\n"
+                 + "99 Enemy   100 Player   150 speech bubbles   200 Foreground\n"
+                 + "Pick a number between two layers, for example -25 between Background-2 and FillerGround, "
+                 + "50 behind the characters, 120 in front of the characters but behind the speech bubbles, "
+                 + "210 in front of everything.")]
+        public int sortingOrder = 50;
     }
 
     /// <summary>
@@ -47,16 +64,23 @@ namespace MathQuest.Data
         [Tooltip("Space above the highest level on the map, so the scroll stops a little past it.")]
         [Min(0f)] public float mapTopPadding = 400f;
 
-        [Tooltip("The battle background for every level of this act.")]
-        public Sprite background;
+        [Tooltip("The picture behind this act's level map in the Menu (CurrentActLevelBackground). Empty keeps the scene's.")]
+        [FormerlySerializedAs("background")]
+        public Sprite levelSelectionBackground;
 
-        [Tooltip("Optional. A prefab spawned into Environment > AmbienceHolder for every battle of this act, "
-                 + "for example falling leaves, fireflies or dust (a Pixel Arsenal Environment effect or your own).")]
-        public GameObject ambiencePrefab;
+        [Header("Battle background (back to front)")]
+        [Tooltip("The furthest layer, drawn first. Empty keeps what the Battle scene already shows.")]
+        public Sprite background3;
+        public Sprite background2;
+        public Sprite fillerGround;
+        public Sprite background1;
+        [Tooltip("Drawn in front of the characters.")]
+        public Sprite foreground;
 
-        [Tooltip("Drawing order of the ambience's particles. Higher than the background (0) and lower than the "
-                 + "characters (enemy 99, player 100) puts it between them. Only used for particle effects, not UI.")]
-        public int ambienceSortingOrder = 10;
+        [Header("Battle ambience")]
+        [Tooltip("Effects spawned into Environment > AmbienceHolder for every battle of this act, each at its own depth. "
+                 + "See Sorting Order on an entry for where each number draws.")]
+        public List<ActAmbience> ambience = new();
 
         /// <summary>How tall the level map is: the highest level plus Map Top Padding. 0 with no levels.</summary>
         public float MapHeight

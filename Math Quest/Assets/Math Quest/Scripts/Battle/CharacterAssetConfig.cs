@@ -151,8 +151,56 @@ namespace MathQuest.Battle
         {
             CharacterSlot slot = SlotFor(role);
             slot.health = Mathf.Max(0, slot.health - amount);
-            ShowFilledHearts(slot);
+            LoseHearts(slot);
             PlayHurt(slot);
+        }
+
+        [Header("Heart polish")]
+        [Tooltip("Seconds between one heart popping in and the next when the names and hearts appear.")]
+        [SerializeField, Min(0f)] private float heartAppearStagger = 0.07f;
+        [Tooltip("Seconds the flinch takes to travel from a lost heart to each next one.")]
+        [SerializeField, Min(0f)] private float heartBumpStagger = 0.04f;
+
+        /// <summary>Pops this side's hearts in one after another. Call as the name and hearts fade in.</summary>
+        public void PlayHeartsAppear(CharacterRole role)
+        {
+            HeartView[] hearts = Hearts(SlotFor(role));
+            for (int i = 0; i < hearts.Length; i++)
+                hearts[i].Appear(i * heartAppearStagger);
+        }
+
+        private static HeartView[] Hearts(CharacterSlot slot) =>
+            slot.heartHolder != null ? slot.heartHolder.GetComponentsInChildren<HeartView>(false) : new HeartView[0];
+
+        // The hearts past the health left break; the ones still standing flinch, the nearest first.
+        private void LoseHearts(CharacterSlot slot)
+        {
+            HeartView[] hearts = Hearts(slot);
+            int lost = -1;
+            for (int i = 0; i < hearts.Length; i++)
+            {
+                if (i >= slot.health && hearts[i].IsFilled)
+                {
+                    hearts[i].Lose(slot.health == 0);
+                    lost = Mathf.Max(lost, i);
+                }
+            }
+
+            for (int i = 0; i < slot.health && i < hearts.Length; i++)
+            {
+                if (lost >= 0)
+                    hearts[i].Bump((lost - i) * heartBumpStagger);
+            }
+
+            UpdateCritical(slot, hearts);
+        }
+
+        // One heart left (of more than one): it beats and trembles.
+        private static void UpdateCritical(CharacterSlot slot, HeartView[] hearts)
+        {
+            bool lastOne = slot.health == 1 && hearts.Length > 1;
+            for (int i = 0; i < hearts.Length; i++)
+                hearts[i].SetCritical(lastOne && i == 0);
         }
 
         /// <summary>The skill the character on this side uses for a question difficulty, or null.</summary>
@@ -176,9 +224,10 @@ namespace MathQuest.Battle
             if (slot.heartHolder == null)
                 return;
 
-            HeartView[] hearts = slot.heartHolder.GetComponentsInChildren<HeartView>(false);
+            HeartView[] hearts = Hearts(slot);
             for (int i = 0; i < hearts.Length; i++)
                 hearts[i].SetFilled(i < slot.health);
+            UpdateCritical(slot, hearts);
         }
 
         private static void PlayHurt(CharacterSlot slot)

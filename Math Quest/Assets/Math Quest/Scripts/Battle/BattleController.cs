@@ -35,11 +35,11 @@ namespace MathQuest.Battle
     public sealed class BattleController : MonoBehaviour
     {
         [SerializeField] private LevelResource level;
-        [Tooltip("The act the level belongs to. Its background is shown behind the battle.")]
+        [Tooltip("The act the level belongs to. Its background layers and ambience are shown in the battle.")]
         [SerializeField] private ActResource act;
-        [Tooltip("The Image under Canvas > Environment > Background. It gets the act's background.")]
-        [SerializeField] private Image background;
-        [Tooltip("Environment > AmbienceHolder. The act's ambience prefab is spawned inside it.")]
+        [Tooltip("The Images under BattleCanvas > Environement. Each gets the act's sprite for that layer (an empty one on the act keeps the scene's).")]
+        [SerializeField] private BattleBackgroundLayers backgroundLayers = new();
+        [Tooltip("Environement > AmbienceHolder. The act's ambience effects are spawned inside it.")]
         [SerializeField] private RectTransform ambienceHolder;
         [Tooltip("Shows the player and the level's enemy (names, hearts, pictures). Optional while setting up.")]
         [SerializeField] private CharacterAssetConfig characters;
@@ -261,32 +261,35 @@ namespace MathQuest.Battle
             if (level != null && !act.Contains(level))
                 Debug.LogWarning($"{level.name} is not in {act.name}'s level list.", this);
 
-            if (background != null && act.background != null)
-                background.sprite = act.background;
+            backgroundLayers.Apply(act);
 
-            SpawnAmbience();
+            if (act.ambience != null)
+            {
+                foreach (ActAmbience entry in act.ambience)
+                    SpawnAmbience(entry);
+            }
         }
 
-        private void SpawnAmbience()
+        private void SpawnAmbience(ActAmbience entry)
         {
-            if (ambienceHolder == null || act.ambiencePrefab == null)
+            if (ambienceHolder == null || entry == null || entry.prefab == null)
                 return;
 
-            GameObject ambience = Instantiate(act.ambiencePrefab, ambienceHolder, false);
-            ambience.name = act.ambiencePrefab.name;
+            GameObject ambience = Instantiate(entry.prefab, ambienceHolder, false);
+            ambience.name = entry.prefab.name;
 
             if (ambience.transform is RectTransform)
                 return; // a UI prefab: it lays itself out inside the holder
 
             // A particle effect: the Canvas is tiny in the world, so keep the prefab's own size,
-            // and draw it between the background and the characters.
+            // and draw it at the entry's depth.
             Vector3 parentScale = ambienceHolder.lossyScale;
-            Vector3 size = act.ambiencePrefab.transform.localScale;
+            Vector3 size = entry.prefab.transform.localScale;
             ambience.transform.localScale = new Vector3(
                 size.x / Mathf.Max(1e-5f, parentScale.x), size.y / Mathf.Max(1e-5f, parentScale.y), size.z / Mathf.Max(1e-5f, parentScale.z));
 
             foreach (Renderer renderer in ambience.GetComponentsInChildren<Renderer>(true))
-                renderer.sortingOrder = act.ambienceSortingOrder;
+                renderer.sortingOrder = entry.sortingOrder;
         }
 
         private IEnumerator Begin()
@@ -304,6 +307,8 @@ namespace MathQuest.Battle
             // Both sides' names and hearts appear together, then the battle's dialogue starts.
             if (characters != null)
             {
+                characters.PlayHeartsAppear(CharacterRole.Player);
+                characters.PlayHeartsAppear(CharacterRole.Enemy);
                 StartCoroutine(characters.FadeStats(CharacterRole.Player, 1f, statsFadeInDuration));
                 yield return characters.FadeStats(CharacterRole.Enemy, 1f, statsFadeInDuration);
             }

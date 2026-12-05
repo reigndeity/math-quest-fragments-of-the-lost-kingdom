@@ -6,7 +6,8 @@
         "TEXDrawCore",
         "TEXDrawRuntime",
         "Unity.TextMeshPro",
-        "Febucci.TextAnimator.Runtime"
+        "Febucci.TextAnimator.Runtime",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -35,8 +35,10 @@ namespace MathQuest.Battle
         [SerializeField, Min(0f)] private float countStartDelay = 0.5f;
         [Tooltip("Seconds the current time takes to count up from 00:00.")]
         [SerializeField, Min(0.01f)] private float currentCountDuration = 1.2f;
-        [Tooltip("Seconds the best time takes to count down to the new best (only when the run beat it).")]
+        [Tooltip("Seconds the best time takes to count to the new best: down from the old best, or up from 00:00 on a first win.")]
         [SerializeField, Min(0.01f)] private float bestCountDuration = 1f;
+        [Tooltip("Seconds between the current time landing and the best time starting to count.")]
+        [SerializeField, Min(0f)] private float bestCountDelay = 0.25f;
 
         [Header("New best time")]
         [Tooltip("The NewHighscoreText. It is switched on when a new best time is set, and its Animator slides it in and then pulses it.")]
@@ -81,8 +83,15 @@ namespace MathQuest.Battle
             if (returnToLevelSelectionButton != null) returnToLevelSelectionButton.onClick.RemoveListener(ReturnToLevelSelection);
         }
 
+        private bool resultsShown;
+
         private void OnBattleEnded(bool playerWon, float answeringTime)
         {
+            // Only once: a second call would read the time this run just saved as the "old" best.
+            if (resultsShown)
+                return;
+            resultsShown = true;
+
             LevelResource level = battle.Level;
 
             if (pause != null) pause.DisablePausing();
@@ -135,11 +144,10 @@ namespace MathQuest.Battle
             if (!newBest)
                 yield break;
 
-            // Beaten: the old best counts down to this run's time. With no old best it simply takes the new time.
-            if (hadBest)
-                yield return CountTime(bestTimeValue, previousBest, answeringTime, bestCountDuration);
-            else if (bestTimeValue != null)
-                bestTimeValue.text = Format(answeringTime);
+            // A beat after the current time lands, the best time counts to this run's time: down from the old best,
+            // or up from 00:00 when this is the first win.
+            yield return new WaitForSecondsRealtime(bestCountDelay);
+            yield return CountTime(bestTimeValue, hadBest ? previousBest : 0f, answeringTime, bestCountDuration);
 
             // Then "Best Time:" moves aside while the NewHighscoreText slides in (both play from their Animators).
             if (bestTimeTextAnimator != null) bestTimeTextAnimator.SetBool(shiftParameter, true);
@@ -156,7 +164,8 @@ namespace MathQuest.Battle
             {
                 float t = time / duration;
                 float eased = 1f - (1f - t) * (1f - t);
-                text.text = Format(Mathf.Lerp(from, to, eased));
+                float value = Mathf.Lerp(from, to, eased);
+                text.text = FormatWhole(to >= from ? Mathf.FloorToInt(value) : Mathf.CeilToInt(value));
                 yield return null;
             }
 
@@ -209,9 +218,13 @@ namespace MathQuest.Battle
             SceneLoader.Replace(menuSceneName, gameObject.scene, useTransition);
         }
 
-        private static string Format(float seconds)
+        // While counting, a time never shows its final number early (counting up rounds down, counting down rounds
+        // up); the final number is rounded normally once the count lands.
+        private static string Format(float seconds) => FormatWhole(Mathf.RoundToInt(seconds));
+
+        private static string FormatWhole(int seconds)
         {
-            int total = Mathf.Max(0, Mathf.RoundToInt(seconds));
+            int total = Mathf.Max(0, seconds);
             return $"{total / 60:00}:{total % 60:00}";
         }
     }

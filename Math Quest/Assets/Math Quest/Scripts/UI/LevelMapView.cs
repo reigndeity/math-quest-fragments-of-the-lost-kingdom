@@ -81,8 +81,8 @@ namespace MathQuest.UI
             if (act == null)
                 return;
 
-            if (actBackground != null && act.background != null)
-                actBackground.sprite = act.background;
+            if (actBackground != null && act.levelSelectionBackground != null)
+                actBackground.sprite = act.levelSelectionBackground;
 
             if (levelPrefab == null)
                 return;

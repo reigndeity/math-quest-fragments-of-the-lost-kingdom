@@ -247,7 +247,7 @@ namespace MathQuest.Editor
         private void PaintMap(Rect mapRect, float height)
         {
             // The scroll area: see-through, the fixed background shows behind it.
-            EditorGUI.DrawRect(mapRect, new Color(1f, 1f, 1f, act.background != null ? 0.03f : 0.06f));
+            EditorGUI.DrawRect(mapRect, new Color(1f, 1f, 1f, act.levelSelectionBackground != null ? 0.03f : 0.06f));
 
             // Grid every 100 units, and a labelled line every scroll area height (one screenful of map).
             for (float y = 0f; y <= height; y += 100f)
@@ -472,7 +472,7 @@ namespace MathQuest.Editor
             EditorGUILayout.LabelField("Act", EditorStyles.boldLabel);
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.PropertyField(serializedAct.FindProperty("displayName"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty("background"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.levelSelectionBackground)));
             EditorGUILayout.PropertyField(serializedAct.FindProperty("mapTopPadding"), new GUIContent("Top Padding"));
             if (EditorGUI.EndChangeCheck())
             {
@@ -577,10 +577,10 @@ namespace MathQuest.Editor
         // Fills the window like a stretched Image would (CurrentActLevelBackground).
         private void PaintFixedBackground(Rect window)
         {
-            if (act.background == null)
+            if (act.levelSelectionBackground == null)
                 return;
 
-            Sprite sprite = act.background;
+            Sprite sprite = act.levelSelectionBackground;
             Texture2D texture = sprite.texture;
             Rect r = sprite.textureRect;
             var uv = new Rect(r.x / texture.width, r.y / texture.height, r.width / texture.width, r.height / texture.height);
