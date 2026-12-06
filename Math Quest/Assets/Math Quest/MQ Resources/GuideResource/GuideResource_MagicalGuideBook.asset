@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: GuideResource_MagicalGuideBook
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.GuideResource
   displayName: Magical Guide Book
-  askerSprite: {fileID: -3592320088312888185, guid: a1fad9177168e844381bc5d6e4b13e14, type: 3}
-  defaultSprite: {fileID: -3773901386943021437, guid: 5478b9c4a4fcf2d44a29bf53ebf7716f, type: 3}
+  askerSprite: {fileID: 5146682325335235303, guid: 098157179902a16429b601abe09c8773, type: 3}
+  defaultSprite: {fileID: 5146682325335235303, guid: 098157179902a16429b601abe09c8773, type: 3}
   maxPracticeQuestions: 5
   practicePools: []
   practiceIntroLines:

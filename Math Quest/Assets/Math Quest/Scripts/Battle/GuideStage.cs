@@ -1,4 +1,5 @@
 using System.Collections;
+using MathQuest.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,6 +18,8 @@ namespace MathQuest.Battle
         [Header("Parts")]
         [Tooltip("The book (BookModel). It pops in.")]
         [SerializeField] private RectTransform book;
+        [Tooltip("The Image that shows the guide (BookModel > Sprite). It gets the guide's Default Sprite when the guide appears. Empty: the first Image inside the book.")]
+        [SerializeField] private Image guideImage;
         [Tooltip("Where the guide's bubbles spawn (GuideBookDialogueHolder). It fades in after the pop.")]
         [SerializeField] private RectTransform dialogueHolder;
 
@@ -69,10 +72,18 @@ namespace MathQuest.Battle
             return found;
         }
 
-        /// <summary>Switches the guide on, pops the book in, then fades the bubble's holder in.</summary>
-        public IEnumerator Show()
+        /// <summary>
+        /// Switches the guide on, pops the book in, then fades the bubble's holder in. With a guide, its Default Sprite
+        /// is shown (so each guide looks like itself).
+        /// </summary>
+        public IEnumerator Show(GuideResource guide = null)
         {
             EnsureReferences();
+
+            if (guideImage == null && book != null)
+                guideImage = book.GetComponentInChildren<Image>(true);
+            if (guide != null && guide.defaultSprite != null && guideImage != null)
+                guideImage.sprite = guide.defaultSprite;
 
             group.alpha = 1f;
             if (bubbleGroup != null)

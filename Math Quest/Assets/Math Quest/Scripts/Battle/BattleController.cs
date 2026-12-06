@@ -899,7 +899,7 @@ namespace MathQuest.Battle
             blur.FadeIn();
             yield return new WaitForSeconds(blur.FadeInDuration); // the blur finishes first, then the book appears
             if (guideStage != null)
-                yield return guideStage.Show();
+                yield return guideStage.Show(failed.explainedByGuide);
 
             yield return PlayAndWait(explanation);
 
