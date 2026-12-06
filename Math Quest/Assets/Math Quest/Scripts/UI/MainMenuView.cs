@@ -2,13 +2,14 @@ using MathQuest.Bootstrap;
 using MathQuest.Data;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace MathQuest.UI
 {
     /// <summary>
     /// On the MainMenuPanel. The start button says New Game until a character and name have been saved, then
-    /// Continue. New Game opens the character selection; Continue goes straight on to the act selection.
+    /// Continue. New Game opens the character creation; Continue goes straight on to the act selection.
     /// </summary>
     public sealed class MainMenuView : MonoBehaviour
     {
@@ -22,7 +23,8 @@ namespace MathQuest.UI
 
         [Header("Where the button goes")]
         [Tooltip("Opened by New Game.")]
-        [SerializeField] private GameObject characterSelectionPanel;
+        [FormerlySerializedAs("characterSelectionPanel")]
+        [SerializeField] private GameObject characterCreationPanel;
         [Tooltip("Opened by Continue.")]
         [SerializeField] private GameObject actSelectionPanel;
 
@@ -55,7 +57,7 @@ namespace MathQuest.UI
 
         private void OnStartPressed()
         {
-            GameObject next = SaveSystem.HasSave ? actSelectionPanel : characterSelectionPanel;
+            GameObject next = SaveSystem.HasSave ? actSelectionPanel : characterCreationPanel;
             if (next == null)
                 return;
 

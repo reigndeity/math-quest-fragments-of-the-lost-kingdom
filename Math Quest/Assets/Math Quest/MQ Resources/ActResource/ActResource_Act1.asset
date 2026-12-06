@@ -45,6 +45,13 @@ MonoBehaviour:
     mapPosition: {x: 140, y: 3720}
   mapTopPadding: 600
   levelSelectionBackground: {fileID: 0}
+  mapTile: {fileID: 0}
+  mapBottom: {fileID: 0}
+  mapTop: {fileID: 0}
+  pathPiece: {fileID: 0}
+  pathSpacing: 120
+  pathPiecesFollowDirection: 0
+  lockedPathColor: {r: 0.35, g: 0.35, b: 0.35, a: 0.75}
   background3: {fileID: 532808523598318773, guid: f592a81957bf1824496565054f45724e, type: 3}
   background2: {fileID: 6629812147117271838, guid: a1118b91548173c4797c8e33ed5dcb75, type: 3}
   fillerGround: {fileID: -3878557786174838139, guid: c173fa4075b04994a9124397685f550b, type: 3}

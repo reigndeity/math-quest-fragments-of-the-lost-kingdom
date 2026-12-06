@@ -207,13 +207,26 @@ namespace MathQuest.Editor
 
         // ---------------------------------------------------------------- the map
 
-        private float CanvasHeight => dragging ? frozenHeight : Mathf.Max(act.MapHeight, area.y) + Headroom;
+        // The canvas is drawn in the scroll area's own units, exactly as this screen shows it. Level spots are stored for a
+        // 1080-wide map and scale evenly to the area's width (AreaScale), as LevelMapView does, so they stay on the art.
+        // A sprite stretched evenly to the area's width: its height on this screen.
+        private float WidthFitHeight(Sprite sprite) =>
+            sprite != null && sprite.rect.width > 0f ? area.x * sprite.rect.height / sprite.rect.width : 0f;
 
-        private Vector2 MapToGui(Vector2 map, float height) =>
-            new(Pad + (map.x * AreaScale + area.x / 2f) * zoom, Pad + (height - map.y) * zoom);
+        // How tall the map is on this screen, as LevelMapView sizes it.
+        private float ContentHeight => Mathf.Max(act.MapHeight * AreaScale, WidthFitHeight(act.mapBottom) + WidthFitHeight(act.mapTop), area.y);
+
+        private float CanvasHeight => dragging ? frozenHeight : ContentHeight + Headroom;
+
+        // A level spot (map units) to the canvas.
+        private Vector2 MapToGui(Vector2 map, float height) => AreaToGui(map.x, map.y * AreaScale, height);
+
+        // x in map units, y in the area's units up from the bottom of the map.
+        private Vector2 AreaToGui(float mapX, float areaY, float height) =>
+            new(Pad + (mapX * AreaScale + area.x / 2f) * zoom, Pad + (height - areaY) * zoom);
 
         private Vector2 GuiToMap(Vector2 gui, float height) =>
-            new(((gui.x - Pad) / zoom - area.x / 2f) / AreaScale, height - (gui.y - Pad) / zoom);
+            new(((gui.x - Pad) / zoom - area.x / 2f) / AreaScale, (height - (gui.y - Pad) / zoom) / AreaScale);
 
         private void DrawMap()
         {
@@ -252,8 +265,11 @@ namespace MathQuest.Editor
             // The scroll area: see-through, the fixed background shows behind it.
             EditorGUI.DrawRect(mapRect, new Color(1f, 1f, 1f, act.levelSelectionBackground != null ? 0.03f : 0.06f));
 
-            // Grid every 100 units, and a labelled line every scroll area height (one screenful of map).
-            for (float y = 0f; y <= height; y += 100f)
+            // The act's map art, at the bottom of the map, filling the width (as LevelMapView shows it).
+            PaintMapArt(height);
+
+            // Grid every 100 map units, and a labelled line every scroll area height (one screenful of map).
+            for (float y = 0f; y * AreaScale <= height; y += 100f)
             {
                 float gy = MapToGui(new Vector2(0f, y), height).y;
                 EditorGUI.DrawRect(new Rect(mapRect.x, gy, mapRect.width, 1f), new Color(1f, 1f, 1f, 0.05f));
@@ -261,7 +277,7 @@ namespace MathQuest.Editor
 
             for (int screen = 1; screen * area.y <= height; screen++)
             {
-                float gy = MapToGui(new Vector2(0f, screen * area.y), height).y;
+                float gy = AreaToGui(0f, screen * area.y, height).y;
                 EditorGUI.DrawRect(new Rect(mapRect.x, gy, mapRect.width, 2f), new Color(0.5f, 0.8f, 1f, 0.6f));
                 GUI.Label(new Rect(mapRect.x + 4f, gy, 160f, 16f), $"screen {screen}", MiniLabel(new Color(0.5f, 0.8f, 1f)));
             }
@@ -479,12 +495,20 @@ namespace MathQuest.Editor
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.PropertyField(serializedAct.FindProperty("displayName"));
             EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.levelSelectionBackground)));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapTile)), new GUIContent("Ground Tile"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapBottom)), new GUIContent("Bottom Piece"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapTop)), new GUIContent("Top Piece"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.pathPiece)), new GUIContent("Path Piece"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.pathSpacing)), new GUIContent("Path Spacing"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.pathPiecesFollowDirection)), new GUIContent("Pieces Follow Path"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.lockedPathColor)), new GUIContent("Locked Path Tint"));
             EditorGUILayout.PropertyField(serializedAct.FindProperty("mapTopPadding"), new GUIContent("Top Padding"));
             if (EditorGUI.EndChangeCheck())
             {
                 serializedAct.ApplyModifiedProperties();
                 UpdateLivePreview();
             }
+
         }
 
         private void DrawSceneTools()
@@ -636,7 +660,7 @@ namespace MathQuest.Editor
             if (covers.Count == 0)
                 return;
 
-            float mapTop = Mathf.Max(act.MapHeight, area.y); // the content's height, as LevelMapView sizes it
+            float mapTop = ContentHeight; // the content's height, as LevelMapView sizes it
             bool sameWindow = mapTop - area.y < 1f;
 
             foreach (Cover cover in covers)
@@ -650,8 +674,8 @@ namespace MathQuest.Editor
         // windowTop: the map height at the top edge of the visible window.
         private void PaintCover(Cover cover, float windowTop, float height, string where)
         {
-            Vector2 a = MapToGui(new Vector2(cover.xMin, windowTop - cover.top), height);
-            Vector2 b = MapToGui(new Vector2(cover.xMax, windowTop - cover.bottom), height);
+            Vector2 a = AreaToGui(cover.xMin, windowTop - cover.top, height);
+            Vector2 b = AreaToGui(cover.xMax, windowTop - cover.bottom, height);
             var rect = Rect.MinMaxRect(a.x, a.y, b.x, b.y);
 
             var fill = new Color(1f, 0.6f, 0.15f, 0.18f);
@@ -661,6 +685,77 @@ namespace MathQuest.Editor
             EditorGUI.DrawRect(new Rect(rect.x, rect.y, rect.width, 1f), edge * new Color(1f, 1f, 1f, 0.5f));
             GUI.Label(new Rect(rect.x + 4f, rect.yMax - 18f, Mathf.Max(rect.width - 8f, 200f), 16f),
                 $"{cover.name} {where}", MiniLabel(edge));
+        }
+
+        // The ground repeated up the map, the bottom and top pieces, then the path, exactly as LevelMapView lays them out.
+        private void PaintMapArt(float height)
+        {
+            float top = ContentHeight;
+
+            float tileHeight = WidthFitHeight(act.mapTile);
+            if (tileHeight > 1f)
+            {
+                for (float y = 0f; y < top; y += tileHeight)
+                {
+                    float visible = Mathf.Min(tileHeight, top - y);
+                    DrawSprite(act.mapTile, y, y + visible, height, visible / tileHeight);
+                }
+            }
+
+            if (act.mapBottom != null)
+                DrawSprite(act.mapBottom, 0f, WidthFitHeight(act.mapBottom), height, 1f);
+            if (act.mapTop != null)
+                DrawSprite(act.mapTop, top - WidthFitHeight(act.mapTop), top, height, 1f);
+
+            PaintPath(height);
+        }
+
+        // A sprite across the area's width from areaBottom to areaTop; fraction crops it from the top (a tile cut at the map's top).
+        private void DrawSprite(Sprite sprite, float areaBottom, float areaTop, float height, float fraction)
+        {
+            Vector2 topLeft = AreaToGui(-HalfWidth, areaTop, height);
+            Vector2 bottomRight = AreaToGui(HalfWidth, areaBottom, height);
+            Texture2D texture = sprite.texture;
+            Rect r = sprite.textureRect;
+            var uv = new Rect(r.x / texture.width, r.y / texture.height, r.width / texture.width, r.height * fraction / texture.height);
+            GUI.DrawTextureWithTexCoords(Rect.MinMaxRect(topLeft.x, topLeft.y, bottomRight.x, bottomRight.y), texture, uv);
+        }
+
+        // The path's pieces, dimmed past the first level (as a new player would see it).
+        private void PaintPath(float height)
+        {
+            if (act.levels.Count == 0)
+                return;
+
+            Sprite sprite = act.pathPiece;
+            Vector2 size = sprite != null
+                ? new Vector2(sprite.rect.width, sprite.rect.height) * 10f * AreaScale * zoom
+                : Vector2.one * 24f * AreaScale * zoom;
+
+            foreach (ActResource.PathPiece piece in act.BuildPath())
+            {
+                Vector2 c = MapToGui(piece.position, height);
+                var rect = new Rect(c - size * 0.5f, size);
+                Color tint = piece.leadsTo <= 0 ? Color.white : act.lockedPathColor;
+
+                if (sprite == null)
+                {
+                    EditorGUI.DrawRect(rect, new Color(0.85f, 0.75f, 0.5f, tint.a * 0.8f));
+                    continue;
+                }
+
+                Texture2D texture = sprite.texture;
+                Rect r = sprite.textureRect;
+                var uv = new Rect(r.x / texture.width, r.y / texture.height, r.width / texture.width, r.height / texture.height);
+                Matrix4x4 matrix = GUI.matrix;
+                if (act.pathPiecesFollowDirection)
+                    GUIUtility.RotateAroundPivot(-piece.angle, c);
+                Color colour = GUI.color;
+                GUI.color = tint;
+                GUI.DrawTextureWithTexCoords(rect, texture, uv);
+                GUI.color = colour;
+                GUI.matrix = matrix;
+            }
         }
 
         // Fills the window like a stretched Image would (CurrentActLevelBackground).

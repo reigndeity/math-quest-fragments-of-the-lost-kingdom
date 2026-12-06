@@ -88,16 +88,26 @@ namespace MathQuest.UI
                 return;
 
             if (actBackground != null && act.levelSelectionBackground != null)
+            {
                 actBackground.sprite = act.levelSelectionBackground;
+
+                // The backdrop covers the screen and is trimmed to fit (never stretched): an Aspect Ratio Fitter set to
+                // Envelope Parent on it does that, as long as it knows the picture's shape.
+                Rect r = act.levelSelectionBackground.rect;
+                if (actBackground.TryGetComponent(out AspectRatioFitter fitter) && r.height > 0f)
+                    fitter.aspectRatio = r.width / r.height;
+            }
 
             if (levelPrefab == null)
                 return;
 
             RectTransform map = EnsureContent(editorPreview);
             EnsureScrolling(map);
-            SizeContent(map);
+            float mapHeight = SizeContent(map);
+            ShowMapArt(map, editorPreview, mapHeight);
+            ShowPath(map, editorPreview);
 
-            float widthScale = Area.rect.width > 0f ? Area.rect.width / ActResource.MapReferenceWidth : 1f;
+            float scale = MapScale;
 
             for (int i = 0; i < act.levels.Count; i++)
             {
@@ -112,7 +122,7 @@ namespace MathQuest.UI
 
                 var rect = (RectTransform)level.transform;
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f); // bottom middle of the map
-                rect.anchoredPosition = new Vector2(slot.mapPosition.x * widthScale, slot.mapPosition.y);
+                rect.anchoredPosition = slot.mapPosition * scale; // evenly, so it stays on its spot of the map art
 
                 if (level.TryGetComponent(out LevelNode node))
                 {
@@ -134,6 +144,7 @@ namespace MathQuest.UI
             }
 
             ApplyProgress();
+            TintPath();
             Select(CurrentLevel());
 
             if (editorPreview)
@@ -205,6 +216,7 @@ namespace MathQuest.UI
                 return;
 
             ApplyProgress();
+            TintPath();
 
             if (Selected != null && !Selected.CanSelect)
                 Selected = null;
@@ -372,15 +384,148 @@ namespace MathQuest.UI
         }
 #endif
 
-        // Full width of the area, anchored to its bottom, as tall as the act's levels need (never shorter than the area).
-        private void SizeContent(RectTransform map)
+        /// <summary>
+        /// How much the map is scaled on this screen: the area's width over the 1080 the map is laid out for. It scales
+        /// evenly (up and down as well as sideways), so painted map art and the level circles stay together on every
+        /// device; a wider screen just shows less of the map at once.
+        /// </summary>
+        public float MapScale => Area.rect.width > 0f ? Area.rect.width / ActResource.MapReferenceWidth : 1f;
+
+        // ---- Map art: the ground repeated up the whole map, with optional pieces over its bottom and top ----------------
+
+        private const string ArtName = "MapArt";
+        private const string PathName = "Path";
+        private readonly List<(Image image, int leadsTo)> pathPieces = new();
+
+        /// <summary>Height on this screen of a sprite stretched evenly to the area's width.</summary>
+        private float WidthFitHeight(Sprite sprite) =>
+            sprite != null && sprite.rect.width > 0f ? Area.rect.width * sprite.rect.height / sprite.rect.width : 0f;
+
+        private void ShowMapArt(RectTransform map, bool editorPreview, float height)
         {
-            float height = Mathf.Max(act.MapHeight, Area.rect.height);
+            RectTransform holder = Holder(map, ArtName, editorPreview);
+            holder.SetSiblingIndex(0); // behind the path and the levels
+            for (int i = holder.childCount - 1; i >= 0; i--)
+                DestroyObject(holder.GetChild(i).gameObject);
+
+            if (act.mapTile != null)
+            {
+                Image tile = Picture(holder, "Ground", act.mapTile, editorPreview);
+                tile.type = Image.Type.Tiled;
+                // Each tile as wide as the area (the tile is drawn at sprite pixels / multiplier).
+                Canvas canvas = GetComponentInParent<Canvas>();
+                float reference = canvas != null ? canvas.referencePixelsPerUnit : 100f;
+                tile.pixelsPerUnitMultiplier = act.mapTile.rect.width * reference / (act.mapTile.pixelsPerUnit * Mathf.Max(1f, Area.rect.width));
+                Place((RectTransform)tile.transform, 0f, height, bottom: true);
+            }
+
+            if (act.mapBottom != null)
+                Place((RectTransform)Picture(holder, "Bottom", act.mapBottom, editorPreview).transform, 0f, WidthFitHeight(act.mapBottom), bottom: true);
+
+            if (act.mapTop != null)
+                Place((RectTransform)Picture(holder, "Top", act.mapTop, editorPreview).transform, 0f, WidthFitHeight(act.mapTop), bottom: false);
+        }
+
+        // ---- The path: drawn between the levels, so it follows them wherever they are put --------------------------------
+
+        private void ShowPath(RectTransform map, bool editorPreview)
+        {
+            RectTransform holder = Holder(map, PathName, editorPreview);
+            holder.SetSiblingIndex(1); // over the ground, under the levels
+            for (int i = holder.childCount - 1; i >= 0; i--)
+                DestroyObject(holder.GetChild(i).gameObject);
+            pathPieces.Clear();
+
+            if (act.pathPiece == null)
+                return;
+
+            float scale = MapScale;
+            Vector2 size = new Vector2(act.pathPiece.rect.width, act.pathPiece.rect.height) * 10f * scale; // 1 px = 10 units
+            foreach (ActResource.PathPiece piece in act.BuildPath())
+            {
+                Image image = Picture(holder, "Piece", act.pathPiece, editorPreview);
+                var rect = (RectTransform)image.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = size;
+                rect.anchoredPosition = piece.position * scale;
+                rect.localRotation = act.pathPiecesFollowDirection ? Quaternion.Euler(0f, 0f, piece.angle) : Quaternion.identity;
+                pathPieces.Add((image, piece.leadsTo));
+            }
+        }
+
+        // The path is bright up to the level the player is on, and dim on the way to levels not reached yet.
+        private void TintPath()
+        {
+            if (act == null)
+                return;
+
+            foreach ((Image image, int leadsTo) in pathPieces)
+            {
+                if (image == null)
+                    continue;
+
+                bool reached = leadsTo < nodes.Count
+                    ? nodes[leadsTo].State != LevelNodeState.Locked
+                    : nodes.Count > 0 && nodes[^1].State == LevelNodeState.Completed; // past the last level: once it is finished
+                image.color = reached ? Color.white : act.lockedPathColor;
+            }
+        }
+
+        private RectTransform Holder(RectTransform map, string holderName, bool editorPreview)
+        {
+            Transform found = map.Find(holderName);
+            if (found != null)
+                return (RectTransform)found;
+
+            var go = new GameObject(holderName, typeof(RectTransform));
+            go.layer = gameObject.layer;
+            if (editorPreview)
+                go.hideFlags = HideFlags.DontSave;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(map, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            return rect;
+        }
+
+        private Image Picture(RectTransform parent, string pictureName, Sprite sprite, bool editorPreview)
+        {
+            var go = new GameObject(pictureName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.layer = gameObject.layer;
+            if (editorPreview)
+                go.hideFlags = HideFlags.DontSave;
+            go.transform.SetParent(parent, false);
+            var image = go.GetComponent<Image>();
+            image.sprite = sprite;
+            image.raycastTarget = false; // taps go to the levels and the scroll
+            return image;
+        }
+
+        // Full width, a given height, at the bottom or the top of the map.
+        private static void Place(RectTransform rect, float offset, float height, bool bottom)
+        {
+            float y = bottom ? 0f : 1f;
+            rect.anchorMin = new Vector2(0f, y);
+            rect.anchorMax = new Vector2(1f, y);
+            rect.pivot = new Vector2(0.5f, y);
+            rect.anchoredPosition = new Vector2(0f, bottom ? offset : -offset);
+            rect.sizeDelta = new Vector2(0f, height);
+        }
+
+        // Full width of the area, anchored to its bottom, as tall as the act's levels need on this screen (and its top and
+        // bottom pieces together), never shorter than the area. Returns the height.
+        private float SizeContent(RectTransform map)
+        {
+            float pieces = WidthFitHeight(act.mapBottom) + WidthFitHeight(act.mapTop);
+            float height = Mathf.Max(act.MapHeight * MapScale, pieces, Area.rect.height);
             map.anchorMin = new Vector2(0f, 0f);
             map.anchorMax = new Vector2(1f, 0f);
             map.pivot = new Vector2(0.5f, 0f);
             map.sizeDelta = new Vector2(0f, height);
             map.anchoredPosition = Vector2.zero;
+            return height;
         }
 
         private static void DestroyObject(GameObject target)
