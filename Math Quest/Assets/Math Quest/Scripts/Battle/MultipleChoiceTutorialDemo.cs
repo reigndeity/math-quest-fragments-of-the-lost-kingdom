@@ -19,6 +19,11 @@ namespace MathQuest.Battle
         [SerializeField] private RectTransform submit;
         [Tooltip("Which option is tapped in the first loop (0 is the first one).")]
         [SerializeField, Min(0)] private int firstOption = 1;
+        [Tooltip("The tapped option's picture is tinted with this, like a real option when it is selected (OptionChoice's "
+                 + "Button > Selected Color). Its Selected child, the outline, also switches on.")]
+        [SerializeField] private Color selectedTint = new(0.94117653f, 0.7568628f, 0.2f, 1f);
+        [Tooltip("Seconds the tint takes to fade in, like the Button's Fade Duration.")]
+        [SerializeField, Min(0f)] private float tintFade = 0.1f;
 
         private void Reset()
         {
@@ -76,11 +81,18 @@ namespace MathQuest.Battle
             });
         }
 
-        private static void Highlight(RectTransform option, bool on)
+        // Looks like a real option that was tapped: its picture takes the selected tint and its Selected outline shows.
+        private void Highlight(RectTransform option, bool on)
         {
-            Transform marker = option != null ? option.Find("Selected") : null;
+            if (option == null)
+                return;
+
+            Transform marker = option.Find("Selected");
             if (marker != null)
                 marker.gameObject.SetActive(on);
+
+            if (option.TryGetComponent(out Graphic picture))
+                picture.CrossFadeColor(on ? selectedTint : Color.white, on && Application.isPlaying ? tintFade : 0f, true, true);
         }
     }
 }

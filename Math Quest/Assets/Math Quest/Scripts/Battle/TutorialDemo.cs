@@ -250,7 +250,8 @@ namespace MathQuest.Battle
         }
 
         /// <summary>Makes the demo's Submit button look pressed for a moment. The button does nothing.</summary>
-        protected IEnumerator PressedLook(Graphic image, float seconds = 0.3f)
+        /// <summary>The button looks pressed for a moment: tinted (Submit Button Look's colour unless one is given) and shrunk.</summary>
+        protected IEnumerator PressedLook(Graphic image, float seconds = 0.3f, Color? tint = null)
         {
             if (image == null)
                 yield break;
@@ -258,7 +259,7 @@ namespace MathQuest.Battle
             Color normal = image.color;
             Vector3 scale = image.rectTransform.localScale;
 
-            image.color = pressedColor;
+            image.color = tint ?? pressedColor;
             image.rectTransform.localScale = scale * pressedButtonScale;
             yield return new WaitForSeconds(seconds);
             image.color = normal;

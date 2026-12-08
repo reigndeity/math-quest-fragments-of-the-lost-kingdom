@@ -23,6 +23,9 @@ namespace MathQuest.Battle
         [SerializeField] private RectTransform submit;
         [Tooltip("The CanvasGroup on the KeypadHolder. It stops blocking raycasts so the player cannot tap the keys.")]
         [SerializeField] private CanvasGroup keypadGroup;
+        [Tooltip("The colour a key turns while the hand presses it, like a real key's Button > Pressed Color "
+                 + "(KeypadHolder). Submit keeps the Submit Button Look colour below.")]
+        [SerializeField] private Color keyPressedColor = new(0.94117653f, 0.7568628f, 0.2f, 1f);
 
         private string emptyText = "?";
 
@@ -100,7 +103,7 @@ namespace MathQuest.Battle
                     typed += label;
                     if (display != null)
                         display.text = typed;
-                    StartCoroutine(PressedLook(keyImage, 0.2f));
+                    StartCoroutine(PressedLook(keyImage, 0.2f, keyPressedColor));
                 }, t => report(start + span * 0.7f + t * span * 0.3f));
             }
 
