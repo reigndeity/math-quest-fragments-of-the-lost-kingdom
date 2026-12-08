@@ -25,6 +25,20 @@ namespace MathQuest.Data
             Level = null;
         }
 
+        // The level just won, on the way back to the level map, so its stars can pop in there once.
+        private static LevelResource justWon;
+
+        /// <summary>Called when leaving a won battle for the level map.</summary>
+        public static void MarkJustWon(LevelResource level) => justWon = level;
+
+        /// <summary>The level just won (then forgets it, so it is only celebrated once), or null.</summary>
+        public static LevelResource TakeJustWon()
+        {
+            LevelResource level = justWon;
+            justWon = null;
+            return level;
+        }
+
         // The questions each level asked last time (their texts), so a restart or a replay gets new ones.
         // Kept for as long as the game runs; it does not need to survive closing the game.
         private static readonly Dictionary<LevelResource, List<string>> LastQuestions = new();

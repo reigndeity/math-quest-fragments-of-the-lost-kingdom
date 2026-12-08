@@ -93,6 +93,7 @@ namespace MathQuest.Battle
             resultsShown = true;
 
             LevelResource level = battle.Level;
+            wonLevel = playerWon ? level : null;
 
             if (pause != null) pause.DisablePausing();
 
@@ -205,6 +206,8 @@ namespace MathQuest.Battle
             star.localScale = normal;
         }
 
+        private LevelResource wonLevel; // set when this battle was won
+
         private void Restart()
         {
             // The level stays as it is: LevelSession (or the Inspector's level) is read again by the new battle.
@@ -214,6 +217,8 @@ namespace MathQuest.Battle
         private void ReturnToLevelSelection()
         {
             LevelSession.Clear();
+            if (wonLevel != null)
+                LevelSession.MarkJustWon(wonLevel); // its stars pop in on the map
             MenuNavigation.OpenLevelSelection = true;
             SceneLoader.Replace(menuSceneName, gameObject.scene, useTransition);
         }

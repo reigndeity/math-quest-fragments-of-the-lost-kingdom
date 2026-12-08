@@ -45,6 +45,16 @@ namespace MathQuest.UI
                  + "(LevelEnvironmentHolder). The designer shades where each one covers the map, so levels can be placed clear of it.")]
         [SerializeField] private RectTransform[] coveredBy = new RectTransform[0];
 
+        [Header("Back from a won battle: that level's stars pop in, like on the results panel")]
+        [Tooltip("Seconds after the loading transition has cleared before the first star pops in.")]
+        [SerializeField, Min(0f)] private float starsStartDelay = 0.25f;
+        [Tooltip("Seconds between one star popping in and the next one starting.")]
+        [SerializeField, Min(0f)] private float starInterval = 0.3f;
+        [Tooltip("How long one star takes to settle.")]
+        [SerializeField, Min(0.01f)] private float starPopDuration = 0.25f;
+        [Tooltip("The scale a star starts at when it pops in. It then eases down to its normal size.")]
+        [SerializeField, Min(1f)] private float starPopStartScale = 1.5f;
+
         private readonly List<GameObject> spawned = new();
         private readonly List<LevelNode> nodes = new();
         private RectTransform rectTransform;
@@ -146,6 +156,8 @@ namespace MathQuest.UI
             ApplyProgress();
             TintPath();
             Select(CurrentLevel());
+            if (!editorPreview)
+                CelebrateJustWon();
 
             if (editorPreview)
             {
@@ -228,6 +240,8 @@ namespace MathQuest.UI
         {
             SaveSystem.Changed += RefreshProgress;
             RefreshProgress(); // coming back to the map after a battle
+            if (nodes.Count > 0)
+                CelebrateJustWon();
 
             // The map is on screen again (for example after a battle): scroll to where the player is up to.
             if (centerOnCurrentLevel && nodes.Count > 0)
@@ -237,6 +251,34 @@ namespace MathQuest.UI
         private void OnDisable()
         {
             SaveSystem.Changed -= RefreshProgress;
+        }
+
+        // Back from a won battle: that level's stars are hidden straight away and pop in once the loading transition
+        // has cleared. Only once per win.
+        private void CelebrateJustWon()
+        {
+            LevelResource won = LevelSession.TakeJustWon();
+            if (won == null || !isActiveAndEnabled)
+                return;
+
+            LevelNode node = nodes.Find(n => n.Level == won && n.State == LevelNodeState.Completed);
+            if (node == null || node.Stars == 0)
+                return;
+
+            node.HideStarsForPopIn();
+            StartCoroutine(PopInStarsAfterTransition(node));
+        }
+
+        private IEnumerator PopInStarsAfterTransition(LevelNode node)
+        {
+            yield return null; // the transition may only start covering the screen this frame
+            while (MathQuest.Bootstrap.ScreenTransition.IsRunning)
+                yield return null;
+
+            yield return new WaitForSecondsRealtime(starsStartDelay);
+            // Run on the level itself, so it simply stops if the map is rebuilt meanwhile.
+            if (node != null && node.isActiveAndEnabled)
+                node.StartCoroutine(node.PopInStars(starInterval, starPopDuration, starPopStartScale));
         }
 
         // The level to preselect: the newest unlocked one, or the last finished one if every level is done.

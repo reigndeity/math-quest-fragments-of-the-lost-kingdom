@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using MathQuest.Data;
 using TMPro;
 using UnityEngine;
@@ -69,6 +70,9 @@ namespace MathQuest.UI
         public bool IsSelected { get; private set; }
         public bool CanSelect => State != LevelNodeState.Locked;
 
+        // While stars pop in: how many have appeared so far. -1 shows every earned star.
+        private int revealedStars = -1;
+
         private void Awake()
         {
             if (button != null)
@@ -130,11 +134,56 @@ namespace MathQuest.UI
 
                 Transform fill = stars[i].Find(starFillName);
                 if (fill != null)
-                    fill.gameObject.SetActive(i < Stars);
+                    fill.gameObject.SetActive(i < Stars && (revealedStars < 0 || i < revealedStars));
             }
 
             if (timeText != null && completed)
                 timeText.text = string.Format(timeFormat, FormatTime(BestTime));
+        }
+
+        /// <summary>Hides the earned stars until <see cref="PopInStars"/> shows them.</summary>
+        public void HideStarsForPopIn()
+        {
+            revealedStars = 0;
+            Refresh();
+        }
+
+        /// <summary>
+        /// The earned stars pop in one after another, like on the results panel: each appears bigger and eases down
+        /// to its normal size, the next one starting <paramref name="interval"/> seconds later.
+        /// </summary>
+        public IEnumerator PopInStars(float interval, float duration, float startScale)
+        {
+            for (int i = 0; i < Stars; i++)
+            {
+                revealedStars = i + 1;
+                Refresh();
+
+                Transform fill = stars[i] != null ? stars[i].Find(starFillName) : null;
+                if (fill != null)
+                    StartCoroutine(PopIn(fill, duration, startScale));
+
+                if (i < Stars - 1)
+                    yield return new WaitForSecondsRealtime(interval);
+            }
+
+            yield return new WaitForSecondsRealtime(duration);
+            revealedStars = -1;
+            Refresh();
+        }
+
+        private static IEnumerator PopIn(Transform star, float duration, float startScale)
+        {
+            Vector3 normal = Vector3.one;
+            for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+            {
+                float t = time / duration;
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t); // eases out: quick at first, then settles
+                star.localScale = Vector3.LerpUnclamped(normal * startScale, normal, eased);
+                yield return null;
+            }
+
+            star.localScale = normal;
         }
 
         public static string FormatTime(float seconds)

@@ -3208,6 +3208,10 @@ MonoBehaviour:
   edgeFade: 0
   coveredBy:
   - {fileID: 2043360622}
+  starsStartDelay: 0.25
+  starInterval: 0.3
+  starPopDuration: 0.25
+  starPopStartScale: 1.5
 --- !u!114 &613460074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9675,7 +9679,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 214.00043, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2055818575
 MonoBehaviour:
