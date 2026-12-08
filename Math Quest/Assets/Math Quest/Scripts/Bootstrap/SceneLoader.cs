@@ -7,8 +7,8 @@ using UnityEngine.SceneManagement;
 namespace MathQuest.Bootstrap
 {
     /// <summary>
-    /// Swaps one additive scene for another (for example Menu for Battle) without touching the persistent
-    /// Root scene. The new scene must be in Build Settings.
+    /// Swaps one scene for another (for example Menu for Battle): the new one is loaded alongside, made active, then
+    /// the old one is unloaded. The new scene must be in Build Settings.
     /// </summary>
     public static class SceneLoader
     {
