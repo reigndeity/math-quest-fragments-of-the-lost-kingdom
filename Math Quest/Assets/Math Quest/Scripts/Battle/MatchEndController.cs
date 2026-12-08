@@ -27,6 +27,12 @@ namespace MathQuest.Battle
         [SerializeField] private TMP_Text title;
         [SerializeField] private string victoryText = "Victory";
         [SerializeField] private string defeatText = "Defeat";
+        [Tooltip("The MatchEndDisplay banner behind the title. It shows the Victory Banner or the Defeat Banner.")]
+        [SerializeField] private Image banner;
+        [Tooltip("The banner shown on a win (red). Empty keeps the banner's own sprite.")]
+        [SerializeField] private Sprite victoryBanner;
+        [Tooltip("The banner shown on a loss (blue). Empty keeps the banner's own sprite.")]
+        [SerializeField] private Sprite defeatBanner;
 
         [Header("Times")]
         [SerializeField] private TMP_Text currentTimeValue;
@@ -110,6 +116,8 @@ namespace MathQuest.Battle
                 SaveSystem.RecordWin(level, stars, answeringTime);
 
             if (title != null) title.text = playerWon ? victoryText : defeatText;
+            Sprite bannerSprite = playerWon ? victoryBanner : defeatBanner;
+            if (banner != null && bannerSprite != null) banner.sprite = bannerSprite;
 
             // The current time starts at zero and counts up. The best time stands still: the old best, or the empty
             // text when there is none yet. If this run beats it, the sequence below counts it down.
