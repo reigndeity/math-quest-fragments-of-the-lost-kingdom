@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Wrong! Better luck next time.
   solutionDialogue:
-  - 'Replace each letter with its value: $(5)+6$.'
-  - Work it out step by step. The result is $11$.
+  - "Replace $a$ with $5$: $5+6$."
+  - "$5+6=11$."

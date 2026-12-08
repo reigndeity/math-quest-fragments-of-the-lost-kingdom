@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Ha! Is that your best?
   solutionDialogue:
-  - 'Replace each letter with its value: $2(3)^3-5(4)+9$.'
-  - Work it out step by step. The result is $43$.
+  - "Replace $x$ with $3$ and $y$ with $4$: $2(3)^3-5(4)+9$."
+  - "$54-20+9=43$."

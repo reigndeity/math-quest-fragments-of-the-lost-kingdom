@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The difference between their cubes is $x^3-y^3$; twice their sum is $2(x+y)$."
   - "The quotient puts the first over the second."
+  - "So the expression is $\\frac{x^3-y^3}{2(x+y)}$."

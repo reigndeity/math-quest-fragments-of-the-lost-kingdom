@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: How many terms are in the algebraic expression $7p^3-4pq+2q^2+5p-1$?
+  question: "How many terms are in the expression $7p^3-4pq+2q^2-1$?"
   answer: {fileID: 11400000, guid: 492e47ec68f64fc4a29da2e420900ed6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 5 terms.
+  - "Terms are the parts separated by $+$ and $-$ signs."
+  - "$7p^3$, $-4pq$, $2q^2$ and $-1$ make 4 terms."

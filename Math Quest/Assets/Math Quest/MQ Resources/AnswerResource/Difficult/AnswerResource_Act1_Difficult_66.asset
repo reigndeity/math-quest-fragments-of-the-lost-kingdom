@@ -13,22 +13,24 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_66
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$x$"
-  - id: t2
-    math: "$(2x+9)$"
+  - id: a
+    math: "$(x^4-3)$"
+  - id: b
+    math: "$(2x^3+9)$"
+  - id: c
+    math: "$(x^3-3)$"
+  - id: d
+    math: "$(2x^4+9)$"
   - id: plus
     math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$(2x-9)$"
   slots:
-  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - minus
-    - t2
+    - a
+    - b
+  - tileIds:
+    - b
+    - a
+  wordTiles: 0

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_71
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "x-6"
-  - "6x"
-  - "6-x"
-  - "x+6"
-  correctIndex: 3
+  - "$x-2$"
+  - "$2x$"
+  - "$x+2$"
+  - "$2-x$"
+  correctIndex: 2

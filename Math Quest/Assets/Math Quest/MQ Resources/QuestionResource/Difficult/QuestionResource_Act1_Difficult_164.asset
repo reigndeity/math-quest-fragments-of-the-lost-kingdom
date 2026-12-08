@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The product of the square of $x$ and the sum of $x$ and four is $x^2(x+4)$."
   - "Seven less than that takes 7 away."
+  - "So the expression is $x^2(x+4)-7$."

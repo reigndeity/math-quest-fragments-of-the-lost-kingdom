@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $(6)^2+2(6)(3)-(3)^2$.'
-  - Work it out step by step. The result is $63$.
+  - "Replace $m$ with $6$ and $n$ with $3$: $6^2+2(6)(3)-3^2$."
+  - "$36+36-9=63$."

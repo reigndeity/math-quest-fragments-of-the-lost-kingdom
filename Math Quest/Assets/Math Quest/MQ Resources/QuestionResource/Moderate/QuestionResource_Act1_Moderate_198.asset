@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "$-8m$ is the product of negative eight and a number $m$."
   - "Plus 14 makes it fourteen more than that product."
+  - "In words: Fourteen more than the product of negative eight and a number m."

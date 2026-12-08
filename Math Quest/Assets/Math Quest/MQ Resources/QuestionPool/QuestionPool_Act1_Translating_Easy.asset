@@ -97,5 +97,15 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 997971183a405ed5bd0da4e7799ef279, type: 2}
     weight: 1
+  - question: {fileID: 11400000, guid: 38a551bedf8348c69809b604c301cfb3, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 970064bcd2dd4ac08789cfeab0afcdc0, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 107056379f0f48938b77c550e497eff7, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: f53360c5d99a4a19a7b908eee3add8a0, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 3a27b8b4fdd64531b4591cb166f725e6, type: 2}
+    weight: 1
   drawCount: 3
   allowRepeats: 0

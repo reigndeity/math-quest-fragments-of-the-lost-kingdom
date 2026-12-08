@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "$25n+12p$ is the sum of twenty-five times $n$ and twelve times $p$."
   - "Minus 15 makes it fifteen less than that sum."
+  - "In words: Fifteen less than the sum of twenty-five times n and twelve times p."

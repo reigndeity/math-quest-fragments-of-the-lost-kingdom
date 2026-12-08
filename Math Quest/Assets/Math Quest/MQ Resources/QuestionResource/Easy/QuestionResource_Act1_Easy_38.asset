@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Wrong! Better luck next time.
   solutionDialogue:
-  - 'Replace each letter with its value: $5(4)$.'
-  - Work it out step by step. The result is $20$.
+  - "Replace $a$ with $4$: $5(4)$."
+  - "That makes $20$."

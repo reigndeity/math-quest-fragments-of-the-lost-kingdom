@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Four times the difference between $m$ and six is $4(m-6)$."
   - "Divided by the sum of $m$ and two puts it over $m+2$."
+  - "So the expression is $\\frac{4(m-6)}{m+2}$."

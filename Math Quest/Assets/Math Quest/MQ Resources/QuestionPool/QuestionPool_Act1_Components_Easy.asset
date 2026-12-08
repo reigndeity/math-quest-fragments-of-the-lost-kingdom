@@ -41,11 +41,7 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: da2d6c65ab774eb1be37b85f8e5f8468, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 38a551bedf8348c69809b604c301cfb3, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 464db3129cfb494abe16c765a8aa728e, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 970064bcd2dd4ac08789cfeab0afcdc0, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 9ff7d4f60a024027aad484c9b60770ff, type: 2}
     weight: 1
@@ -58,10 +54,6 @@ MonoBehaviour:
   - question: {fileID: 11400000, guid: ae96bf2fb73243048be14991f2577762, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 04c0bcb69e14472083c30fd7abc9cadd, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 107056379f0f48938b77c550e497eff7, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: f53360c5d99a4a19a7b908eee3add8a0, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 72f13873992c4ad282e847e061a37c07, type: 2}
     weight: 1
@@ -84,8 +76,6 @@ MonoBehaviour:
   - question: {fileID: 11400000, guid: 100f803836e04afeaef8187a5b42610a, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 637e598e194e4184be9599b9de1160d0, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 3a27b8b4fdd64531b4591cb166f725e6, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: f3677489ff9a5d6faedebba75f7f3d5a, type: 2}
     weight: 1

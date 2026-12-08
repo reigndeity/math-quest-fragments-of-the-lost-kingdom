@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The difference between eight and three times a number $y$.
+  question: "Express $3x^2-2(x+4)$ as a verbal expression."
   answer: {fileID: 11400000, guid: db169e1f59064bf095e3253c45552a70, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Ha! Is that your best?
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $8-3y$.
+  - "$3x^2$ is three times the square of $x$; $2(x+4)$ is twice the sum of $x$ and four."
+  - "The minus sign makes it their difference."
+  - "In words: The difference between three times the square of x and twice the sum of x and four."

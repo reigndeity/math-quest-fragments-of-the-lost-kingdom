@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The 6 multiplies the whole bracket: six times."
   - "$2c+5$ is the sum of twice a number $c$ and five."
+  - "In words: Six times the sum of twice a number c and five."

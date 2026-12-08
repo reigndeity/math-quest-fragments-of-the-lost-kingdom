@@ -13,22 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_20
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: sq
-    math: "$x^2$"
-  - id: minus
-    math: "$-$"
-  - id: twice
-    math: "$2y$"
-  - id: plus
-    math: "$+$"
-  - id: dbl
-    math: "$2x$"
+  - id: the_difference_between
+    math: "The difference between"
+  - id: the_square_of_x
+    math: "the square of x"
+  - id: and
+    math: "and"
+  - id: twice_y
+    math: "twice y"
+  - id: the_sum_of
+    math: "The sum of"
+  - id: the_cube_of_x
+    math: "the cube of x"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - sq
-    - minus
-    - twice
+    - the_difference_between
+    - the_square_of_x
+    - and
+    - twice_y
+  wordTiles: 1

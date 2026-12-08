@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Three times the square of their difference is $3(x-y)^2$."
   - "The quotient of their sum and twice their product is $\\frac{x+y}{2xy}$; increased by adds it."
+  - "So the expression is $3(x-y)^2+\\frac{x+y}{2xy}$."

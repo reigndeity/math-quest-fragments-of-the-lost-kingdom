@@ -13,22 +13,29 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_3
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: two
-    math: "$2n$"
-  - id: minus
-    math: "$-$"
-  - id: seven
-    math: "$7$"
+  - id: q
+    math: "$\\frac{x}{4}$"
   - id: plus
     math: "$+$"
-  - id: sum
-    math: "$n+2$"
+  - id: n10
+    math: "$10$"
+  - id: minus
+    math: "$-$"
+  - id: qr
+    math: "$\\frac{4}{x}$"
+  - id: x4
+    math: "$4x$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - two
-    - minus
-    - seven
+    - q
+    - plus
+    - n10
+  - tileIds:
+    - n10
+    - plus
+    - q
+  wordTiles: 0

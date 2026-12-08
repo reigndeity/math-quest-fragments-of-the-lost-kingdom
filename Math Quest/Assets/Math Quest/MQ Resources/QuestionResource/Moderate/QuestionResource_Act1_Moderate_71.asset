@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - 'Replace each letter with its value: $6(3)^2-5(7)+2$.'
-  - Work it out step by step. The result is $21$.
+  - "Replace $a$ with $3$ and $b$ with $7$: $6(3)^2-5(7)+2$."
+  - "$54-35+2=21$."

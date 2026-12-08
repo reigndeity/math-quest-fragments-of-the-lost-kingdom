@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The cube of the sum of $x$ and five is $(x+5)^3$; twice it is $2(x+5)^3$."
   - "Seven less than that takes 7 away."
+  - "So the expression is $2(x+5)^3-7$."

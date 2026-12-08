@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Classifying Algebraic Expressions
-  question: Classify the expression $4y+6$ as monomial, binomial, or trinomial.
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $\\frac{1}{2}p+7$ as a verbal expression."
   answer: {fileID: 11400000, guid: d193ff89840141bbb90225657b473b94, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - A monomial has 1 term, a binomial 2 terms and a trinomial 3 terms.
-  - $4y+6$ has 2 terms, so it is binomial.
+  - "$\\frac{1}{2}p$ is half a number $p$."
+  - "Plus 7 makes it seven more than that."
+  - "In words: Seven more than half a number p."

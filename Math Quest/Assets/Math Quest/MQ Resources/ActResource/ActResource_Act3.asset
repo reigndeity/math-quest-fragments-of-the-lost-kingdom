@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0166592c20cb407eafaa997b285430a6, type: 3}
+  m_Name: ActResource_Act3
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ActResource
+  act: 3
+  displayName: Act III
+  areaName: 
+  story: 
+  lessons: []
+  islandSprite: {fileID: 0}
+  lockedIslandSprite: {fileID: 6174303580656023805, guid: 7c3a51d5669e4804bae6a67227046b55, type: 3}
+  levels: []
+  mapTopPadding: 400
+  levelSelectionBackground: {fileID: 0}
+  mapTile: {fileID: 0}
+  mapBottom: {fileID: 0}
+  mapTop: {fileID: 0}
+  pathPiece: {fileID: 0}
+  pathSpacing: 120
+  pathPiecesFollowDirection: 0
+  lockedPathColor: {r: 0.35, g: 0.35, b: 0.35, a: 0.75}
+  background3: {fileID: 0}
+  background2: {fileID: 0}
+  fillerGround: {fileID: 0}
+  background1: {fileID: 0}
+  foreground: {fileID: 0}
+  ambience: []

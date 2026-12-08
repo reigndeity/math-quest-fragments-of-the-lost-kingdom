@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The square of the difference between $x$ and six, four times, is $4(x-6)^2$."
   - "Twice the cube of the number is $2x^3$; decreased by subtracts it."
+  - "So the expression is $4(x-6)^2-2x^3$."

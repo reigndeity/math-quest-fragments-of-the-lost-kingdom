@@ -158,6 +158,7 @@ namespace MathQuest.Battle
         private bool designRead;
         private float designBottom, designMiddle, designTop;
         private float designLeft, designCenter, designRight;
+        private bool isGuide; // set by SetGuideStyle
 
         /// <summary>True from Show until the line has finished typing or was skipped.</summary>
         public bool IsTyping { get; private set; }
@@ -213,6 +214,8 @@ namespace MathQuest.Battle
         {
             if (!guide)
                 return; // a new bubble already is the normal style
+
+            isGuide = true;
 
             if (guideSprite != null && TryGetComponent(out UnityEngine.UI.Image body))
                 body.sprite = guideSprite;
@@ -401,9 +404,12 @@ namespace MathQuest.Battle
 
         private void ApplyWidth(RectTransform root, float width)
         {
-            float pivotX = fit.growWidthFrom == ChatBoxSide.Left ? 0f : fit.growWidthFrom == ChatBoxSide.Middle ? 0.5f : 1f;
-            float edge = fit.growWidthFrom == ChatBoxSide.Left ? designLeft
-                       : fit.growWidthFrom == ChatBoxSide.Middle ? designCenter
+            // The guide's tail is in the middle of its bubble, so its bubble always narrows toward the middle and the
+            // tail stays over the book. The player's and enemy's follow Grow Width From.
+            ChatBoxSide side = isGuide ? ChatBoxSide.Middle : fit.growWidthFrom;
+            float pivotX = side == ChatBoxSide.Left ? 0f : side == ChatBoxSide.Middle ? 0.5f : 1f;
+            float edge = side == ChatBoxSide.Left ? designLeft
+                       : side == ChatBoxSide.Middle ? designCenter
                        : designRight;
 
             // The edge is measured in the bubble's own space. A mirrored bubble (scale x = -1)

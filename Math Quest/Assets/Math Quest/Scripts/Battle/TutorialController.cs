@@ -70,13 +70,16 @@ namespace MathQuest.Battle
             gameObject.SetActive(false);
         }
 
-        /// <summary>True when this answer method has a demo and the player has not seen it yet.</summary>
-        public bool NeedsTutorial(AnswerMethod method)
+        /// <summary>
+        /// True when this answer method has a demo and the player has not seen it yet. <paramref name="force"/> shows it
+        /// even if they have (the DebugController's test level uses this).
+        /// </summary>
+        public bool NeedsTutorial(AnswerMethod method, bool force = false)
         {
             if (FindDemo(method) == null)
                 return false;
 
-            return alwaysShow || !SaveSystem.HasSeenTutorial(method);
+            return force || alwaysShow || !SaveSystem.HasSeenTutorial(method);
         }
 
         /// <summary>Opens the panel and returns when the player has closed it again.</summary>

@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_33
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$\\frac{n}{5}$"
-  - id: t2
-    math: "$12$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$\\frac{5}{n}$"
+  - id: the_quotient_of
+    math: "The quotient of"
+  - id: a_number_n_and_5
+    math: "a number n and 5,"
+  - id: increased_by
+    math: "increased by"
+  - id: 12
+    math: "12"
+  - id: decreased_by
+    math: "decreased by"
+  - id: the_product_of
+    math: "the product of"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - plus
-    - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1
+    - the_quotient_of
+    - a_number_n_and_5
+    - increased_by
+    - 12
+  wordTiles: 1

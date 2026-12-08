@@ -34,7 +34,8 @@ namespace MathQuest.UI
 
         private void OnClick()
         {
-            if (target == null) return;
+            // Switched off by a script (the Character Creation steps do this): the click does nothing.
+            if (!enabled || target == null) return;
 
             if (useTransition)
                 ScreenTransition.Run(Apply);

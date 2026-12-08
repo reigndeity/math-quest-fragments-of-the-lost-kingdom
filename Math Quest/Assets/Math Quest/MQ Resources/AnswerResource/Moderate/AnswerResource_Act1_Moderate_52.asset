@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_52
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$12$"
-  - id: t2
-    math: "$7m$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$m+7$"
+  - id: the_sum_of
+    math: "The sum of"
+  - id: 12_and
+    math: "12 and"
+  - id: the_product_of
+    math: "the product of"
+  - id: 7_and_a_number_m
+    math: "7 and a number m"
+  - id: the_difference_of
+    math: "The difference of"
+  - id: the_quotient_of
+    math: "the quotient of"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - plus
-    - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1
+    - the_sum_of
+    - 12_and
+    - the_product_of
+    - 7_and_a_number_m
+  wordTiles: 1

@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "A fraction is a quotient. The top, $x-5$, is five less than a number $x$."
   - "The bottom is 8."
+  - "In words: The quotient of five less than a number x and 8."

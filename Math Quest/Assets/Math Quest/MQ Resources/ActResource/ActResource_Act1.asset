@@ -22,36 +22,31 @@ MonoBehaviour:
   - Understanding the Components of Algebraic Expressions
   - Translating Verbal Phrases into Algebraic Expressions
   - Evaluating Algebraic Expressions
+  islandSprite: {fileID: -2106714624813125941, guid: 566c69fd761e460439d0d1a461dde3b6, type: 3}
+  lockedIslandSprite: {fileID: 0}
   levels:
   - level: {fileID: 11400000, guid: cb5716dfddd64895a4b8f2c17eedf822, type: 2}
-    mapPosition: {x: -240, y: 400}
+    mapPosition: {x: 140, y: 1180}
   - level: {fileID: 11400000, guid: 9a9e6c8199f045108ced953c23e44e9c, type: 2}
-    mapPosition: {x: 200, y: 660}
+    mapPosition: {x: -200, y: 1440}
   - level: {fileID: 11400000, guid: 3a9dcdda9a584b889c31bd679efeb2e4, type: 2}
-    mapPosition: {x: 340, y: 1080}
+    mapPosition: {x: 20, y: 1700}
   - level: {fileID: 11400000, guid: 34168fc2d0d747279965497b0a1eae7e, type: 2}
-    mapPosition: {x: 20, y: 1440}
+    mapPosition: {x: 160, y: 2060}
   - level: {fileID: 11400000, guid: 18b1fc268af144d3bc89749539e9c912, type: 2}
-    mapPosition: {x: -300, y: 1760}
+    mapPosition: {x: -260, y: 2340}
   - level: {fileID: 11400000, guid: de5f506f990b4042ace5418812a0d84d, type: 2}
-    mapPosition: {x: -80, y: 2160}
+    mapPosition: {x: 80, y: 2620}
   - level: {fileID: 11400000, guid: efc13072e0ce41fe92b880ea3f39c7ef, type: 2}
-    mapPosition: {x: 300, y: 2500}
+    mapPosition: {x: 100, y: 2940}
   - level: {fileID: 11400000, guid: bfcb2207620a4ef9856a7eae94266202, type: 2}
-    mapPosition: {x: 20, y: 2880}
+    mapPosition: {x: -260, y: 3120}
   - level: {fileID: 11400000, guid: b341e99bd5624a788a9b040257d32c9d, type: 2}
-    mapPosition: {x: -240, y: 3320}
+    mapPosition: {x: 0, y: 3420}
   - level: {fileID: 11400000, guid: fa65a4e6c4d44319934844a9f2ec279e, type: 2}
-    mapPosition: {x: 140, y: 3720}
-  mapTopPadding: 600
+    mapPosition: {x: -80, y: 3820}
   levelSelectionBackground: {fileID: 0}
-  mapTile: {fileID: 0}
-  mapBottom: {fileID: 0}
-  mapTop: {fileID: 0}
-  pathPiece: {fileID: 0}
-  pathSpacing: 120
-  pathPiecesFollowDirection: 0
-  lockedPathColor: {r: 0.35, g: 0.35, b: 0.35, a: 0.75}
+  mapPicture: {fileID: 21300000, guid: 4fc8e073d67439a4f814cc48115c5f52, type: 3}
   background3: {fileID: 532808523598318773, guid: f592a81957bf1824496565054f45724e, type: 3}
   background2: {fileID: 6629812147117271838, guid: a1118b91548173c4797c8e33ed5dcb75, type: 3}
   fillerGround: {fileID: -3878557786174838139, guid: c173fa4075b04994a9124397685f550b, type: 3}

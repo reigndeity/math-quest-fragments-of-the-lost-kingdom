@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - 'Replace each letter with its value: $3(4)^2-2(6)+5$.'
-  - Work it out step by step. The result is $41$.
+  - "Replace $x$ with $4$ and $y$ with $6$: $3(4)^2-2(6)+5$."
+  - "$48-12+5=41$."

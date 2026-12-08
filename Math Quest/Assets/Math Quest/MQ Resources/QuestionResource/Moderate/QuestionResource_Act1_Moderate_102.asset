@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: How many terms are in the algebraic expression $4a^3-2ab+7b^2-9a+6$?
+  question: "How many terms are in the expression $4a^3-2ab+7b^2-9$?"
   answer: {fileID: 11400000, guid: f4ee6801422f4b5ebcba7302be92a6a3, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Wrong! Better luck next time.
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 5 terms.
+  - "Terms are the parts separated by $+$ and $-$ signs."
+  - "$4a^3$, $-2ab$, $7b^2$ and $-9$ make 4 terms."

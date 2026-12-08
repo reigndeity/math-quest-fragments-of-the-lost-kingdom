@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - 'Replace each letter with its value: $7(3)-4(2)+3$.'
-  - Work it out step by step. The result is $16$.
+  - "Replace $m$ with $3$ and $n$ with $2$: $7(3)-4(2)+3$."
+  - "$21-8+3=16$."

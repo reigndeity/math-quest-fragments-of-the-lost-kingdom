@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "$\\frac{2m}{7}$ is the quotient of twice a number $m$ and 7."
   - "Minus 10 makes it ten less than that quotient."
+  - "In words: Ten less than the quotient of twice a number m and 7."

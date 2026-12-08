@@ -15,6 +15,6 @@ MonoBehaviour:
   options:
   - "3 terms"
   - "5 terms"
-  - "4 terms"
   - "6 terms"
-  correctIndex: 2
+  - "4 terms"
+  correctIndex: 3

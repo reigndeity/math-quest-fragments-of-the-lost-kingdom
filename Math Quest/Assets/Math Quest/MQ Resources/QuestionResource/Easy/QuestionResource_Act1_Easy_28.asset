@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Ha! Is that your best?
   solutionDialogue:
-  - 'Replace each letter with its value: $4(3)+6$.'
-  - Work it out step by step. The result is $18$.
+  - "Replace $a$ with $3$: $4(3)+6$."
+  - "$12+6=18$."

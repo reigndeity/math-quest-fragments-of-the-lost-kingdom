@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The product of their sum and difference, four times, is $4(x+y)(x-y)$."
   - "The cube of the first number is $x^3$; increased by adds it."
+  - "So the expression is $4(x+y)(x-y)+x^3$."

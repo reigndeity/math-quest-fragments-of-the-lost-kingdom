@@ -13,28 +13,23 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_129
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$8x$"
-  - id: t2
-    math: "$5y$"
-  - id: plus
-    math: "$+$"
+  - id: a
+    math: "$2(x+7)$"
   - id: minus
     math: "$-$"
-  - id: d1
-    math: "$8y$"
-  - id: d2
-    math: "$5x$"
+  - id: n4
+    math: "$4$"
+  - id: b
+    math: "$2x+7$"
+  - id: plus
+    math: "$+$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - plus
-    - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1
+    - a
+    - minus
+    - n4
+  wordTiles: 0

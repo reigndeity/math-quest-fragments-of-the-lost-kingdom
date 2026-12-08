@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $7(3)-2(5)+9$.'
-  - Work it out step by step. The result is $20$.
+  - "Replace $x$ with $3$ and $y$ with $5$: $7(3)-2(5)+9$."
+  - "$21-10+9=20$."

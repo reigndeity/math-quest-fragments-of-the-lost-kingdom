@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_58
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$5x$"
-  - id: t2
-    math: "$x^2$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$5x^2$"
+  - id: the_sum_of
+    math: "The sum of"
+  - id: six_times_the_difference_between_p_and_q
+    math: "six times the difference between p and q,"
+  - id: and
+    math: "and"
+  - id: three_times_q
+    math: "three times q"
+  - id: the_difference_between
+    math: "The difference between"
+  - id: six_times_the_sum_of_p_and_q
+    math: "six times the sum of p and q,"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - plus
-    - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1
+    - the_sum_of
+    - six_times_the_difference_between_p_and_q
+    - and
+    - three_times_q
+  wordTiles: 1

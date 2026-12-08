@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_66
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "0, 6"
-  - "1, 6"
-  - "6, 1"
-  - "1, 1"
+  - "$0$"
+  - "$1$"
+  - "$6$"
+  - "$p$"
   correctIndex: 1

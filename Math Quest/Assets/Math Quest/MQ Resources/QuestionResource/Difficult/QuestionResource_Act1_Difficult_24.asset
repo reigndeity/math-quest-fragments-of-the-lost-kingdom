@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Components of Algebraic Expressions
-  question: How many terms are in the unexpanded algebraic expression below? $-2(3a-b)^2+\frac{a+4}{5}-11$
+  question: "How many terms are in the algebraic expression $(3a-b)^2+\\frac{a+4}{5}-11$ before expansion?"
   answer: {fileID: 11400000, guid: 1b475f6c05b15534afc7611939dae625, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Ha! Is that your best?
   solutionDialogue:
-  - Terms are the parts separated by + and - signs.
-  - $-2(3a-b)^2$, $\frac{a+4}{5}$ and $-11$ make 3 terms. Do not expand the parentheses.
+  - "Before expanding, a whole bracket or fraction counts as one term."
+  - "$(3a-b)^2$, $\\frac{a+4}{5}$ and $-11$ make 3 terms."

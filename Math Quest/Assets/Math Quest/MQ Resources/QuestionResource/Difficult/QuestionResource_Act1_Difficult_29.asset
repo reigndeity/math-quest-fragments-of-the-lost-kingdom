@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $4(-2)^2-3((3)-(-1))^2+2(3)(-1)$.'
-  - Work it out step by step. The result is $-38$.
+  - "Replace $p$ with $-2$, $q$ with $3$ and $r$ with $-1$: $4(-2)^2-3(3-(-1))^2+2(3)(-1)$."
+  - "$16-48-6=-38$."

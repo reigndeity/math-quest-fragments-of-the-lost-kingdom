@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_5
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: neg
-    math: "$-2x^2$"
-  - id: plus
-    math: "$+$"
-  - id: five
-    math: "$5$"
-  - id: minus
-    math: "$-$"
-  - id: pos
-    math: "$2x^2$"
+  - id: five_more_than
+    math: "Five more than"
+  - id: the_product_of
+    math: "the product of"
+  - id: negative_two
+    math: "negative two"
+  - id: and_the_square_of_x
+    math: "and the square of x"
+  - id: five_less_than
+    math: "Five less than"
+  - id: the_sum_of
+    math: "the sum of"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - neg
-    - plus
-    - five
-  - tileIds:
-    - five
-    - plus
-    - neg
+    - five_more_than
+    - the_product_of
+    - negative_two
+    - and_the_square_of_x
+  wordTiles: 1

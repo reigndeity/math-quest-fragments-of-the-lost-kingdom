@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Seven more than the product of negative four and the square of $y$.
+  question: "Express $-4y^2+7$ as a verbal expression."
   answer: {fileID: 11400000, guid: 18f15eb361c94207b9922dc4f0ac6101, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $-4y^2+7$.
+  - "$-4y^2$ is the product of negative four and the square of $y$."
+  - "Plus 7 makes it seven more than that."
+  - "In words: Seven more than the product of negative four and the square of y."

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
   - "3 terms"
+  - "5 terms"
   - "4 terms"
   - "6 terms"
-  - "5 terms"
-  correctIndex: 3
+  correctIndex: 2

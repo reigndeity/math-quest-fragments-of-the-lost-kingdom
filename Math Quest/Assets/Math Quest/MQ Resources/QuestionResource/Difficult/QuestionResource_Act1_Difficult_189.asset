@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Five more than the cube of $x$, over twice the difference of $y$ and three, is $\\frac{x^3+5}{2(y-3)}$."
   - "The square of the sum of $x$ and $y$ is $(x+y)^2$; decreased by subtracts it."
+  - "So the expression is $\\frac{x^3+5}{2(y-3)}-(x+y)^2$."

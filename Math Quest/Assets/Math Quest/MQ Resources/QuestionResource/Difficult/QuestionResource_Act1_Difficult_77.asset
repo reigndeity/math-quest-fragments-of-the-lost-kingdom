@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $\frac{m-n}{m+n}$ when $m=6$ and $n=2$.
+  question: "Evaluate $3m^2+4n^3-9$ when $m=4$ and $n=-2$."
   answer: {fileID: 11400000, guid: 9ee15bd76af74392856fca80a7f4e141, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $\frac{(6)-(2)}{(6)+(2)}$.'
-  - Work it out step by step. The result is $\frac{1}{2}$.
+  - "Replace $m$ with $4$ and $n$ with $-2$: $3(4)^2+4(-2)^3-9$."
+  - "$48-32-9=7$."

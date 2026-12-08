@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The difference between their squares is $x^2-y^2$; five times their sum is $5(x+y)$."
   - "The quotient puts the first over the second."
+  - "So the expression is $\\frac{x^2-y^2}{5(x+y)}$."

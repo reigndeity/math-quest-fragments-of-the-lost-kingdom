@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $(a+b)^2-2ab$ when $a=5$ and $b=-3$.
+  question: "Evaluate $2u^5-3v^2+6$ when $u=-1$ and $v=5$."
   answer: {fileID: 11400000, guid: 29e97e74c7684487b6203aa243f5c32d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $((5)+(-3))^2-2(5)(-3)$.'
-  - Work it out step by step. The result is $34$.
+  - "Replace $u$ with $-1$ and $v$ with $5$: $2(-1)^5-3(5)^2+6$."
+  - "$-2-75+6=-71$."

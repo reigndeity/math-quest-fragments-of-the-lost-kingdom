@@ -242,6 +242,14 @@ namespace MathQuest.Battle
 
         private void Start()
         {
+            // Dev: the DebugController's test level replaces the picked one (read here, once every object is awake).
+            LevelResource testLevel = debug != null ? debug.TestLevel : null;
+            if (testLevel != null)
+            {
+                level = testLevel;
+                Debug.Log($"Playing the DebugController's test level: {testLevel.name}.", this);
+            }
+
             HidePanelContents();
             ShowActBackground();
 
@@ -350,7 +358,7 @@ namespace MathQuest.Battle
                 yield return blur.Capture();
 
                 // The first time the player meets this kind of answer, a tutorial shows over the blur first.
-                if (tutorial != null && question.answer != null && tutorial.NeedsTutorial(question.answer.Method))
+                if (tutorial != null && question.answer != null && tutorial.NeedsTutorial(question.answer.Method, debug != null && debug.ShowEveryTutorial))
                 {
                     blur.FadeIn();
                     blurShown = true;

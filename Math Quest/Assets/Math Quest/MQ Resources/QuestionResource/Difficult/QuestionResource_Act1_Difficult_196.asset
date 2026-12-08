@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The product of five and the cube of $x$ is $5x^3$."
   - "Eight subtracted from thrice the difference of $x$ and $y$ is $3(x-y)-8$; increased by adds it."
+  - "So the expression is $5x^3+[3(x-y)-8]$."

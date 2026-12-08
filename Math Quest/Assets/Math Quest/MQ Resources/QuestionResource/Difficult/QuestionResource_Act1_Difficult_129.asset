@@ -15,8 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The total cost of buying $x$ pencils at 8 pesos each and $y$ erasers
-    at 5 pesos each.
+  question: "Translate the phrase \"Twice the sum of a number $x$ and seven, decreased by four\" into an algebraic expression."
   answer: {fileID: 11400000, guid: 39456feb9e9644daa4204d1a6ed7efdc, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $8x+5y$.
+  - "Twice the sum of $x$ and seven is $2(x+7)$."
+  - "Decreased by four takes 4 away: $2(x+7)-4$."

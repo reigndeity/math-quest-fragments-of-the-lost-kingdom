@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Ha! Is that your best?
   solutionDialogue:
-  - 'Replace each letter with its value: $3(-2)^2+2(7)-5$.'
-  - Work it out step by step. The result is $21$.
+  - "Replace $m$ with $-2$ and $n$ with $7$: $3(-2)^2+2(7)-5$."
+  - "$12+14-5=21$."

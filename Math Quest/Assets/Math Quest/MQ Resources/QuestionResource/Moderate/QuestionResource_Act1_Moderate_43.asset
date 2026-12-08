@@ -15,8 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate to algebra: "The sum of a number $x$ and 8, multiplied by
-    5."'
+  question: "Express $5(x+8)$ as a verbal expression."
   answer: {fileID: 11400000, guid: dccc2cce02f94156bd9fb647d5dbc84c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $5(x+8)$.
+  - "$x+8$ is the sum of a number $x$ and 8."
+  - "The 5 in front multiplies that whole sum."
+  - "In words: The sum of a number x and 8, multiplied by 5."

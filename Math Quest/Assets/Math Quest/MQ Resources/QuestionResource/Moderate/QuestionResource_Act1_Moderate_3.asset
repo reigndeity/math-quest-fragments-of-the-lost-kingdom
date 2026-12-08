@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Seven less than twice a number $n$.
+  question: "Translate the phrase \"The quotient of a number $x$ and 4, increased by 10\" into an algebraic expression."
   answer: {fileID: 11400000, guid: 152051b157225a5ab0c7df8d4ec5730d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - Twice a number is $2n$.
-  - 'Seven less than it means subtract 7 from it: $2n-7$.'
+  - "The quotient of $x$ and 4 is $\\frac{x}{4}$."
+  - "Increased by 10 adds 10: $\\frac{x}{4}+10$."

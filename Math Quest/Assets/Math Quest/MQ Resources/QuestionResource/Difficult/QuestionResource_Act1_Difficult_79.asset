@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $a^2b-ab^2$ when $a=-2$ and $b=3$.
+  question: "Evaluate $2r^4+3s^3-4$ when $r=-2$ and $s=2$."
   answer: {fileID: 11400000, guid: 161450ced98345739c93a8f6d7406b75, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - 'Replace each letter with its value: $(-2)^2(3)-(-2)(3)^2$.'
-  - Work it out step by step. The result is $30$.
+  - "Replace $r$ with $-2$ and $s$ with $2$: $2(-2)^4+3(2)^3-4$."
+  - "$32+24-4=52$."

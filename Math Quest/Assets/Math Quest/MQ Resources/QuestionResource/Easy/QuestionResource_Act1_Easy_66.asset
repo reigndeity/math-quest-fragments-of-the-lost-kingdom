@@ -15,8 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: 'Identify the coefficients of $p$ and $q$ in the algebraic expression:
-    $p+6q$'
+  question: "Given the expression $p+6q$, what is the numerical coefficient of $p$?"
   answer: {fileID: 11400000, guid: 001f398e106e4b108ab0f2f39c4aa85d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Wrong! Better luck next time.
   solutionDialogue:
-  - Read the number in front of each variable, sign included.
-  - The coefficients of $p$ and $q$ are 1, 6.
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "$p$ on its own means $1p$, so the coefficient of $p$ is 1."

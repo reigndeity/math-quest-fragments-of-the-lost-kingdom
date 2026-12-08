@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "$\\frac{4}{7}m$ is four-sevenths of a number $m$, and $9n$ is nine times a number $n$."
   - "The plus sign makes it their sum."
+  - "In words: The sum of four-sevenths of a number m and nine times a number n."

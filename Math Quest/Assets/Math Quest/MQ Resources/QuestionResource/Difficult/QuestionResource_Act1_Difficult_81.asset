@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $2((-3)-(4))^2+3(2)-(-3)^3$.'
-  - Work it out step by step. The result is $131$.
+  - "Replace $a$ with $-3$, $b$ with $4$ and $c$ with $2$: $2((-3)-4)^2+3(2)-(-3)^3$."
+  - "$98+6+27=131$."

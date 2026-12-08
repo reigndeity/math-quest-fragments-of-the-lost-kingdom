@@ -15,8 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The total cost of $a$ apples at 15 pesos each and $b$ bananas at 8 pesos
-    each, decreased by a 20-peso discount coupon.
+  question: "Express $15a+8b-20$ as a verbal expression."
   answer: {fileID: 11400000, guid: 79def1727f1751a79284f8dc5388d5f6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,7 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Wrong! Better luck next time.
   solutionDialogue:
-  - $a$ apples at 15 pesos each cost $15a$.
-  - $b$ bananas at 8 pesos each cost $8b$.
-  - 'Add them: $15a+8b$.'
-  - 'A 20-peso discount is taken away: $15a+8b-20$.'
+  - "$15a+8b$ is the sum of fifteen times $a$ and eight times $b$."
+  - "Minus 20 makes it twenty less than that sum."
+  - "In words: Twenty less than the sum of fifteen times a and eight times b."

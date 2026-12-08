@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Wrong! Better luck next time.
   solutionDialogue:
-  - 'Replace each letter with its value: $6(0)+9$.'
-  - Work it out step by step. The result is $9$.
+  - "Replace $c$ with $0$: $6(0)+9$."
+  - "$0+9=9$."

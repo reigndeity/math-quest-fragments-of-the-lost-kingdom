@@ -15,8 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The total cost of buying $x$ notebooks at 45 pesos each and $y$ pens
-    at 12 pesos each.
+  question: "Translate the phrase \"The quantity thirty-six times a number $a$ to the fifth power, minus twelve times another number $b$ to the fourth power, plus four times a third number $c$, plus nine, all divided by the quantity a fourth number $d$ squared plus four\" into an algebraic expression."
   answer: {fileID: 11400000, guid: a9ffb0984fda4fe8937d76a46227fa56, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $45x+12y$.
+  - "The top is $36a^5-12b^4+4c+9$ and the bottom is $d^2+4$."
+  - "All divided by means the whole top goes over the whole bottom."
+  - "So the expression is $\\frac{36a^5-12b^4+4c+9}{d^2+4}$."

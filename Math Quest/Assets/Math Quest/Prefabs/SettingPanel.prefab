@@ -58,15 +58,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.017354928, g: 0.7236636, b: 0.735849, a: 1}
+  m_Color: {r: 0.8588236, g: 0.5568628, b: 0.15294118, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3377217527482107848, guid: c7b7584bcce8d5a4598da3df8488d473, type: 3}
-  m_Type: 3
+  m_Sprite: {fileID: -956685825, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
@@ -74,7 +74,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!1 &1611180715442884143
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,8 +149,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4279969091
+  m_fontColor: {r: 0.2627451, g: 0.14509805, b: 0.10588236, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -280,7 +280,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7445483725821379359, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  m_Sprite: {fileID: -566187240, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -347,8 +347,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
   icon: {fileID: 6270165493018392050}
-  onSprite: {fileID: -7430669329385756642, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
-  offSprite: {fileID: -3146629568311226097, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  onSprite: {fileID: -7799082922944628085, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
+  offSprite: {fileID: 8291676609045134360, guid: 92ecadef7a47eb64a88debe1ee60274d, type: 3}
   isOn: 1
   slider: {fileID: 56232161659720073}
   OnToggled:
@@ -412,14 +412,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.25490198, g: 0.14901961, b: 0.10980392, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7430669329385756642, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  m_Sprite: {fileID: -7799082922944628085, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -487,14 +487,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.25490198, g: 0.14901961, b: 0.10980392, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8872633310243311932, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  m_Sprite: {fileID: -4191822192914508182, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -571,8 +571,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3377217527482107848, guid: c7b7584bcce8d5a4598da3df8488d473, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: -1379367420, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -580,7 +580,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!114 &3014972832376965452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -704,7 +704,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7445483725821379359, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  m_Sprite: {fileID: -463038505, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -713,7 +713,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 0.14
+  m_PixelsPerUnitMultiplier: 0.2
 --- !u!114 &1344549213997319928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -896,8 +896,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4279969091
+  m_fontColor: {r: 0.2627451, g: 0.14509805, b: 0.10588236, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1085,8 +1085,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3377217527482107848, guid: c7b7584bcce8d5a4598da3df8488d473, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: -1379367420, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1094,7 +1094,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!114 &56232161659720073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1204,15 +1204,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.017354928, g: 0.7236636, b: 0.735849, a: 1}
+  m_Color: {r: 0.8588236, g: 0.5568628, b: 0.15294118, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3377217527482107848, guid: c7b7584bcce8d5a4598da3df8488d473, type: 3}
-  m_Type: 3
+  m_Sprite: {fileID: -956685825, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
@@ -1220,7 +1220,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!1 &7637283152823315754
 GameObject:
   m_ObjectHideFlags: 0
@@ -1289,7 +1289,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7445483725821379359, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  m_Sprite: {fileID: -566187240, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1356,8 +1356,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
   icon: {fileID: 4694779050449993770}
-  onSprite: {fileID: -8872633310243311932, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
-  offSprite: {fileID: 3969346113097963169, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  onSprite: {fileID: -4191822192914508182, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
+  offSprite: {fileID: -5115048854627480953, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
   isOn: 1
   slider: {fileID: 3014972832376965452}
   OnToggled:
@@ -1431,7 +1431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7445483725821379359, guid: 240424aa5fbbdde4b93321603ca3e741, type: 3}
+  m_Sprite: {fileID: -566187240, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1591,6 +1591,42 @@ PrefabInstance:
     - target: {fileID: 3794588458253496209, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
       propertyPath: m_Name
       value: ConfirmationHolder
+      objectReference: {fileID: 0}
+    - target: {fileID: 3794588458253496209, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4549148821938876341, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1979546737, guid: cf59d514d5170684ea00f728878dceab, type: 3}
+    - target: {fileID: 5440129430249112713, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -463038505, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
+    - target: {fileID: 5440129430249112713, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_PixelsPerUnitMultiplier
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6821791084071137983, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6821791084071137983, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 12.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7923583480554864191, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6997824088059826318, guid: cf59d514d5170684ea00f728878dceab, type: 3}
+    - target: {fileID: 8571956166617673104, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 8571956166617673104, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 12.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

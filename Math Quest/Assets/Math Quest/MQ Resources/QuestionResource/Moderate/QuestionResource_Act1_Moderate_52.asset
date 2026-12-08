@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The sum of 12 and the product of 7 and a number $m$.
+  question: "Express $12+7m$ as a verbal expression."
   answer: {fileID: 11400000, guid: 607a79c3099549b28f22b6e97114cec0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Ha! Is that your best?
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $12+7m$.
+  - "$7m$ is the product of 7 and a number $m$."
+  - "The plus sign makes it the sum of 12 and that product."
+  - "In words: The sum of 12 and the product of 7 and a number m."

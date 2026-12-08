@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_31
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$-4y^2$"
-  - id: t2
-    math: "$7$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$4y^2$"
+  - id: seven_more_than
+    math: "Seven more than"
+  - id: the_product_of
+    math: "the product of"
+  - id: negative_four
+    math: "negative four"
+  - id: and_the_square_of_y
+    math: "and the square of y"
+  - id: seven_less_than
+    math: "Seven less than"
+  - id: the_sum_of
+    math: "the sum of"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - plus
-    - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1
+    - seven_more_than
+    - the_product_of
+    - negative_four
+    - and_the_square_of_y
+  wordTiles: 1

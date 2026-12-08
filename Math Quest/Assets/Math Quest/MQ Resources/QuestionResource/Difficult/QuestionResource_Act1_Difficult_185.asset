@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Five less than the square of their sum is $(x+y)^2-5$."
   - "The difference between their squares is $x^2-y^2$, and goes on the bottom."
+  - "So the expression is $\\frac{(x+y)^2-5}{x^2-y^2}$."

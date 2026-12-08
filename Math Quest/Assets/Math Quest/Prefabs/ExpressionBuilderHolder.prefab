@@ -98,10 +98,16 @@ MonoBehaviour:
   showDraggedTile: 1
   dragLayer: {fileID: 5200000000000000016}
   ghostOffset: {x: 0, y: 90}
-  emptySlotColor: {r: 0.78, g: 0.78, b: 0.78, a: 1}
+  emptySlotColor: {r: 1, g: 1, b: 1, a: 1}
   filledSlotColor: {r: 1, g: 1, b: 1, a: 1}
   lockedSlotColor: {r: 0.7, g: 0.85, b: 1, a: 1}
   hoverSlotColor: {r: 0.7, g: 1, b: 0.7, a: 1}
+  wordLetterWidth: 26
+  wordTilePadding: 56
+  wordTileMinWidth: 130
+  wordTileMaxWidth: 420
+  wordEmptySlotWidth: 200
+  wordSpacing: {x: 14, y: 14}
 --- !u!1 &5200000000000000006
 GameObject:
   m_ObjectHideFlags: 0

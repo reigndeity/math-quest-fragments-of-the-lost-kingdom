@@ -9,7 +9,8 @@ namespace MathQuest.UI
 {
     /// <summary>
     /// On the MainMenuPanel. The start button says New Game until a character and name have been saved, then
-    /// Continue. New Game opens the character creation; Continue goes straight on to the act selection.
+    /// Continue. New Game sends the menu away with its exit animation and opens the character creation; Continue plays
+    /// the loading transition and goes straight on to the act selection.
     /// </summary>
     public sealed class MainMenuView : MonoBehaviour
     {
@@ -18,8 +19,12 @@ namespace MathQuest.UI
         [SerializeField] private string newGameText = "New Game";
         [SerializeField] private string continueText = "Continue";
 
-        [Tooltip("On: pressing the button plays the loading transition (the circle) while the next panel opens.")]
+        [Tooltip("On: Continue plays the loading transition (the circle) while the next panel opens.")]
         [SerializeField] private bool useTransition = true;
+
+        [Tooltip("The MainMenuIntro on this panel. New Game plays its exit (the menu leaves the screen) instead of the "
+                 + "loading transition. Empty: New Game uses the loading transition too.")]
+        [SerializeField] private MainMenuIntro intro;
 
         [Header("Where the button goes")]
         [Tooltip("Opened by New Game.")]
@@ -60,6 +65,13 @@ namespace MathQuest.UI
             GameObject next = SaveSystem.HasSave ? actSelectionPanel : characterCreationPanel;
             if (next == null)
                 return;
+
+            // New Game: the menu animates itself away, then the character creation opens and plays its own entry.
+            if (!SaveSystem.HasSave && intro != null)
+            {
+                intro.PlayExit(() => Switch(next));
+                return;
+            }
 
             if (useTransition)
                 ScreenTransition.Run(() => Switch(next));

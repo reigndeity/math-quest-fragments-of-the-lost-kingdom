@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Twice $x$ times the difference between its square and nine is $2x(x^2-9)$."
   - "Seven more than that adds 7."
+  - "So the expression is $2x(x^2-9)+7$."

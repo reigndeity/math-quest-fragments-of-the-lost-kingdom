@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_106
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$\\frac{3}{4}t$"
-  - id: t2
-    math: "$2t$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$\\frac{4}{3}t$"
+  - id: three_fourths_of
+    math: "Three-fourths of"
+  - id: a_number_t
+    math: "a number t,"
+  - id: added_to
+    math: "added to"
+  - id: the_product_of_2_and_t
+    math: "the product of 2 and t"
+  - id: subtracted_from
+    math: "subtracted from"
+  - id: the_quotient_of_2_and_t
+    math: "the quotient of 2 and t"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - plus
-    - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1
+    - three_fourths_of
+    - a_number_t
+    - added_to
+    - the_product_of_2_and_t
+  wordTiles: 1

@@ -13,20 +13,18 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_2
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: a15
-    math: "$15a$"
-  - id: b8
-    math: "$8b$"
-  - id: plus
-    math: "$+$"
-  - id: m20
-    math: "$-20$"
-  - id: a8
-    math: "$8a$"
-  - id: b15
-    math: "$15b$"
-  - id: p20
-    math: "$+20$"
+  - id: twenty_less_than
+    math: "Twenty less than"
+  - id: the_sum_of
+    math: "the sum of"
+  - id: fifteen_times_a
+    math: "fifteen times a"
+  - id: and_eight_times_b
+    math: "and eight times b"
+  - id: twenty_more_than
+    math: "Twenty more than"
+  - id: the_product_of
+    math: "the product of"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
@@ -34,12 +32,8 @@ MonoBehaviour:
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - a15
-    - plus
-    - b8
-    - m20
-  - tileIds:
-    - b8
-    - plus
-    - a15
-    - m20
+    - twenty_less_than
+    - the_sum_of
+    - fifteen_times_a
+    - and_eight_times_b
+  wordTiles: 1

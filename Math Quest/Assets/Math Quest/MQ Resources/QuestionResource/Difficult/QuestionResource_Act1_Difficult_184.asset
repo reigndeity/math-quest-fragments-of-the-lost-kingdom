@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Three times the cube of their difference is $3(x-y)^3$."
   - "The square of their sum is $(x+y)^2$; increased by adds it."
+  - "So the expression is $3(x-y)^3+(x+y)^2$."

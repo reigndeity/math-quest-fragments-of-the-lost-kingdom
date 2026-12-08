@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - 'Replace each letter with its value: $6(3)-7$.'
-  - Work it out step by step. The result is $11$.
+  - "Replace $p$ with $3$: $6(3)-7$."
+  - "$18-7=11$."

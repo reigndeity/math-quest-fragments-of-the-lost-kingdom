@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Three times the square of their sum is $3(x+y)^2$."
   - "The difference of their cubes over five is $\\frac{x^3-y^3}{5}$; decreased by subtracts it."
+  - "So the expression is $3(x+y)^2-\\frac{x^3-y^3}{5}$."

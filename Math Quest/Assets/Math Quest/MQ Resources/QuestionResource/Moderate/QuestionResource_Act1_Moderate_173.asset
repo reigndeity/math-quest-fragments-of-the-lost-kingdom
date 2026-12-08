@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Half the square of $d$ is $\\frac{d^2}{2}$."
   - "Thirteen more than that adds 13."
+  - "So the expression is $\\frac{d^2}{2}+13$."

@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using MathQuest.Bootstrap;
 using MathQuest.Data;
 using TMPro;
 using UnityEngine;
@@ -16,8 +18,12 @@ namespace MathQuest.UI
         [Header("Display")]
         [SerializeField] private TMP_Text actLabel;
         [SerializeField] private string labelFormat = "ACT {0}";
-        [Tooltip("Shown while the current act is locked.")]
+        [Tooltip("Shown while the current act is locked. If it has an Image, it gets the act's island too, so with a black "
+                 + "colour it shows the island blacked out.")]
         [SerializeField] private GameObject lockedTint;
+        [Tooltip("The Island Image. It shows the island sprite from the act's ActResource. Acts without one keep the "
+                 + "sprite this Image starts with.")]
+        [SerializeField] private Image islandImage;
 
         [Header("Navigation")]
         [SerializeField] private Button previousButton;
@@ -40,11 +46,29 @@ namespace MathQuest.UI
         [SerializeField] private TMP_Text currentStars;
         [Tooltip("MaxStars: how many stars the act has in total.")]
         [SerializeField] private TMP_Text maxStars;
-        [Tooltip("ProgressFill: an Image set to Filled (Horizontal). Its fill is stars collected divided by the total.")]
-        [SerializeField] private Image progressFill;
+        [Tooltip("ProgressSlider: its fill (ProgressFill) shows stars collected out of the total. A Slider resizes the fill, "
+                 + "so a Sliced image keeps its edges.")]
+        [SerializeField] private Slider progressSlider;
+        [Tooltip("ProgressDelaySlider, behind the Progress Slider: when the stars count up it jumps straight to the result, "
+                 + "and the fill catches up to it.")]
+        [SerializeField] private Slider progressDelaySlider;
         [SerializeField, Min(1)] private int starsPerLevel = 3;
         [Tooltip("Levels an act is assumed to have when its ActResource is not set.")]
         [SerializeField, Min(1)] private int defaultLevelCount = 10;
+
+        [Header("Count up (stars and fill rise together)")]
+        [Tooltip("When the panel opens (for example from Continue), the stars count up from 0 and the fill rises with them.")]
+        [SerializeField] private bool countUpOnOpen = true;
+        [Tooltip("Also count up when moving to another act. Off: the other act's stars just appear.")]
+        [SerializeField] private bool countUpOnActChange = true;
+        [Tooltip("Seconds after the loading circle has gone before anything moves.")]
+        [SerializeField, Min(0f)] private float countStartDelay = 0.15f;
+        [Tooltip("Seconds the delay bar takes to rise to the result.")]
+        [SerializeField, Min(0.01f)] private float delayFillDuration = 0.5f;
+        [Tooltip("Seconds after the delay bar starts rising before the count and the fill follow it.")]
+        [SerializeField, Min(0f)] private float delayLead = 0.2f;
+        [Tooltip("Seconds the count and the fill take to reach the result.")]
+        [SerializeField, Min(0.01f)] private float countDuration = 0.8f;
 
         [Header("Unlocking")]
         [Tooltip("Placeholder until saving exists: how many acts, counted from Act 1, are unlocked.")]
@@ -53,6 +77,9 @@ namespace MathQuest.UI
         private static readonly ActId[] Acts = (ActId[])Enum.GetValues(typeof(ActId));
 
         private int index;
+        private Sprite defaultIsland;
+        private Image lockedImage;
+        private Coroutine countRoutine;
 
         /// <summary>The act currently shown.</summary>
         public ActId CurrentAct => Acts[index];
@@ -94,6 +121,9 @@ namespace MathQuest.UI
 
         private void Awake()
         {
+            if (islandImage != null) defaultIsland = islandImage.sprite;
+            if (lockedTint != null) lockedTint.TryGetComponent(out lockedImage);
+
             if (previousButton != null) previousButton.onClick.AddListener(Previous);
             if (nextButton != null) nextButton.onClick.AddListener(Next);
             if (swipe != null) swipe.Swiped += OnSwiped;
@@ -110,11 +140,13 @@ namespace MathQuest.UI
         {
             SaveSystem.Changed += Refresh; // a reset clears the stars
             Refresh();
+            if (countUpOnOpen) StartCountUp();
         }
 
         private void OnDisable()
         {
             SaveSystem.Changed -= Refresh;
+            countRoutine = null;
         }
 
         public void Next() => Move(1);
@@ -130,6 +162,7 @@ namespace MathQuest.UI
 
             index = target;
             Refresh();
+            if (countUpOnActChange) StartCountUp();
             ActChanged?.Invoke(CurrentAct);
         }
 
@@ -161,19 +194,95 @@ namespace MathQuest.UI
             return (collected, levelCount * starsPerLevel);
         }
 
+        // The act's own island, or the starting one for acts that have none yet. While locked, LockedTint shows the act's
+        // locked island if it has one (and the island under it is hidden so its shape cannot peek out), otherwise the
+        // same island in LockedTint's colour.
+        private void RefreshIsland()
+        {
+            ActResource act = CurrentActResource;
+            Sprite island = act != null && act.islandSprite != null ? act.islandSprite : defaultIsland;
+            Sprite lockedArt = act != null ? act.lockedIslandSprite : null;
+            bool useLockedArt = IsCurrentActLocked && lockedArt != null;
+
+            if (islandImage != null)
+            {
+                islandImage.sprite = island;
+                islandImage.enabled = !useLockedArt;
+            }
+
+            Sprite overlay = useLockedArt ? lockedArt : island;
+            if (lockedImage != null && overlay != null) lockedImage.sprite = overlay;
+        }
+
+        // Shows the shown act's stars straight away, stopping any count in progress.
         private void RefreshStars()
         {
-            (int collected, int total) = GetStars(CurrentAct);
+            if (countRoutine != null) StopCoroutine(countRoutine);
+            countRoutine = null;
 
-            if (currentStars != null) currentStars.text = collected.ToString();
+            (int collected, int total) = GetStars(CurrentAct);
+            float fraction = total > 0 ? (float)collected / total : 0f;
+            ShowStars(collected, total, fraction, fraction);
+        }
+
+        private void StartCountUp()
+        {
+            if (!isActiveAndEnabled) return;
+            if (countRoutine != null) StopCoroutine(countRoutine);
+            countRoutine = StartCoroutine(CountUp());
+        }
+
+        // The delay bar rises to the result first; a moment later the number and the fill follow it together.
+        private IEnumerator CountUp()
+        {
+            (int collected, int total) = GetStars(CurrentAct);
+            float fraction = total > 0 ? (float)collected / total : 0f;
+            if (collected <= 0)
+            {
+                countRoutine = null;
+                yield break; // nothing to count; Refresh already shows 0
+            }
+
+            ShowStars(0, total, 0f, 0f);
+
+            // When the panel opens under the loading circle, wait until it has gone.
+            while (ScreenTransition.IsRunning)
+                yield return null;
+            if (countStartDelay > 0f) yield return new WaitForSecondsRealtime(countStartDelay);
+
+            float end = Mathf.Max(delayFillDuration, delayLead + countDuration);
+            for (float time = 0f; time < end; time += Time.unscaledDeltaTime)
+            {
+                float delay = EaseOut(time / delayFillDuration);
+                float count = EaseOut((time - delayLead) / countDuration);
+                ShowStars(Mathf.RoundToInt(collected * count), total, fraction * count, fraction * delay);
+                yield return null;
+            }
+
+            ShowStars(collected, total, fraction, fraction);
+            countRoutine = null;
+        }
+
+        // 0 to 1, slowing down as it arrives. Below 0 stays 0, above 1 stays 1.
+        private static float EaseOut(float t)
+        {
+            t = Mathf.Clamp01(t);
+            return 1f - (1f - t) * (1f - t) * (1f - t);
+        }
+
+        private void ShowStars(int shown, int total, float fill, float delay)
+        {
+            if (currentStars != null) currentStars.text = shown.ToString();
             if (maxStars != null) maxStars.text = total.ToString();
-            if (progressFill != null) progressFill.fillAmount = total > 0 ? (float)collected / total : 0f;
+            if (progressSlider != null) progressSlider.normalizedValue = fill;
+            if (progressDelaySlider != null) progressDelaySlider.normalizedValue = delay;
         }
 
         private void Refresh()
         {
             if (actLabel != null) actLabel.text = string.Format(labelFormat, (int)CurrentAct);
             if (lockedTint != null) lockedTint.SetActive(IsCurrentActLocked);
+            RefreshIsland();
 
             if (proceedButton != null) proceedButton.interactable = !IsCurrentActLocked;
             if (aboutButton != null) aboutButton.interactable = HasAboutInfo(CurrentActResource);

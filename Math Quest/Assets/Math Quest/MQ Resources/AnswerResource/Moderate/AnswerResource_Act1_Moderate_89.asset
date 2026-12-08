@@ -13,22 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_89
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$2p$"
-  - id: t2
-    math: "$\\frac{p}{3}$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$\\frac{3}{p}$"
+  - id: the_difference_between
+    math: "The difference between"
+  - id: twice_a_number_p
+    math: "twice a number p"
+  - id: and
+    math: "and"
+  - id: one_third_of_p
+    math: "one-third of p"
+  - id: the_sum_of
+    math: "The sum of"
+  - id: three_times_p
+    math: "three times p"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - minus
-    - t2
+    - the_difference_between
+    - twice_a_number_p
+    - and
+    - one_third_of_p
+  wordTiles: 1

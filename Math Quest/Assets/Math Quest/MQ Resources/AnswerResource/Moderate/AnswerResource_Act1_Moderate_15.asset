@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_15
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: half
-    math: "$\\frac{m}{2}$"
+  - id: half_of_a_number_m
+    math: "Half of a number m,"
   - id: plus
-    math: "$+$"
-  - id: cube
-    math: "$k^3$"
+    math: "plus"
+  - id: the_cube_of
+    math: "the cube of"
+  - id: a_different_number_k
+    math: "a different number k"
+  - id: the_square_of
+    math: "the square of"
   - id: minus
-    math: "$-$"
-  - id: dbl
-    math: "$\\frac{2}{m}$"
+    math: "minus"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - half
+    - half_of_a_number_m
     - plus
-    - cube
-  - tileIds:
-    - cube
-    - plus
-    - half
+    - the_cube_of
+    - a_different_number_k
+  wordTiles: 1

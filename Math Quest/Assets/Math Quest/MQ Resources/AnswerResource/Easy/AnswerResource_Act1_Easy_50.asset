@@ -9,12 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Easy_50
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
-  options:
-  - "9"
-  - "t"
-  - "2"
-  - "9t"
-  correctIndex: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: ten
+    math: "Ten"
+  - id: less_than
+    math: "less than"
+  - id: the_product_of
+    math: "the product of"
+  - id: 6_and_a_number_z
+    math: "6 and a number z"
+  - id: more_than
+    math: "more than"
+  - id: the_sum_of
+    math: "the sum of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - ten
+    - less_than
+    - the_product_of
+    - 6_and_a_number_z
+  wordTiles: 1

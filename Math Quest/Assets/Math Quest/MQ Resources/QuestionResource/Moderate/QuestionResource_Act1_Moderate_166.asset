@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Two-fifths of $k$ is $\\frac{2}{5}k$, and the square of $r$ is $r^2$."
   - "Increased by means add them."
+  - "So the expression is $\\frac{2}{5}k+r^2$."

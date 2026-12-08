@@ -13,22 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_57
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$2x$"
-  - id: t2
-    math: "$\\frac{x}{3}$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$\\frac{3}{x}$"
+  - id: seven_more_than
+    math: "Seven more than"
+  - id: the_difference_between
+    math: "the difference between"
+  - id: five_times_a
+    math: "five times a"
+  - id: and_three_times_b
+    math: "and three times b"
+  - id: seven_less_than
+    math: "Seven less than"
+  - id: the_product_of
+    math: "the product of"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - minus
-    - t2
+    - seven_more_than
+    - the_difference_between
+    - five_times_a
+    - and_three_times_b
+  wordTiles: 1

@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Three times the difference between $x$ and $y$ is $3(x-y)$; the square of their sum is $(x+y)^2$."
   - "The quotient puts the first over the second."
+  - "So the expression is $\\frac{3(x-y)}{(x+y)^2}$."

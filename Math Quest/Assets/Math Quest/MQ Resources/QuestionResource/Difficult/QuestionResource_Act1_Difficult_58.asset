@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The sum of five times a number $x$ and the square of the same number.
+  question: "Express $6(p-q)+3q$ as a verbal expression."
   answer: {fileID: 11400000, guid: e17661e7eead4e1ca176a7d768ae791e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Wrong! Better luck next time.
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $5x+x^2$.
+  - "$6(p-q)$ is six times the difference between $p$ and $q$; $3q$ is three times $q$."
+  - "The plus sign makes it their sum."
+  - "In words: The sum of six times the difference between p and q, and three times q."

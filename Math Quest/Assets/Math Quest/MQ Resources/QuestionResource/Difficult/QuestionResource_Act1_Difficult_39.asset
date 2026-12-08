@@ -15,8 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "Five times the difference between the square of the sum
-    of $a$ and $b$, and their product."'
+  question: "Express $4(x+y)-2(x-y)$ as a verbal expression."
   answer: {fileID: 11400000, guid: 65b1a120d4494c4482c853832aa37115, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $5[(a+b)^2-ab]$.
+  - "$4(x+y)$ is four times the sum of $x$ and $y$; $2(x-y)$ is twice the difference between $x$ and $y$."
+  - "The minus sign between them makes it their difference."
+  - "In words: The difference between four times the sum of x and y and twice the difference between x and y."

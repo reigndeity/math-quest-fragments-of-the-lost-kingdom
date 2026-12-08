@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Four times the square of the sum of $x$ and six is $4(x+6)^2$."
   - "Decreased by the cube of the number subtracts $x^3$."
+  - "So the expression is $4(x+6)^2-x^3$."

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_67
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "3w+3"
-  - "6w+3"
-  - "2w+3"
-  - "6w+6"
-  correctIndex: 3
+  - "$\\frac{6d^4-12e^3+5}{3e}+b$"
+  - "$\\frac{3e+b}{6d^4-12e^3+5}$"
+  - "$\\frac{6d^4-12e^3+5}{3e+b}$"
+  - "$\\frac{6d^4-12e^3}{3e+b}+5$"
+  correctIndex: 2

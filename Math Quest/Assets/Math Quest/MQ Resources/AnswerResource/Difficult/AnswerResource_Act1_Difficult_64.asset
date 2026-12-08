@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_64
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "2n"
-  - "n+1"
-  - "2n+1"
-  - "2n+2"
-  correctIndex: 2
+  - "$x-2x^4+5y^2+9z+9$"
+  - "$(2x^4+5y^2+9z+9)-x$"
+  - "$x-(2x^4+5y^2+9z)+9$"
+  - "$x-(2x^4+5y^2+9z+9)$"
+  correctIndex: 3

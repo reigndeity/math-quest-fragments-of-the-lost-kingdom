@@ -13,22 +13,23 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_59
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$-2x$"
-  - id: t2
-    math: "$9$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$2x$"
+  - id: eight_less_than
+    math: "Eight less than"
+  - id: five_times
+    math: "five times"
+  - id: the_sum_of_twice_a_and_b
+    math: "the sum of twice a and b"
+  - id: eight_more_than
+    math: "Eight more than"
+  - id: the_difference_of_twice_a_and_b
+    math: "the difference of twice a and b"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - minus
-    - t2
+    - eight_less_than
+    - five_times
+    - the_sum_of_twice_a_and_b
+  wordTiles: 1

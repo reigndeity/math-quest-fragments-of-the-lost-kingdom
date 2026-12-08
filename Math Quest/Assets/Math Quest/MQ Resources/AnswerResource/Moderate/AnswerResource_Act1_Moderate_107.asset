@@ -13,22 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_107
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$\\frac{m^2}{3}$"
-  - id: t2
-    math: "$2p$"
-  - id: plus
-    math: "$+$"
+  - id: the_quotient_of
+    math: "The quotient of"
+  - id: the_square_of_m_and_3
+    math: "the square of m and 3,"
   - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$\\frac{3}{m^2}$"
+    math: "minus"
+  - id: twice_p
+    math: "twice p"
+  - id: plus
+    math: "plus"
+  - id: the_cube_of_m
+    math: "the cube of m"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
+    - the_quotient_of
+    - the_square_of_m_and_3
     - minus
-    - t2
+    - twice_p
+  wordTiles: 1

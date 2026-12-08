@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $2(5)+3(4)-4$.'
-  - Work it out step by step. The result is $18$.
+  - "Replace $a$ with $5$ and $b$ with $4$: $2(5)+3(4)-4$."
+  - "$10+12-4=18$."

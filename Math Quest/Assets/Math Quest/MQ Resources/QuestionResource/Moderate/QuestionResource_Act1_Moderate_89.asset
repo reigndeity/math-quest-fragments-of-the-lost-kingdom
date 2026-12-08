@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The difference between twice a number $p$ and one-third of $p$.
+  question: "Express $2p-\\frac{1}{3}p$ as a verbal expression."
   answer: {fileID: 11400000, guid: 5be8be6807eb4b9d9fec78dbf49b8a1e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $2p-\frac{p}{3}$.
+  - "$2p$ is twice a number $p$ and $\\frac{1}{3}p$ is one-third of $p$."
+  - "The minus sign makes it their difference."
+  - "In words: The difference between twice a number p and one-third of p."

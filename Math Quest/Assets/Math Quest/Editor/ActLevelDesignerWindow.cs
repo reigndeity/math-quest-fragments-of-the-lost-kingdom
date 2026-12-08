@@ -214,7 +214,7 @@ namespace MathQuest.Editor
             sprite != null && sprite.rect.width > 0f ? area.x * sprite.rect.height / sprite.rect.width : 0f;
 
         // How tall the map is on this screen, as LevelMapView sizes it.
-        private float ContentHeight => Mathf.Max(act.MapHeight * AreaScale, WidthFitHeight(act.mapBottom) + WidthFitHeight(act.mapTop), area.y);
+        private float ContentHeight => Mathf.Max(act.MapHeight * AreaScale, area.y);
 
         private float CanvasHeight => dragging ? frozenHeight : ContentHeight + Headroom;
 
@@ -245,11 +245,6 @@ namespace MathQuest.Editor
                 scrollToBottomNextPaint = false;
             }
 
-            // The act background stays still behind the scrolling map, like CurrentActLevelBackground in the game.
-            var window = new Rect(view.x + Pad - mapScroll.x, view.y + Pad, area.x * zoom, Mathf.Min(area.y * zoom, view.height - Pad * 2f));
-            if (Event.current.type == EventType.Repaint)
-                PaintFixedBackground(window);
-
             mapScroll = GUI.BeginScrollView(view, mapScroll, content);
             var mapRect = new Rect(Pad, Pad, area.x * zoom, height * zoom);
 
@@ -262,8 +257,8 @@ namespace MathQuest.Editor
 
         private void PaintMap(Rect mapRect, float height)
         {
-            // The scroll area: see-through, the fixed background shows behind it.
-            EditorGUI.DrawRect(mapRect, new Color(1f, 1f, 1f, act.levelSelectionBackground != null ? 0.03f : 0.06f));
+            // The scroll area.
+            EditorGUI.DrawRect(mapRect, new Color(1f, 1f, 1f, 0.06f));
 
             // The act's map art, at the bottom of the map, filling the width (as LevelMapView shows it).
             PaintMapArt(height);
@@ -293,7 +288,7 @@ namespace MathQuest.Editor
             {
                 float limit = MapToGui(new Vector2(0f, act.MapHeight), height).y;
                 EditorGUI.DrawRect(new Rect(mapRect.x, limit - 1f, mapRect.width, 3f), new Color(1f, 0.3f, 0.3f, 0.9f));
-                GUI.Label(new Rect(mapRect.x + 4f, limit - 17f, 220f, 16f), "scroll limit (top of the map)", MiniLabel(new Color(1f, 0.45f, 0.45f)));
+                GUI.Label(new Rect(mapRect.x + 4f, limit - 17f, 220f, 16f), "scroll limit (top of the map picture)", MiniLabel(new Color(1f, 0.45f, 0.45f)));
             }
 
             // What the banner (or other UI over the scroll area) hides.
@@ -494,15 +489,7 @@ namespace MathQuest.Editor
             EditorGUILayout.LabelField("Act", EditorStyles.boldLabel);
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.PropertyField(serializedAct.FindProperty("displayName"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.levelSelectionBackground)));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapTile)), new GUIContent("Ground Tile"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapBottom)), new GUIContent("Bottom Piece"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapTop)), new GUIContent("Top Piece"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.pathPiece)), new GUIContent("Path Piece"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.pathSpacing)), new GUIContent("Path Spacing"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.pathPiecesFollowDirection)), new GUIContent("Pieces Follow Path"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.lockedPathColor)), new GUIContent("Locked Path Tint"));
-            EditorGUILayout.PropertyField(serializedAct.FindProperty("mapTopPadding"), new GUIContent("Top Padding"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapPicture)), new GUIContent("Map Picture"));
             if (EditorGUI.EndChangeCheck())
             {
                 serializedAct.ApplyModifiedProperties();
@@ -687,27 +674,11 @@ namespace MathQuest.Editor
                 $"{cover.name} {where}", MiniLabel(edge));
         }
 
-        // The ground repeated up the map, the bottom and top pieces, then the path, exactly as LevelMapView lays them out.
+        // The act's Map Picture across the area's width, from the bottom of the map, exactly as LevelMapView draws it.
         private void PaintMapArt(float height)
         {
-            float top = ContentHeight;
-
-            float tileHeight = WidthFitHeight(act.mapTile);
-            if (tileHeight > 1f)
-            {
-                for (float y = 0f; y < top; y += tileHeight)
-                {
-                    float visible = Mathf.Min(tileHeight, top - y);
-                    DrawSprite(act.mapTile, y, y + visible, height, visible / tileHeight);
-                }
-            }
-
-            if (act.mapBottom != null)
-                DrawSprite(act.mapBottom, 0f, WidthFitHeight(act.mapBottom), height, 1f);
-            if (act.mapTop != null)
-                DrawSprite(act.mapTop, top - WidthFitHeight(act.mapTop), top, height, 1f);
-
-            PaintPath(height);
+            if (act.mapPicture != null)
+                DrawSprite(act.mapPicture, 0f, WidthFitHeight(act.mapPicture), height, 1f);
         }
 
         // A sprite across the area's width from areaBottom to areaTop; fraction crops it from the top (a tile cut at the map's top).
@@ -719,58 +690,6 @@ namespace MathQuest.Editor
             Rect r = sprite.textureRect;
             var uv = new Rect(r.x / texture.width, r.y / texture.height, r.width / texture.width, r.height * fraction / texture.height);
             GUI.DrawTextureWithTexCoords(Rect.MinMaxRect(topLeft.x, topLeft.y, bottomRight.x, bottomRight.y), texture, uv);
-        }
-
-        // The path's pieces, dimmed past the first level (as a new player would see it).
-        private void PaintPath(float height)
-        {
-            if (act.levels.Count == 0)
-                return;
-
-            Sprite sprite = act.pathPiece;
-            Vector2 size = sprite != null
-                ? new Vector2(sprite.rect.width, sprite.rect.height) * 10f * AreaScale * zoom
-                : Vector2.one * 24f * AreaScale * zoom;
-
-            foreach (ActResource.PathPiece piece in act.BuildPath())
-            {
-                Vector2 c = MapToGui(piece.position, height);
-                var rect = new Rect(c - size * 0.5f, size);
-                Color tint = piece.leadsTo <= 0 ? Color.white : act.lockedPathColor;
-
-                if (sprite == null)
-                {
-                    EditorGUI.DrawRect(rect, new Color(0.85f, 0.75f, 0.5f, tint.a * 0.8f));
-                    continue;
-                }
-
-                Texture2D texture = sprite.texture;
-                Rect r = sprite.textureRect;
-                var uv = new Rect(r.x / texture.width, r.y / texture.height, r.width / texture.width, r.height / texture.height);
-                Matrix4x4 matrix = GUI.matrix;
-                if (act.pathPiecesFollowDirection)
-                    GUIUtility.RotateAroundPivot(-piece.angle, c);
-                Color colour = GUI.color;
-                GUI.color = tint;
-                GUI.DrawTextureWithTexCoords(rect, texture, uv);
-                GUI.color = colour;
-                GUI.matrix = matrix;
-            }
-        }
-
-        // Fills the window like a stretched Image would (CurrentActLevelBackground).
-        private void PaintFixedBackground(Rect window)
-        {
-            if (act.levelSelectionBackground == null)
-                return;
-
-            Sprite sprite = act.levelSelectionBackground;
-            Texture2D texture = sprite.texture;
-            Rect r = sprite.textureRect;
-            var uv = new Rect(r.x / texture.width, r.y / texture.height, r.width / texture.width, r.height / texture.height);
-
-            GUI.DrawTextureWithTexCoords(window, texture, uv);
-            EditorGUI.DrawRect(window, new Color(0f, 0f, 0f, 0.3f)); // dim so the levels read
         }
 
         private static GUIStyle MiniLabel(Color color) =>

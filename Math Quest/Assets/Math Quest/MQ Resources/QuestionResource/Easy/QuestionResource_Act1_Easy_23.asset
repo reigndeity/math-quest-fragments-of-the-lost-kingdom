@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "Six more than a number $x$" into algebraic form.'
+  question: "Express $x+6$ as a verbal expression."
   answer: {fileID: 11400000, guid: 010549c9390e58c2aa4635272130c378, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Nope! Not even close.
   solutionDialogue:
-  - More than means add.
-  - Six more than $x$ is $x+6$.
+  - "The plus sign adds 6 to $x$."
+  - "In words: six more than a number $x$."

@@ -15,8 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate the verbal phrase into an algebraic expression: "The sum of
-    $m$ and 8"'
+  question: "Express $m+8$ as a verbal expression."
   answer: {fileID: 11400000, guid: acd20a163db1518fa8e7355f26d0f572, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - Sum means add.
-  - The sum of $m$ and 8 is $m+8$.
+  - "The plus sign means a sum."
+  - "In words: the sum of $m$ and 8."

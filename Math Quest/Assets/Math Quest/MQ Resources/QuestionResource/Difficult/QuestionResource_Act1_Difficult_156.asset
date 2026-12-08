@@ -27,3 +27,4 @@ MonoBehaviour:
   - "The cube of twice $x$ is $(2x)^3$."
   - "The quotient of $y^2-9$ and the sum $x+y$ is $\\frac{y^2-9}{x+y}$."
   - "The sum adds the two parts."
+  - "So the expression is $(2x)^3+\\frac{y^2-9}{x+y}$."

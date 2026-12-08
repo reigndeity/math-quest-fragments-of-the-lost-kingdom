@@ -13,22 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_60
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$8$"
-  - id: t2
-    math: "$3y$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$y+3$"
+  - id: the_difference_between
+    math: "The difference between"
+  - id: three_times_the_square_of_x
+    math: "three times the square of x"
+  - id: and
+    math: "and"
+  - id: twice_the_sum_of_x_and_four
+    math: "twice the sum of x and four"
+  - id: the_sum_of
+    math: "The sum of"
+  - id: twice_the_difference_of_x_and_four
+    math: "twice the difference of x and four"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - minus
-    - t2
+    - the_difference_between
+    - three_times_the_square_of_x
+    - and
+    - twice_the_sum_of_x_and_four
+  wordTiles: 1

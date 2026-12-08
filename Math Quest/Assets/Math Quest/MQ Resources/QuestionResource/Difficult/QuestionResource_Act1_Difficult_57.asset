@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Twice a number $x$ decreased by the quotient of the number and 3.
+  question: "Express $5a-3b+7$ as a verbal expression."
   answer: {fileID: 11400000, guid: f4ac232639904d129df5f56485802ec8, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,6 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $2x-\frac{x}{3}$.
+  - "$5a-3b$ is the difference between five times $a$ and three times $b$."
+  - "Plus 7 makes it seven more than that."
+  - "In words: Seven more than the difference between five times a and three times b."

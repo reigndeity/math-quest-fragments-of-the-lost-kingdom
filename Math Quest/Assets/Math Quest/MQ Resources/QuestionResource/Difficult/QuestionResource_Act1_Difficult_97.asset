@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - 'Replace each letter with its value: $(3(4)-4)^2-5(-3)$.'
-  - Work it out step by step. The result is $79$.
+  - "Replace $x$ with $4$ and $y$ with $-3$: $(3(4)-4)^2-5(-3)$."
+  - "$64+15=79$."

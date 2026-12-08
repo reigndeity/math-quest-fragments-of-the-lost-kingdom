@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "The quotient of the cube of $d$ and 6 is $\\frac{d^3}{6}$."
   - "Increased by 11 adds 11."
+  - "So the expression is $\\frac{d^3}{6}+11$."

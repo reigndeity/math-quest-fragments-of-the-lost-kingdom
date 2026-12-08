@@ -27,3 +27,4 @@ MonoBehaviour:
   - "Three times the cube of the sum of $m$ and $n$ is $3(m+n)^3$."
   - "The difference between their squares, over six, is $\\frac{m^2-n^2}{6}$."
   - "Decreased by means subtract it."
+  - "So the expression is $3(m+n)^3-\\frac{m^2-n^2}{6}$."

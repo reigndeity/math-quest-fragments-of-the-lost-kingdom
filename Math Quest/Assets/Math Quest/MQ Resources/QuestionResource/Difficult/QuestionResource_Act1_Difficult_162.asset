@@ -26,3 +26,4 @@ MonoBehaviour:
   solutionDialogue:
   - "Twice the cube of their sum is $2(x+y)^3$."
   - "The product of their squares is $x^2y^2$; decreased by subtracts it."
+  - "So the expression is $2(x+y)^3-x^2y^2$."

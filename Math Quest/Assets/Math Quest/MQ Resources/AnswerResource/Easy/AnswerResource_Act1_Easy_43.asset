@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_43
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "n-12"
-  - "n+12"
-  - "12n"
-  - "$\\frac{n}{12}$"
-  correctIndex: 1
+  - "$n-3$"
+  - "$3n$"
+  - "$n+3$"
+  - "$3-n$"
+  correctIndex: 2

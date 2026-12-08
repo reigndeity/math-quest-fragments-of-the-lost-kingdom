@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $6x-7$ when $x=4$.
+  question: "Evaluate $6x-7x$ when $x=4$."
   answer: {fileID: 11400000, guid: 03c23fce7f2f4edbb5af7944155f2f60, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Ha! Is that your best?
   solutionDialogue:
-  - 'Replace each letter with its value: $6(4)-7$.'
-  - Work it out step by step. The result is $17$.
+  - "Replace $x$ with $4$: $6(4)-7(4)$."
+  - "$24-28=-4$."

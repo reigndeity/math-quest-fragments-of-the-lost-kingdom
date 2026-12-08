@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: State the coefficients of $x$ and $y$ in $7x-2y+13$.
+  question: "Given the expression $7x-2y+13$, what is the numerical coefficient of $x$?"
   answer: {fileID: 11400000, guid: 76b0447008ca50a6aae698b1363f1f4b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - Hehehe... that is not right!
   solutionDialogue:
-  - The coefficient is the number in front of the variable.
-  - For $x$ it is 7, and for $y$ it is $-2$.
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $7x-2y+13$, the coefficient of $x$ is $7$."

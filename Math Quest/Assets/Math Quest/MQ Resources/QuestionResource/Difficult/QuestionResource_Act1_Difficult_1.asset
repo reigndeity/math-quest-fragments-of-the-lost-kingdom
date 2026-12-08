@@ -31,3 +31,4 @@ MonoBehaviour:
   - 'The quotient of these two parts makes a fraction: $\frac{x^2-4}{3y+2}$.'
   - The cube of twice the difference of $x$ and $y$ is $[2(x-y)]^3$.
   - Increased by means add, so join the fraction and the cube with a plus sign.
+  - "So the expression is $\\frac{x^2-4}{3y+2}+[2(x-y)]^3$."

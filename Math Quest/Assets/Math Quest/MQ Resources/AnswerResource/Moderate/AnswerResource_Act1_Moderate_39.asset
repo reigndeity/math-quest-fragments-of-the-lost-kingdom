@@ -13,22 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_39
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$3b$"
-  - id: t2
-    math: "$8$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$b+3$"
+  - id: eight_subtracted_from
+    math: "Eight subtracted from"
+  - id: twice
+    math: "twice"
+  - id: the_sum_of
+    math: "the sum of"
+  - id: a_number_b_and_5
+    math: "a number b and 5"
+  - id: eight_added_to
+    math: "Eight added to"
+  - id: the_difference_of
+    math: "the difference of"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - minus
-    - t2
+    - eight_subtracted_from
+    - twice
+    - the_sum_of
+    - a_number_b_and_5
+  wordTiles: 1

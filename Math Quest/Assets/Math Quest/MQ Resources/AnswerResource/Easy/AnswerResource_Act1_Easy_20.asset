@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_20
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "2, 8"
-  - "-8, 2"
-  - "11, 2"
-  - "2, -8"
+  - "$8$"
+  - "$2$"
+  - "$11$"
+  - "$-8$"
   correctIndex: 3
