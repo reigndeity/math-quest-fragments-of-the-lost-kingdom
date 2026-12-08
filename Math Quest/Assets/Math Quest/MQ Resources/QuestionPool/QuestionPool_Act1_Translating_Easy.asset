@@ -71,5 +71,31 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 46e65e7b4b774f4d8c054e765d323960, type: 2}
     weight: 1
+  - question: {fileID: 11400000, guid: 0553c5966c9954049a38c93673b987b1, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 74f66b4e076e553e91ebb699e066b690, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 6aa0ba4dc757514a8a7d22f659ad8619, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 4fedc7743e105639a42b494021e0d414, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 34bbfca4115552e4a068fa2c9f2983df, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 6d0331988e395689accac265af0b1dab, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 955aa0eaf2185e97890e05b619696aa2, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 0cdbe6aa026052adb08a1e932d9aaf96, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 483f3b22e45d50c0a98f6d2f4a2e6389, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: e1288d4aa8ce5186ab83cea628e86445, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 1d965b0948cd57dea177984cc500c454, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: eec1284ac1985621b83ba1fc4df3ac56, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 997971183a405ed5bd0da4e7799ef279, type: 2}
+    weight: 1
   drawCount: 3
   allowRepeats: 0

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Name: AnswerResource_Act1_Moderate_198
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: fourteen_more_than
+    math: "Fourteen more than"
+  - id: the_product_of
+    math: "the product of"
+  - id: negative_eight
+    math: "negative eight"
+  - id: and_a_number_m
+    math: "and a number m"
+  - id: fourteen_less_than
+    math: "Fourteen less than"
+  - id: the_sum_of
+    math: "the sum of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - fourteen_more_than
+    - the_product_of
+    - negative_eight
+    - and_a_number_m
+  wordTiles: 1

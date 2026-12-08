@@ -22,7 +22,9 @@ namespace MathQuest.Data
         public Sprite defaultSprite;
 
         [Header("Practice (after a wrong answer, the guide asks similar questions)")]
-        [Tooltip("The most practice questions the guide asks in a row. It stops early on the first right answer. 0 turns practice off.")]
+        [Tooltip("How many different similar questions practice cycles through. Practice does not end until one is answered "
+                 + "right: after a wrong answer the guide explains it and asks the next, starting the cycle again after the last. "
+                 + "0 turns practice off.")]
         [Min(0)] public int maxPracticeQuestions = 5;
 
         [Tooltip("Extra pools to find similar questions in. The level's own pools are always searched too.")]
@@ -41,7 +43,8 @@ namespace MathQuest.Data
         [Tooltip("Said after the player got a practice question right, just before the level's defeat dialogue. One is picked at random.")]
         [TextArea(1, 3)] public List<string> tryAgainPraiseLines = new() { "Great job, you've got it now! Let's give it another try!" };
 
-        [Tooltip("Said instead when the player never got a practice question right. One is picked at random.")]
+        [Tooltip("Said instead when there was no practice (nothing similar to practise with, or Max Practice Questions is 0). "
+                 + "One is picked at random.")]
         [TextArea(1, 3)] public List<string> tryAgainLines = new() { "Don't give up! Look at it again, and let's try once more!" };
     }
 }

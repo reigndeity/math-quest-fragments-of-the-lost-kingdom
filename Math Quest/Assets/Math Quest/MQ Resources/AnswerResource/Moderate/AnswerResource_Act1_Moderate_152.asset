@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Name: AnswerResource_Act1_Moderate_152
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: fifteen_less_than
+    math: "Fifteen less than"
+  - id: the_sum_of
+    math: "the sum of"
+  - id: twenty_five_times_n
+    math: "twenty-five times n"
+  - id: and_twelve_times_p
+    math: "and twelve times p"
+  - id: fifteen_more_than
+    math: "Fifteen more than"
+  - id: the_product_of
+    math: "the product of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - fifteen_less_than
+    - the_sum_of
+    - twenty_five_times_n
+    - and_twelve_times_p
+  wordTiles: 1

@@ -991,7 +991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3b0e6b313eb45d691cbbdeed1b9f963, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.BattleDebugController
-  showAnswerHint: 0
+  showAnswerHint: 1
   answerHintPrefab: {fileID: 7700000000000000004, guid: b3284107b21d59888613ec6afde7d32d, type: 3}
   enemySkill: {fileID: 0}
   playerSkill: {fileID: 0}

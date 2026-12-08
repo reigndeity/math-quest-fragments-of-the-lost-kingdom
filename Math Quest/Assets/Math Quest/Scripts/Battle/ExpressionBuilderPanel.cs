@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using MathQuest.Data;
+using MathQuest.UI;
 using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 namespace MathQuest.Battle
@@ -39,6 +41,21 @@ namespace MathQuest.Battle
         [SerializeField] private Color lockedSlotColor = new(0.7f, 0.85f, 1f, 1f);
         [SerializeField] private Color hoverSlotColor = new(0.7f, 1f, 0.7f, 1f);
 
+        [Header("Word tiles (answers with Word Tiles on)")]
+        [Tooltip("Rough width of one letter on a tile. Tiles are as wide as their words; raise this if words get squeezed.")]
+        [SerializeField] private float wordLetterWidth = 26f;
+        [Tooltip("Space added around a tile's words.")]
+        [SerializeField] private float wordTilePadding = 56f;
+        [Tooltip("The narrowest a word tile gets, so short words like a are still easy to grab.")]
+        [SerializeField] private float wordTileMinWidth = 130f;
+        [Tooltip("The widest a word tile gets. Keep it a little under half the answer area's width (860) so at least two tiles "
+                 + "fit on a line; a longer phrase shrinks its text to fit instead of taking a line of its own.")]
+        [SerializeField] private float wordTileMaxWidth = 420f;
+        [Tooltip("How wide an empty slot is in a word answer.")]
+        [SerializeField] private float wordEmptySlotWidth = 200f;
+        [Tooltip("Gap between word tiles and between their lines.")]
+        [SerializeField] private Vector2 wordSpacing = new(14f, 14f);
+
         private readonly List<ExpressionSlotView> slotViews = new();
         private readonly Dictionary<string, ExpressionTileView> tileViews = new();
 
@@ -49,6 +66,8 @@ namespace MathQuest.Battle
         private string[] placed = Array.Empty<string>();
         private bool[] locked = Array.Empty<bool>();
         private bool interactable;
+        private bool words; // the current answer uses word tiles
+        private float tileHeight, slotHeight;
 
         // Drag state. dragFromSlot is -1 when the tile came from the pool.
         private bool dragging;
@@ -121,9 +140,61 @@ namespace MathQuest.Battle
             ResetDrag();
 
             ClearViews();
+            ApplyLayoutMode();
             BuildSlots();
             BuildTiles();
             Refresh();
+        }
+
+        /// <summary>Word answers flow like a sentence; math answers keep the prefab's own layout.</summary>
+        private void ApplyLayoutMode()
+        {
+            words = answer.WordTiles;
+            SetFlow(slotContainer, words);
+            SetFlow(tileContainer, words);
+
+            tileHeight = ((RectTransform)tilePrefab.transform).rect.height;
+            slotHeight = ((RectTransform)slotPrefab.transform).rect.height;
+        }
+
+        private void SetFlow(RectTransform container, bool flow)
+        {
+            if (container == null)
+                return;
+
+            foreach (LayoutGroup layoutGroup in container.GetComponents<LayoutGroup>())
+                layoutGroup.enabled = !flow;
+
+            FlowLayoutGroup flowLayout = container.GetComponent<FlowLayoutGroup>();
+            if (flow && flowLayout == null)
+                flowLayout = container.gameObject.AddComponent<FlowLayoutGroup>();
+            if (flowLayout != null)
+            {
+                flowLayout.Spacing = wordSpacing;
+                flowLayout.enabled = flow;
+            }
+
+            LayoutRebuilder.MarkLayoutForRebuild(container);
+        }
+
+        /// <summary>How wide a word tile showing <paramref name="text"/> is.</summary>
+        private float WordWidth(string text)
+        {
+            int letters = string.IsNullOrEmpty(text) ? 0 : text.Length;
+            return Mathf.Clamp(letters * wordLetterWidth + wordTilePadding, wordTileMinWidth, Mathf.Max(wordTileMinWidth, wordTileMaxWidth));
+        }
+
+        /// <summary>In a word answer, sizes a tile or slot through its Layout Element. Does nothing for math answers.</summary>
+        private void SizeForWords(Component view, float width, float height)
+        {
+            if (!words)
+                return;
+
+            if (!view.TryGetComponent(out LayoutElement element))
+                element = view.gameObject.AddComponent<LayoutElement>();
+
+            element.preferredWidth = width;
+            element.preferredHeight = height;
         }
 
         /// <summary>
@@ -231,6 +302,7 @@ namespace MathQuest.Battle
                 ExpressionTileView view = Instantiate(tilePrefab, tileContainer);
                 view.Show(tile.math);
                 view.Bind(this, tile.id);
+                SizeForWords(view, WordWidth(tile.math), tileHeight);
                 tileViews[tile.id] = view;
             }
         }
@@ -306,6 +378,8 @@ namespace MathQuest.Battle
             {
                 ExpressionTileView ghostView = Instantiate(tilePrefab, DragLayer);
                 ghostView.Show(tile.math); // Never bound, so the ghost cannot start drags of its own.
+                if (words)
+                    ((RectTransform)ghostView.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, WordWidth(tile.math));
 
                 CanvasGroup ghostGroup = ghostView.gameObject.AddComponent<CanvasGroup>();
                 ghostGroup.blocksRaycasts = false;
@@ -376,6 +450,10 @@ namespace MathQuest.Battle
                     : emptySlotColor;
 
                 slotViews[i].Show(math, color);
+
+                // A slot keeps its width while its tile is dragged out, so the line does not reflow under the finger.
+                string sized = placed[i] != null && answer.TryGetTile(placed[i], out ExpressionTile held) ? held.math : null;
+                SizeForWords(slotViews[i], sized != null ? WordWidth(sized) : wordEmptySlotWidth, slotHeight);
             }
 
             // Placed tiles are hidden, not removed, so the pool keeps its shape.

@@ -527,8 +527,14 @@ namespace MathQuest.Battle
                     answerUi = builderPanel.gameObject;
                     activeQuestion = question;
 
-                    // Submit unlocks once every slot has a tile.
-                    builderPanel.Show(expression, () => submitButton.interactable = builderPanel.AllFilled);
+                    // Submit unlocks once every slot has a tile. Word slots grow with their words and can wrap onto
+                    // another line, so the answer area is fitted again after every change, pushing Submit down.
+                    builderPanel.Show(expression, () =>
+                    {
+                        submitButton.interactable = builderPanel.AllFilled;
+                        if (answerFitter != null && expression.WordTiles)
+                            answerFitter.Fit(PreferredHeight(builderPanel));
+                    });
                     builderPanel.Conceal();
                     submitButton.interactable = false;
                     readAnswer = () => builderPanel.AllFilled
@@ -926,23 +932,36 @@ namespace MathQuest.Battle
         private bool? practiceResult;         // set when a practice answer has been given and the panel has closed
         private bool practiceSolved;          // the player got one of the practice questions right
 
-        // The guide asks up to Max Practice Questions similar ones, stopping at the first right answer.
-        // A wrong answer costs nothing: the guide explains that question and asks the next one.
+        // Practice does not end until the player answers one right. The guide picks up to Max Practice Questions
+        // similar ones and cycles through them, so after the last it starts again with the first. A wrong answer costs
+        // nothing: the guide explains that question and asks the next.
         private IEnumerator PracticeLoop(QuestionResource failed, bool praiseOnCorrect = true)
         {
             GuideResource guide = failed.explainedByGuide;
             var used = new List<QuestionResource> { failed };
+            var cycle = new List<QuestionResource>();
             practiceGuide = guide;
 
-            for (int attempt = 0; attempt < guide.maxPracticeQuestions; attempt++)
+            for (int attempt = 0; ; attempt++)
             {
-                // Questions the enemy asks (or already asked) in this battle are left alone when there are others.
-                QuestionResource practice = FindSimilar(failed, used, guide, avoidBattleQuestions: true)
-                                            ?? FindSimilar(failed, used, guide, avoidBattleQuestions: false);
-                if (practice == null)
-                    break;
+                // Fill the cycle as it goes. Questions the enemy asks (or already asked) in this battle are left alone
+                // when there are others.
+                if (cycle.Count < guide.maxPracticeQuestions)
+                {
+                    QuestionResource found = FindSimilar(failed, used, guide, avoidBattleQuestions: true)
+                                             ?? FindSimilar(failed, used, guide, avoidBattleQuestions: false);
+                    if (found != null)
+                    {
+                        used.Add(found);
+                        cycle.Add(found);
+                    }
+                }
 
-                used.Add(practice);
+                if (cycle.Count == 0)
+                    break; // nothing similar to practise with
+
+                // A new question while the cycle is still filling, otherwise the next one round again.
+                QuestionResource practice = attempt < cycle.Count ? cycle[attempt] : cycle[attempt % cycle.Count];
 
                 yield return PlayAndWait(GuideLine(attempt == 0 ? guide.practiceIntroLines : guide.retryIntroLines));
 

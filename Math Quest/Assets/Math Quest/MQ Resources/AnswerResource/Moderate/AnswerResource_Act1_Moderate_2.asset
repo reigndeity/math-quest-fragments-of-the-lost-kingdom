@@ -19,16 +19,15 @@ MonoBehaviour:
     math: "$8b$"
   - id: plus
     math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: c20
-    math: "$20$"
+  - id: m20
+    math: "$-20$"
   - id: a8
     math: "$8a$"
   - id: b15
     math: "$15b$"
+  - id: p20
+    math: "$+20$"
   slots:
-  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
@@ -38,11 +37,9 @@ MonoBehaviour:
     - a15
     - plus
     - b8
-    - minus
-    - c20
+    - m20
   - tileIds:
     - b8
     - plus
     - a15
-    - minus
-    - c20
+    - m20
