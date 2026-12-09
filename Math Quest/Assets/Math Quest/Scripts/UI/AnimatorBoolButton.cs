@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -34,7 +35,11 @@ namespace MathQuest.UI
                 animator = GetComponentInParent<Animator>();
 
             if (animator != null)
+            {
+                if (animator.GetBool(parameter) != value)
+                    AudioManager.Play(value ? Sfx.SlideIn : Sfx.SlideOut); // opening slides in, closing slides out
                 animator.SetBool(parameter, value);
+            }
             else
                 Debug.LogWarning($"{name} found no Animator to set {parameter} on.", this);
         }

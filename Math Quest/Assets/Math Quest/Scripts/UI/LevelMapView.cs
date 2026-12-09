@@ -5,6 +5,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -93,6 +94,9 @@ namespace MathQuest.UI
             Clear();
             if (act == null)
                 return;
+
+            if (!editorPreview && isActiveAndEnabled)
+                AudioManager.PlayMusic(act.levelMapMusic); // this act's level map music
 
             if (levelPrefab == null)
                 return;

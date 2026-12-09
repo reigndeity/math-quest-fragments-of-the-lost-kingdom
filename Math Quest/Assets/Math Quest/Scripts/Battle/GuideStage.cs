@@ -2,6 +2,7 @@ using System.Collections;
 using MathQuest.Data;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -79,6 +80,7 @@ namespace MathQuest.Battle
         public IEnumerator Show(GuideResource guide = null)
         {
             EnsureReferences();
+            AudioManager.Play(Sfx.GuideAppear);
 
             if (guideImage == null && book != null)
                 guideImage = book.GetComponentInChildren<Image>(true);

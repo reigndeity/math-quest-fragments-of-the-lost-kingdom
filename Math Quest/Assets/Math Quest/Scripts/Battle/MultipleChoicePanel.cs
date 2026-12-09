@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MathQuest.Data;
 using UnityEngine;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -82,6 +83,7 @@ namespace MathQuest.Battle
                 return;
 
             SelectedIndex = index;
+            AudioManager.Play(Sfx.OptionSelect);
             for (int i = 0; i < options.Count; i++)
                 options[i].SetSelected(i == index);
 

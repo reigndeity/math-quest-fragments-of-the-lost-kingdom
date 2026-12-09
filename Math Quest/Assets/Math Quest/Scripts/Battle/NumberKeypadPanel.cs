@@ -4,6 +4,7 @@ using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -141,6 +142,7 @@ namespace MathQuest.Battle
 
         private void AppendDigit(string digit)
         {
+            AudioManager.Play(Sfx.KeyPress);
             if (locked)
                 return;
 
@@ -156,6 +158,7 @@ namespace MathQuest.Battle
 
         private void AppendDecimal()
         {
+            AudioManager.Play(Sfx.KeyPress);
             if (locked)
                 return;
 
@@ -169,6 +172,7 @@ namespace MathQuest.Battle
 
         private void ToggleSign()
         {
+            AudioManager.Play(Sfx.KeyPress);
             if (locked)
                 return;
 
@@ -179,6 +183,7 @@ namespace MathQuest.Battle
 
         private void Clear()
         {
+            AudioManager.Play(Sfx.KeyPress);
             if (locked)
                 return;
 
@@ -188,6 +193,7 @@ namespace MathQuest.Battle
 
         private void Delete()
         {
+            AudioManager.Play(Sfx.KeyPress);
             if (locked)
                 return;
 

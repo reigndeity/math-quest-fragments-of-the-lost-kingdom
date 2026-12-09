@@ -46,6 +46,8 @@ MonoBehaviour:
   - level: {fileID: 11400000, guid: fa65a4e6c4d44319934844a9f2ec279e, type: 2}
     mapPosition: {x: -80, y: 3820}
   levelSelectionBackground: {fileID: 0}
+  levelMapMusic: {fileID: 8300000, guid: 21f02aaf4f3c71b4b92e8f9e35affee0, type: 3}
+  battleMusic: {fileID: 8300000, guid: 6a01e14cb05e2994db0848bcd30bf1da, type: 3}
   mapPicture: {fileID: 21300000, guid: 4fc8e073d67439a4f814cc48115c5f52, type: 3}
   background3: {fileID: 532808523598318773, guid: f592a81957bf1824496565054f45724e, type: 3}
   background2: {fileID: 6629812147117271838, guid: a1118b91548173c4797c8e33ed5dcb75, type: 3}

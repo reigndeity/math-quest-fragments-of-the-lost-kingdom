@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -95,6 +96,8 @@ namespace MathQuest.Battle
 
             IsPaused = true;
             Time.timeScale = 0f;
+            AudioManager.SetMusicDucked(true);
+            AudioManager.Play(Sfx.SlideIn);
             Haptics.Cancel(); // the shake stops with the pause, so the buzz does too
 
             RefreshRequirements();
@@ -159,6 +162,8 @@ namespace MathQuest.Battle
 
             IsPaused = false;
             Time.timeScale = 1f;
+            AudioManager.SetMusicDucked(false);
+            AudioManager.Play(Sfx.SlideOut);
 
             if (blurredByPause && blur != null) blur.FadeOut();
             blurredByPause = false;
@@ -222,6 +227,8 @@ namespace MathQuest.Battle
         {
             IsPaused = false;
             Time.timeScale = 1f;
+            AudioManager.SetMusicDucked(false);
+            AudioManager.StopMusic();
 
             LevelSession.Clear();
             SceneLoader.Replace(menuSceneName, gameObject.scene, useTransition);

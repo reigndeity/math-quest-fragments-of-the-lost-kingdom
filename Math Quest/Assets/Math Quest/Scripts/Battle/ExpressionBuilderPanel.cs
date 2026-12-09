@@ -6,6 +6,7 @@ using MathQuest.UI;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -340,6 +341,7 @@ namespace MathQuest.Battle
             if (!dragging)
                 return;
 
+            AudioManager.Play(Sfx.TileDrop);
             int target = SlotAt(screenPoint, eventCamera);
             bool overSlot = target >= 0 && !locked[target];
 
@@ -370,6 +372,7 @@ namespace MathQuest.Battle
                 return false;
 
             ResetDrag();
+            AudioManager.Play(Sfx.TilePick);
             dragging = true;
             dragTileId = tileId;
             dragFromSlot = fromSlot;

@@ -4,6 +4,7 @@ using MathQuest.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -11,12 +12,13 @@ namespace MathQuest.UI
     /// On the CharacterCreationPanel. It has two steps that slide into each other:
     ///
     /// 1. Choose your Character: the banner drops in, then the boy and the girl, then Proceed and Return.
-    ///    Proceed works once a character is picked and moves on to step 2. Return goes back to the menu.
+    ///    Proceed works once a character is picked and moves on to step 2. Return plays the entry backwards and
+    ///    opens the main menu (no loading transition), whose own intro then plays.
     /// 2. What is your Name: the boy and the girl slide away, the banner drops lower and the name field comes up.
     ///    Proceed works once a name is typed; it saves the new game and opens the next panel. Return goes back to step 1.
     ///
-    /// The panel switches themselves are the Panel Toggle Buttons on Proceed and Return. This script turns
-    /// them on only in the step where they belong (Proceed's in step 2, Return's in step 1).
+    /// Proceed's Panel Toggle Buttons open the next panel; this script turns them on only in step 2. Return's Panel
+    /// Toggle Buttons stay off: they only say which panel to open (the Show one) and which to close (the Hide one).
     /// Positions are anchored positions, the numbers shown in the Rect Transform.
     /// </summary>
     public sealed class CharacterCreationView : MonoBehaviour
@@ -163,11 +165,10 @@ namespace MathQuest.UI
             SaveSystem.StartNewGame(picked, EnteredName);
         }
 
-        // In step 1 Return's Panel Toggle Buttons go back to the menu on their own.
         private void Return()
         {
-            if (busy || !onNameStep) return;
-            Play(GoToCharacterStep());
+            if (busy) return;
+            Play(onNameStep ? GoToCharacterStep() : ExitToMenu());
         }
 
         // ------------------------------------------------------------ steps
@@ -189,7 +190,7 @@ namespace MathQuest.UI
             if (nameInput != null) nameInput.gameObject.SetActive(false);
 
             SetToggles(proceedToggles, false);
-            SetToggles(returnToggles, true);
+            SetToggles(returnToggles, false); // Return is handled here: it slides out instead of using the transition
             busy = true; // until the entry has played
             Refresh();
         }
@@ -249,8 +250,32 @@ namespace MathQuest.UI
             yield return Gap();
 
             yield return Both(SlideFade(boyRect, boyGroup, BoyShown, 1f), SlideFade(girlRect, girlGroup, GirlShown, 1f));
+        }
 
-            SetToggles(returnToggles, true);
+        // Step 1's Return: the entry backwards (buttons, then the boy and the girl, then the banner rises away), then the
+        // main menu opens straight away and plays its own intro.
+        private IEnumerator ExitToMenu()
+        {
+            SetToggles(proceedToggles, false);
+            Refresh();
+
+            yield return Both(SlideFade(proceedRect, proceedGroup, Hidden(proceedRect), 0f),
+                              SlideFade(returnRect, returnGroup, Hidden(returnRect), 0f));
+            yield return Gap();
+            yield return Both(SlideFade(boyRect, boyGroup, BoyHidden, 0f), SlideFade(girlRect, girlGroup, GirlHidden, 0f));
+            yield return Gap();
+            yield return MoveBanner(bannerScenePosition.y, true);
+
+            GameObject open = null, close = gameObject;
+            foreach (PanelToggleButton toggle in returnToggles)
+            {
+                if (toggle == null || toggle.Target == null) continue;
+                if (toggle.Action == PanelToggleButton.PanelAction.Show) open = toggle.Target;
+                else if (toggle.Action == PanelToggleButton.PanelAction.Hide) close = toggle.Target;
+            }
+
+            if (open != null) open.SetActive(true);
+            close.SetActive(false);
         }
 
         private void Play(IEnumerator steps)
@@ -292,7 +317,10 @@ namespace MathQuest.UI
 
             float pastY = targetY + direction * bannerOvershoot;
             float fromY = startY;
+            bool leaving = Mathf.Approximately(targetY, bannerScenePosition.y); // rising back off screen
+            AudioManager.Play(leaving ? Sfx.SlideOut : Sfx.SlideIn);
             yield return Tween(bannerMoveDuration, t => SetBannerY(Mathf.Lerp(fromY, pastY, EaseOutCubic(t))));
+            if (!leaving) AudioManager.Play(Sfx.BannerLand); // it settles into place
             yield return Tween(bannerSettleDuration, t => SetBannerY(Mathf.Lerp(pastY, targetY, EaseInOutSine(t))));
             SetBannerY(targetY);
         }
@@ -307,6 +335,7 @@ namespace MathQuest.UI
             Vector2 from = rect.anchoredPosition;
             float fromAlpha = group != null ? group.alpha : 1f;
             if (group != null) group.blocksRaycasts = false;
+            AudioManager.Play(alpha > fromAlpha ? Sfx.SlideIn : Sfx.SlideOut); // two at once (boy and girl) play as one
 
             yield return Tween(slideDuration, t =>
             {

@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -76,7 +77,11 @@ namespace MathQuest.UI
         private void Awake()
         {
             if (button != null)
-                button.onClick.AddListener(() => Clicked?.Invoke(this));
+                button.onClick.AddListener(() =>
+                {
+                    AudioManager.Play(Sfx.LevelSelect);
+                    Clicked?.Invoke(this);
+                });
         }
 
         public void Setup(int index, LevelResource level)
@@ -110,7 +115,10 @@ namespace MathQuest.UI
         public void OnPointerClick(PointerEventData eventData)
         {
             if (State == LevelNodeState.Locked)
+            {
+                AudioManager.Play(Sfx.Locked);
                 LockedClicked?.Invoke(this);
+            }
         }
 
         private void Refresh()
@@ -161,7 +169,10 @@ namespace MathQuest.UI
 
                 Transform fill = stars[i] != null ? stars[i].Find(starFillName) : null;
                 if (fill != null)
+                {
                     StartCoroutine(PopIn(fill, duration, startScale));
+                    AudioManager.Play(Sfx.MapStar); // a soft twinkle; the results screen has the big dings
+                }
 
                 if (i < Stars - 1)
                     yield return new WaitForSecondsRealtime(interval);

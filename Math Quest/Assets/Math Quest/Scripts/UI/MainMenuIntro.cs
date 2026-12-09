@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MathQuest.Bootstrap;
 using UnityEngine;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -18,6 +19,12 @@ namespace MathQuest.UI
     /// </summary>
     public sealed class MainMenuIntro : MonoBehaviour
     {
+        [Header("Initial fade (only when the game starts)")]
+        [Tooltip("A black cover over the main menu (InitialFade) that fades from 1 to 0 before the intro, right after the splash "
+                 + "screen. Empty: the child called InitialFade.")]
+        [SerializeField] private CanvasGroup initialFade;
+        [SerializeField, Min(0.01f)] private float initialFadeDuration = 0.6f;
+
         [Header("Title")]
         [SerializeField] private RectTransform title;
         [Tooltip("How far past full size the title grows before settling (1.25 = 125%).")]
@@ -67,6 +74,11 @@ namespace MathQuest.UI
         [Tooltip("Pause between one step finishing and the next starting.")]
         [SerializeField, Min(0f)] private float gap = 0.05f;
 
+        private static bool initialFadeDone; // once per game: coming back to the main menu later does not fade from black
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => initialFadeDone = false; // in case Enter Play Mode skips the domain reload
+
         private readonly List<RectTransform> floaterRects = new();
         private readonly List<Vector2> floaterRest = new();
         private readonly List<float> bobSpeed = new();
@@ -80,6 +92,12 @@ namespace MathQuest.UI
 
         private void Awake()
         {
+            if (initialFade == null)
+            {
+                Transform cover = transform.Find("InitialFade");
+                if (cover != null) cover.TryGetComponent(out initialFade);
+            }
+
             if (floaters.Count == 0 && title != null)
             {
                 foreach (CanvasGroup group in title.GetComponentsInChildren<CanvasGroup>(true))
@@ -121,6 +139,8 @@ namespace MathQuest.UI
             }
 
             StopAllCoroutines(); // an unfinished intro stops where it is
+            AudioManager.PlayTitleMusic(0.25f); // in case the intro was cut short before its music cue
+            AudioManager.Play(Sfx.Whoosh);
             StartCoroutine(Exit(done));
         }
 
@@ -205,9 +225,17 @@ namespace MathQuest.UI
         {
             while (ScreenTransition.IsRunning)
                 yield return null;
+
+            // 0. When the game has just started: the black cover fades away first.
+            if (initialFade != null && !initialFadeDone)
+            {
+                initialFadeDone = true;
+                yield return Fade(initialFade, 0f, initialFadeDuration);
+            }
             if (startDelay > 0f) yield return Wait(startDelay);
 
-            // 1. The title pops in.
+            // 1. The title pops in (its sound rises with it and hits as it reaches full size).
+            AudioManager.Play(Sfx.TitlePop);
             if (title != null)
             {
                 yield return Tween(titleGrowDuration, t => SetScale(title, Mathf.LerpUnclamped(0f, titleOvershoot, EaseOut(t))));
@@ -220,7 +248,10 @@ namespace MathQuest.UI
             for (int i = 0; i < floaters.Count; i++)
             {
                 if (floaters[i] != null)
+                {
                     StartCoroutine(Fade(floaters[i], 1f, floaterFadeDuration));
+                    AudioManager.PlayPitched(Sfx.FloaterSparkle, FloaterPitch(i)); // each one a step higher
+                }
                 if (floaterFadeStagger > 0f) yield return Wait(floaterFadeStagger);
             }
             yield return Wait(floaterFadeDuration);
@@ -229,6 +260,7 @@ namespace MathQuest.UI
             // 3. The Play button slides up into place while fading in.
             if (playButton != null)
             {
+                AudioManager.Play(Sfx.PlaySlide);
                 Vector2 from = playRest - new Vector2(0f, playSlideDistance);
                 yield return Tween(playDuration, t =>
                 {
@@ -240,16 +272,27 @@ namespace MathQuest.UI
             }
             yield return Wait(gap);
 
-            // 4. Then the corner buttons fade in together.
+            // 4. Then the corner buttons fade in together, and the music starts with them.
+            AudioManager.PlayTitleMusic(0.25f);
             if (settingButton != null) StartCoroutine(Fade(settingButton, 1f, cornerFadeDuration));
             if (aboutButton != null) StartCoroutine(Fade(aboutButton, 1f, cornerFadeDuration));
         }
 
         // ------------------------------------------------------------ helpers
 
+        // Up a major pentatonic scale, one step per floater (and on into the next octave), so they sparkle upward.
+        private static readonly int[] PentatonicSteps = { 0, 2, 4, 7, 9 };
+
+        private static float FloaterPitch(int index)
+        {
+            int semitones = PentatonicSteps[index % 5] + 12 * (index / 5);
+            return Mathf.Pow(2f, semitones / 12f);
+        }
+
         private void HideAll()
         {
             bobbing = false;
+            SetCover(initialFadeDone ? 0f : 1f);
             if (title != null)
             {
                 SetScale(title, 0f);
@@ -258,7 +301,7 @@ namespace MathQuest.UI
             for (int i = 0; i < floaters.Count; i++)
             {
                 SetGroup(floaters[i], 0f);
-                if (floaterRects[i] != null) floaterRects[i].anchoredPosition = floaterRest[i];
+                if (i < floaterRects.Count && floaterRects[i] != null) floaterRects[i].anchoredPosition = floaterRest[i]; // lists are empty after a recompile in Play mode
             }
             SetGroup(playButton, 0f);
             if (playRect != null) playRect.anchoredPosition = playRest;
@@ -269,6 +312,7 @@ namespace MathQuest.UI
         private void ShowAllNow()
         {
             exiting = false;
+            if (initialFadeDone) SetCover(0f); // before the first fade the cover stays black, so nothing flashes
             if (title != null)
             {
                 SetScale(title, 1f);
@@ -277,7 +321,7 @@ namespace MathQuest.UI
             for (int i = 0; i < floaters.Count; i++)
             {
                 SetGroup(floaters[i], 1f);
-                if (floaterRects[i] != null) floaterRects[i].anchoredPosition = floaterRest[i];
+                if (i < floaterRects.Count && floaterRects[i] != null) floaterRects[i].anchoredPosition = floaterRest[i]; // lists are empty after a recompile in Play mode
             }
             SetGroup(playButton, 1f);
             if (playRect != null) playRect.anchoredPosition = playRest;
@@ -290,6 +334,15 @@ namespace MathQuest.UI
             float from = group.alpha;
             yield return Tween(duration, t => group.alpha = Mathf.Lerp(from, to, t));
             SetGroup(group, to);
+        }
+
+        // The black cover never catches taps, whatever its alpha.
+        private void SetCover(float alpha)
+        {
+            if (initialFade == null) return;
+            initialFade.alpha = alpha;
+            initialFade.interactable = false;
+            initialFade.blocksRaycasts = false;
         }
 
         // Faded out means it cannot be pressed either.

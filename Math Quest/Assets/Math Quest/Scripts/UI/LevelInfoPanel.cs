@@ -4,6 +4,7 @@ using MathQuest.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -106,13 +107,18 @@ namespace MathQuest.UI
             HideAllRequirements();
             shownRequirement = -1;
 
+            if (!gameObject.activeSelf) AudioManager.Play(Sfx.SlideIn);
             gameObject.SetActive(true);
 
             if (stars.Length > 0)
                 ShowRequirement(stars.Length - 1, requirementDelay);
         }
 
-        public void Hide() => gameObject.SetActive(false);
+        public void Hide()
+        {
+            if (gameObject.activeSelf && gameObject.activeInHierarchy) AudioManager.Play(Sfx.SlideOut); // only when it was open
+            gameObject.SetActive(false);
+        }
 
         private void OnDisable()
         {
@@ -270,6 +276,7 @@ namespace MathQuest.UI
                 return;
 
             LevelSession.Set(map.Act, Current.Level);
+            AudioManager.PlayMusic(map.Act.battleMusic); // changes while the screen covers, so the battle opens with its music
             SceneLoader.Replace(battleSceneName, gameObject.scene, useTransition, transitionStyle);
         }
     }

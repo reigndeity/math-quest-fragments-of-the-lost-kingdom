@@ -21,6 +21,11 @@ namespace MathQuest.UI
 
         private Button button;
 
+        /// <summary>The object this button shows, hides or toggles.</summary>
+        public GameObject Target => target;
+
+        public PanelAction Action => action;
+
         private void Awake()
         {
             button = GetComponent<Button>();

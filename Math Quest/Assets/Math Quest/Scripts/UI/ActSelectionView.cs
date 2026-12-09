@@ -5,6 +5,7 @@ using MathQuest.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -163,6 +164,7 @@ namespace MathQuest.UI
 
         private void OnEnable()
         {
+            AudioManager.PlayTitleMusic(); // back from an act's level map
             SaveSystem.Changed += Refresh; // a reset clears the stars
             Refresh();
             if (countUpOnOpen) StartCountUp();
@@ -216,6 +218,7 @@ namespace MathQuest.UI
             Vector2 from = islandSlider.anchoredPosition;
             float fromAlpha = sliderGroup != null ? sliderGroup.alpha : 1f;
             slideShownAct = false;
+            AudioManager.Play(Sfx.Whoosh);
 
             // Only the distance still to go: an island already halfway out finishes in half the time.
             float remaining = slideDistance > 0f ? Mathf.Clamp01(Vector2.Distance(from, outSpot) / slideDistance) : 0f;

@@ -25,10 +25,6 @@ namespace MathQuest.Bootstrap
             {
                 foreach (EventSystem eventSystem in root.GetComponentsInChildren<EventSystem>(true))
                     eventSystem.enabled = enabled;
-
-                // The same goes for the audio listener on each scene's camera ("2 audio listeners").
-                foreach (AudioListener listener in root.GetComponentsInChildren<AudioListener>(true))
-                    listener.enabled = enabled;
             }
         }
 

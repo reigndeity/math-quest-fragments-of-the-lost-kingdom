@@ -23,6 +23,20 @@ namespace MathQuest.Battle
         /// <summary>Seconds after the hit before the reply. Negative: not set, use the battle's own Hit Duration.</summary>
         public float ReplyDelay { get; }
 
+        /// <summary>True when one of the effects brings its own sound (an Audio Source), so no extra attack sound is needed.</summary>
+        public bool HasOwnSound
+        {
+            get
+            {
+                foreach (VfxStep step in Steps)
+                {
+                    if (step != null && step.prefab != null && step.prefab.GetComponentInChildren<AudioSource>(true) != null)
+                        return true;
+                }
+                return false;
+            }
+        }
+
         internal VfxRun(VfxManager manager, List<VfxStep> steps, CharacterRole caster, CharacterRole target,
             float impactDelay, float replyDelay = -1f)
         {

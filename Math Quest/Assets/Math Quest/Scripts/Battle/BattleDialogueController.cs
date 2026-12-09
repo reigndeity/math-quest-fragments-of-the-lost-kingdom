@@ -4,6 +4,7 @@ using MathQuest.Data;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -202,7 +203,7 @@ namespace MathQuest.Battle
             }
 
             beepSource.pitch = UnityEngine.Random.Range(sound.pitchMin, sound.pitchMax) * voicePitch;
-            beepSource.PlayOneShot(clip, sound.volume);
+            beepSource.PlayOneShot(clip, sound.volume * AudioManager.DialogueBeepVolume * GameSettings.SoundVolume); // Sound slider, and the library's beep loudness
         }
 
         private void OnHeldTyped()

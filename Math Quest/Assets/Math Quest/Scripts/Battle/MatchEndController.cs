@@ -5,6 +5,7 @@ using MathQuest.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -93,6 +94,9 @@ namespace MathQuest.Battle
 
         private void OnBattleEnded(bool playerWon, float answeringTime)
         {
+            // The battle music gives way to the fanfare or the game-over tune as the results open.
+            AudioManager.StopMusic(0.4f);
+            AudioManager.Play(playerWon ? Sfx.Victory : Sfx.Defeat, 0.2f);
             // Only once: a second call would read the time this run just saved as the "old" best.
             if (resultsShown)
                 return;
@@ -161,6 +165,7 @@ namespace MathQuest.Battle
             // Then "Best Time:" moves aside while the NewHighscoreText slides in (both play from their Animators).
             if (bestTimeTextAnimator != null) bestTimeTextAnimator.SetBool(shiftParameter, true);
             if (newHighscoreText != null) newHighscoreText.SetActive(true);
+            AudioManager.Play(Sfx.NewBest);
         }
 
         // A time that counts from one value to another and slows down as it arrives.
@@ -169,12 +174,17 @@ namespace MathQuest.Battle
             if (text == null)
                 yield break;
 
+            int lastShown = int.MinValue;
             for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
             {
                 float t = time / duration;
                 float eased = 1f - (1f - t) * (1f - t);
                 float value = Mathf.Lerp(from, to, eased);
-                text.text = FormatWhole(to >= from ? Mathf.FloorToInt(value) : Mathf.CeilToInt(value));
+                int shown = to >= from ? Mathf.FloorToInt(value) : Mathf.CeilToInt(value);
+                text.text = FormatWhole(shown);
+                if (shown != lastShown && lastShown != int.MinValue)
+                    AudioManager.Play(Sfx.TimeTick); // a tick each time the shown second changes
+                lastShown = shown;
                 yield return null;
             }
 
@@ -190,7 +200,10 @@ namespace MathQuest.Battle
             for (int i = 0; i < starFills.Length && i < stars; i++)
             {
                 if (starFills[i] != null)
+                {
                     StartCoroutine(PopIn(starFills[i].transform));
+                    AudioManager.PlayStar(i);
+                }
 
                 if (i < stars - 1)
                     yield return new WaitForSecondsRealtime(starInterval);
@@ -224,6 +237,12 @@ namespace MathQuest.Battle
 
         private void ReturnToLevelSelection()
         {
+            // The act's map music starts now, while the screen covers, so the map opens with it already playing.
+            ActResource act = LevelSession.Act;
+            if (act != null)
+                AudioManager.PlayMusic(act.levelMapMusic);
+            else
+                AudioManager.StopMusic();
             LevelSession.Clear();
             if (wonLevel != null)
                 LevelSession.MarkJustWon(wonLevel); // its stars pop in on the map

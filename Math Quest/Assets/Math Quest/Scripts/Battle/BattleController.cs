@@ -6,6 +6,7 @@ using MathQuest.Data;
 using TexDrawLib;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -229,6 +230,10 @@ namespace MathQuest.Battle
                 act = LevelSession.Act;
             }
 
+            // This act's battle music, asked for straight away, while the loading transition still covers the screen.
+            // (Pressing Play on the map usually started it already; then it simply carries on.)
+            AudioManager.PlayMusic(act != null ? act.battleMusic : null);
+
             if (submitButton == null)
                 Debug.LogError("BattleController needs the Submit Button assigned.", this);
             else
@@ -339,6 +344,7 @@ namespace MathQuest.Battle
             }
 
             QuestionResource question = questions[questionIndex];
+            AudioManager.Play(Sfx.QuestionPop);
             dialogue.SayAndHold(
                 DialogueSpeaker.Enemy,
                 question.question,
@@ -732,6 +738,10 @@ namespace MathQuest.Battle
             RefreshHintLabel();
             Debug.Log(correct ? "Correct answer." : "Wrong answer.");
 
+            // Only practice (with the guide) chimes or buzzes: there the quick feedback helps. In battle the attack says it.
+            if (practiceMode)
+                AudioManager.Play(correct ? Sfx.Correct : Sfx.Wrong);
+
             if (practiceMode)
             {
                 StartCoroutine(ClosePracticePanel(correct));
@@ -851,6 +861,10 @@ namespace MathQuest.Battle
                 VfxRun run = vfx != null
                     ? vfx.Begin(skill, attacker, loser)
                     : null;
+
+                // Effects that already have their own sound keep it; the others get the slash or the lunge.
+                if (run == null || !run.HasOwnSound)
+                    AudioManager.Play(attacker == CharacterRole.Player ? Sfx.PlayerAttack : Sfx.EnemyAttack);
 
                 if (run != null && run.ImpactDelay > 0f)
                     yield return new WaitForSeconds(run.ImpactDelay);

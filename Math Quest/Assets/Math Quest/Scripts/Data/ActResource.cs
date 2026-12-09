@@ -70,6 +70,12 @@ namespace MathQuest.Data
         [Tooltip("The levels of this act in play order, level 1 first, each with its place on the level map. Edit them in Math Quest > Act Level Designer.")]
         public List<ActLevelSlot> levels = new();
 
+        [Header("Music")]
+        [Tooltip("Plays in a loop on this act's level map (the level selection screen).")]
+        public AudioClip levelMapMusic;
+        [Tooltip("Plays in a loop during this act's battles.")]
+        public AudioClip battleMusic;
+
         [Header("Level map")]
         [Tooltip("The whole level map in one picture, path included, bottom (level 1) to top. Pixel art 108 px wide, "
                  + "1 px = 10 UI units: it is stretched evenly to the screen's width, and the map is exactly as tall as it, "

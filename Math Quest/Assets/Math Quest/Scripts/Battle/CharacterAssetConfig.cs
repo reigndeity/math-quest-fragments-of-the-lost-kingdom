@@ -4,6 +4,7 @@ using MathQuest.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -222,6 +223,8 @@ namespace MathQuest.Battle
             slot.health = Mathf.Max(0, slot.health - amount);
             LoseHearts(slot);
             PlayHurt(slot);
+            AudioManager.Play(Sfx.Hit);
+            AudioManager.Play(Sfx.HeartBreak, 0.06f);
         }
 
         [Header("Heart polish")]

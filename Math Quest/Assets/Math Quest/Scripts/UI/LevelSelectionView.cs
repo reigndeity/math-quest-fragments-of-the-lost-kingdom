@@ -1,4 +1,5 @@
 using UnityEngine;
+using MathQuest.Audio;
 
 namespace MathQuest.UI
 {
@@ -25,6 +26,7 @@ namespace MathQuest.UI
 
         private void OnEnable()
         {
+            if (map != null && map.Act != null) AudioManager.PlayMusic(map.Act.levelMapMusic); // this act's map music
             if (infoPanel != null) infoPanel.Hide();
             if (confirmation != null) confirmation.SetActive(false);
         }

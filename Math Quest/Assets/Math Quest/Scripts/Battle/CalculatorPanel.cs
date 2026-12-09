@@ -6,6 +6,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MathQuest.Audio;
 
 namespace MathQuest.Battle
 {
@@ -114,6 +115,7 @@ namespace MathQuest.Battle
         /// <summary>Types one key's input, exactly as if the key were pressed.</summary>
         public void Press(string input)
         {
+            AudioManager.Play(Sfx.KeyPress);
             // Any key takes an error away; the typing stays, so it can be fixed with DEL.
             HideError();
 
