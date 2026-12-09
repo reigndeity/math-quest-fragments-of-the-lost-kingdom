@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.LevelResource
   act: 1
   enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
+  enemyHearts: 7
   startDialogue:
   - speaker: 1
     text: "Now my phrases get longer. Watch every word."
@@ -32,9 +33,9 @@ MonoBehaviour:
   questionPools:
   - pool: {fileID: 11400000, guid: cca5f0162aac401598feb68b77e2f8c3, type: 2}
     overrideCount: 1
-    questionCount: 3
+    questionCount: 4
   - pool: {fileID: 11400000, guid: 5ad3d7cce3af4c92a06de15b68ce51e9, type: 2}
     overrideCount: 1
-    questionCount: 2
-  threeStarTime: 90
-  twoStarTime: 180
+    questionCount: 3
+  threeStarTime: 210
+  twoStarTime: 420

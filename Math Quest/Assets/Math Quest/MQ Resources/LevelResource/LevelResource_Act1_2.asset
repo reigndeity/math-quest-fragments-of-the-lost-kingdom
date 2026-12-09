@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.LevelResource
   act: 1
   enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
+  enemyHearts: 5
   startDialogue:
   - speaker: 1
     text: "You made it past the gate, but can you count the terms?"
@@ -36,5 +37,5 @@ MonoBehaviour:
   - pool: {fileID: 11400000, guid: ecac35fe843a4a66af1be5bf85b99f6b, type: 2}
     overrideCount: 1
     questionCount: 2
-  threeStarTime: 60
-  twoStarTime: 120
+  threeStarTime: 100
+  twoStarTime: 200

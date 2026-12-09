@@ -13,25 +13,26 @@ MonoBehaviour:
   m_Name: LevelResource_Act1_4
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.LevelResource
   act: 1
-  enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
+  enemy: {fileID: 11400000, guid: 8fd11ade22d59be4b96ea7bc2aeb34b6, type: 2}
+  enemyHearts: 5
   startDialogue:
   - speaker: 1
-    text: "The next gate only speaks in words. Turn my phrases into algebra!"
+    text: The next gate only speaks in words. Turn my phrases into algebra!
   - speaker: 0
-    text: "Words into math... I can do that."
+    text: Words into math... I can do that.
   victoryDialogue:
   - speaker: 1
-    text: "You speak algebra fluently..."
+    text: You speak algebra fluently...
   - speaker: 0
-    text: "\"More than\" adds and \"less than\" subtracts."
+    text: '"More than" adds and "less than" subtracts.'
   defeatDialogue:
   - speaker: 1
-    text: "Careful! \"Less than\" flips the order."
+    text: Careful! "Less than" flips the order.
   - speaker: 0
-    text: "I'll get it next time."
+    text: I'll get it next time.
   questionPools:
   - pool: {fileID: 11400000, guid: cca5f0162aac401598feb68b77e2f8c3, type: 2}
     overrideCount: 1
     questionCount: 5
-  threeStarTime: 60
-  twoStarTime: 120
+  threeStarTime: 100
+  twoStarTime: 200

@@ -32,6 +32,13 @@ namespace MathQuest.Data
         [Tooltip("Who the player fights in this level. Must be a Character Resource with the Enemy role.")]
         public CharacterResource enemy;
 
+        [Tooltip("How many hearts the enemy has in this level, which is how many right answers win it. 0 uses the enemy's "
+                 + "own Max Hearts (from its Character Resource).")]
+        [Min(0)] public int enemyHearts;
+
+        /// <summary>The enemy's hearts in this level: Enemy Hearts, or the enemy's own Max Hearts when that is 0.</summary>
+        public int EnemyHearts => enemyHearts > 0 ? enemyHearts : enemy != null ? enemy.maxHearts : 0;
+
         [Tooltip("Plays before the battle. Each line says who speaks, so either side can go first.")]
         public List<DialogueLine> startDialogue = new();
 

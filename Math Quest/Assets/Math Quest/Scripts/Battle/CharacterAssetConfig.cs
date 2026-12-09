@@ -88,7 +88,7 @@ namespace MathQuest.Battle
                 Debug.LogWarning("CharacterAssetConfig has no Player character assigned.", this);
 
             if (level != null && level.enemy != null)
-                Apply(level.enemy);
+                Apply(level.enemy, level.EnemyHearts);
             else
                 Debug.LogWarning("The level has no Enemy character assigned.", this);
         }
@@ -399,8 +399,8 @@ namespace MathQuest.Battle
             return events;
         }
 
-        /// <summary>Shows one character on the side its role says.</summary>
-        public void Apply(CharacterResource character)
+        /// <summary>Shows one character on the side its role says. Hearts above 0 replace the character's own Max Hearts.</summary>
+        public void Apply(CharacterResource character, int hearts = 0)
         {
             bool isPlayer = character.role == CharacterRole.Player;
             CharacterSlot slot = isPlayer ? playerSlot : enemySlot;
@@ -428,7 +428,7 @@ namespace MathQuest.Battle
                 slot.nameText.text = shownName;
             }
 
-            ShowHearts(slot, character.maxHearts);
+            ShowHearts(slot, hearts > 0 ? hearts : character.maxHearts);
 
             if (slot.nameText != null && slot.nameText.transform.parent is RectTransform statsBox)
                 LayoutRebuilder.ForceRebuildLayoutImmediate(statsBox);

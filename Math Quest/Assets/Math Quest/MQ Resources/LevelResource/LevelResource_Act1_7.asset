@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.LevelResource
   act: 1
   enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
+  enemyHearts: 7
   startDialogue:
   - speaker: 1
     text: "Enough words. Here are numbers: put them in place of the letters!"
@@ -32,6 +33,6 @@ MonoBehaviour:
   questionPools:
   - pool: {fileID: 11400000, guid: ea85ccf523d44a3dbdd05feb8f60a765, type: 2}
     overrideCount: 1
-    questionCount: 5
-  threeStarTime: 60
-  twoStarTime: 120
+    questionCount: 7
+  threeStarTime: 140
+  twoStarTime: 280

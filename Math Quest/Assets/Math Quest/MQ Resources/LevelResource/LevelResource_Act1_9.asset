@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.LevelResource
   act: 1
   enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
+  enemyHearts: 10
   startDialogue:
   - speaker: 1
     text: "Time to put everything together: parts, phrases and numbers."
@@ -32,18 +33,18 @@ MonoBehaviour:
   questionPools:
   - pool: {fileID: 11400000, guid: ecac35fe843a4a66af1be5bf85b99f6b, type: 2}
     overrideCount: 1
-    questionCount: 1
+    questionCount: 2
   - pool: {fileID: 11400000, guid: 5ad3d7cce3af4c92a06de15b68ce51e9, type: 2}
     overrideCount: 1
-    questionCount: 1
+    questionCount: 2
   - pool: {fileID: 11400000, guid: b75aa8a4f9ba43e0bbd3b575a1ad7dc4, type: 2}
     overrideCount: 1
-    questionCount: 1
+    questionCount: 2
   - pool: {fileID: 11400000, guid: 4201a46fec744d81bbef22cd0dc0dde4, type: 2}
     overrideCount: 1
-    questionCount: 1
+    questionCount: 2
   - pool: {fileID: 11400000, guid: ebb86559736442f38a67395b39c13ece, type: 2}
     overrideCount: 1
-    questionCount: 1
-  threeStarTime: 150
-  twoStarTime: 300
+    questionCount: 2
+  threeStarTime: 500
+  twoStarTime: 1000
