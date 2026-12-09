@@ -344,7 +344,6 @@ namespace MathQuest.Battle
             }
 
             QuestionResource question = questions[questionIndex];
-            AudioManager.Play(Sfx.QuestionPop);
             dialogue.SayAndHold(
                 DialogueSpeaker.Enemy,
                 question.question,
