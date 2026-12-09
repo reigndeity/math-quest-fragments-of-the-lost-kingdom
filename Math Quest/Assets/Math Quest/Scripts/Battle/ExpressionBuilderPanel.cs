@@ -35,11 +35,11 @@ namespace MathQuest.Battle
         [Tooltip("Offset of the dragged tile from the finger, so a thumb does not hide it. Only used when Show Dragged Tile is on.")]
         [SerializeField] private Vector2 ghostOffset = new(0f, 90f);
 
-        [Header("Slot colors")]
-        [SerializeField] private Color emptySlotColor = new(0.78f, 0.78f, 0.78f, 1f);
-        [SerializeField] private Color filledSlotColor = Color.white;
-        [SerializeField] private Color lockedSlotColor = new(0.7f, 0.85f, 1f, 1f);
-        [SerializeField] private Color hoverSlotColor = new(0.7f, 1f, 0.7f, 1f);
+        [Header("Slot sprites (an empty slot keeps the ExpressionSlot prefab's own sprite)")]
+        [Tooltip("A slot with a tile in it (also a slot whose tile is placed from the start). Empty: the prefab's sprite.")]
+        [SerializeField] private Sprite filledSlotSprite;
+        [Tooltip("The slot under the dragged tile. Empty: the prefab's sprite.")]
+        [SerializeField] private Sprite hoverSlotSprite;
 
         [Header("Word tiles (answers with Word Tiles on)")]
         [Tooltip("Rough width of one letter on a tile. Tiles are as wide as their words; raise this if words get squeezed.")]
@@ -443,13 +443,13 @@ namespace MathQuest.Battle
                 if (!dragSource && placed[i] != null && answer.TryGetTile(placed[i], out ExpressionTile tile))
                     math = tile.math;
 
-                Color color = locked[i] ? lockedSlotColor
-                    : dragSource ? emptySlotColor
-                    : hoverSlot == i ? hoverSlotColor
-                    : placed[i] != null ? filledSlotColor
-                    : emptySlotColor;
+                Sprite look = locked[i] ? filledSlotSprite
+                    : dragSource ? null
+                    : hoverSlot == i ? hoverSlotSprite
+                    : placed[i] != null ? filledSlotSprite
+                    : null; // null: the slot's own (empty) sprite
 
-                slotViews[i].Show(math, color);
+                slotViews[i].Show(math, look);
 
                 // A slot keeps its width while its tile is dragged out, so the line does not reflow under the finger.
                 string sized = placed[i] != null && answer.TryGetTile(placed[i], out ExpressionTile held) ? held.math : null;

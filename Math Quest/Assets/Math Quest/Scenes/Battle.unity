@@ -718,7 +718,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3b0e6b313eb45d691cbbdeed1b9f963, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.BattleDebugController
-  showAnswerHint: 1
+  showAnswerHint: 0
   answerHintPrefab: {fileID: 7700000000000000004, guid: b3284107b21d59888613ec6afde7d32d, type: 3}
   enemySkill: {fileID: 0}
   playerSkill: {fileID: 0}
@@ -1481,7 +1481,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3773901386943021437, guid: 5478b9c4a4fcf2d44a29bf53ebf7716f, type: 3}
+  m_Sprite: {fileID: 5146682325335235303, guid: 098157179902a16429b601abe09c8773, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

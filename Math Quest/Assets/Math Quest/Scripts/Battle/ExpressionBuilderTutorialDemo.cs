@@ -23,11 +23,11 @@ namespace MathQuest.Battle
         [Tooltip("The Submit button of this demo. Only its look is used; it never does anything.")]
         [SerializeField] private RectTransform submit;
 
-        [Header("Slot colors (same as the real builder)")]
-        [SerializeField] private Color emptySlotColor = new Color(0.78f, 0.78f, 0.78f, 1f);
-        [Tooltip("The slot while the dragged tile is over it.")]
-        [SerializeField] private Color hoverSlotColor = new Color(0.7f, 1f, 0.7f, 1f);
-        [SerializeField] private Color filledSlotColor = Color.white;
+        [Header("Slot sprites (same as the real builder; an empty slot keeps its own sprite)")]
+        [Tooltip("The slot while the dragged tile is over it. Empty: the slot's own sprite.")]
+        [SerializeField] private Sprite hoverSlotSprite;
+        [Tooltip("The slot once the tile has landed in it. Empty: the slot's own sprite.")]
+        [SerializeField] private Sprite filledSlotSprite;
 
         private Vector2[] tileHome;
         private int[] tileSibling;
@@ -96,7 +96,7 @@ namespace MathQuest.Battle
             }
 
             foreach (RectTransform slot in slots)
-                ShowSlot(slot, string.Empty, emptySlotColor);
+                ShowSlot(slot, string.Empty, null);
         }
 
         private static string TextOf(RectTransform tile)
@@ -105,10 +105,10 @@ namespace MathQuest.Battle
             return label != null ? label.text : string.Empty;
         }
 
-        private static void ShowSlot(RectTransform slot, string math, Color color)
+        private static void ShowSlot(RectTransform slot, string math, Sprite sprite)
         {
             if (slot != null && slot.TryGetComponent(out ExpressionSlotView view))
-                view.Show(math, color);
+                view.Show(math, sprite);
         }
 
         protected override IEnumerator PlayLoop(int index, Action<float> report)
@@ -140,12 +140,12 @@ namespace MathQuest.Battle
                     if (!over && t > 0.8f)
                     {
                         over = true;
-                        ShowSlot(slot, string.Empty, hoverSlotColor);
+                        ShowSlot(slot, string.Empty, hoverSlotSprite);
                     }
                 });
 
                 // Let go: the tile leaves the pool (its place stays empty) and its text appears in the slot.
-                ShowSlot(slot, TextOf(tile), filledSlotColor);
+                ShowSlot(slot, TextOf(tile), filledSlotSprite);
                 tileGroup[i].alpha = 0f;
                 tile.anchoredPosition = tileHome[i];
                 tile.SetSiblingIndex(tileSibling[i]);

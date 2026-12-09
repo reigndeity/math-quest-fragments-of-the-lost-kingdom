@@ -18,15 +18,30 @@ namespace MathQuest.Battle
         [SerializeField] private TEXDraw label;
 
         private IExpressionDragHost owner;
+        private Sprite emptySprite;
+        private bool emptySpriteKnown;
         private int slotIndex;
         private bool dragging;
 
         public Button Button => button;
 
-        public void Show(string math, Color backgroundColor)
+        /// <summary>
+        /// Shows the slot's text and its look: the given sprite (filled, hover), or null for the slot's own sprite, the
+        /// one set on the ExpressionSlot prefab (empty).
+        /// </summary>
+        public void Show(string math, Sprite sprite = null)
         {
             label.text = math ?? string.Empty;
-            background.color = backgroundColor;
+            if (background == null)
+                return;
+
+            if (!emptySpriteKnown)
+            {
+                emptySprite = background.sprite; // the prefab's sprite, read before anything swaps it
+                emptySpriteKnown = true;
+            }
+
+            background.sprite = sprite != null ? sprite : emptySprite;
         }
 
         /// <summary>Connects this view to its input so drags can be reported.</summary>

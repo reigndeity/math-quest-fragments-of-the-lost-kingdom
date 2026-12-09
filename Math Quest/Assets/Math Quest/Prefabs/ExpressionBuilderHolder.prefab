@@ -98,10 +98,8 @@ MonoBehaviour:
   showDraggedTile: 1
   dragLayer: {fileID: 5200000000000000016}
   ghostOffset: {x: 0, y: 90}
-  emptySlotColor: {r: 1, g: 1, b: 1, a: 1}
-  filledSlotColor: {r: 1, g: 1, b: 1, a: 1}
-  lockedSlotColor: {r: 0.7, g: 0.85, b: 1, a: 1}
-  hoverSlotColor: {r: 0.7, g: 1, b: 0.7, a: 1}
+  filledSlotSprite: {fileID: 1165313550, guid: cf59d514d5170684ea00f728878dceab, type: 3}
+  hoverSlotSprite: {fileID: -2108558362, guid: cf59d514d5170684ea00f728878dceab, type: 3}
   wordLetterWidth: 26
   wordTilePadding: 56
   wordTileMinWidth: 130

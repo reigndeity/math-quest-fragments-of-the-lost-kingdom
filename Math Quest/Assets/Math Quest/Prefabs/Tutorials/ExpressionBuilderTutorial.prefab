@@ -1163,9 +1163,8 @@ MonoBehaviour:
   - {fileID: 1220960435525209912}
   - {fileID: 8082791899146828305}
   submit: {fileID: 6772880876773994459}
-  emptySlotColor: {r: 1, g: 1, b: 1, a: 1}
-  hoverSlotColor: {r: 0.7, g: 1, b: 0.7, a: 1}
-  filledSlotColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverSlotSprite: {fileID: -2108558362, guid: cf59d514d5170684ea00f728878dceab, type: 3}
+  filledSlotSprite: {fileID: 1165313550, guid: cf59d514d5170684ea00f728878dceab, type: 3}
 --- !u!1 &7635458393031236925
 GameObject:
   m_ObjectHideFlags: 0
@@ -1234,7 +1233,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -956685825, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Sprite: {fileID: 1165313550, guid: cf59d514d5170684ea00f728878dceab, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1451,7 +1450,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -956685825, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Sprite: {fileID: 1165313550, guid: cf59d514d5170684ea00f728878dceab, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1748,7 +1747,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -956685825, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Sprite: {fileID: 1165313550, guid: cf59d514d5170684ea00f728878dceab, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
