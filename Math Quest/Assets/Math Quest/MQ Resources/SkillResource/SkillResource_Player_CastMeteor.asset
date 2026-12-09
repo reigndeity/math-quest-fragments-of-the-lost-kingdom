@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SkillResource_Player_CastMeteor
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.SkillResource
   vfxId: Player_Meteor
-  attackTrigger: Attack_CastRange
+  attackTrigger: Attack_Summon
   vfxPrefab: {fileID: 0}
   placement: 0
   anchor: 1

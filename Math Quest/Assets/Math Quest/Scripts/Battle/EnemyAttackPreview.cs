@@ -9,9 +9,10 @@ using UnityEngine.UI;
 namespace MathQuest.Battle
 {
     /// <summary>
-    /// A test tool for the EnemyAttackTest scene: on-screen buttons that make the enemy use any skill on the player,
-    /// exactly as in a battle (attack animation, the PlaySkill moment, the VFX, the hit with its hurt animation, hearts,
-    /// shake and sounds). Pick another enemy to see the same attacks with its sprite. Not used by the game itself.
+    /// A test tool for the EnemyAttackTest scene: on-screen buttons that make the enemy use any skill on the player, or
+    /// the player use theirs on the enemy, exactly as in a battle (attack animation, the PlaySkill moment, the VFX, the hit
+    /// with its hurt animation, hearts, shake and sounds). Switch side flips between the two sets of attacks; pick another
+    /// enemy to see the attacks with its sprite. Not used by the game itself.
     /// The buttons are regular UI made when the scene starts, so they work in the Device Simulator and on a phone.
     /// </summary>
     public sealed class EnemyAttackPreview : MonoBehaviour
@@ -22,9 +23,11 @@ namespace MathQuest.Battle
         [SerializeField] private CharacterResource player;
         [Tooltip("The enemies whose sprite can be shown. Next Enemy steps through them; every attack stays available.")]
         [SerializeField] private List<CharacterResource> enemies = new();
-        [Tooltip("Every attack that gets a button.")]
+        [Tooltip("Every enemy attack that gets a button.")]
         [SerializeField] private List<SkillResource> skills = new();
-        [Tooltip("The player's hearts in the preview. They refill when nearly gone.")]
+        [Tooltip("Every player attack that gets a button (shown after Switch side).")]
+        [SerializeField] private List<SkillResource> playerSkills = new();
+        [Tooltip("Both sides' hearts in the preview. They refill when nearly gone.")]
         [SerializeField, Min(2)] private int previewHearts = 10;
         [Tooltip("Seconds between attacks when Play All runs through every skill.")]
         [SerializeField, Min(0f)] private float playAllGap = 0.6f;
@@ -34,6 +37,7 @@ namespace MathQuest.Battle
         private int enemyIndex;
         private bool busy;
         private string status = "Pick an attack";
+        private bool playerAttacks;
 
         private void Start()
         {
@@ -42,7 +46,9 @@ namespace MathQuest.Battle
         }
 
         private CharacterResource Enemy => enemies.Count > 0 ? enemies[Mathf.Clamp(enemyIndex, 0, enemies.Count - 1)] : null;
-        private List<SkillResource> Skills => skills;
+        private List<SkillResource> Skills => playerAttacks ? playerSkills : skills;
+        private CharacterRole Attacker => playerAttacks ? CharacterRole.Player : CharacterRole.Enemy;
+        private CharacterRole Defender => playerAttacks ? CharacterRole.Enemy : CharacterRole.Player;
 
         private void ShowCharacters()
         {
@@ -52,7 +58,7 @@ namespace MathQuest.Battle
             if (player != null)
                 characters.Apply(player, previewHearts);
             if (Enemy != null)
-                characters.Apply(Enemy);
+                characters.Apply(Enemy, previewHearts);
             characters.SetStatsAlpha(CharacterRole.Player, 1f);
             characters.SetStatsAlpha(CharacterRole.Enemy, 1f);
         }
@@ -61,14 +67,20 @@ namespace MathQuest.Battle
         {
             busy = true;
             status = skill.name.Replace("SkillResource_", "");
+            CharacterRole attacker = Attacker, defender = Defender;
 
-            if (characters.Health(CharacterRole.Player) <= 1 && player != null)
-                characters.Apply(player, previewHearts); // keep the player standing
+            // keep whoever gets hit standing
+            if (characters.Health(defender) <= 1)
+            {
+                CharacterResource target = defender == CharacterRole.Player ? player : Enemy;
+                if (target != null)
+                    characters.Apply(target, previewHearts);
+            }
 
-            // The same steps as BattleController.HitThenReply, for a wrong answer (the enemy attacks).
+            // The same steps as BattleController.HitThenReply: a wrong answer (the enemy attacks) or a right one (the player).
             string trigger = string.IsNullOrEmpty(skill.attackTrigger) ? "Attack_Basic" : skill.attackTrigger;
-            CharacterAnimationEvents events = characters.GetAnimationEvents(CharacterRole.Enemy);
-            if (events != null && characters.TryPlayAttackTrigger(CharacterRole.Enemy, trigger))
+            CharacterAnimationEvents events = characters.GetAnimationEvents(attacker);
+            if (events != null && characters.TryPlayAttackTrigger(attacker, trigger))
             {
                 bool requested = false;
                 Action onSkill = () => requested = true;
@@ -84,14 +96,14 @@ namespace MathQuest.Battle
                 status += $"  (no {trigger} trigger on the Animator)";
             }
 
-            VfxRun run = vfx != null ? vfx.Begin(skill, CharacterRole.Enemy, CharacterRole.Player) : null;
+            VfxRun run = vfx != null ? vfx.Begin(skill, attacker, defender) : null;
             if (run == null || !run.HasOwnSound)
-                AudioManager.Play(Sfx.EnemyAttack);
+                AudioManager.Play(attacker == CharacterRole.Player ? Sfx.PlayerAttack : Sfx.EnemyAttack);
 
             if (run != null && run.ImpactDelay > 0f)
                 yield return new WaitForSeconds(run.ImpactDelay);
 
-            characters.Damage(CharacterRole.Player, 1);
+            characters.Damage(defender, 1);
             run?.Impact();
             yield return new WaitForSeconds(run != null && run.ReplyDelay >= 0f ? run.ReplyDelay : 0.6f);
             run?.End();
@@ -155,6 +167,12 @@ namespace MathQuest.Battle
                 status = "Pick an attack";
             });
             MakeButton(row, "Play all", () => StartCoroutine(PlayAll()));
+            MakeButton(row, "Switch side", () =>
+            {
+                playerAttacks = !playerAttacks;
+                BuildSkillButtons();
+                status = "Pick an attack";
+            });
 
             var area = new GameObject("Skills", typeof(RectTransform), typeof(VerticalLayoutGroup));
             skillArea = (RectTransform)area.transform;
@@ -187,7 +205,8 @@ namespace MathQuest.Battle
                 {
                     SkillResource skill = list[j];
                     if (skill == null) continue;
-                    MakeButton(row, skill.name.Replace("SkillResource_Enemy_", ""), () => StartCoroutine(Attack(skill)));
+                    string label = skill.name.Replace("SkillResource_Enemy_", "").Replace("SkillResource_Player_", "");
+                    MakeButton(row, label, () => StartCoroutine(Attack(skill)));
                     skillButtons.Add(buttons[^1]);
                 }
             }
@@ -196,7 +215,7 @@ namespace MathQuest.Battle
         private void Update()
         {
             if (statusText != null)
-                statusText.text = $"Enemy: {(Enemy != null ? Enemy.name.Replace("CharacterResource_", "") : "none")}   |   {status}";
+                statusText.text = $"{(playerAttacks ? "Player attacks" : "Enemy attacks")}   |   {(Enemy != null ? Enemy.name.Replace("CharacterResource_", "") : "no enemy")}   |   {status}";
             foreach (Button b in buttons)
                 b.interactable = !busy;
         }

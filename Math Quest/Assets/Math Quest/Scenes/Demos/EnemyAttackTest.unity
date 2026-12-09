@@ -8272,6 +8272,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 69531926dab140fb970bf2cfc7d61184, type: 2}
   - {fileID: 11400000, guid: cf7a795a20c74511944b90ed1e653d4a, type: 2}
   - {fileID: 11400000, guid: e98e6eb07c7f4825bf58456846b8d5c9, type: 2}
+  playerSkills:
+  - {fileID: 11400000, guid: 0682e299909e5d5597eec9305258bbb9, type: 2}
+  - {fileID: 11400000, guid: d0fbd09de17753328f0688b39a2111fa, type: 2}
+  - {fileID: 11400000, guid: 8352ce1197525ece944dbfa822915eb7, type: 2}
+  - {fileID: 11400000, guid: c662c1249ff05b0599e8221dca5b9d7f, type: 2}
   previewHearts: 10
   playAllGap: 0.6
   attackEventTimeout: 3
