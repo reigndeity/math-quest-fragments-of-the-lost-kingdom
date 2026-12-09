@@ -18,6 +18,14 @@ namespace MathQuest.Battle
         // The character spawned last, so it can be replaced.
         [NonSerialized] public GameObject spawned;
 
+        [Tooltip("The PlayerDialogueHolder or EnemyDialogueHolder. Moved up with a character drawn bigger (Model Scale) so the bubble stays above its head. Empty: the DialogueHolder next to the Model Holder is used.")]
+        public RectTransform dialogueHolder;
+
+        // Where the bubble holder and the stats box sit in the scene, before a Model Scale moves them.
+        [NonSerialized] public Vector3 dialogueRest;
+        [NonSerialized] public Vector3 statsRest;
+        [NonSerialized] public bool restKnown;
+
         // Hearts left, and the most there can be. Set when the character is shown.
         [NonSerialized] public int health;
         [NonSerialized] public int maxHealth;
@@ -416,6 +424,7 @@ namespace MathQuest.Battle
                 _ = SaveSystem.Data;
 
             SpawnModel(slot, isPlayer ? character.GetPrefab(PlayerProfile.Character) : character.characterPrefab);
+            ApplyModelScale(slot, character.modelScale);
 
             if (slot.nameText != null)
             {
@@ -435,6 +444,59 @@ namespace MathQuest.Battle
 
             if (slot.nameText != null && slot.nameText.transform.parent is RectTransform statsBox)
                 LayoutRebuilder.ForceRebuildLayoutImmediate(statsBox);
+        }
+
+        // Grows the model from its feet (the bottom of its rect, where the Root anchor is) so it keeps standing on the same
+        // spot. Effects are not children of the model, so their size is not touched; the anchors they spawn on are inside
+        // the model, so they move with the bigger body. The bubble moves up as much as the head (Top anchor) did, and the
+        // name and hearts as much as the middle (Center anchor) did. The shadow is left alone.
+        private static void ApplyModelScale(CharacterSlot slot, float modelScale)
+        {
+            float scale = modelScale > 0f ? modelScale : 1f;
+
+            RectTransform dialogue = slot.dialogueHolder;
+            if (dialogue == null && slot.modelHolder != null && slot.modelHolder.parent != null)
+            {
+                foreach (Transform sibling in slot.modelHolder.parent)
+                {
+                    if (sibling.name.EndsWith("DialogueHolder") && sibling is RectTransform rect)
+                    {
+                        dialogue = slot.dialogueHolder = rect;
+                        break;
+                    }
+                }
+            }
+            Transform stats = slot.statsGroup != null ? slot.statsGroup.transform : null;
+
+            // Back to where they were designed, so changing characters never stacks the moves.
+            if (!slot.restKnown)
+            {
+                if (dialogue != null) slot.dialogueRest = dialogue.localPosition;
+                if (stats != null) slot.statsRest = stats.localPosition;
+                slot.restKnown = true;
+            }
+            if (dialogue != null) dialogue.localPosition = slot.dialogueRest;
+            if (stats != null) stats.localPosition = slot.statsRest;
+
+            if (Mathf.Approximately(scale, 1f) || slot.spawned == null || slot.spawned.transform is not RectTransform model)
+                return;
+
+            VfxAnchors anchors = slot.spawned.GetComponentInChildren<VfxAnchors>();
+            Transform top = anchors != null ? anchors.Get(VfxAnchorPoint.Top) : null;
+            Transform center = anchors != null ? anchors.Get(VfxAnchorPoint.Center) : null;
+            Vector3 topBefore = top != null ? top.position : Vector3.zero;
+            Vector3 centerBefore = center != null ? center.position : Vector3.zero;
+
+            // Move the pivot to the feet without moving the rect (its offsets stay the same), then scale around it.
+            Vector2 pivot = new Vector2(model.pivot.x, 0f);
+            model.anchoredPosition += Vector2.Scale(model.sizeDelta, pivot - model.pivot);
+            model.pivot = pivot;
+            model.localScale *= scale;
+
+            if (dialogue != null && top != null)
+                dialogue.position += new Vector3(0f, top.position.y - topBefore.y, 0f);
+            if (stats != null && center != null)
+                stats.position += new Vector3(0f, center.position.y - centerBefore.y, 0f);
         }
 
         private void SpawnModel(CharacterSlot slot, GameObject prefab)
