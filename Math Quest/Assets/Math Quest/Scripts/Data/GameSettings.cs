@@ -7,9 +7,8 @@ namespace MathQuest.Data
     /// The player's settings: how loud the sound and the music are (0 is silent, 1 is full). They are kept in
     /// PlayerPrefs, apart from the saved game, so erasing the game data does not touch them.
     ///
-    /// Nothing plays through these yet. When the audio is added, read <see cref="SoundVolume"/> and
-    /// <see cref="MusicVolume"/> (for example to set an AudioMixer) and listen to <see cref="Changed"/> to follow
-    /// the sliders live.
+    /// The AudioManager applies both (and follows <see cref="Changed"/> live); the dialogue beeps and the
+    /// sounds inside effect prefabs (VfxManager) read <see cref="SoundVolume"/> when they play.
     /// </summary>
     public static class GameSettings
     {

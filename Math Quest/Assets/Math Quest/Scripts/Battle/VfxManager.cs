@@ -256,6 +256,11 @@ namespace MathQuest.Battle
 
             GameObject instance = Instantiate(step.prefab, position, rotation);
 
+            // Effects that carry their own sound play it themselves, not through the AudioManager, so give them
+            // the Sound slider here (same frame as Instantiate, before the audio is heard).
+            foreach (AudioSource source in instance.GetComponentsInChildren<AudioSource>(true))
+                source.volume *= GameSettings.SoundVolume;
+
             Vector3 size = step.scaleMode switch
             {
                 VfxScaleMode.Custom => step.customScale,

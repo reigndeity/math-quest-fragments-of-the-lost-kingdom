@@ -19,7 +19,7 @@ MonoBehaviour:
   - kind: 0
     trigger: 1
     delay: 0
-    prefab: {fileID: 101398, guid: 38b92f1bcacea924e94fa17a2fc1769f, type: 3}
+    prefab: {fileID: 101398, guid: 1f9dbb7259f44b5682baa24cc32a7d55, type: 3}
     position: 1
     anchor: 1
     offset: {x: 0, y: 0, z: 0}
@@ -64,6 +64,8 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+    vibrate: 1
+    vibrationStrength: 0.8
   - kind: 1
     trigger: 1
     delay: 0
@@ -112,15 +114,17 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+    vibrate: 1
+    vibrationStrength: 0.8
   - kind: 0
     trigger: 0
     delay: 0
-    prefab: {fileID: 171188, guid: a6b66c55641a7704da9de37735da9b04, type: 3}
+    prefab: {fileID: 171188, guid: c343a895978c456398a2d51fc147d75d, type: 3}
     position: 0
     anchor: 0
     offset: {x: 0, y: 0, z: 0}
-    rotationMode: 0
-    rotation: {x: -45, y: 75, z: -90}
+    rotationMode: 1
+    rotation: {x: -70, y: 0, z: 0}
     scaleMode: 2
     scale: 0
     customScale: {x: 0.35, y: 0.35, z: 0.35}
@@ -160,3 +164,5 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+    vibrate: 1
+    vibrationStrength: 0.8

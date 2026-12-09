@@ -1,0 +1,251 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using MathQuest.Audio;
+using MathQuest.Data;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace MathQuest.Battle
+{
+    /// <summary>
+    /// A test tool for the EnemyAttackTest scene: on-screen buttons that make the enemy use any skill on the player,
+    /// exactly as in a battle (attack animation, the PlaySkill moment, the VFX, the hit with its hurt animation, hearts,
+    /// shake and sounds). Pick another enemy to see the same attacks with its sprite. Not used by the game itself.
+    /// The buttons are regular UI made when the scene starts, so they work in the Device Simulator and on a phone.
+    /// </summary>
+    public sealed class EnemyAttackPreview : MonoBehaviour
+    {
+        [SerializeField] private CharacterAssetConfig characters;
+        [SerializeField] private VfxManager vfx;
+        [Tooltip("The player character that gets hit.")]
+        [SerializeField] private CharacterResource player;
+        [Tooltip("The enemies whose sprite can be shown. Next Enemy steps through them; every attack stays available.")]
+        [SerializeField] private List<CharacterResource> enemies = new();
+        [Tooltip("Every attack that gets a button.")]
+        [SerializeField] private List<SkillResource> skills = new();
+        [Tooltip("The player's hearts in the preview. They refill when nearly gone.")]
+        [SerializeField, Min(2)] private int previewHearts = 10;
+        [Tooltip("Seconds between attacks when Play All runs through every skill.")]
+        [SerializeField, Min(0f)] private float playAllGap = 0.6f;
+        [Tooltip("Seconds to wait for an attack animation's PlaySkill event before going on without it.")]
+        [SerializeField, Min(0.1f)] private float attackEventTimeout = 3f;
+
+        private int enemyIndex;
+        private bool busy;
+        private string status = "Pick an attack";
+
+        private void Start()
+        {
+            ShowCharacters();
+            BuildUi();
+        }
+
+        private CharacterResource Enemy => enemies.Count > 0 ? enemies[Mathf.Clamp(enemyIndex, 0, enemies.Count - 1)] : null;
+        private List<SkillResource> Skills => skills;
+
+        private void ShowCharacters()
+        {
+            if (characters == null)
+                return;
+
+            if (player != null)
+                characters.Apply(player, previewHearts);
+            if (Enemy != null)
+                characters.Apply(Enemy);
+            characters.SetStatsAlpha(CharacterRole.Player, 1f);
+            characters.SetStatsAlpha(CharacterRole.Enemy, 1f);
+        }
+
+        private IEnumerator Attack(SkillResource skill)
+        {
+            busy = true;
+            status = skill.name.Replace("SkillResource_", "");
+
+            if (characters.Health(CharacterRole.Player) <= 1 && player != null)
+                characters.Apply(player, previewHearts); // keep the player standing
+
+            // The same steps as BattleController.HitThenReply, for a wrong answer (the enemy attacks).
+            string trigger = string.IsNullOrEmpty(skill.attackTrigger) ? "Attack_Basic" : skill.attackTrigger;
+            CharacterAnimationEvents events = characters.GetAnimationEvents(CharacterRole.Enemy);
+            if (events != null && characters.TryPlayAttackTrigger(CharacterRole.Enemy, trigger))
+            {
+                bool requested = false;
+                Action onSkill = () => requested = true;
+                events.SkillRequested += onSkill;
+                for (float waited = 0f; !requested && waited < attackEventTimeout; waited += Time.deltaTime)
+                    yield return null;
+                events.SkillRequested -= onSkill;
+                if (!requested)
+                    status += $"  (no PlaySkill event in {trigger})";
+            }
+            else
+            {
+                status += $"  (no {trigger} trigger on the Animator)";
+            }
+
+            VfxRun run = vfx != null ? vfx.Begin(skill, CharacterRole.Enemy, CharacterRole.Player) : null;
+            if (run == null || !run.HasOwnSound)
+                AudioManager.Play(Sfx.EnemyAttack);
+
+            if (run != null && run.ImpactDelay > 0f)
+                yield return new WaitForSeconds(run.ImpactDelay);
+
+            characters.Damage(CharacterRole.Player, 1);
+            run?.Impact();
+            yield return new WaitForSeconds(run != null && run.ReplyDelay >= 0f ? run.ReplyDelay : 0.6f);
+            run?.End();
+            events?.ResetSortingOrder();
+
+            busy = false;
+        }
+
+        private IEnumerator PlayAll()
+        {
+            foreach (SkillResource skill in Skills)
+            {
+                if (skill == null) continue;
+                yield return Attack(skill);
+                yield return new WaitForSeconds(playAllGap);
+            }
+            status = "Played them all";
+        }
+
+        // ---- On-screen buttons: regular UI, so taps work in the Device Simulator and on a phone ----------------------------
+
+        private readonly List<Button> buttons = new();
+        private Text statusText;
+
+        private void BuildUi()
+        {
+            var canvasGo = new GameObject("EnemyAttackPreviewUI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvasGo.transform.SetParent(transform, false);
+            var canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 1000; // above the battle
+            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080f, 1920f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            var panel = new GameObject("Buttons", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            var panelRect = (RectTransform)panel.transform;
+            panelRect.SetParent(canvasGo.transform, false);
+            panelRect.anchorMin = new Vector2(0f, 1f);
+            panelRect.anchorMax = new Vector2(1f, 1f);
+            panelRect.pivot = new Vector2(0.5f, 1f);
+            panelRect.anchoredPosition = new Vector2(0f, -110f);
+            panelRect.sizeDelta = new Vector2(-60f, 0f);
+            var layout = panel.GetComponent<VerticalLayoutGroup>();
+            layout.spacing = 12f;
+            layout.childForceExpandHeight = false;
+            layout.childControlHeight = true;
+            layout.childControlWidth = true;
+            var fitter = panel.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            statusText = MakeText(panelRect, "Pick an attack", 34, 60f);
+
+            RectTransform row = MakeRow(panelRect);
+            MakeButton(row, "Next enemy", () =>
+            {
+                if (enemies.Count == 0) return;
+                enemyIndex = (enemyIndex + 1) % enemies.Count;
+                ShowCharacters();
+                status = "Pick an attack";
+            });
+            MakeButton(row, "Play all", () => StartCoroutine(PlayAll()));
+
+            var area = new GameObject("Skills", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            skillArea = (RectTransform)area.transform;
+            skillArea.SetParent(panelRect, false);
+            var areaLayout = area.GetComponent<VerticalLayoutGroup>();
+            areaLayout.spacing = 12f;
+            areaLayout.childForceExpandHeight = false;
+            areaLayout.childControlHeight = true;
+            areaLayout.childControlWidth = true;
+            BuildSkillButtons();
+        }
+
+        private RectTransform skillArea;
+        private readonly List<Button> skillButtons = new();
+
+        // The current roster's attacks, two per row.
+        private void BuildSkillButtons()
+        {
+            if (skillArea == null) return;
+            foreach (Button b in skillButtons) buttons.Remove(b);
+            skillButtons.Clear();
+            for (int i = skillArea.childCount - 1; i >= 0; i--)
+                Destroy(skillArea.GetChild(i).gameObject);
+
+            List<SkillResource> list = Skills;
+            for (int i = 0; i < list.Count; i += 2)
+            {
+                RectTransform row = MakeRow(skillArea);
+                for (int j = i; j < Mathf.Min(i + 2, list.Count); j++)
+                {
+                    SkillResource skill = list[j];
+                    if (skill == null) continue;
+                    MakeButton(row, skill.name.Replace("SkillResource_Enemy_", ""), () => StartCoroutine(Attack(skill)));
+                    skillButtons.Add(buttons[^1]);
+                }
+            }
+        }
+
+        private void Update()
+        {
+            if (statusText != null)
+                statusText.text = $"Enemy: {(Enemy != null ? Enemy.name.Replace("CharacterResource_", "") : "none")}   |   {status}";
+            foreach (Button b in buttons)
+                b.interactable = !busy;
+        }
+
+        private static Font UiFont => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+        private static RectTransform MakeRow(RectTransform parent)
+        {
+            var row = new GameObject("Row", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+            var rect = (RectTransform)row.transform;
+            rect.SetParent(parent, false);
+            var layout = row.GetComponent<HorizontalLayoutGroup>();
+            layout.spacing = 12f;
+            layout.childForceExpandWidth = true;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            row.GetComponent<LayoutElement>().preferredHeight = 96f;
+            return rect;
+        }
+
+        private void MakeButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick)
+        {
+            var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<Image>().color = new Color(0.12f, 0.12f, 0.16f, 0.85f);
+            var button = go.GetComponent<Button>();
+            button.onClick.AddListener(onClick);
+            buttons.Add(button);
+            Text text = MakeText((RectTransform)go.transform, label, 34, 0f);
+            var textRect = text.rectTransform;
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+        }
+
+        private static Text MakeText(RectTransform parent, string content, int size, float height)
+        {
+            var go = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            var text = go.GetComponent<Text>();
+            text.font = UiFont;
+            text.fontSize = size;
+            text.color = Color.white;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.text = content;
+            text.raycastTarget = false;
+            if (height > 0f)
+                go.AddComponent<LayoutElement>().preferredHeight = height;
+            return text;
+        }
+    }
+}

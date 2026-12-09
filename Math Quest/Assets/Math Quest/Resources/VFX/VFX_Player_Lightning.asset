@@ -19,7 +19,7 @@ MonoBehaviour:
   - kind: 0
     trigger: 0
     delay: 0
-    prefab: {fileID: 106364, guid: 1abc15be90b5da746a6855807c7d293e, type: 3}
+    prefab: {fileID: 106364, guid: 5ef72501dcc64563bb947bd871b8adc1, type: 3}
     position: 0
     anchor: 1
     offset: {x: 0, y: 0, z: 0}
@@ -67,7 +67,7 @@ MonoBehaviour:
   - kind: 0
     trigger: 0
     delay: 0
-    prefab: {fileID: 154648, guid: ac5df17466c26a242a75461c2ec4f647, type: 3}
+    prefab: {fileID: 154648, guid: f3b186b411ce4f6fae9fa9cba579bd57, type: 3}
     position: 0
     anchor: 1
     offset: {x: 0, y: 0, z: 0}
@@ -115,7 +115,7 @@ MonoBehaviour:
   - kind: 0
     trigger: 1
     delay: 0
-    prefab: {fileID: 184980, guid: d22e7dfbf1ca24449914bfdd6999c6b8, type: 3}
+    prefab: {fileID: 184980, guid: 8c1c87646cf740caa5d22c878363ab26, type: 3}
     position: 1
     anchor: 1
     offset: {x: 0, y: 0, z: 0}

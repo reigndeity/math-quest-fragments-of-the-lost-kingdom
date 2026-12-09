@@ -10,32 +10,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae22bba911df461f8e8e1cfa071933d3, type: 3}
-  m_Name: VFX_Enemy_Basic_Attack
+  m_Name: VFX_Enemy_AcidSpit
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.VfxResource
-  id: Enemy_Basic_Attack
-  impactDelay: 0
-  replyDelay: 0.6
+  id: Enemy_AcidSpit
+  impactDelay: 0.5
+  replyDelay: 0.9
   steps:
   - kind: 0
-    trigger: 1
+    trigger: 0
     delay: 0
-    prefab: {fileID: 101398, guid: 38b92f1bcacea924e94fa17a2fc1769f, type: 3}
-    position: 1
+    prefab: {fileID: 144006, guid: 8b1b0f66d8a94930b67b12e6f16744ca, type: 3}
+    position: 0
     anchor: 1
     offset: {x: 0, y: 0, z: 0}
     rotationMode: 0
-    rotation: {x: -45, y: 75, z: -90}
+    rotation: {x: 0, y: 0, z: 0}
     scaleMode: 0
-    scale: 0
-    customScale: {x: 0, y: 0, z: 0}
+    scale: 1
+    customScale: {x: 1, y: 1, z: 1}
     parentToAnchor: 0
-    travel: 0
-    travelTo: 0
-    travelAnchor: 0
-    travelDuration: 0
-    faceTravelDirection: 0
-    finishOnArrival: 0
-    lifetime: 1
+    travel: 1
+    travelTo: 1
+    travelAnchor: 1
+    travelDuration: 0.5
+    faceTravelDirection: 1
+    finishOnArrival: 1
+    lifetime: 2.5
     sortingOrder: 101
     shakeDuration: 0.3
     shakeStrength: 20
@@ -46,20 +46,68 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0
         value: 1
-        inSlope: 0
+        inSlope: -1
         outSlope: -1
-        tangentMode: 0
+        tangentMode: 136
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.33333334
       - serializedVersion: 3
         time: 1
         value: 0
         inSlope: -1
-        outSlope: 0
-        tangentMode: 0
+        outSlope: -1
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - kind: 0
+    trigger: 1
+    delay: 0
+    prefab: {fileID: 119652, guid: 87026c55d5b74df698d11237681950c5, type: 3}
+    position: 1
+    anchor: 1
+    offset: {x: 0, y: 0, z: 0}
+    rotationMode: 0
+    rotation: {x: 0, y: 0, z: 0}
+    scaleMode: 0
+    scale: 1
+    customScale: {x: 1, y: 1, z: 1}
+    parentToAnchor: 0
+    travel: 0
+    travelTo: 1
+    travelAnchor: 1
+    travelDuration: 0.4
+    faceTravelDirection: 0
+    finishOnArrival: 0
+    lifetime: 2.5
+    sortingOrder: 101
+    shakeDuration: 0.3
+    shakeStrength: 20
+    shakeFrequency: 30
+    shakeCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -1
+        outSlope: -1
+        tangentMode: 136
         weightedMode: 0
         inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -1
+        outSlope: -1
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0.33333334
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -72,21 +120,21 @@ MonoBehaviour:
     anchor: 1
     offset: {x: 0, y: 0, z: 0}
     rotationMode: 0
-    rotation: {x: -45, y: 75, z: -90}
+    rotation: {x: 0, y: 0, z: 0}
     scaleMode: 0
-    scale: 0
-    customScale: {x: 0, y: 0, z: 0}
+    scale: 1
+    customScale: {x: 1, y: 1, z: 1}
     parentToAnchor: 0
     travel: 0
-    travelTo: 0
-    travelAnchor: 0
-    travelDuration: 0
+    travelTo: 1
+    travelAnchor: 1
+    travelDuration: 0.5
     faceTravelDirection: 0
     finishOnArrival: 0
-    lifetime: 1
-    sortingOrder: 101
-    shakeDuration: 0.3
-    shakeStrength: 20
+    lifetime: 3
+    sortingOrder: 99
+    shakeDuration: 0.25
+    shakeStrength: 16
     shakeFrequency: 30
     shakeCurve:
       serializedVersion: 2
