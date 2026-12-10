@@ -40,6 +40,10 @@ namespace MathQuest.Data
         [Tooltip("How big the character is drawn in battle (1 = the prefab's own size). It grows from its feet, so it stays standing in the same spot; its speech bubble and its name and hearts move up with its head and middle. Attack effects keep their size, and still land on its body and head. The shadow is not changed.")]
         [Min(0.1f)] public float modelScale = 1f;
 
+        [Tooltip("Moves the character from its usual spot in battle, in UI units (10 = one art pixel; +Y up, +X right). "
+                 + "Its speech bubble, name and hearts, and the spots its attacks land on move with it. The shadow stays.")]
+        public Vector2 modelOffset;
+
         [Tooltip("The dissolve used when this character is defeated: one of the PixelDissolve materials (Fire, Nature, Shadow, Frost...). It decides the colour of the burning edge. Empty: no dissolve.")]
         public Material defeatDissolve;
 

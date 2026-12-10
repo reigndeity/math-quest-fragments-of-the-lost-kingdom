@@ -436,7 +436,7 @@ namespace MathQuest.Battle
                 _ = SaveSystem.Data;
 
             SpawnModel(slot, isPlayer ? character.GetPrefab(PlayerProfile.Character) : character.characterPrefab);
-            ApplyModelScale(slot, character.modelScale);
+            ApplyModelLayout(slot, character.modelScale, character.modelOffset);
 
             if (slot.nameText != null)
             {
@@ -459,11 +459,11 @@ namespace MathQuest.Battle
                 LayoutRebuilder.ForceRebuildLayoutImmediate(statsBox);
         }
 
-        // Grows the model from its feet (the bottom of its rect, where the Root anchor is) so it keeps standing on the same
-        // spot. Effects are not children of the model, so their size is not touched; the anchors they spawn on are inside
-        // the model, so they move with the bigger body. The bubble moves up as much as the head (Top anchor) did, and the
-        // name and hearts as much as the middle (Center anchor) did. The shadow is left alone.
-        private static void ApplyModelScale(CharacterSlot slot, float modelScale)
+        // Model Scale grows the model from its feet (the bottom of its rect, where the Root anchor is) so it keeps standing
+        // on the same spot; Model Offset then moves it. Effects are not children of the model, so their size is not
+        // touched; the anchors they spawn on are inside the model, so they move with it. The bubble moves as far as the
+        // head (Top anchor) did, and the name and hearts as far as the middle (Center anchor) did. The shadow is left alone.
+        private static void ApplyModelLayout(CharacterSlot slot, float modelScale, Vector2 modelOffset)
         {
             float scale = modelScale > 0f ? modelScale : 1f;
 
@@ -491,7 +491,9 @@ namespace MathQuest.Battle
             if (dialogue != null) dialogue.localPosition = slot.dialogueRest;
             if (stats != null) stats.localPosition = slot.statsRest;
 
-            if (Mathf.Approximately(scale, 1f) || slot.spawned == null || slot.spawned.transform is not RectTransform model)
+            bool scaled = !Mathf.Approximately(scale, 1f);
+            bool moved = modelOffset != Vector2.zero;
+            if ((!scaled && !moved) || slot.spawned == null || slot.spawned.transform is not RectTransform model)
                 return;
 
             VfxAnchors anchors = slot.spawned.GetComponentInChildren<VfxAnchors>();
@@ -500,17 +502,26 @@ namespace MathQuest.Battle
             Vector3 topBefore = top != null ? top.position : Vector3.zero;
             Vector3 centerBefore = center != null ? center.position : Vector3.zero;
 
-            // Move the pivot to the feet without moving the rect (its offsets stay the same), then scale around it.
-            Vector2 pivot = new Vector2(model.pivot.x, 0f);
-            model.anchoredPosition += Vector2.Scale(model.sizeDelta, pivot - model.pivot);
-            model.pivot = pivot;
-            model.localScale *= scale;
+            if (scaled)
+            {
+                // Move the pivot to the feet without moving the rect (its offsets stay the same), then scale around it.
+                Vector2 pivot = new Vector2(model.pivot.x, 0f);
+                model.anchoredPosition += Vector2.Scale(model.sizeDelta, pivot - model.pivot);
+                model.pivot = pivot;
+                model.localScale *= scale;
+            }
 
+            if (moved)
+                model.anchoredPosition += modelOffset; // in the holder's own UI units
+
+            // The bubble follows the head and the name and hearts follow the middle, however far they went.
             if (dialogue != null && top != null)
-                dialogue.position += new Vector3(0f, top.position.y - topBefore.y, 0f);
+                dialogue.position += Flat(top.position - topBefore);
             if (stats != null && center != null)
-                stats.position += new Vector3(0f, center.position.y - centerBefore.y, 0f);
+                stats.position += Flat(center.position - centerBefore);
         }
+
+        private static Vector3 Flat(Vector3 v) => new Vector3(v.x, v.y, 0f);
 
         private void SpawnModel(CharacterSlot slot, GameObject prefab)
         {
