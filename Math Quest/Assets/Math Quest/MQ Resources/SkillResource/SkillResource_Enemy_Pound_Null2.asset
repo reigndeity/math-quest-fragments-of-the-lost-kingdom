@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.SkillResource
   vfxId: Enemy_Pound_Null2
   attackTrigger: Attack_Basic
+  attackSound: {fileID: 8300000, guid: 0f2c76f573b16f940825b5cdeceb1e92, type: 3}
+  attackSoundVolume: 0.8
   vfxPrefab: {fileID: 143092, guid: 3cec58934a80dd440953a42a1d17492d, type: 3}
   placement: 0
   anchor: 1

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.SkillResource
   vfxId: Enemy_GroundSlam_Boss
   attackTrigger: Attack_Slam
+  attackSound: {fileID: 8300000, guid: 8434efddcdb27dc4db7450201bade19b, type: 3}
+  attackSoundVolume: 0.8
   vfxPrefab: {fileID: 0}
   placement: 0
   anchor: 1

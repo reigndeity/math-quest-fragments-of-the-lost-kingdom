@@ -36,6 +36,13 @@ namespace MathQuest.Data
                  + "Naming it here lets a character own several different attacks.")]
         public string attackTrigger;
 
+        [Tooltip("This attack's own sound, played as the effect starts. Empty: the effect's own sound if it has one, "
+                 + "otherwise the shared player or enemy attack sound.")]
+        public AudioClip attackSound;
+
+        [Tooltip("How loud Attack Sound plays (times the Sound volume).")]
+        [Range(0f, 1f)] public float attackSoundVolume = 0.8f;
+
         [Tooltip("The effect that is spawned (for example a Pixel Arsenal prefab). Empty means no effect: the hit still lands.")]
         public GameObject vfxPrefab;
 

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.SkillResource
   vfxId: Enemy_TripleClaw_V2
   attackTrigger: Attack_Basic
+  attackSound: {fileID: 8300000, guid: 716d29c474cd35d46b8ab9cd8f347e15, type: 3}
+  attackSoundVolume: 0.8
   vfxPrefab: {fileID: 0}
   placement: 0
   anchor: 1

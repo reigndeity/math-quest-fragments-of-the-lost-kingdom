@@ -135,6 +135,21 @@ namespace MathQuest.Audio
                 Haptics.Tap(entry.vibrationDuration, entry.vibrationStrength); // follows the player's vibration switch
         }
 
+        /// <summary>
+        /// Plays a clip that is not in the library (for example an attack's own sound) on a sound-effect voice, at the
+        /// Sound volume, with a touch of pitch variation so repeats do not sound identical.
+        /// </summary>
+        public static void PlayClip(AudioClip clip, float volume = 1f, float pitchVariation = 0.04f)
+        {
+            if (instance == null || clip == null)
+                return;
+
+            AudioSource voice = instance.sfxSources[instance.nextVoice];
+            instance.nextVoice = (instance.nextVoice + 1) % instance.sfxSources.Count;
+            voice.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+            voice.PlayOneShot(clip, volume);
+        }
+
         /// <summary>Plays one sound effect at a given pitch (1 normal, 2 an octave up), for example rising notes in a row.</summary>
         public static void PlayPitched(Sfx sound, float pitch)
         {

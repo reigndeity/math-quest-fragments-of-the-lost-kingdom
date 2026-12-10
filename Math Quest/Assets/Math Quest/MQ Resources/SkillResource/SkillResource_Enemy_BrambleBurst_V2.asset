@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.SkillResource
   vfxId: Enemy_BrambleBurst_V2
   attackTrigger: Attack_Shake
+  attackSound: {fileID: 8300000, guid: 3474488faf4c5194486507cc90ba5f5d, type: 3}
+  attackSoundVolume: 0.8
   vfxPrefab: {fileID: 0}
   placement: 0
   anchor: 1

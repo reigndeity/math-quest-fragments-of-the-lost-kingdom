@@ -21,6 +21,10 @@ namespace MathQuest.Editor
             SerializedProperty vfxId = serializedObject.FindProperty("vfxId");
             EditorGUILayout.PropertyField(vfxId);
             EditorGUILayout.PropertyField(serializedObject.FindProperty("attackTrigger"));
+            SerializedProperty attackSound = serializedObject.FindProperty("attackSound");
+            EditorGUILayout.PropertyField(attackSound);
+            if (attackSound.objectReferenceValue != null)
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("attackSoundVolume"));
 
             if (!string.IsNullOrEmpty(vfxId.stringValue))
             {

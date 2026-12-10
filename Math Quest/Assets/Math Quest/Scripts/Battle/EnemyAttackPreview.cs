@@ -129,7 +129,10 @@ namespace MathQuest.Battle
             }
 
             VfxRun run = vfx != null ? vfx.Begin(skill, attacker, defender) : null;
-            if (run == null || !run.HasOwnSound)
+            // The attack's own sound if it has one; else the effect's own sound; else the shared slash or lunge.
+            if (skill != null && skill.attackSound != null)
+                AudioManager.PlayClip(skill.attackSound, skill.attackSoundVolume);
+            else if (run == null || !run.HasOwnSound)
                 AudioManager.Play(attacker == CharacterRole.Player ? Sfx.PlayerAttack : Sfx.EnemyAttack);
 
             if (run != null && run.ImpactDelay > 0f)

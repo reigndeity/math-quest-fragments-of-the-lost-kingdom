@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.SkillResource
   vfxId: Enemy_ClawSwipe_V2
   attackTrigger: Attack_Basic
+  attackSound: {fileID: 8300000, guid: f4897fd4d8ea3ae448d83a99ac5eaf22, type: 3}
+  attackSoundVolume: 0.8
   vfxPrefab: {fileID: 0}
   placement: 0
   anchor: 1

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.SkillResource
   vfxId: Enemy_AcidSpit
   attackTrigger: Attack_Cast
+  attackSound: {fileID: 8300000, guid: d652ee8425b84264595944a6a1f4782b, type: 3}
+  attackSoundVolume: 0.8
   vfxPrefab: {fileID: 0}
   placement: 0
   anchor: 1
