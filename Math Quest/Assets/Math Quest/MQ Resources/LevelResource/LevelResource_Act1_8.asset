@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelResource_Act1_8
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.LevelResource
   act: 1
-  enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
+  enemy: {fileID: 11400000, guid: 27fd39340f12e6b408ff256e7110ca6c, type: 2}
   enemyHearts: 10
   startDialogue:
   - speaker: 1

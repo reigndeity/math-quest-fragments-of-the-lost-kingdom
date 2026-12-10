@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a3eef32a7b4ccb95ee3633f7d7f0a9, type: 3}
+  m_Name: CharacterResource_Enemy_Act1_Wisp_V2
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
+  role: 1
+  displayName: WISP_V2
+  maxHearts: 3
+  characterPrefab: {fileID: 3509842088010357834, guid: fc89427f47cbac54a9d778166940345b, type: 3}
+  girlPrefab: {fileID: 0}
+  modelScale: 0.8
+  defeatDissolve: {fileID: 2100000, guid: e368bd1d252157bc934ad9e7437c25b6, type: 2}
+  askerSprite: {fileID: 21300000, guid: f853015cc90d6974cb1dac509b4ef81e, type: 3}
+  skills:
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: 9f05139ffe464a5e9477929efd4aa348, type: 2}
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: c70accd0c5614f3d8ee0d240f3980421, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: 9f05139ffe464a5e9477929efd4aa348, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: c70accd0c5614f3d8ee0d240f3980421, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: 9f05139ffe464a5e9477929efd4aa348, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: c70accd0c5614f3d8ee0d240f3980421, type: 2}

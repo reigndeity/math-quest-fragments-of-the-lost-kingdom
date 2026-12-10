@@ -595,12 +595,14 @@ MonoBehaviour:
   player: {fileID: 11400000, guid: 3ac4c57eeb865165ac64e5a5ef7b9666, type: 2}
   playerSlot:
     modelHolder: {fileID: 620349978}
+    dialogueHolder: {fileID: 0}
     nameText: {fileID: 743680620}
     heartHolder: {fileID: 803751517}
     healthBarHolder: {fileID: 1471780824}
     statsGroup: {fileID: 528469967}
   enemySlot:
     modelHolder: {fileID: 296442138}
+    dialogueHolder: {fileID: 0}
     nameText: {fileID: 2061804089}
     heartHolder: {fileID: 936958055}
     healthBarHolder: {fileID: 869516934}
@@ -5645,7 +5647,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 515952261525511550, guid: cc9dfa710bbcd104c96acc96da5d9b8f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fa6fc6eaa88b12a4e80db19336cc04fb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10405,7 +10407,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d166bf575d31e304e8106e41a45fbcdc, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5e3f614d96d17f64ab43b393ddfa2231, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11209,7 +11211,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4193695358716195800, guid: 5953cbfacd765074d853406f439b443e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a3bb4ef9f970e204a90f30f1d2c3f5c2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

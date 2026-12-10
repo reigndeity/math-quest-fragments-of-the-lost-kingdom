@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a3eef32a7b4ccb95ee3633f7d7f0a9, type: 3}
+  m_Name: CharacterResource_Enemy_Act1_Bush_V1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
+  role: 1
+  displayName: BUSH_V1
+  maxHearts: 3
+  characterPrefab: {fileID: 3509842088010357834, guid: 8c916e11c3794449940fdd0eee523d56, type: 3}
+  girlPrefab: {fileID: 0}
+  modelScale: 1
+  defeatDissolve: {fileID: 2100000, guid: e368bd1d252157bc934ad9e7437c25b6, type: 2}
+  askerSprite: {fileID: 21300000, guid: 4f721584134c3c742a996ab11cad15d4, type: 3}
+  skills:
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: cf7a795a20c74511944b90ed1e653d4a, type: 2}
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: cc9f7132ab9447b8a6faf17fedc4b696, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: cf7a795a20c74511944b90ed1e653d4a, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: cc9f7132ab9447b8a6faf17fedc4b696, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: cf7a795a20c74511944b90ed1e653d4a, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: cc9f7132ab9447b8a6faf17fedc4b696, type: 2}

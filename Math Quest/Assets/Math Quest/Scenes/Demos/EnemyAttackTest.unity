@@ -595,12 +595,14 @@ MonoBehaviour:
   player: {fileID: 11400000, guid: 3ac4c57eeb865165ac64e5a5ef7b9666, type: 2}
   playerSlot:
     modelHolder: {fileID: 620349978}
+    dialogueHolder: {fileID: 0}
     nameText: {fileID: 743680620}
     heartHolder: {fileID: 803751517}
     healthBarHolder: {fileID: 1471780824}
     statsGroup: {fileID: 528469967}
   enemySlot:
     modelHolder: {fileID: 296442138}
+    dialogueHolder: {fileID: 0}
     nameText: {fileID: 2061804089}
     heartHolder: {fileID: 936958055}
     healthBarHolder: {fileID: 869516934}
@@ -8254,24 +8256,44 @@ MonoBehaviour:
   vfx: {fileID: 198591261}
   player: {fileID: 11400000, guid: 3ac4c57eeb865165ac64e5a5ef7b9666, type: 2}
   enemies:
-  - {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
-  - {fileID: 11400000, guid: 8fd11ade22d59be4b96ea7bc2aeb34b6, type: 2}
-  - {fileID: 11400000, guid: f291c0957596406fbae517d4e122ecbd, type: 2}
   - {fileID: 11400000, guid: 633a690660594247b6db51b831f2b902, type: 2}
   - {fileID: 11400000, guid: 03c43203372143f9bda2bf1fe2d414a1, type: 2}
+  - {fileID: 11400000, guid: f291c0957596406fbae517d4e122ecbd, type: 2}
+  - {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
+  - {fileID: 11400000, guid: 8fd11ade22d59be4b96ea7bc2aeb34b6, type: 2}
+  - {fileID: 11400000, guid: 5ce61ff462062c3458ec69e1aaccd224, type: 2}
+  - {fileID: 11400000, guid: c3faedde08496644d9a5f39aa89e3b96, type: 2}
+  - {fileID: 11400000, guid: 27fd39340f12e6b408ff256e7110ca6c, type: 2}
+  - {fileID: 11400000, guid: 3fb71ff0711c1cc469cd6e557209b86a, type: 2}
   - {fileID: 11400000, guid: 51edc64bf7f07ee44bb3e7a19b9a3894, type: 2}
   skills:
   - {fileID: 11400000, guid: e9a12f6b30fd57c1b2ba7d005bd2c7cd, type: 2}
+  - {fileID: 11400000, guid: bf37d4fa19724a1f9717857ce7f657db, type: 2}
+  - {fileID: 11400000, guid: 99de55fb910840d5a228217fd2ff5e4e, type: 2}
+  - {fileID: 11400000, guid: d2a1b24986764a2f89882b498add3ef8, type: 2}
   - {fileID: 11400000, guid: 12bbb16ccb8f5767b84890a223ea9ee6, type: 2}
+  - {fileID: 11400000, guid: 7d436e5b18014b5fab70074fef5d5f6e, type: 2}
+  - {fileID: 11400000, guid: d8b82d99412a4a039a082abb416ae1b7, type: 2}
   - {fileID: 11400000, guid: 6f289e82488c41efa611359faf16ef41, type: 2}
+  - {fileID: 11400000, guid: 2e2b6a1a212e418dac61ddc4d886c64f, type: 2}
+  - {fileID: 11400000, guid: a59bb3cc8a4a45b2bfb17e4d697c8361, type: 2}
+  - {fileID: 11400000, guid: 24e03461e886478ead43e63f148d4ec4, type: 2}
   - {fileID: 11400000, guid: 7f3f483d74484ec8acf9e8b05bbf21b1, type: 2}
-  - {fileID: 11400000, guid: 56e8ab9622e0499098d158624766a7c6, type: 2}
-  - {fileID: 11400000, guid: cc9f7132ab9447b8a6faf17fedc4b696, type: 2}
-  - {fileID: 11400000, guid: a741448a2a1d48039486ef24b0a6e952, type: 2}
-  - {fileID: 11400000, guid: 59996dc6da2247e08037eb43f28009a4, type: 2}
   - {fileID: 11400000, guid: 69531926dab140fb970bf2cfc7d61184, type: 2}
+  - {fileID: 11400000, guid: 59996dc6da2247e08037eb43f28009a4, type: 2}
+  - {fileID: 11400000, guid: 9f05139ffe464a5e9477929efd4aa348, type: 2}
+  - {fileID: 11400000, guid: a741448a2a1d48039486ef24b0a6e952, type: 2}
+  - {fileID: 11400000, guid: c70accd0c5614f3d8ee0d240f3980421, type: 2}
   - {fileID: 11400000, guid: cf7a795a20c74511944b90ed1e653d4a, type: 2}
+  - {fileID: 11400000, guid: fe545221fe6048aabf21180ca72eff51, type: 2}
+  - {fileID: 11400000, guid: cc9f7132ab9447b8a6faf17fedc4b696, type: 2}
+  - {fileID: 11400000, guid: 179f7eac06474777acdb64ce1d1dd111, type: 2}
   - {fileID: 11400000, guid: e98e6eb07c7f4825bf58456846b8d5c9, type: 2}
+  - {fileID: 11400000, guid: 191a6d2e957a4ae4b2ac7e3bcc5a7369, type: 2}
+  - {fileID: 11400000, guid: 56e8ab9622e0499098d158624766a7c6, type: 2}
+  - {fileID: 11400000, guid: 3c1e806aad9a408d90ebced71d9c640a, type: 2}
+  - {fileID: 11400000, guid: eb449a2112be40559d4fade4fefa3797, type: 2}
+  - {fileID: 11400000, guid: 36a29e2a252a43619b14672b4c984a32, type: 2}
   playerSkills:
   - {fileID: 11400000, guid: 0682e299909e5d5597eec9305258bbb9, type: 2}
   - {fileID: 11400000, guid: d0fbd09de17753328f0688b39a2111fa, type: 2}
@@ -8279,6 +8301,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c662c1249ff05b0599e8221dca5b9d7f, type: 2}
   previewHearts: 10
   playAllGap: 0.6
+  buttonsPerRow: 3
   attackEventTimeout: 3
 --- !u!4 &1433386337
 Transform:

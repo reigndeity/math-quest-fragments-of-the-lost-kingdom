@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a3eef32a7b4ccb95ee3633f7d7f0a9, type: 3}
+  m_Name: CharacterResource_Enemy_Act1_Boss
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
+  role: 1
+  displayName: BOSS
+  maxHearts: 3
+  characterPrefab: {fileID: 3509842088010357834, guid: 1f6dae24c9e5d8a4ba65fda45c56019e, type: 3}
+  girlPrefab: {fileID: 0}
+  modelScale: 1.4
+  defeatDissolve: {fileID: 2100000, guid: e368bd1d252157bc934ad9e7437c25b6, type: 2}
+  askerSprite: {fileID: 21300000, guid: 4f537f69fcf07e146aa91036d13abb45, type: 3}
+  skills:
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: 69531926dab140fb970bf2cfc7d61184, type: 2}
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: 7f3f483d74484ec8acf9e8b05bbf21b1, type: 2}
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: d2a1b24986764a2f89882b498add3ef8, type: 2}
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: 24e03461e886478ead43e63f148d4ec4, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: 69531926dab140fb970bf2cfc7d61184, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: 7f3f483d74484ec8acf9e8b05bbf21b1, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: d2a1b24986764a2f89882b498add3ef8, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: 24e03461e886478ead43e63f148d4ec4, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: 69531926dab140fb970bf2cfc7d61184, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: 7f3f483d74484ec8acf9e8b05bbf21b1, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: d2a1b24986764a2f89882b498add3ef8, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: 24e03461e886478ead43e63f148d4ec4, type: 2}

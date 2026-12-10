@@ -23,14 +23,16 @@ namespace MathQuest.Battle
         [SerializeField] private CharacterResource player;
         [Tooltip("The enemies whose sprite can be shown. Next Enemy steps through them; every attack stays available.")]
         [SerializeField] private List<CharacterResource> enemies = new();
-        [Tooltip("Every enemy attack that gets a button.")]
+        [Tooltip("Every enemy attack, shown by Show All. By default only the shown enemy's own attacks get buttons.")]
         [SerializeField] private List<SkillResource> skills = new();
-        [Tooltip("Every player attack that gets a button (shown after Switch side).")]
+        [Tooltip("Every player attack, shown by Show All after Switch Side. By default only the player's own attacks get buttons.")]
         [SerializeField] private List<SkillResource> playerSkills = new();
         [Tooltip("Both sides' hearts in the preview. They refill when nearly gone.")]
         [SerializeField, Min(2)] private int previewHearts = 10;
         [Tooltip("Seconds between attacks when Play All runs through every skill.")]
         [SerializeField, Min(0f)] private float playAllGap = 0.6f;
+        [Tooltip("How many attack buttons sit side by side in a row.")]
+        [SerializeField, Range(1, 4)] private int buttonsPerRow = 3;
         [Tooltip("Seconds to wait for an attack animation's PlaySkill event before going on without it.")]
         [SerializeField, Min(0.1f)] private float attackEventTimeout = 3f;
 
@@ -38,6 +40,8 @@ namespace MathQuest.Battle
         private bool busy;
         private string status = "Pick an attack";
         private bool playerAttacks;
+        private bool showAll; // off: only the attacking character's own attacks
+        private Text showAllLabel;
 
         private void Start()
         {
@@ -46,7 +50,31 @@ namespace MathQuest.Battle
         }
 
         private CharacterResource Enemy => enemies.Count > 0 ? enemies[Mathf.Clamp(enemyIndex, 0, enemies.Count - 1)] : null;
-        private List<SkillResource> Skills => playerAttacks ? playerSkills : skills;
+        private List<SkillResource> Skills
+        {
+            get
+            {
+                if (showAll)
+                    return playerAttacks ? playerSkills : skills;
+
+                List<SkillResource> own = Equipped(playerAttacks ? player : Enemy);
+                return own.Count > 0 || !playerAttacks ? own : playerSkills;
+            }
+        }
+
+        // The character's attacks, each once (a skill set for several difficulties is one button).
+        private static List<SkillResource> Equipped(CharacterResource character)
+        {
+            var list = new List<SkillResource>();
+            if (character == null)
+                return list;
+            foreach (DifficultySkill entry in character.skills)
+            {
+                if (entry != null && entry.skill != null && !list.Contains(entry.skill))
+                    list.Add(entry.skill);
+            }
+            return list;
+        }
         private CharacterRole Attacker => playerAttacks ? CharacterRole.Player : CharacterRole.Enemy;
         private CharacterRole Defender => playerAttacks ? CharacterRole.Enemy : CharacterRole.Player;
 
@@ -164,12 +192,20 @@ namespace MathQuest.Battle
                 if (enemies.Count == 0) return;
                 enemyIndex = (enemyIndex + 1) % enemies.Count;
                 ShowCharacters();
+                BuildSkillButtons(); // this enemy's own attacks
                 status = "Pick an attack";
             });
             MakeButton(row, "Play all", () => StartCoroutine(PlayAll()));
             MakeButton(row, "Switch side", () =>
             {
                 playerAttacks = !playerAttacks;
+                BuildSkillButtons();
+                status = "Pick an attack";
+            });
+            showAllLabel = MakeButton(row, "Show all", () =>
+            {
+                showAll = !showAll;
+                showAllLabel.text = showAll ? "Equipped only" : "Show all";
                 BuildSkillButtons();
                 status = "Pick an attack";
             });
@@ -188,7 +224,7 @@ namespace MathQuest.Battle
         private RectTransform skillArea;
         private readonly List<Button> skillButtons = new();
 
-        // The current roster's attacks, two per row.
+        // The attacks, Buttons Per Row to a row.
         private void BuildSkillButtons()
         {
             if (skillArea == null) return;
@@ -198,10 +234,11 @@ namespace MathQuest.Battle
                 Destroy(skillArea.GetChild(i).gameObject);
 
             List<SkillResource> list = Skills;
-            for (int i = 0; i < list.Count; i += 2)
+            int perRow = Mathf.Max(1, buttonsPerRow);
+            for (int i = 0; i < list.Count; i += perRow)
             {
                 RectTransform row = MakeRow(skillArea);
-                for (int j = i; j < Mathf.Min(i + 2, list.Count); j++)
+                for (int j = i; j < Mathf.Min(i + perRow, list.Count); j++)
                 {
                     SkillResource skill = list[j];
                     if (skill == null) continue;
@@ -215,7 +252,7 @@ namespace MathQuest.Battle
         private void Update()
         {
             if (statusText != null)
-                statusText.text = $"{(playerAttacks ? "Player attacks" : "Enemy attacks")}   |   {(Enemy != null ? Enemy.name.Replace("CharacterResource_", "") : "no enemy")}   |   {status}";
+                statusText.text = $"{(playerAttacks ? "Player" : "Enemy")} {(showAll ? "(all)" : "(equipped)")}   |   {(Enemy != null ? Enemy.displayName : "no enemy")}   |   {status}";
             foreach (Button b in buttons)
                 b.interactable = !busy;
         }
@@ -232,11 +269,11 @@ namespace MathQuest.Battle
             layout.childForceExpandWidth = true;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
-            row.GetComponent<LayoutElement>().preferredHeight = 96f;
+            row.GetComponent<LayoutElement>().preferredHeight = 80f;
             return rect;
         }
 
-        private void MakeButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick)
+        private Text MakeButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick)
         {
             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
@@ -244,11 +281,12 @@ namespace MathQuest.Battle
             var button = go.GetComponent<Button>();
             button.onClick.AddListener(onClick);
             buttons.Add(button);
-            Text text = MakeText((RectTransform)go.transform, label, 34, 0f);
+            Text text = MakeText((RectTransform)go.transform, label, 30, 0f);
             var textRect = text.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
             textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+            return text;
         }
 
         private static Text MakeText(RectTransform parent, string content, int size, float height)
