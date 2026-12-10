@@ -233,7 +233,18 @@ namespace MathQuest.Battle
             PlayHurt(slot);
             AudioManager.Play(Sfx.Hit);
             AudioManager.Play(Sfx.HeartBreak, 0.06f);
+            UpdateHeartbeat(slot);
         }
+
+        // The player's last heart gets a soft heartbeat; any other count (more hearts, or none) stops it. Not the enemy.
+        private void UpdateHeartbeat(CharacterSlot slot)
+        {
+            if (slot == playerSlot)
+                AudioManager.SetHeartbeat(IsLastHit(slot));
+        }
+
+        // Leaving the battle (the menu, a restart, the next scene) never leaves the heartbeat going.
+        private void OnDisable() => AudioManager.SetHeartbeat(false);
 
         [Header("Heart polish")]
         [Tooltip("Seconds between one heart popping in and the next when the names and hearts appear.")]
@@ -265,7 +276,7 @@ namespace MathQuest.Battle
             if (slot.bar != null)
             {
                 slot.bar.Damage(slot.health, slot.maxHealth);
-                slot.bar.SetCritical(IsLastHit(slot));
+                slot.bar.SetCritical(IsLastHit(slot), slot == playerSlot);
                 return;
             }
 
@@ -292,11 +303,12 @@ namespace MathQuest.Battle
         // One heart left (of more than one): it beats and trembles.
         private static bool IsLastHit(CharacterSlot slot) => slot.health == 1 && slot.maxHealth > 1;
 
-        private static void UpdateCritical(CharacterSlot slot, HeartView[] hearts)
+        // Only the player's beating heart plays the heartbeat sound.
+        private void UpdateCritical(CharacterSlot slot, HeartView[] hearts)
         {
             bool lastOne = slot.health == 1 && hearts.Length > 1;
             for (int i = 0; i < hearts.Length; i++)
-                hearts[i].SetCritical(lastOne && i == 0);
+                hearts[i].SetCritical(lastOne && i == 0, slot == playerSlot);
         }
 
         /// <summary>The skill the character on this side uses for a question difficulty, or null.</summary>
@@ -315,12 +327,12 @@ namespace MathQuest.Battle
 
         private CharacterSlot SlotFor(CharacterRole role) => role == CharacterRole.Player ? playerSlot : enemySlot;
 
-        private static void ShowFilledHearts(CharacterSlot slot)
+        private void ShowFilledHearts(CharacterSlot slot)
         {
             if (slot.bar != null)
             {
                 slot.bar.SetHealth(slot.health, slot.maxHealth);
-                slot.bar.SetCritical(IsLastHit(slot));
+                slot.bar.SetCritical(IsLastHit(slot), slot == playerSlot);
                 return;
             }
 
@@ -441,6 +453,7 @@ namespace MathQuest.Battle
             }
 
             ShowHearts(slot, hearts > 0 ? hearts : character.maxHearts);
+            UpdateHeartbeat(slot); // a fresh battle starts with full hearts, so this stops any heartbeat left over
 
             if (slot.nameText != null && slot.nameText.transform.parent is RectTransform statsBox)
                 LayoutRebuilder.ForceRebuildLayoutImmediate(statsBox);

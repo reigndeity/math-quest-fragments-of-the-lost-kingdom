@@ -4005,12 +4005,15 @@ MonoBehaviour:
   delayFillDuration: 0.5
   delayLead: 0.2
   countDuration: 0.8
-  islandSlider: {fileID: 0}
+  islandSlider: {fileID: 1397893900}
   slideDistance: 520
   slideOutDuration: 0.14
   slideInDuration: 0.26
   slideOvershoot: 0.04
   fadeWhileSliding: 1
+  floatHeight: 30
+  floatPeriod: 3
+  floatInWholePixels: 1
   unlockedActCount: 1
 --- !u!95 &658974097
 Animator:
@@ -7403,7 +7406,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b40fc8df0bab5df45a324adf12e0dfeb, type: 3}
 --- !u!224 &1397893900 stripped

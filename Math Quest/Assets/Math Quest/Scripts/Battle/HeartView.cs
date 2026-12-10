@@ -1,4 +1,5 @@
 using System.Collections;
+using MathQuest.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -56,6 +57,7 @@ namespace MathQuest.Battle
 
         private bool critical;
         private float beatClock;
+        private bool beatSound;
         private bool initialized;
 
         private void Awake()
@@ -139,9 +141,10 @@ namespace MathQuest.Battle
                 Play(BumpRoutine(delay));
         }
 
-        /// <summary>On: beats and trembles (the last heart left).</summary>
-        public void SetCritical(bool on)
+        /// <summary>On: beats and trembles (the last heart left). With Sound, each beat also plays the heartbeat sound.</summary>
+        public void SetCritical(bool on, bool withSound = false)
         {
+            beatSound = withSound;
             if (critical == on)
                 return;
 
@@ -160,7 +163,11 @@ namespace MathQuest.Battle
             {
                 beatClock += Time.deltaTime;
                 if (beatClock >= beatInterval)
+                {
                     beatClock -= beatInterval;
+                    if (beatSound)
+                        AudioManager.HeartbeatPulse(); // its thumps are placed on the lub and dub below
+                }
 
                 beat = Heartbeat(beatClock);
                 jitter = Random.insideUnitCircle * tremble;

@@ -18,6 +18,9 @@ MonoBehaviour:
   musicLoopBars: 16
   musicCrossfade: 1.4
   dialogueBeepVolume: 1.8
+  heartbeat: {fileID: 8300000, guid: fcf16a71da1018f4b9bc7669ab0610d8, type: 3}
+  heartbeatVolume: 0.4
+  heartbeatFade: 0.6
   sounds:
   - sound: 0
     clip: {fileID: 8300000, guid: b641e331a5a8a9243a6066005ec4f5aa, type: 3}

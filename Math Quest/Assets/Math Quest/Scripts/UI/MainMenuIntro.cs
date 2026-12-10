@@ -196,6 +196,11 @@ namespace MathQuest.UI
 
         private void OnEnable()
         {
+            // Coming back to the main menu (not the first launch): the title music starts now, while the screen covers,
+            // like every other screen's music. Only the very first intro saves it for after its own sounds.
+            if (initialFadeDone)
+                AudioManager.PlayTitleMusic();
+
             HideAll();
             StartCoroutine(Play());
         }

@@ -96,6 +96,7 @@ namespace MathQuest.Battle
         {
             // The battle music gives way to the fanfare or the game-over tune as the results open.
             AudioManager.StopMusic(0.4f);
+            AudioManager.SetHeartbeat(false); // won on the last heart: no heartbeat under the fanfare
             AudioManager.Play(playerWon ? Sfx.Victory : Sfx.Defeat, 0.2f);
             // Only once: a second call would read the time this run just saved as the "old" best.
             if (resultsShown)

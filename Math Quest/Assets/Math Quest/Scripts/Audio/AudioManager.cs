@@ -41,6 +41,11 @@ namespace MathQuest.Audio
         private AudioClip pendingClip; // the track a change is on its way to
         private int waitingForBeat = -1; // the player scheduled to start on the next beat, until it starts
         private bool ducked;
+        // The player's last-heart heartbeat: its own player, faded in and out; the beats are played one by one.
+        private AudioSource heartbeat;
+        private float heartbeatLevel; // 0 silent, 1 full
+        private bool heartbeatOn;
+        private Coroutine heartbeatRoutine;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => instance = null; // in case Enter Play Mode skips the domain reload
@@ -78,6 +83,13 @@ namespace MathQuest.Audio
                 musicFilters[i] = child.AddComponent<AudioLowPassFilter>();
                 musicFilters[i].cutoffFrequency = OpenCutoff;
             }
+
+            var beat = new GameObject("Heartbeat");
+            beat.transform.SetParent(transform, false);
+            heartbeat = beat.AddComponent<AudioSource>();
+            heartbeat.playOnAwake = false;
+            heartbeat.loop = false; // one beat at a time, played by the beating heart
+            heartbeat.spatialBlend = 0f;
 
             ApplyVolumes();
             GameSettings.Changed += ApplyVolumes;
@@ -214,6 +226,54 @@ namespace MathQuest.Audio
         }
 
         /// <summary>Quieter music while the game is paused.</summary>
+        // ---- Heartbeat -------------------------------------------------------------------------------------------------
+
+        /// <summary>
+        /// Allows the player's last-heart heartbeat (true) or fades it away (false). Asking for what is already the case
+        /// does nothing, so it can be called after every hit. The beats themselves come from <see cref="HeartbeatPulse"/>.
+        /// </summary>
+        public static void SetHeartbeat(bool on)
+        {
+            if (instance == null || instance.heartbeat == null || instance.heartbeatOn == on)
+                return;
+
+            instance.heartbeatOn = on;
+            if (instance.heartbeatRoutine != null)
+                instance.StopCoroutine(instance.heartbeatRoutine);
+            instance.heartbeatRoutine = instance.StartCoroutine(instance.FadeHeartbeat(on ? 1f : 0f));
+        }
+
+        /// <summary>
+        /// Plays one heartbeat. The beating heart calls it at the start of each beat, so the sound always follows the
+        /// animation. Silent unless <see cref="SetHeartbeat"/> allowed it. Quieter while paused, like the music.
+        /// </summary>
+        public static void HeartbeatPulse()
+        {
+            if (instance == null || !instance.heartbeatOn || instance.heartbeat == null
+                || instance.library == null || instance.library.heartbeat == null)
+                return;
+
+            instance.heartbeat.PlayOneShot(instance.library.heartbeat);
+        }
+
+        private IEnumerator FadeHeartbeat(float target)
+        {
+            float seconds = library != null ? library.heartbeatFade : 0.6f;
+            float start = heartbeatLevel;
+            for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime) // real time: it keeps fading while paused
+            {
+                heartbeatLevel = Mathf.Lerp(start, target, t / seconds);
+                ApplyVolumes();
+                yield return null;
+            }
+
+            heartbeatLevel = target;
+            ApplyVolumes();
+            if (target <= 0f)
+                heartbeat.Stop(); // cut a beat still ringing
+            heartbeatRoutine = null;
+        }
+
         public static void SetMusicDucked(bool duck)
         {
             if (instance == null)
@@ -355,6 +415,10 @@ namespace MathQuest.Audio
 
             float own = library != null ? library.musicVolume : 0.55f;
             float duck = ducked && library != null ? library.pausedMusicLevel : 1f;
+
+            if (heartbeat != null)
+                heartbeat.volume = GameSettings.SoundVolume * (library != null ? library.heartbeatVolume : 0.4f) * duck * heartbeatLevel;
+
             for (int i = 0; i < music.Length; i++)
             {
                 if (music[i] != null)

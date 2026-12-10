@@ -59,6 +59,15 @@ namespace MathQuest.Audio
         [Tooltip("Loudness of the dialogue typing beeps, on top of the volume set on the BattleDialogueController. Above 1 makes them louder.")]
         [Range(0f, 3f)] public float dialogueBeepVolume = 1.8f;
 
+        [Header("Heartbeat (the player's last heart)")]
+        [Tooltip("One heartbeat (lub-dub). The player's last heart plays it at the start of each of its beats, so the thumps land as the heart swells.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("heartbeatLoop")]
+        public AudioClip heartbeat;
+        [Tooltip("How loud the heartbeat is (times the Sound volume). Keep it low: it should be felt, not distract.")]
+        [Range(0f, 1f)] public float heartbeatVolume = 0.4f;
+        [Tooltip("Seconds the heartbeat takes to fade in or out when the last heart starts or stops beating.")]
+        [Min(0f)] public float heartbeatFade = 0.6f;
+
         [Header("Sound effects")]
         public List<SfxEntry> sounds = new();
 
