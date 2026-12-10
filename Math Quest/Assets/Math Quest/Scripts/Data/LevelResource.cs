@@ -77,27 +77,87 @@ namespace MathQuest.Data
 
         /// <summary>
         /// Asks every pool for its picks, in order. Call once when the level starts.
-        /// <paramref name="avoid"/> is the texts of the questions asked last time, so a restart gets new ones
-        /// whenever the pools have enough. Questions already picked for this level are avoided too, so the same
-        /// question never appears twice in one run.
+        /// <paramref name="seen"/> is the texts of the questions the player has already seen (any level, this session).
+        /// Each pool draws around them; when a pool has too few unseen questions left for its draw, it refills: its
+        /// questions are taken out of <paramref name="seen"/> so they can be drawn again. The same question never
+        /// appears twice in one run.
+        /// <paramref name="minimumCount"/>: if the pools' own picks are fewer, spare questions are added after them,
+        /// one per pool in turn (same pools, same order), until there are enough or the pools have nothing new left.
+        /// Spares are only reached when wrong answers use up questions, so the battle never has to repeat one.
         /// </summary>
-        public List<QuestionResource> BuildQuestionList(IEnumerable<string> avoid = null)
+        public List<QuestionResource> BuildQuestionList(ISet<string> seen = null, int minimumCount = 0)
         {
-            HashSet<string> avoidSet = avoid != null ? new HashSet<string>(avoid) : new HashSet<string>();
             List<QuestionResource> result = new();
+            HashSet<string> picked = new();
+
             foreach (LevelQuestionPool entry in questionPools)
             {
-                if (entry == null || entry.pool == null)
-                    continue;
-
-                int before = result.Count;
-                entry.pool.Pick(result, entry.overrideCount ? entry.questionCount : -1, avoidSet);
-
-                for (int i = before; i < result.Count; i++)
-                    avoidSet.Add(result[i].question);
+                if (entry != null && entry.pool != null)
+                    Draw(entry.pool, entry.overrideCount ? entry.questionCount : entry.pool.DefaultCount, seen, picked, result);
             }
 
+            // Spares: one more from each pool in turn. A pool that only has repeats left adds nothing.
+            bool added = true;
+            while (result.Count < minimumCount && added)
+            {
+                added = false;
+                foreach (LevelQuestionPool entry in questionPools)
+                {
+                    if (result.Count >= minimumCount)
+                        break;
+                    if (entry != null && entry.pool != null && Draw(entry.pool, 1, seen, picked, result) > 0)
+                        added = true;
+                }
+            }
             return result;
+        }
+
+        // Draws 'count' questions from one pool into the run, skipping seen ones and ones already in the run.
+        // Refills the pool first if it has fewer unseen questions than that. Returns how many were added.
+        private static int Draw(QuestionPoolResource pool, int count, ISet<string> seen, HashSet<string> picked,
+            List<QuestionResource> result)
+        {
+            if (count <= 0)
+                return 0;
+
+            if (seen != null)
+            {
+                var all = new List<QuestionResource>();
+                pool.CollectAll(all);
+                var unseen = new HashSet<string>();
+                foreach (QuestionResource question in all)
+                {
+                    if (question != null && !seen.Contains(question.question) && !picked.Contains(question.question))
+                        unseen.Add(question.question);
+                }
+
+                if (unseen.Count < count)
+                {
+                    // Used up: the whole pool comes back (except what this run already has).
+                    foreach (QuestionResource question in all)
+                    {
+                        if (question != null)
+                            seen.Remove(question.question);
+                    }
+                }
+            }
+
+            var avoid = new HashSet<string>(picked);
+            if (seen != null)
+                avoid.UnionWith(seen);
+
+            var draw = new List<QuestionResource>();
+            pool.Pick(draw, count, avoid);
+
+            int added = 0;
+            foreach (QuestionResource question in draw)
+            {
+                if (question == null || !picked.Add(question.question))
+                    continue; // already in this run
+                result.Add(question);
+                added++;
+            }
+            return added;
         }
     }
 }

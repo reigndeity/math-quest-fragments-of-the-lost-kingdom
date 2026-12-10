@@ -29,6 +29,8 @@ namespace MathQuest.Data
         [Tooltip("Shuffle the order of the picked questions each time the level starts. Only matters with Strategy All.")]
         [SerializeField] private bool shuffle;
 
+        public override int DefaultCount => strategy == FixedPoolStrategy.All ? questions.Count : 1;
+
         public override void CollectAll(List<QuestionResource> into)
         {
             foreach (QuestionResource question in questions)

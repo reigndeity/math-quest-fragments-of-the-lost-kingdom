@@ -31,6 +31,8 @@ namespace MathQuest.Data
         [Tooltip("Off: a question can only appear once. On: the same question can be drawn again.")]
         [SerializeField] private bool allowRepeats;
 
+        public override int DefaultCount => drawCount;
+
         public override void CollectAll(List<QuestionResource> into)
         {
             foreach (WeightedQuestion entry in entries)

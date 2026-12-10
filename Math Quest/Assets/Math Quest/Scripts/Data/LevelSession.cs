@@ -39,32 +39,22 @@ namespace MathQuest.Data
             return level;
         }
 
-        // The questions each level asked last time (their texts), so a restart or a replay gets new ones.
+        // Every question shown so far (battle and practice), by text, across all levels. A level draws around these,
+        // so the player does not meet a question again until its pool has been used up and refills.
         // Kept for as long as the game runs; it does not need to survive closing the game.
-        private static readonly Dictionary<LevelResource, List<string>> LastQuestions = new();
+        private static readonly HashSet<string> Seen = new();
 
-        /// <summary>Texts of the questions this level asked last time, or null if it has not been played yet.</summary>
-        public static IEnumerable<string> GetLastQuestions(LevelResource level)
+        /// <summary>The texts of every question shown this session. Levels draw around them, and refill a pool by removing its texts.</summary>
+        public static ISet<string> SeenQuestions => Seen;
+
+        /// <summary>Remembers that the player has now seen this question.</summary>
+        public static void MarkSeen(QuestionResource question)
         {
-            return level != null && LastQuestions.TryGetValue(level, out List<string> texts) ? texts : null;
+            if (question != null && !string.IsNullOrEmpty(question.question))
+                Seen.Add(question.question);
         }
 
-        /// <summary>Forgets every level's last questions (used when the game data is reset).</summary>
-        public static void ForgetQuestions() => LastQuestions.Clear();
-
-        public static void RememberQuestions(LevelResource level, IEnumerable<QuestionResource> questions)
-        {
-            if (level == null || questions == null)
-                return;
-
-            List<string> texts = new();
-            foreach (QuestionResource question in questions)
-            {
-                if (question != null)
-                    texts.Add(question.question);
-            }
-
-            LastQuestions[level] = texts;
-        }
+        /// <summary>Forgets every seen question (used when the game data is reset).</summary>
+        public static void ForgetQuestions() => Seen.Clear();
     }
 }

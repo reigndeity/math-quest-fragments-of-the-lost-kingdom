@@ -328,9 +328,13 @@ namespace MathQuest.Battle
                 yield return characters.FadeStats(CharacterRole.Enemy, 1f, statsFadeInDuration);
             }
 
-            // A restart (or a replay) avoids the questions asked last time, as long as the pools have enough others.
-            questions = level.BuildQuestionList(LevelSession.GetLastQuestions(level));
-            LevelSession.RememberQuestions(level, questions);
+            // Questions the player has already seen in any level this session are left out until their pool is used up.
+            // Enough for the longest battle there can be: every enemy heart, plus every wrong answer the player can
+            // survive (one less than their hearts). Wrong answers use up questions too, so without spares a battle
+            // with misses would come back round to questions it already asked.
+            int playerHearts = characters != null ? Mathf.Max(1, characters.Health(CharacterRole.Player)) : 1;
+            int longestBattle = level.EnemyHearts + playerHearts - 1;
+            questions = level.BuildQuestionList(LevelSession.SeenQuestions, longestBattle);
             questionIndex = 0;
             dialogue.PlayLines(level.startDialogue, AskQuestion);
         }
@@ -344,6 +348,7 @@ namespace MathQuest.Battle
             }
 
             QuestionResource question = questions[questionIndex];
+            LevelSession.MarkSeen(question);
             dialogue.SayAndHold(
                 DialogueSpeaker.Enemy,
                 question.question,
@@ -977,6 +982,7 @@ namespace MathQuest.Battle
                     {
                         used.Add(found);
                         cycle.Add(found);
+                        TakeOutOfBattle(found); // practised now, so the enemy will not ask it later
                     }
                 }
 
@@ -994,6 +1000,7 @@ namespace MathQuest.Battle
 
                 practiceMode = true;
                 practiceResult = null;
+                LevelSession.MarkSeen(practice); // the next levels will not ask it again soon
                 openRoutine = StartCoroutine(OpenAnswerPanel(practice));
                 while (practiceResult == null)
                     yield return null;
@@ -1052,9 +1059,12 @@ namespace MathQuest.Battle
             return lines;
         }
 
-        // Another question like the failed one, from the level's pools and the guide's own. Closest first:
-        // the same wording with different numbers, then the same topic, kind of answer and difficulty,
-        // then the same topic and kind of answer.
+        // Another question like the failed one, from the level's pools and the guide's own. It must share the failed
+        // question's topic and kind of answer; the same difficulty is preferred. Among those, the closest in structure
+        // wins (QuestionSimilarity: the same kind of phrase and the same shape of math, whatever the numbers): one of
+        // the few closest is picked at random, so practice is not always the same question.
+        private const float CloseEnough = 0.03f; // how far below the best score a question can be and still be picked
+
         private QuestionResource FindSimilar(QuestionResource failed, List<QuestionResource> used, GuideResource guide, bool avoidBattleQuestions)
         {
             var all = new List<QuestionResource>();
@@ -1073,15 +1083,17 @@ namespace MathQuest.Battle
                     pool.CollectAll(all);
             }
 
-            string template = Template(failed.question);
-            var sameWording = new List<QuestionResource>();
-            var sameKind = new List<QuestionResource>();
-            var sameTopic = new List<QuestionResource>();
+            var sameDifficulty = new List<QuestionResource>();
+            var otherDifficulty = new List<QuestionResource>();
+            var seenTexts = new HashSet<string>();
 
             foreach (QuestionResource candidate in all)
             {
                 if (candidate == null || candidate.answer == null || used.Contains(candidate) || candidate.question == failed.question)
                     continue;
+
+                if (!seenTexts.Add(candidate.question))
+                    continue; // the same question listed in two pools
 
                 if (avoidBattleQuestions && questions.Exists(asked => asked != null && asked.question == candidate.question))
                     continue;
@@ -1089,25 +1101,83 @@ namespace MathQuest.Battle
                 if (candidate.topic != failed.topic || candidate.answer.GetType() != failed.answer.GetType())
                     continue;
 
-                sameTopic.Add(candidate);
-                if (candidate.difficulty == failed.difficulty)
-                {
-                    sameKind.Add(candidate);
-                    if (Template(candidate.question) == template)
-                        sameWording.Add(candidate);
-                }
+                (candidate.difficulty == failed.difficulty ? sameDifficulty : otherDifficulty).Add(candidate);
             }
 
-            List<QuestionResource> pick = sameWording.Count > 0 ? sameWording : sameKind.Count > 0 ? sameKind : sameTopic;
+            return Closest(failed, sameDifficulty.Count > 0 ? sameDifficulty : otherDifficulty);
+        }
+
+        // A practice question can be one the enemy has yet to ask (when nothing else was similar enough). The enemy then
+        // asks a fresh question of the same difficulty from the level's pools in its place; if there is none left,
+        // the question is just dropped from what is still to come.
+        private void TakeOutOfBattle(QuestionResource practised)
+        {
+            if (practised == null || level == null)
+                return;
+
+            for (int i = questions.Count - 1; i > questionIndex; i--)
+            {
+                if (questions[i] == null || questions[i].question != practised.question)
+                    continue;
+
+                QuestionResource replacement = FreshQuestion(questions[i], practised);
+                if (replacement != null)
+                    questions[i] = replacement;
+                else
+                    questions.RemoveAt(i);
+            }
+        }
+
+        // A random question like the one being replaced (same difficulty, same topic when possible) from the level's
+        // pools that this battle has not used and the player has not seen, or null.
+        private QuestionResource FreshQuestion(QuestionResource replaced, QuestionResource practised)
+        {
+            var all = new List<QuestionResource>();
+            foreach (LevelQuestionPool entry in level.questionPools)
+            {
+                if (entry != null && entry.pool != null)
+                    entry.pool.CollectAll(all);
+            }
+
+            var fresh = new List<QuestionResource>();
+            foreach (QuestionResource candidate in all)
+            {
+                if (candidate == null || candidate.difficulty != replaced.difficulty || candidate.question == practised.question)
+                    continue;
+                if (LevelSession.SeenQuestions.Contains(candidate.question))
+                    continue;
+                if (questions.Exists(q => q != null && q.question == candidate.question))
+                    continue;
+                fresh.Add(candidate);
+            }
+            List<QuestionResource> sameTopic = fresh.FindAll(q => q.topic == replaced.topic);
+            List<QuestionResource> pick = sameTopic.Count > 0 ? sameTopic : fresh;
             return pick.Count > 0 ? pick[UnityEngine.Random.Range(0, pick.Count)] : null;
         }
 
-        // The question with every $...$ replaced by one marker, so only the wording is compared.
-        private static string Template(string question)
+        // One of the candidates closest in structure to the failed question, or null if there are none.
+        private static QuestionResource Closest(QuestionResource failed, List<QuestionResource> candidates)
         {
-            return string.IsNullOrEmpty(question)
-                ? string.Empty
-                : System.Text.RegularExpressions.Regex.Replace(question, @"\$[^$]*\$", "$");
+            if (candidates.Count == 0)
+                return null;
+
+            QuestionSimilarity.Shape target = QuestionSimilarity.Of(failed.question);
+            var scores = new float[candidates.Count];
+            float best = 0f;
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                scores[i] = QuestionSimilarity.Score(target, QuestionSimilarity.Of(candidates[i].question));
+                if (scores[i] > best)
+                    best = scores[i];
+            }
+
+            var closest = new List<QuestionResource>();
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                if (scores[i] >= best - CloseEnough)
+                    closest.Add(candidates[i]);
+            }
+            return closest[UnityEngine.Random.Range(0, closest.Count)];
         }
 
         private IEnumerator PlayAndWait(List<DialogueLine> lines)
@@ -1175,7 +1245,8 @@ namespace MathQuest.Battle
             BattleEnded?.Invoke(playerWon, answeringTime);
         }
 
-        // Temporary: right or wrong, move on and wrap around at the end.
+        // Right or wrong, move on. The list holds enough questions for the longest battle (see BuildQuestionList), so it
+        // only wraps around if the level's pools ran out of different questions.
         private IEnumerator NextQuestion()
         {
             yield return new WaitForSeconds(nextQuestionDelay);
