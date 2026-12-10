@@ -33,6 +33,10 @@ namespace MathQuest.Battle
         [SerializeField, Min(0f)] private float playAllGap = 0.6f;
         [Tooltip("How many attack buttons sit side by side in a row.")]
         [SerializeField, Range(1, 4)] private int buttonsPerRow = 3;
+        [Tooltip("Seconds the defeat dissolve takes (the battle's Defeat Dissolve Duration).")]
+        [SerializeField, Min(0.05f)] private float dissolveDuration = 1f;
+        [Tooltip("Seconds the dissolved enemy stays gone before it comes back.")]
+        [SerializeField, Min(0f)] private float dissolveHold = 0.8f;
         [Tooltip("Seconds to wait for an attack animation's PlaySkill event before going on without it.")]
         [SerializeField, Min(0.1f)] private float attackEventTimeout = 3f;
 
@@ -140,6 +144,22 @@ namespace MathQuest.Battle
             busy = false;
         }
 
+        // The enemy's defeat dissolve, as when the player wins, then the enemy comes back for the next try.
+        private IEnumerator DissolveEnemy()
+        {
+            CharacterResource enemy = Enemy;
+            if (characters == null || enemy == null)
+                yield break;
+
+            busy = true;
+            status = enemy.defeatDissolve != null ? $"Dissolve: {enemy.defeatDissolve.name}" : "No Defeat Dissolve set";
+            yield return characters.FadeStats(CharacterRole.Enemy, 0f, 0.25f);
+            yield return characters.Dissolve(CharacterRole.Enemy, dissolveDuration);
+            yield return new WaitForSeconds(dissolveHold);
+            ShowCharacters(); // a fresh copy of the enemy, its name and hearts
+            busy = false;
+        }
+
         private IEnumerator PlayAll()
         {
             foreach (SkillResource skill in Skills)
@@ -209,6 +229,9 @@ namespace MathQuest.Battle
                 BuildSkillButtons();
                 status = "Pick an attack";
             });
+
+            RectTransform tools = MakeRow(panelRect);
+            MakeButton(tools, "Dissolve enemy", () => StartCoroutine(DissolveEnemy()));
 
             var area = new GameObject("Skills", typeof(RectTransform), typeof(VerticalLayoutGroup));
             skillArea = (RectTransform)area.transform;

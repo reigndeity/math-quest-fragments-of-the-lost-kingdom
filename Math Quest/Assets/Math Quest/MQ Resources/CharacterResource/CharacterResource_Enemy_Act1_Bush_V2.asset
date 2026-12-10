@@ -18,7 +18,7 @@ MonoBehaviour:
   characterPrefab: {fileID: 3509842088010357834, guid: 03ef425f9d81af246bd3af05c26e8b36, type: 3}
   girlPrefab: {fileID: 0}
   modelScale: 1
-  defeatDissolve: {fileID: 2100000, guid: e368bd1d252157bc934ad9e7437c25b6, type: 2}
+  defeatDissolve: {fileID: 2100000, guid: f2e81de1539854068571f981f954ec1b, type: 2}
   askerSprite: {fileID: 21300000, guid: 5e3f614d96d17f64ab43b393ddfa2231, type: 3}
   skills:
   - difficulty: 0
