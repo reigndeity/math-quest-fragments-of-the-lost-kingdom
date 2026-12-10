@@ -4011,9 +4011,6 @@ MonoBehaviour:
   slideInDuration: 0.26
   slideOvershoot: 0.04
   fadeWhileSliding: 1
-  floatHeight: 30
-  floatPeriod: 3
-  floatInWholePixels: 1
   unlockedActCount: 1
 --- !u!95 &658974097
 Animator:
@@ -7406,7 +7403,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b40fc8df0bab5df45a324adf12e0dfeb, type: 3}
 --- !u!224 &1397893900 stripped
@@ -12096,6 +12093,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -550
       objectReference: {fileID: 0}
+    - target: {fileID: 7787030752602844701, guid: 579365d305fc7bc4e919bb58d988be33, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8298974034111140310, guid: f7b47931d3088424ab5bbf5e0be94a2c, type: 3}
     - target: {fileID: 8523834359378809279, guid: 579365d305fc7bc4e919bb58d988be33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
