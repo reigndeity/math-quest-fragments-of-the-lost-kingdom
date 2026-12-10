@@ -26,8 +26,8 @@ namespace MathQuest.Battle
         [Tooltip("The MatchEndPanel. It is turned on when the battle ends.")]
         [SerializeField] private GameObject matchEndPanel;
         [SerializeField] private TMP_Text title;
-        [SerializeField] private string victoryText = "Victory";
-        [SerializeField] private string defeatText = "Defeat";
+        [SerializeField] private string victoryText = "VICTORY!";
+        [SerializeField] private string defeatText = "DEFEAT...";
         [Tooltip("The MatchEndDisplay banner behind the title. It shows the Victory Banner or the Defeat Banner.")]
         [SerializeField] private Image banner;
         [Tooltip("The banner shown on a win (red). Empty keeps the banner's own sprite.")]

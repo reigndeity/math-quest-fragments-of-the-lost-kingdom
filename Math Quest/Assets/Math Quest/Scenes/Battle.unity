@@ -2749,8 +2749,8 @@ MonoBehaviour:
   blur: {fileID: 1125829678}
   matchEndPanel: {fileID: 1178717648}
   title: {fileID: 598457679}
-  victoryText: Victory
-  defeatText: Defeat
+  victoryText: VICTORY!
+  defeatText: DEFEAT...
   banner: {fileID: 1134104648}
   victoryBanner: {fileID: 6479199314217990408, guid: 6f9a39295839f3647b3a3c47cd1ab3dd, type: 3}
   defeatBanner: {fileID: 6772091562121928805, guid: 6f9a39295839f3647b3a3c47cd1ab3dd, type: 3}
@@ -3265,7 +3265,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Victory/Defeat
+  m_text: VICTORY
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: aae13cdd641b644499de72cb68aee384, type: 2}
   m_sharedMaterial: {fileID: -8766518712420215560, guid: aae13cdd641b644499de72cb68aee384, type: 2}
@@ -3274,8 +3274,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4289258487
-  m_fontColor: {r: 0.9686275, g: 0.89019614, b: 0.65882355, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3292,8 +3292,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55
-  m_fontSizeBase: 55
+  m_fontSize: 70
+  m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
