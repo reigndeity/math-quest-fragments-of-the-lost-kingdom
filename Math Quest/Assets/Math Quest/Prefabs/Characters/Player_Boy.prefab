@@ -48,6 +48,7 @@ GameObject:
   - component: {fileID: 7942994597202528138}
   - component: {fileID: 2705906059911615595}
   - component: {fileID: 3417018081854249831}
+  - component: {fileID: 1981160345459836495}
   m_Layer: 5
   m_Name: Model
   m_TagString: Untagged
@@ -62,16 +63,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6754381990982163527}
-  m_LocalRotation: {x: 0.0032755262, y: -0, z: -0, w: 0.99999464}
+  m_LocalRotation: {x: 0.0032755262, y: 0, z: 0, w: 0.99999464}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.9999999, y: 1.0000002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6838751966820667836}
   m_LocalEulerAnglesHint: {x: 0.375, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 2.2893066}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2705906059911615595
@@ -112,6 +113,26 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1981160345459836495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6754381990982163527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatHeight: 0
+  floatPeriod: 2.4
+  breatheAmount: 0.02
+  breathePeriod: 2.4
+  swayAngle: 0
+  swayPeriod: 3.2
+  randomStart: 1
+  previewInEditor: 0
 --- !u!1001 &1954731777441084241
 PrefabInstance:
   m_ObjectHideFlags: 0

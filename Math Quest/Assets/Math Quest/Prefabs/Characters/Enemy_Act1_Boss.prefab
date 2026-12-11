@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 7214437225740282895}
   - component: {fileID: 4481366578272298949}
   - component: {fileID: 5518428831425516161}
+  - component: {fileID: 7051075612419922164}
   m_Layer: 5
   m_Name: Model
   m_TagString: Untagged
@@ -278,3 +279,22 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 360837518586547790, guid: ff0e935361d72414d9dd9bd1ee003195, type: 3}
   m_PrefabInstance: {fileID: 3402791511795402201}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7051075612419922164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6482693667456450611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatHeight: 0
+  floatPeriod: 2.4
+  breatheAmount: 0.025
+  breathePeriod: 3.2
+  swayAngle: 1.2
+  swayPeriod: 5.0
+  randomStart: 1
