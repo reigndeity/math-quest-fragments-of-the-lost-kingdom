@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using MathQuest.Bootstrap;
+using MathQuest.Data;
 using UnityEngine;
 using MathQuest.Audio;
 
@@ -201,12 +202,22 @@ namespace MathQuest.UI
             if (initialFadeDone)
                 AudioManager.PlayTitleMusic();
 
+            SaveSystem.Changed += RefreshAboutButton; // a reset in Settings hides it again
+            RefreshAboutButton();
             HideAll();
             StartCoroutine(Play());
         }
 
+        // The About button is only there once the player has a save, so a new player goes straight for Play.
+        private void RefreshAboutButton()
+        {
+            if (aboutButton != null)
+                aboutButton.gameObject.SetActive(SaveSystem.HasSave);
+        }
+
         private void OnDisable()
         {
+            SaveSystem.Changed -= RefreshAboutButton;
             // Leave everything in place for the editor and for the next time the panel opens.
             bobbing = false;
             ShowAllNow();
