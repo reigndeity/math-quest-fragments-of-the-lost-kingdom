@@ -520,7 +520,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0989d106ffda455cb0aefa76fde75ac9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.BattleController
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Flow.BattleController
   level: {fileID: 11400000, guid: cb5716dfddd64895a4b8f2c17eedf822, type: 2}
   act: {fileID: 11400000, guid: e049d0a7653440a283246b458c5857aa, type: 2}
   backgroundLayers:
@@ -591,7 +591,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: da153a94b6f04f10bfacd27e88b03162, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.CharacterAssetConfig
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.CharacterAssetConfig
   player: {fileID: 11400000, guid: 3ac4c57eeb865165ac64e5a5ef7b9666, type: 2}
   playerSlot:
     modelHolder: {fileID: 620349978}
@@ -624,7 +624,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1c6295efc9148eaaa433943e34c1fd9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.VfxManager
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Vfx.VfxManager
   characters: {fileID: 198591260}
   shakeTarget: {fileID: 1370263172}
 --- !u!114 &198591262
@@ -638,7 +638,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1f09f8101bb70b499472059c51068c1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.CalculatorToggle
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.CalculatorToggle
   calculatorButton: {fileID: 423540120}
   answerAndSubmitHolder: {fileID: 967683289}
   below: {fileID: 1065535952}
@@ -663,7 +663,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5262769ad1a845e599927751ecbce069, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.CharacterAnimationEvents
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.CharacterAnimationEvents
 --- !u!114 &198591271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -675,7 +675,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5262769ad1a845e599927751ecbce069, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.CharacterAnimationEvents
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.CharacterAnimationEvents
 --- !u!1 &198591280
 GameObject:
   m_ObjectHideFlags: 0
@@ -719,7 +719,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d3b0e6b313eb45d691cbbdeed1b9f963, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.BattleDebugController
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Testing.BattleDebugController
   showAnswerHint: 0
   answerHintPrefab: {fileID: 7700000000000000004, guid: b3284107b21d59888613ec6afde7d32d, type: 3}
   enemySkill: {fileID: 0}
@@ -777,7 +777,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: caf30402f9398fc48bb46cef0843b0f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.IconToggleButton
   icon: {fileID: 434669529}
   onSprite: {fileID: 7184345469625466894, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   offSprite: {fileID: 6907155299011089645, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
@@ -919,7 +919,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 1788610446}
   action: 1
   useTransition: 0
@@ -1421,7 +1421,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d22e29b308473d4e980e29459b8e1d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.AttackLunge
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.AttackLunge
   opponent: {fileID: 620349978}
   stopDistance: 150
   towardOpponentX: 0
@@ -2542,7 +2542,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 15a66bbcd274da74aaea5dc9416348c6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.GuideStage
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.GuideStage
   book: {fileID: 922169050}
   guideImage: {fileID: 304469825}
   dialogueHolder: {fileID: 1056382606}
@@ -2743,7 +2743,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fc6b4fc4fb720d47abf5f7bd4d1796f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.MatchEndController
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Flow.MatchEndController
   battle: {fileID: 198591249}
   pause: {fileID: 1327008536}
   blur: {fileID: 1125829678}
@@ -3564,7 +3564,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbd86e4b19deb41489c808635bbc9a31, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.TutorialController
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Flow.TutorialController
   holder: {fileID: 1395977783}
   demos:
   - method: 0
@@ -3687,7 +3687,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d22e29b308473d4e980e29459b8e1d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.AttackLunge
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.AttackLunge
   opponent: {fileID: 296442138}
   stopDistance: 150
   towardOpponentX: 0
@@ -4442,7 +4442,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62f33aecbdce4f02a77038ec862b3183, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.HeartRowLimiter
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.HeartRowLimiter
   maxPerRow: 5
 --- !u!114 &803751519
 MonoBehaviour:
@@ -5108,7 +5108,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5262769ad1a845e599927751ecbce069, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.CharacterAnimationEvents
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.CharacterAnimationEvents
 --- !u!95 &922169053
 Animator:
   serializedVersion: 7
@@ -5292,7 +5292,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62f33aecbdce4f02a77038ec862b3183, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.HeartRowLimiter
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.HeartRowLimiter
   maxPerRow: 5
 --- !u!114 &936958057
 MonoBehaviour:
@@ -5545,7 +5545,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1443d3811994eadbc2a54037605d784, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.AnswerAreaFitter
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.AnswerAreaFitter
   answerArea: {fileID: 1018418570}
   submitArea: {fileID: 348119774}
   below: {fileID: 1065535952}
@@ -6157,7 +6157,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 0}
   action: 0
   useTransition: 0
@@ -6348,7 +6348,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d0f29967be34967963c8cc836cfbbde, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.BlurBackdropController
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Vfx.BlurBackdropController
   image: {fileID: 2140304744}
   fadeInDuration: 0.5
   fadeOutDuration: 0.8
@@ -7186,7 +7186,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1581d54972609944db77b5294b7a084c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.PauseController
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Flow.PauseController
   pausePanel: {fileID: 1606318102}
   resumeButton: {fileID: 1218881692}
   pauseAnimator: {fileID: 8035186681433732286}
@@ -7613,7 +7613,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96ba5830487fe9145ad987304e390512, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.BattleCameraFit
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Vfx.BattleCameraFit
   battleCanvas: {fileID: 944383181}
   designHeight: 2119.6313
   designSize: 5
@@ -8267,7 +8267,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b9346d484bcf6de4394bb03f70b5f464, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.EnemyAttackPreview
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Testing.EnemyAttackPreview
   characters: {fileID: 198591260}
   vfx: {fileID: 198591261}
   player: {fileID: 11400000, guid: 3ac4c57eeb865165ac64e5a5ef7b9666, type: 2}
@@ -8616,7 +8616,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1a1c9c3709943e7bcd70842dfb6ae87, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.QuestionBoxFitter
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.QuestionBoxFitter
   box: {fileID: 1065535952}
   text: {fileID: 1026485732}
   maxFontSize: 70
@@ -9417,7 +9417,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: caf30402f9398fc48bb46cef0843b0f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.IconToggleButton
   icon: {fileID: 2034019336}
   onSprite: {fileID: 6186968429895414250, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   offSprite: {fileID: 7994132934663945822, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
@@ -9797,7 +9797,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16e1888438af81543aad49fd8f0db337, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.TiltParallax
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Vfx.TiltParallax
   layers:
   - target: {fileID: 85419245}
     strength: 20
@@ -9985,7 +9985,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d502ebc6f8246448280668bbebe9d95, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.BattleDialogueController
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Flow.BattleDialogueController
   chatBoxPrefab: {fileID: 7000000000000000003, guid: ce7639ae24cc30d43bdd0e5e71f54321, type: 3}
   playerDialogueHolder: {fileID: 405541060}
   enemyDialogueHolder: {fileID: 1600690335}
@@ -10152,7 +10152,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 907af1d528c112844af15882df56f59a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.VolumeSettingsView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.VolumeSettingsView
   soundSlider: {fileID: 607605098}
   musicSlider: {fileID: 1405376319}
 --- !u!114 &1788610449
@@ -11366,7 +11366,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 06055cfd807bf5b41a2acbb16a506837, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.QuestionIndicator
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.QuestionIndicator
   icon: {fileID: 1815763837}
   slideDistance: 80
   duration: 0.35

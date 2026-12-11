@@ -488,7 +488,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 0}
   action: 1
   useTransition: 1
@@ -503,7 +503,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc224dbb06b85cd4f99eeb742253c74e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.ResetSaveButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.ResetSaveButton
 --- !u!114 &5853462635046574900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -515,7 +515,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 0}
   action: 1
   useTransition: 1
@@ -530,7 +530,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 0}
   action: 0
   useTransition: 1
@@ -804,7 +804,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 0}
   action: 1
   useTransition: 0

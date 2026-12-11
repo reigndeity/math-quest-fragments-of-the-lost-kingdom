@@ -133,7 +133,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfa72c036f734483b44f79ab8259a6e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionSlotView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionSlotView
   button: {fileID: 6200000005}
   background: {fileID: 6200000004}
   label: {fileID: 6200000009}

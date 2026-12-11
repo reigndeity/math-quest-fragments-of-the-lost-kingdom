@@ -90,7 +90,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ffe2558704a4eb7afecb4e67e2c3a5e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionBuilderPanel
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionBuilderPanel
   slotContainer: {fileID: 5200000000000000007}
   tileContainer: {fileID: 5200000000000000011}
   slotPrefab: {fileID: 6200000010, guid: 876cadda11c746f3b2edac0f9389024f, type: 3}

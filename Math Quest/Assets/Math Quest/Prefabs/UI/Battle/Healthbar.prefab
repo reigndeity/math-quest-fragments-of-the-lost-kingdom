@@ -700,7 +700,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa0aafbf979079e44bfa57d4229458fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.HealthBarView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.HealthBarView
   barFill: {fileID: 861491274329374275}
   barDelayFill: {fileID: 911826073816385133}
   heartIcon: {fileID: 8974375500195506444}

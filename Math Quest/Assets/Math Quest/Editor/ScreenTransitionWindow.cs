@@ -1,8 +1,9 @@
 using System.Collections.Generic;
-using MathQuest.Bootstrap;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using MathQuest.Battle.Answers;
+using MathQuest.Core;
 
 namespace MathQuest.Editor
 {

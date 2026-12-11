@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using MathQuest.Data;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;
+using MathQuest.Data;
 
 namespace MathQuest.Editor
 {

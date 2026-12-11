@@ -128,7 +128,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e3edfa0aa3b8e14c835a3f729529455, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Bootstrap.ScreenTransition
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Core.ScreenTransition
   circle: {fileID: 3308359940247837288}
   logo: {fileID: 6774970098782976062}
   blocker: {fileID: 8673216198856199809}

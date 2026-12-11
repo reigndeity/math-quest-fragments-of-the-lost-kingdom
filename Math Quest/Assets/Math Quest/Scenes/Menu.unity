@@ -478,7 +478,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 873272570}
   action: 0
   useTransition: 1
@@ -493,7 +493,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 658974094}
   action: 1
   useTransition: 1
@@ -644,7 +644,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 1875579467}
   action: 0
   useTransition: 1
@@ -659,7 +659,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 658974094}
   action: 1
   useTransition: 1
@@ -1379,7 +1379,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0424b8c77d554394ab5cf53c08ef7771, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.AnimatorBoolButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.AnimatorBoolButton
   animator: {fileID: 0}
   parameter: AboutOpen
   value: 1
@@ -1904,7 +1904,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 1124666523}
   action: 0
   useTransition: 0
@@ -2543,7 +2543,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 7198115984675743327}
   action: 1
   useTransition: 0
@@ -4107,7 +4107,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a363c5d73da455248ad3aae7ef54c6e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IntroCutscene
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.IntroCutscene
   clip: {fileID: 32900000, guid: 41ca4865c21e15b43aef73262a68d488, type: 3}
   fillScreen: 0
   fadeToBlack: 0.5
@@ -4187,7 +4187,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f158da48a0a18c044ad28019f390d7d8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelMapView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelMap.LevelMapView
   act: {fileID: 11400000, guid: e049d0a7653440a283246b458c5857aa, type: 2}
   levelPrefab: {fileID: 3762416299446408155, guid: e020ff8c7053dfd4bafaac392d412096, type: 3}
   numberTextName: CurrentLevelText
@@ -4569,7 +4569,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5a4177461f154bc4dbf38d88a7d99ad1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.ActSelectionView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.ActSelection.ActSelectionView
   actLabel: {fileID: 184300412}
   labelFormat: ACT {0}
   lockedTint: {fileID: 1397893901}
@@ -5063,7 +5063,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a8a63af7eaaa48b46ac03e6fc4b46da1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.CharacterCreationView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.CharacterCreationView
   boyButton: {fileID: 102665756}
   boySelected: {fileID: 138373456}
   girlButton: {fileID: 9433361}
@@ -5485,7 +5485,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21b0e9553328db14495d5b132603268a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.SettingPanelView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.SettingPanelView
   resetGameDataButton: {fileID: 0}
   showResetButton: 0
 --- !u!114 &871962944
@@ -5537,7 +5537,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f19570fdd076e4948b66eefc379c3c33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelInfoPanel
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelMap.LevelInfoPanel
   stars:
   - {fileID: 5617887531923975031}
   - {fileID: 3436954315143782105}
@@ -5609,7 +5609,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46e9097ab9819214ca3c5554125652ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.MainMenuView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.MainMenuView
   startButton: {fileID: 747632268}
   startLabel: {fileID: 1904574003}
   newGameText: New Game
@@ -5629,7 +5629,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff22389f9b7fe36468966663bfb71d71, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.MainMenuIntro
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.MainMenuIntro
   initialFade: {fileID: 1375721471}
   initialFadeDuration: 0.6
   title: {fileID: 514609206}
@@ -6451,7 +6451,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 873272570}
   action: 0
   useTransition: 1
@@ -6466,7 +6466,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 767435264}
   action: 1
   useTransition: 1
@@ -6843,7 +6843,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fcbebe925131d044fa965af576069193, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.CurvedText
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.CurvedText
   arcDegrees: 14
   curveUp: 1
 --- !u!114 &1090145615
@@ -7484,21 +7484,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1212223873}
   m_CullTransparentMesh: 1
---- !u!115 &1250399106
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: MenuStartRouter
-  m_Namespace: MathQuest.UI
-  m_AssemblyName: MathQuest.Runtime
 --- !u!1 &1262449865
 GameObject:
   m_ObjectHideFlags: 0
@@ -8551,7 +8536,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a10f2a68696a6784fb7391fb74fe101e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.RepeatingBackground
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.RepeatingBackground
   scrollAngle: 90
   speed: 40
   tileSize: {x: 2201.6, y: 2201.6}
@@ -9102,7 +9087,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 7198115984675743327}
   action: 0
   useTransition: 0
@@ -9764,7 +9749,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9dccdac617d91a45852db079c33fe5a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.SwipeHandler
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.SwipeHandler
   minDistance: 0.08
   flickSpeed: 0.6
 --- !u!114 &1693852162
@@ -9856,7 +9841,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 2224918863666913192}
   action: 0
   useTransition: 0
@@ -10705,9 +10690,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1817771401}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1250399106}
+  m_Script: {fileID: 11500000, guid: d0e429f4742473144a81a5f9db583b32, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.MenuStartRouter
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.MenuStartRouter
   mainMenuPanel: {fileID: 873272570}
   levelSelectionPanel: {fileID: 1875579467}
 --- !u!1 &1852558921
@@ -10761,7 +10746,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 871962941}
   action: 1
   useTransition: 0
@@ -10962,7 +10947,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 867dfeb173ee2ab4eb012a48d362b4a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelSelectionView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelMap.LevelSelectionView
   map: {fileID: 613460073}
   infoPanel: {fileID: 871962946}
   confirmation: {fileID: 2224918863666913192}
@@ -12007,7 +11992,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 658974094}
   action: 0
   useTransition: 1
@@ -12022,7 +12007,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 767435264}
   action: 1
   useTransition: 1
@@ -12116,7 +12101,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60f6a522e5aa39f4d8288bb0dc87e297, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.ActBannerView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelMap.ActBannerView
   banner: {fileID: 580352023}
   title: {fileID: 1910635398}
   overlay: {fileID: 62944273}
@@ -13879,7 +13864,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f360de268eeb481ea362c994bd7e76b9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.RadialLayoutGroup
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.RadialLayoutGroup
   useFixedRadius: 0
   radius: 200
   radiusOffset: 35.3
@@ -14498,7 +14483,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21b0e9553328db14495d5b132603268a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.SettingPanelView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.SettingPanelView
   resetGameDataButton: {fileID: 0}
   showResetButton: 0
 --- !u!1 &6161798641074235930

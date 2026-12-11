@@ -1702,7 +1702,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 860d6eed834b4e74f8f312333860fa52, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.CalculatorPanel
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.CalculatorPanel
   keys:
   - button: {fileID: 2263559485086285658}
     input: C

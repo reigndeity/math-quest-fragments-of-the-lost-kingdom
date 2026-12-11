@@ -94,7 +94,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5685eee2323f4104b7d39e3433be2cff, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.NumberKeypadPanel
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.NumberKeypadPanel
   digitButtons:
   - {fileID: 5100000000000000147}
   - {fileID: 5100000000000000116}

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using MathQuest.Data;
 using UnityEditor;
 using UnityEngine;
+using MathQuest.Data;
 
 namespace MathQuest.Editor
 {

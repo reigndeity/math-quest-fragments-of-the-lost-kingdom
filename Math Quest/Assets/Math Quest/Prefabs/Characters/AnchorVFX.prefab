@@ -155,7 +155,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4bb1c12cca6a4baab8e87ba879d5aa3e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.VfxAnchors
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Vfx.VfxAnchors
   root: {fileID: 5569433881789608738}
   center: {fileID: 847001085499203002}
   top: {fileID: 2288930143762090870}

@@ -345,7 +345,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: caf30402f9398fc48bb46cef0843b0f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.IconToggleButton
   icon: {fileID: 6270165493018392050}
   onSprite: {fileID: 6186968429895414250, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   offSprite: {fileID: 8291676609045134360, guid: 92ecadef7a47eb64a88debe1ee60274d, type: 3}
@@ -725,7 +725,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 907af1d528c112844af15882df56f59a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.VolumeSettingsView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.VolumeSettingsView
   soundSlider: {fileID: 56232161659720073}
   musicSlider: {fileID: 3014972832376965452}
 --- !u!1 &7198115983374004567
@@ -817,7 +817,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21b0e9553328db14495d5b132603268a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.SettingPanelView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.SettingPanelView
   resetGameDataButton: {fileID: 7222587406764808201}
   showResetButton: 0
 --- !u!1 &7222587406764808201
@@ -1014,7 +1014,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 8590534417005797933}
   action: 0
   useTransition: 0
@@ -1354,7 +1354,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: caf30402f9398fc48bb46cef0843b0f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.IconToggleButton
   icon: {fileID: 4694779050449993770}
   onSprite: {fileID: 7184345469625466894, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   offSprite: {fileID: 6907155299011089645, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
@@ -1496,7 +1496,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db4bd97f2d2eb6343ae1ce625919c13c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.PanelToggleButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.PanelToggleButton
   target: {fileID: 7198115983374004567}
   action: 1
   useTransition: 0

@@ -936,7 +936,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0424b8c77d554394ab5cf53c08ef7771, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.AnimatorBoolButton
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.AnimatorBoolButton
   animator: {fileID: 0}
   parameter: AboutOpen
   value: 0
@@ -1240,7 +1240,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21b0e9553328db14495d5b132603268a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.SettingPanelView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.SettingPanelView
   resetGameDataButton: {fileID: 0}
   showResetButton: 0
 --- !u!114 &5590204118428029788
@@ -1254,7 +1254,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d487c3aa9d605946b5647e375d3e4ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.AboutActView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.ActSelection.AboutActView
   selection: {fileID: 0}
   title: {fileID: 535598464148711701}
   storyText: {fileID: 4093928072590934305}

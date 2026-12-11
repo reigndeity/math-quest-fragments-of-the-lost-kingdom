@@ -213,7 +213,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f344cd6535249aa960a022c8d3e2f2e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionTileView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionTileView
   button: {fileID: 9167717151511526498}
   label: {fileID: 3921578667262413789}
 --- !u!1 &1725645570385940789
@@ -509,7 +509,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f344cd6535249aa960a022c8d3e2f2e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionTileView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionTileView
   button: {fileID: 2638243084672330631}
   label: {fileID: 529397852154955639}
 --- !u!1 &5340864467615790190
@@ -645,7 +645,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f344cd6535249aa960a022c8d3e2f2e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionTileView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionTileView
   button: {fileID: 9114698348526418314}
   label: {fileID: 6625171966490750117}
 --- !u!1 &5404205165188768571
@@ -870,7 +870,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f344cd6535249aa960a022c8d3e2f2e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionTileView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionTileView
   button: {fileID: 8501352820329594281}
   label: {fileID: 2040703358966047000}
 --- !u!1 &6372112187448485410
@@ -1145,7 +1145,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa9f73fea09d4dd48960be5ba47dd4bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionBuilderTutorialDemo
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Tutorials.ExpressionBuilderTutorialDemo
   startDelay: 0.8
   pauseBeforeLoop: 1.5
   moveTime: 0.7
@@ -1298,7 +1298,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfa72c036f734483b44f79ab8259a6e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionSlotView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionSlotView
   button: {fileID: 6508202533141570345}
   background: {fileID: 7459479627407007104}
   label: {fileID: 4415887596383324402}
@@ -1515,7 +1515,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfa72c036f734483b44f79ab8259a6e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionSlotView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionSlotView
   button: {fileID: 470322359787672141}
   background: {fileID: 2240742156522933086}
   label: {fileID: 7473353449467276705}
@@ -1812,7 +1812,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfa72c036f734483b44f79ab8259a6e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.ExpressionSlotView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Answers.ExpressionSlotView
   button: {fileID: 216899510642441295}
   background: {fileID: 3779860645073807875}
   label: {fileID: 839272133729307696}

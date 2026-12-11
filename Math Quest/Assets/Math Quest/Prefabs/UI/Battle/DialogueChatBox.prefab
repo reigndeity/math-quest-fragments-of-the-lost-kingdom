@@ -459,7 +459,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2101d817699840b2a6cd421c5615779e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.DialogueChatBox
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Dialogue.DialogueChatBox
   typewriter: {fileID: 7000000000000000002}
   label: {fileID: 4901716885358439833}
   mathLabel: {fileID: 1012646320124237918}

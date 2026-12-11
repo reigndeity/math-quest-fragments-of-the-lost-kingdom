@@ -203,7 +203,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -473,7 +473,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -2041,7 +2041,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -2174,7 +2174,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -2307,7 +2307,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayRandom
         m_Mode: 1
         m_Arguments:
@@ -2519,7 +2519,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -3063,7 +3063,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -3196,7 +3196,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: Slower
         m_Mode: 1
         m_Arguments:
@@ -3273,7 +3273,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51e58b7b5e445f6459c316e3138d02dc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Bootstrap.TransitionShowcase
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Testing.TransitionShowcase
   wipe: {fileID: 1561487992}
   page: {fileID: 2084054342}
   pageLabel: {fileID: 1994827597}
@@ -3655,7 +3655,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -3788,7 +3788,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -4077,7 +4077,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e58e6555e022eac41aafa6c655bfed50, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Bootstrap.ScreenWipe
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Core.ScreenWipe
   cellRoot: {fileID: 1610013294}
   blocker: {fileID: 1867393002}
   color: {r: 0.06, g: 0.05, b: 0.1, a: 1}
@@ -4428,7 +4428,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -4561,7 +4561,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: NextColor
         m_Mode: 1
         m_Arguments:
@@ -4906,7 +4906,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -5039,7 +5039,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: PlayStyle
         m_Mode: 3
         m_Arguments:
@@ -5172,7 +5172,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1218647773}
-        m_TargetAssemblyTypeName: MathQuest.Bootstrap.TransitionShowcase, MathQuest.Runtime
+        m_TargetAssemblyTypeName: MathQuest.Testing.TransitionShowcase, MathQuest.Runtime
         m_MethodName: Faster
         m_Mode: 1
         m_Arguments:

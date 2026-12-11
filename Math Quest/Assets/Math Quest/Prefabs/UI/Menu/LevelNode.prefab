@@ -238,7 +238,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f360de268eeb481ea362c994bd7e76b9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.RadialLayoutGroup
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.RadialLayoutGroup
   useFixedRadius: 0
   radius: 200
   radiusOffset: 50
@@ -502,7 +502,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c3e9a41d2b84f6e9a0d5c1b8e2f4a63, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelNode
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.LevelMap.LevelNode
   button: {fileID: 1071478574455989326}
   numberText: {fileID: 6442764866377347356}
   lockedObject: {fileID: 954071086815808216}

@@ -199,7 +199,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6619cc84869f4f62963a26d7df5fcb36, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.HeartView
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Battle.Characters.HeartView
   fill: {fileID: 1191060515240537513}
 --- !u!1 &7877473569255305846
 GameObject:

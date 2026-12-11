@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using MathQuest.Data;
-using MathQuest.UI;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using MathQuest.Data;
+using MathQuest.UI.LevelMap;
 
 namespace MathQuest.Editor
 {
