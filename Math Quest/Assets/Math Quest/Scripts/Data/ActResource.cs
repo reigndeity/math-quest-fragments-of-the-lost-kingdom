@@ -73,7 +73,7 @@ namespace MathQuest.Data
         [Header("Music")]
         [Tooltip("Plays in a loop on this act's level map (the level selection screen).")]
         public AudioClip levelMapMusic;
-        [Tooltip("Plays in a loop during this act's battles.")]
+        [Tooltip("Plays in a loop during this act's battles. A level can play its own instead (its Battle Music).")]
         public AudioClip battleMusic;
 
         [Header("Level map")]

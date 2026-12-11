@@ -43,6 +43,13 @@ namespace MathQuest.Data
                  + "0 uses the player's own Max Hearts (from the player's Character Resource).")]
         [Min(0)] public int playerHearts;
 
+        [Tooltip("Optional. Plays in this level's battle instead of the act's Battle Music, for example a boss theme on "
+                 + "the last level. Empty: the act's Battle Music.")]
+        public AudioClip battleMusic;
+
+        /// <summary>The music for this level's battle: its own Battle Music, or the act's.</summary>
+        public AudioClip BattleMusicIn(ActResource act) => battleMusic != null ? battleMusic : act != null ? act.battleMusic : null;
+
         [Tooltip("Plays before the battle. Each line says who speaks, so either side can go first.")]
         public List<DialogueLine> startDialogue = new();
 

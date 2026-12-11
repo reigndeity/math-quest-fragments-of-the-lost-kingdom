@@ -276,7 +276,7 @@ namespace MathQuest.UI
                 return;
 
             LevelSession.Set(map.Act, Current.Level);
-            AudioManager.PlayMusic(map.Act.battleMusic); // changes while the screen covers, so the battle opens with its music
+            AudioManager.PlayMusic(Current.Level.BattleMusicIn(map.Act)); // changes while the screen covers, so the battle opens with its music
             SceneLoader.Replace(battleSceneName, gameObject.scene, useTransition, transitionStyle);
         }
     }

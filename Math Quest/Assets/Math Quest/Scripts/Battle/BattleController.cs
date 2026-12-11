@@ -232,7 +232,7 @@ namespace MathQuest.Battle
 
             // This act's battle music, asked for straight away, while the loading transition still covers the screen.
             // (Pressing Play on the map usually started it already; then it simply carries on.)
-            AudioManager.PlayMusic(act != null ? act.battleMusic : null);
+            AudioManager.PlayMusic(level != null ? level.BattleMusicIn(act) : act != null ? act.battleMusic : null);
 
             if (submitButton == null)
                 Debug.LogError("BattleController needs the Submit Button assigned.", this);

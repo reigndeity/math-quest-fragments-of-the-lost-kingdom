@@ -16,6 +16,7 @@ MonoBehaviour:
   enemy: {fileID: 11400000, guid: 51edc64bf7f07ee44bb3e7a19b9a3894, type: 2}
   enemyHearts: 10
   playerHearts: 5
+  battleMusic: {fileID: 8300000, guid: 4b7acbcac4ee495a815614414d194fec, type: 3}
   startDialogue:
   - speaker: 1
     text: "You have come to trim me. Everyone always does. I will not be contained. I am endless. I am free."
