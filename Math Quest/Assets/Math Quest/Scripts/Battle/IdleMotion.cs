@@ -46,6 +46,14 @@ namespace MathQuest.Battle
         [Tooltip("Seconds for one sway there and back.")]
         [SerializeField, Min(0.1f)] private float swayPeriod = 3.2f;
 
+        [Header("Hop (a happy little jump, played by Hop())")]
+        [Tooltip("How high the hop goes, as a fraction of its height.")]
+        [SerializeField, Range(0f, 0.3f)] private float hopHeight = 0.08f;
+        [Tooltip("Seconds the whole hop takes: crouch, jump, land and settle.")]
+        [SerializeField, Min(0.1f)] private float hopDuration = 0.5f;
+        [Tooltip("How much it squashes when crouching and landing, and stretches in the air, as a fraction of its height.")]
+        [SerializeField, Range(0f, 0.3f)] private float hopSquash = 0.1f;
+
         [Header("Timing")]
         [Tooltip("On: starts at a random point of each motion, so two characters never move in step.")]
         [SerializeField] private bool randomStart = true;
@@ -60,6 +68,7 @@ namespace MathQuest.Battle
         private Transform feet;
         private float startTime;
         private float floatPhase, breathePhase, swayPhase;
+        private float hopStart = -1f; // when the running hop started; below 0 = no hop
 
         // What this added last frame, taken off again before adding this frame's.
         private Vector3 addedPosition;
@@ -95,6 +104,47 @@ namespace MathQuest.Battle
             PrefabStage.prefabSaving -= OnPrefabSaving;
 #endif
             Remove();
+        }
+
+        /// <summary>A happy little hop on top of the idle: a crouch, a jump with a stretch, then a squash on landing.</summary>
+        public void Hop()
+        {
+            hopStart = Now;
+            if (!ShouldMove)
+                hopStart = -1f;
+        }
+
+        // How high the hop is right now (fraction of the height) and how much taller it is drawn (negative = squashed).
+        private void HopNow(out float rise, out float stretch)
+        {
+            rise = 0f;
+            stretch = 0f;
+            if (hopStart < 0f)
+                return;
+
+            float t = (Now - hopStart) / hopDuration;
+            if (t >= 1f)
+            {
+                hopStart = -1f;
+                return;
+            }
+
+            const float crouchEnd = 0.15f, landAt = 0.65f;
+            if (t < crouchEnd) // crouch
+            {
+                stretch = -hopSquash * Mathf.Sin(t / crouchEnd * Mathf.PI * 0.5f);
+            }
+            else if (t < landAt) // in the air: up and down, stretched on the way up
+            {
+                float air = (t - crouchEnd) / (landAt - crouchEnd);
+                rise = hopHeight * 4f * air * (1f - air);
+                stretch = Mathf.Lerp(-hopSquash, hopSquash * 0.6f * (1f - air), Mathf.Clamp01(air / 0.15f)); // springs out of the crouch
+            }
+            else // land: squash, then back to normal
+            {
+                float land = (t - landAt) / (1f - landAt);
+                stretch = -hopSquash * Mathf.Sin(land * Mathf.PI) * (1f - 0.5f * land);
+            }
         }
 
         // Play mode: game time. Outside it, the clock (game time does not move there).
@@ -133,7 +183,10 @@ namespace MathQuest.Battle
             float breath = breatheAmount > 0f ? (Wave(time, breathePeriod, breathePhase) * 0.5f + 0.5f) * breatheAmount : 0f;
             float angle = swayAngle > 0f ? Wave(time, swayPeriod, swayPhase) * swayAngle : 0f;
 
-            Vector2 scale = new(1f - breath * 0.5f, 1f + breath);
+            HopNow(out float hopRise, out float hopStretch);
+            rise += hopRise * height;
+            float tall = breath + hopStretch;
+            Vector2 scale = new(1f - tall * 0.5f, 1f + tall);
 
             // Keep the feet where they are: where they sit from this object's pivot, before and after the breath and sway.
             Vector2 foot = FootFromPivot(height);

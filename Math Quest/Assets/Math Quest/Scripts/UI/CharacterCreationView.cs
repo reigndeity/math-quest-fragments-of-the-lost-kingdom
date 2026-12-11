@@ -26,10 +26,14 @@ namespace MathQuest.UI
         [Header("Boy")]
         [SerializeField] private Button boyButton;
         [SerializeField] private GameObject boySelected;
+        [Tooltip("The boy's picture (BoyButton > Icon), which idles and hops when picked. Empty: found inside the Boy Button.")]
+        [SerializeField] private MathQuest.Battle.IdleMotion boyFigure;
 
         [Header("Girl")]
         [SerializeField] private Button girlButton;
         [SerializeField] private GameObject girlSelected;
+        [Tooltip("The girl's picture (GirlButton > Icon), which idles and hops when picked. Empty: found inside the Girl Button.")]
+        [SerializeField] private MathQuest.Battle.IdleMotion girlFigure;
 
         [Header("Name")]
         [SerializeField] private TMP_InputField nameInput;
@@ -147,6 +151,20 @@ namespace MathQuest.UI
             hasPicked = true;
             PlayerProfile.Character = character;
             Refresh();
+
+            // The picked one hops for joy.
+            MathQuest.Battle.IdleMotion figure = character == PlayerCharacter.Boy
+                ? FindFigure(ref boyFigure, boyButton)
+                : FindFigure(ref girlFigure, girlButton);
+            if (figure != null)
+                figure.Hop();
+        }
+
+        private static MathQuest.Battle.IdleMotion FindFigure(ref MathQuest.Battle.IdleMotion figure, Button button)
+        {
+            if (figure == null && button != null)
+                figure = button.GetComponentInChildren<MathQuest.Battle.IdleMotion>(true);
+            return figure;
         }
 
         private void OnNameChanged(string _) => Refresh();

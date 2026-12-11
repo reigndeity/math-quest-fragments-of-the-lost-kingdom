@@ -3233,6 +3233,7 @@ GameObject:
   - component: {fileID: 493836644}
   - component: {fileID: 493836646}
   - component: {fileID: 493836645}
+  - component: {fileID: 354397940}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -7509,6 +7510,7 @@ GameObject:
   - component: {fileID: 1262449866}
   - component: {fileID: 1262449868}
   - component: {fileID: 1262449867}
+  - component: {fileID: 1975077427}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -14838,3 +14840,49 @@ SceneRoots:
   - {fileID: 1992225702}
   - {fileID: 1817771405}
   - {fileID: 1409853962}
+--- !u!114 &354397940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493836643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatHeight: 0
+  floatPeriod: 2.4
+  breatheAmount: 0.02
+  breathePeriod: 2.4
+  swayAngle: 0
+  swayPeriod: 3.2
+  hopHeight: 0.08
+  hopDuration: 0.5
+  hopSquash: 0.1
+  randomStart: 1
+  previewInEditor: 0
+--- !u!114 &1975077427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262449865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatHeight: 0
+  floatPeriod: 2.4
+  breatheAmount: 0.02
+  breathePeriod: 2.4
+  swayAngle: 0
+  swayPeriod: 3.2
+  hopHeight: 0.08
+  hopDuration: 0.5
+  hopSquash: 0.1
+  randomStart: 1
+  previewInEditor: 0
