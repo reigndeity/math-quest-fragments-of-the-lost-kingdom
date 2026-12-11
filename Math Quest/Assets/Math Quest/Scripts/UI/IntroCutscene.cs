@@ -18,7 +18,8 @@ namespace MathQuest.UI
     ///
     /// Put this on a full-screen object at the top of the menu's Canvas (last child, so it draws over everything) and
     /// leave the object switched off. The video picture, the black fade, the Video Player and its Audio Source are
-    /// made when it first plays. Taps are blocked while it runs.
+    /// made when it first plays. Taps are blocked while it runs, except on the Skip button: it shows once the video has
+    /// faded in, and skipping fades out to black straight away and goes on as if the video had ended.
     /// </summary>
     public sealed class IntroCutscene : MonoBehaviour
     {
@@ -43,11 +44,17 @@ namespace MathQuest.UI
         [Tooltip("Seconds to wait for the video to load before giving up and going on without it.")]
         [SerializeField, Min(1f)] private float loadTimeout = 10f;
 
+        [Header("Skip")]
+        [Tooltip("A button inside this object (SkipButton). Hidden until the video has faded in; pressing it fades out to "
+                 + "black and carries on as if the video had ended. Empty: the cutscene cannot be skipped.")]
+        [SerializeField] private Button skipButton;
+
         private RawImage picture;
         private Image black;
         private VideoPlayer player;
         private AudioSource sound;
         private RenderTexture texture;
+        private bool skipRequested;
 
         /// <summary>True from Play until the callback.</summary>
         public bool IsPlaying { get; private set; }
@@ -70,6 +77,8 @@ namespace MathQuest.UI
             picture.enabled = false;
             SetBlack(1f);
             sound.volume = 0f;
+            skipRequested = false;
+            ShowSkip(false);
 
             AudioManager.StopMusic(fadeToBlack);
             player.Prepare();
@@ -103,13 +112,15 @@ namespace MathQuest.UI
                 float loud = TargetVolume();
                 yield return Fade(fadeIn, k => { SetBlack(1f - k); sound.volume = loud * k; });
 
+                ShowSkip(true);
                 double fadeAt = Math.Max(0.0, player.length - fadeOut);
-                while (player.isPlaying && player.time < fadeAt)
+                while (player.isPlaying && player.time < fadeAt && !skipRequested)
                 {
                     sound.volume = TargetVolume(); // follows the Music slider if it changes
                     yield return null;
                 }
 
+                ShowSkip(false);
                 float from = sound.volume;
                 yield return Fade(fadeOut, k => { SetBlack(k); sound.volume = from * (1f - k); });
                 player.Stop();
@@ -122,6 +133,20 @@ namespace MathQuest.UI
             SetBlack(1f);
             IsPlaying = false;
             done?.Invoke();
+        }
+
+        /// <summary>Fades out to black now and carries on as if the video had ended. What the Skip button does.</summary>
+        public void Skip()
+        {
+            if (IsPlaying)
+                skipRequested = true;
+            ShowSkip(false);
+        }
+
+        private void ShowSkip(bool show)
+        {
+            if (skipButton != null)
+                skipButton.gameObject.SetActive(show);
         }
 
         private float TargetVolume() => volume * GameSettings.MusicVolume;
@@ -193,6 +218,12 @@ namespace MathQuest.UI
             player.EnableAudioTrack(0, true);
             player.SetTargetAudioSource(0, sound);
             player.clip = clip;
+
+            if (skipButton != null)
+            {
+                skipButton.transform.SetAsLastSibling(); // over the video and the black fade
+                skipButton.onClick.AddListener(Skip);
+            }
         }
 
         private static void Stretch(RectTransform rect)
