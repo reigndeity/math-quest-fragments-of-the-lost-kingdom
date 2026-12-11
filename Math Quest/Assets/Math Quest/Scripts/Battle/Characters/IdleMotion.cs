@@ -89,7 +89,9 @@ namespace MathQuest.Battle.Characters
             rect = transform as RectTransform;
             VfxAnchors anchors = GetComponentInChildren<VfxAnchors>(true);
             if (anchors != null)
+            {
                 feet = anchors.Get(VfxAnchorPoint.Root);
+            }
         }
 
         private void OnEnable()
@@ -121,7 +123,9 @@ namespace MathQuest.Battle.Characters
         {
             hopStart = Now;
             if (!ShouldMove)
+            {
                 hopStart = -1f;
+            }
         }
 
         // How high the hop is right now (fraction of the height) and how much taller it is drawn (negative = squashed).
@@ -130,7 +134,9 @@ namespace MathQuest.Battle.Characters
             rise = 0f;
             stretch = 0f;
             if (hopStart < 0f)
+            {
                 return;
+            }
 
             float t = (Now - hopStart) / hopDuration;
             if (t >= 1f)
@@ -165,10 +171,14 @@ namespace MathQuest.Battle.Characters
             get
             {
                 if (Application.isPlaying)
+                {
                     return true;
+                }
 #if UNITY_EDITOR
                 if (!previewInEditor)
+                {
                     return false;
+                }
                 // A prefab copy in a scene: moving it would record overrides on it. Preview it in the prefab instead.
                 return PrefabStageUtility.GetPrefabStage(gameObject) != null || !PrefabUtility.IsPartOfPrefabInstance(this);
 #else
@@ -181,10 +191,14 @@ namespace MathQuest.Battle.Characters
         {
             Remove();
             if (!ShouldMove)
+            {
                 return;
+            }
 
             if (rect == null)
+            {
                 Awake();
+            }
 
             float time = Now - startTime;
             float height = rect != null ? rect.rect.height : 1f;
@@ -219,26 +233,34 @@ namespace MathQuest.Battle.Characters
         private void KeepEditorPlaying()
         {
             if (!Application.isPlaying && previewInEditor && this != null && isActiveAndEnabled)
+            {
                 EditorApplication.QueuePlayerLoopUpdate();
+            }
         }
 
         private void OnSceneSaving(UnityEngine.SceneManagement.Scene scene, string path)
         {
             if (this != null && gameObject.scene == scene)
+            {
                 Remove(); // never save the movement; it carries on next frame
+            }
         }
 
         private void OnPrefabSaving(GameObject prefabRoot)
         {
             if (this != null && transform.IsChildOf(prefabRoot.transform))
+            {
                 Remove();
+            }
         }
 
         // Turning the preview off (or changing a number) puts it back still until the next frame.
         private void OnValidate()
         {
             if (!Application.isPlaying && !previewInEditor)
-                EditorApplication.delayCall += () => { if (this != null) Remove(); };
+            {
+                EditorApplication.delayCall += () => { if (this != null) { Remove(); } };
+            }
         }
 #endif
 
@@ -246,11 +268,16 @@ namespace MathQuest.Battle.Characters
         private void Remove()
         {
             if (addedPosition == Vector3.zero && addedAngle == 0f && addedScale == Vector2.one)
+            {
                 return; // nothing added: leave the object untouched (so a still scene never shows as changed)
+            }
 
             transform.localPosition -= addedPosition;
             if (addedAngle != 0f)
+            {
                 transform.localRotation *= Quaternion.Euler(0f, 0f, -addedAngle);
+            }
+
             Vector3 s = transform.localScale;
             transform.localScale = new Vector3(s.x / addedScale.x, s.y / addedScale.y, s.z);
 
@@ -263,7 +290,9 @@ namespace MathQuest.Battle.Characters
         private Vector2 FootFromPivot(float height)
         {
             if (feet != null && feet != transform)
+            {
                 return transform.InverseTransformPoint(feet.position);
+            }
 
             float pivotY = rect != null ? rect.pivot.y : 0.5f;
             return new Vector2(0f, -pivotY * height);

@@ -59,12 +59,16 @@ namespace MathQuest.Data
         private void OnValidate()
         {
             if (slots.Count == 1)
+            {
                 Debug.LogWarning($"{name} has only 1 slot, which is just a multiple choice question with extra dragging. "
                                  + "Use a Multiple Choice Answer Resource instead.", this);
+            }
 
             if (slots.Count > MaxSlots)
+            {
                 Debug.LogWarning($"{name} has {slots.Count} slots. Keep it to {MaxSlots} or fewer by joining two tiles into one "
                                  + "(for example \"a number\", or a sign with its term like \"-20\").", this);
+            }
         }
         public IReadOnlyList<ExpressionTile> Tiles => tiles;
         public IReadOnlyList<ExpressionSlot> Slots => slots;
@@ -89,12 +93,16 @@ namespace MathQuest.Data
         public bool IsCorrect(IReadOnlyList<string> placedTileIds)
         {
             if (placedTileIds.Count != slots.Count)
+            {
                 return false;
+            }
 
             foreach (ExpressionArrangement arrangement in acceptedArrangements)
             {
                 if (arrangement.tileIds.Count != placedTileIds.Count)
+                {
                     continue;
+                }
 
                 bool matches = true;
                 for (int i = 0; i < placedTileIds.Count; i++)
@@ -107,7 +115,9 @@ namespace MathQuest.Data
                 }
 
                 if (matches)
+                {
                     return true;
+                }
             }
 
             return false;

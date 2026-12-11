@@ -5,9 +5,9 @@ using System.Reflection;
 using System.Text;
 using Febucci.UI;
 using Febucci.UI.Core;
-using TMPro;
 using TexDrawLib;
 using TexDrawLib.Core;
+using TMPro;
 using UnityEngine;
 
 namespace MathQuest.Battle.Dialogue
@@ -180,7 +180,10 @@ namespace MathQuest.Battle.Dialogue
             {
                 mathGroup = mathLabel.GetComponent<CanvasGroup>();
                 if (mathGroup == null)
+                {
                     mathGroup = mathLabel.gameObject.AddComponent<CanvasGroup>();
+                }
+
                 mathGroup.interactable = false;
                 mathGroup.blocksRaycasts = false;
                 mathLabel.gameObject.SetActive(false);
@@ -192,7 +195,9 @@ namespace MathQuest.Battle.Dialogue
         private void LateUpdate()
         {
             if (usingMath && mathRoutine != null)
+            {
                 SetMathReveal(mathCut);
+            }
         }
 
         /// <summary>Mirrors the bubble and its text sideways (scale x = -1), or restores them.</summary>
@@ -201,9 +206,14 @@ namespace MathQuest.Battle.Dialogue
             float x = mirrored ? -1f : 1f;
             SetScaleX((RectTransform)transform, x);
             if (label != null)
+            {
                 SetScaleX(label.rectTransform, x);
+            }
+
             if (mathLabel != null)
+            {
                 SetScaleX(mathLabel.rectTransform, x);
+            }
         }
 
         /// <summary>
@@ -213,20 +223,31 @@ namespace MathQuest.Battle.Dialogue
         public void SetGuideStyle(bool guide)
         {
             if (!guide)
+            {
                 return; // a new bubble already is the normal style
+            }
 
             isGuide = true;
 
             if (guideSprite != null && TryGetComponent(out UnityEngine.UI.Image body))
+            {
                 body.sprite = guideSprite;
+            }
 
             if (guideTail != null)
+            {
                 guideTail.SetActive(true);
+            }
 
             if (label != null)
+            {
                 SetTextArea(label.rectTransform);
+            }
+
             if (mathLabel != null)
+            {
                 SetTextArea(mathLabel.rectTransform);
+            }
         }
 
         private void SetTextArea(RectTransform target)
@@ -243,18 +264,25 @@ namespace MathQuest.Battle.Dialogue
 
             // Long equations are cut at their = signs so they can wrap; everything below uses this line.
             if (fit != null && !string.IsNullOrEmpty(text))
+            {
                 text = BreakLongEquations(text, fit.breakEquationsLongerThan);
+            }
 
             bool hasMath = mathLabel != null && !string.IsNullOrEmpty(text) && text.Contains('$');
             label.gameObject.SetActive(!hasMath);
             if (mathLabel != null)
+            {
                 mathLabel.gameObject.SetActive(hasMath);
+            }
 
             currentText = text;
             usingMath = hasMath;
             mathCut = 0;
             if (mathGroup != null)
+            {
                 mathGroup.alpha = 1f;
+            }
+
             glyphMode = null;
             if (hasMath)
             {
@@ -274,16 +302,22 @@ namespace MathQuest.Battle.Dialogue
 
             IsTyping = true;
             if (hasMath)
+            {
                 mathRoutine = StartCoroutine(TypeMath(text));
+            }
             else
+            {
                 typewriter.ShowText(text);
+            }
         }
 
         /// <summary>Resizes the bubble and font again, for example after the settings changed.</summary>
         public void Refit()
         {
             if (fit == null || string.IsNullOrEmpty(currentText))
+            {
                 return;
+            }
 
             ApplySpeed();
             ApplyTextStyle();
@@ -307,7 +341,9 @@ namespace MathQuest.Battle.Dialogue
             float bubbleHeight = maxBubble;
 
             if (usingMath)
+            {
                 mathLabel.overflow = Overflow.Visible; // measure the real size, do not shrink
+            }
 
             for (float size = fit.maxFontSize; size >= minFont; size -= fit.fontStep)
             {
@@ -325,7 +361,9 @@ namespace MathQuest.Battle.Dialogue
             {
                 float natural = NaturalWidth(chosen) + inset.x + 2f; // +2 so rounding never wraps the line
                 if (natural < maxWidth)
+                {
                     ApplyWidth(root, Mathf.Clamp(natural, fit.minBubbleWidth, maxWidth));
+                }
             }
 
             ApplyFont(chosen);
@@ -333,26 +371,35 @@ namespace MathQuest.Battle.Dialogue
 
             // Measuring re-parsed the line, so put the reveal back where it was.
             if (usingMath)
+            {
                 SetMathReveal(mathCut);
+            }
         }
 
         private void OnPlainLetter(char letter)
         {
             if (!muteLetters)
+            {
                 LetterTyped?.Invoke(letter);
+            }
         }
 
         /// <summary>Finishes the current line immediately.</summary>
         public void Skip()
         {
             if (!IsTyping)
+            {
                 return;
+            }
 
             if (mathRoutine != null)
             {
                 StopMath();
                 if (mathGroup != null)
+                {
                     mathGroup.alpha = 1f;
+                }
+
                 SetMathReveal(currentText.Length);
                 Finish();
                 return;
@@ -444,7 +491,9 @@ namespace MathQuest.Battle.Dialogue
                 float x = fit.plainTextAlign == ChatBoxTextAlign.Center ? 0.5f : 0f;
                 Vector2 alignment = mathLabel.alignment;
                 if (!Mathf.Approximately(alignment.x, x))
+                {
                     mathLabel.alignment = new Vector2(x, alignment.y); // re-parses; the typing loop copes
+                }
             }
         }
 
@@ -487,7 +536,9 @@ namespace MathQuest.Battle.Dialogue
         private void ReadDesign(RectTransform root)
         {
             if (designRead)
+            {
                 return;
+            }
 
             designRead = true;
             float height = root.rect.height;
@@ -505,7 +556,9 @@ namespace MathQuest.Battle.Dialogue
         {
             // Ignore the signal unless the typewriter has really stopped.
             if (typewriter.isShowingText)
+            {
                 return;
+            }
 
             Finish();
         }
@@ -513,7 +566,9 @@ namespace MathQuest.Battle.Dialogue
         private void Finish()
         {
             if (!IsTyping)
+            {
                 return;
+            }
 
             IsTyping = false;
             Typed?.Invoke();
@@ -535,7 +590,9 @@ namespace MathQuest.Battle.Dialogue
                 }
 
                 if (!inMath && !char.IsWhiteSpace(c))
+                {
                     count++;
+                }
             }
 
             plainBefore[text.Length] = count;
@@ -549,17 +606,23 @@ namespace MathQuest.Battle.Dialogue
         private void SetMathReveal(int cut)
         {
             if (mathLabel == null || currentText == null)
+            {
                 return;
+            }
 
             mathCut = Mathf.Clamp(cut, 0, currentText.Length);
 
             if (glyphMode == null)
+            {
                 DecideGlyphMode();
+            }
 
             if (glyphMode == true)
             {
                 if (mathLabel.text != currentText)
+                {
                     mathLabel.text = currentText; // never changes while typing, so nothing re-parses
+                }
 
                 mathLabel.CalculateLayoutInputHorizontal();
                 CollectSegments();
@@ -573,7 +636,9 @@ namespace MathQuest.Battle.Dialogue
                 : currentText.Substring(0, q) + HiddenColor + currentText.Substring(q);
 
             if (mathLabel.text != composed)
+            {
                 mathLabel.text = composed;
+            }
 
             mathLabel.CalculateLayoutInputHorizontal(); // parses and boxes now if the text changed
 
@@ -599,19 +664,25 @@ namespace MathQuest.Battle.Dialogue
         private void VisitForLetters(Atom atom)
         {
             if (atom == null)
+            {
                 return;
+            }
 
             if (atom is ParagraphAtom paragraph)
             {
                 foreach (Atom child in paragraph.children)
                 {
                     if (!(child is WordAtom word))
+                    {
                         continue;
+                    }
 
                     foreach (Atom letter in word.children)
                     {
                         if (letter is CharAtom ch)
+                        {
                             plainAtoms.Add(ch);
+                        }
                     }
                 }
 
@@ -621,7 +692,9 @@ namespace MathQuest.Battle.Dialogue
             if (atom is LayoutAtom layout)
             {
                 foreach (Atom child in layout.children)
+                {
                     VisitForLetters(child);
+                }
             }
         }
 
@@ -629,7 +702,9 @@ namespace MathQuest.Battle.Dialogue
         {
             int n = plainAtoms.Count;
             if (n == 0)
+            {
                 return;
+            }
 
             // Ligatures can make the atom count differ from the letter count, so scale.
             int shown = plainBefore[Mathf.Clamp(mathCut, 0, plainBefore.Length - 1)];
@@ -644,7 +719,9 @@ namespace MathQuest.Battle.Dialogue
                 byte wanted = k < visible ? fullAlpha : (byte)0;
                 Color32 color = plainAtoms[k].color;
                 if (color.a == wanted)
+                {
                     continue;
+                }
 
                 color.a = wanted;
                 plainAtoms[k].color = color;
@@ -668,7 +745,9 @@ namespace MathQuest.Battle.Dialogue
         private static string BreakLongEquations(string text, int maxLength)
         {
             if (maxLength <= 0 || text.IndexOf('$') < 0)
+            {
                 return text;
+            }
 
             var result = new StringBuilder(text.Length + 16);
             int i = 0;
@@ -747,7 +826,10 @@ namespace MathQuest.Battle.Dialogue
                 if (c == '\\')
                 {
                     while (i + 1 < text.Length && char.IsLetter(text[i + 1]))
+                    {
                         i++;
+                    }
+
                     continue;
                 }
 
@@ -762,7 +844,9 @@ namespace MathQuest.Battle.Dialogue
             for (int i = 0; i < text.Length; i++)
             {
                 if (text[i] != '$')
+                {
                     continue;
+                }
 
                 if (!equation)
                 {
@@ -788,7 +872,9 @@ namespace MathQuest.Battle.Dialogue
             {
                 unitBefore[i] = units;
                 if (typeable[i])
+                {
                     units++;
+                }
             }
 
             sourceSegments.Add(new SourceSegment { start = start, end = end, units = units, isEquation = isEquation });
@@ -798,7 +884,9 @@ namespace MathQuest.Battle.Dialogue
         {
             glyphMode = false;
             if (fit != null && !fit.typeEquations)
+            {
                 return;
+            }
 
             // Look at TEXDraw's layout of the whole line and check it matches the source: plain,
             // equation, plain, equation, ... If it does not, equations simply appear as blocks.
@@ -822,7 +910,9 @@ namespace MathQuest.Battle.Dialogue
             Atom root = mathLabel.orchestrator != null ? mathLabel.orchestrator.latestAtomCache : null;
             ParagraphAtom paragraph = FindParagraph(root);
             if (paragraph == null)
+            {
                 return;
+            }
 
             var plain = new List<Fade>();
             foreach (Atom child in paragraph.children)
@@ -832,7 +922,9 @@ namespace MathQuest.Battle.Dialogue
                     foreach (Atom letter in word.children)
                     {
                         if (letter is CharAtom ch)
+                        {
                             plain.Add(new Fade { letter = ch });
+                        }
                     }
 
                     continue;
@@ -841,7 +933,9 @@ namespace MathQuest.Battle.Dialogue
                 var equation = new List<Fade>();
                 CollectFades(child, equation);
                 if (equation.Count == 0)
+                {
                     continue; // a space or other atom that draws nothing
+                }
 
                 treeSegments.Add(plain);
                 treeSegments.Add(equation);
@@ -854,7 +948,9 @@ namespace MathQuest.Battle.Dialogue
         private static ParagraphAtom FindParagraph(Atom atom)
         {
             if (atom is ParagraphAtom paragraph)
+            {
                 return paragraph;
+            }
 
             if (atom is LayoutAtom layout)
             {
@@ -862,7 +958,9 @@ namespace MathQuest.Battle.Dialogue
                 {
                     ParagraphAtom found = FindParagraph(child);
                     if (found != null)
+                    {
                         return found;
+                    }
                 }
             }
 
@@ -874,7 +972,9 @@ namespace MathQuest.Battle.Dialogue
         private static void CollectFades(Atom atom, List<Fade> into)
         {
             if (atom == null)
+            {
                 return;
+            }
 
             if (atom is CharAtom ch)
             {
@@ -884,7 +984,10 @@ namespace MathQuest.Battle.Dialogue
             {
                 CollectFades(fraction.numerator, into);
                 if (fraction.line)
+                {
                     into.Add(new Fade { bar = fraction });
+                }
+
                 CollectFades(fraction.denominator, into);
             }
             else if (atom is ScriptsAtom scripts)
@@ -923,14 +1026,18 @@ namespace MathQuest.Battle.Dialogue
             else if (atom is LayoutAtom layout)
             {
                 foreach (Atom child in layout.children)
+                {
                     CollectFades(child, into);
+                }
             }
         }
 
         private void ApplyGlyphs()
         {
             if (treeSegments.Count != sourceSegments.Count)
+            {
                 return; // the layout is mid-change; the next frame will match again
+            }
 
             byte fullAlpha = (byte)Mathf.RoundToInt(mathLabel.color.a * 255f);
             bool changed = false;
@@ -946,14 +1053,22 @@ namespace MathQuest.Battle.Dialogue
 
                 int visible;
                 if (mathCut >= segment.end)
+                {
                     visible = fades.Count;
+                }
                 else if (segment.units <= 0)
+                {
                     visible = 0;
+                }
                 else
+                {
                     visible = Mathf.RoundToInt(typed * (float)fades.Count / segment.units);
+                }
 
                 for (int k = 0; k < fades.Count; k++)
+                {
                     changed |= SetAlpha(fades[k], k < visible ? fullAlpha : (byte)0);
+                }
             }
 
             if (changed)
@@ -969,7 +1084,9 @@ namespace MathQuest.Battle.Dialogue
             {
                 Color32 color = fade.letter.color;
                 if (color.a == alpha)
+                {
                     return false;
+                }
 
                 color.a = alpha;
                 fade.letter.color = color;
@@ -980,7 +1097,9 @@ namespace MathQuest.Battle.Dialogue
             {
                 var color = (Color32)FractionColor.GetValue(fade.bar);
                 if (color.a == alpha)
+                {
                     return false;
+                }
 
                 color.a = alpha;
                 FractionColor.SetValue(fade.bar, color);
@@ -1012,13 +1131,20 @@ namespace MathQuest.Battle.Dialogue
                 while (i < text.Length)
                 {
                     while (i < text.Length && !typeable[i])
+                    {
                         i++;
+                    }
+
                     if (i >= text.Length)
+                    {
                         break;
+                    }
 
                     i++; // one glyph
                     while (i < text.Length && !typeable[i])
+                    {
                         i++; // spaces, commands and the $ signs ride along with the glyph before them
+                    }
 
                     SetMathReveal(i);
                     LetterTyped?.Invoke('a');
@@ -1049,7 +1175,9 @@ namespace MathQuest.Battle.Dialogue
 
                 // Spaces appear together with the letter before them.
                 while (i < text.Length && char.IsWhiteSpace(text[i]))
+                {
                     i++;
+                }
 
                 SetMathReveal(i);
                 LetterTyped?.Invoke(shown);
@@ -1064,7 +1192,9 @@ namespace MathQuest.Battle.Dialogue
         private void StopMath()
         {
             if (mathRoutine == null)
+            {
                 return;
+            }
 
             StopCoroutine(mathRoutine);
             mathRoutine = null;

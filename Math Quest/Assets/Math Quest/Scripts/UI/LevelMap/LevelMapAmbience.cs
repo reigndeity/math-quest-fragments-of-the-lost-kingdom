@@ -1,7 +1,7 @@
 using System.Collections.Generic;
+using MathQuest.Data;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Data;
 
 namespace MathQuest.UI.LevelMap
 {
@@ -54,18 +54,25 @@ namespace MathQuest.UI.LevelMap
         {
             Clear();
             if (act == null || act.mapAmbience == null)
+            {
                 return;
+            }
 
             foreach (ActAmbience entry in act.mapAmbience)
             {
                 if (entry == null || entry.prefab == null)
+                {
                     continue;
+                }
 
                 EnsureStage();
                 GameObject effect = Instantiate(entry.prefab, stage, false);
                 effect.name = entry.prefab.name;
                 foreach (Renderer renderer in effect.GetComponentsInChildren<Renderer>(true))
+                {
                     renderer.sortingOrder = entry.sortingOrder; // the order between this act's effects
+                }
+
                 foreach (ParticleSystem particles in effect.GetComponentsInChildren<ParticleSystem>(true))
                 {
                     ParticleSystem.MainModule main = particles.main;
@@ -82,7 +89,9 @@ namespace MathQuest.UI.LevelMap
         {
             followed = content;
             if (followed != null)
+            {
                 lastFollowedPosition = FollowedPosition();
+            }
         }
 
         /// <summary>Where the followed content is, in this image's own UI units.</summary>
@@ -93,7 +102,9 @@ namespace MathQuest.UI.LevelMap
             foreach (GameObject effect in spawned)
             {
                 if (effect != null)
+                {
                     Destroy(effect);
+                }
             }
 
             spawned.Clear();
@@ -103,7 +114,9 @@ namespace MathQuest.UI.LevelMap
         private void EnsureStage()
         {
             if (stage != null)
+            {
                 return;
+            }
 
             stage = new GameObject("LevelMapAmbienceStage").transform;
             stage.position = stagePosition;
@@ -124,13 +137,17 @@ namespace MathQuest.UI.LevelMap
         private void LateUpdate()
         {
             if (stageCamera == null || !stageCamera.enabled)
+            {
                 return;
+            }
 
             // Follow the screen size: a new picture when it changes, and the same view height rule as the battle camera.
             int width = Mathf.Max(1, Screen.width);
             int height = Mathf.Max(1, Screen.height);
             if (picture == null || picture.width != width || picture.height != height)
+            {
                 MakePicture(width, height);
+            }
 
             Rect rect = ((RectTransform)transform).rect;
             stageCamera.orthographicSize = designSize * Mathf.Max(1f, rect.height / designHeight);
@@ -159,10 +176,15 @@ namespace MathQuest.UI.LevelMap
         private void ReleasePicture()
         {
             if (picture == null)
+            {
                 return;
+            }
 
             if (stageCamera != null)
+            {
                 stageCamera.targetTexture = null;
+            }
+
             image.texture = null;
             picture.Release();
             Destroy(picture);
@@ -174,20 +196,33 @@ namespace MathQuest.UI.LevelMap
         {
             bool showing = isActiveAndEnabled && spawned.Count > 0;
             if (stageCamera != null)
+            {
                 stageCamera.enabled = showing;
+            }
+
             if (stage != null)
+            {
                 stage.gameObject.SetActive(showing);
+            }
+
             if (image != null)
+            {
                 image.enabled = showing;
+            }
+
             if (!showing)
+            {
                 ReleasePicture();
+            }
         }
 
         private void OnEnable()
         {
             RefreshCamera();
             if (followed != null)
+            {
                 lastFollowedPosition = FollowedPosition(); // no jump for scrolling done while hidden
+            }
         }
 
         private void OnDisable() => RefreshCamera();
@@ -196,7 +231,9 @@ namespace MathQuest.UI.LevelMap
         {
             ReleasePicture();
             if (stage != null)
+            {
                 Destroy(stage.gameObject);
+            }
         }
     }
 }

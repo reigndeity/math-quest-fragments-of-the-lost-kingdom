@@ -36,31 +36,43 @@ namespace MathQuest.Battle.Tutorials
             {
                 Transform key = FindDeep(transform, name);
                 if (key != null)
+                {
                     keysToTap.Add((RectTransform)key);
+                }
             }
 
             Transform value = FindDeep(transform, "Value");
             if (value != null)
+            {
                 display = value.GetComponent<TMP_Text>();
+            }
 
             Transform found = transform.Find("SubmitButton");
             if (found != null)
+            {
                 submit = (RectTransform)found;
+            }
 
             Transform holder = transform.Find("KeypadHolder");
             if (holder != null)
+            {
                 keypadGroup = holder.GetComponent<CanvasGroup>();
+            }
         }
 
         private void Awake()
         {
             if (display != null)
+            {
                 emptyText = display.text;
+            }
 
             // The demo is only a picture: nothing in it can be tapped. (Raycasts are blocked instead of switching
             // interactable off, which would tint the buttons as if they were disabled.)
             if (keypadGroup != null)
+            {
                 keypadGroup.blocksRaycasts = false;
+            }
 
             if (submit != null && submit.TryGetComponent(out CanvasGroup group))
             {
@@ -75,13 +87,17 @@ namespace MathQuest.Battle.Tutorials
         protected override void ResetPieces()
         {
             if (display != null)
+            {
                 display.text = emptyText;
+            }
         }
 
         protected override IEnumerator PlayLoop(int index, Action<float> report)
         {
             if (keysToTap.Count == 0 || submit == null)
+            {
                 yield break;
+            }
 
             // Each key (and finally Submit) gets an equal share of the progress; the last tap lands on 1.
             int stops = keysToTap.Count + 1;
@@ -102,7 +118,10 @@ namespace MathQuest.Battle.Tutorials
                 {
                     typed += label;
                     if (display != null)
+                    {
                         display.text = typed;
+                    }
+
                     StartCoroutine(PressedLook(keyImage, 0.2f, keyPressedColor));
                 }, t => report(start + span * 0.7f + t * span * 0.3f));
             }
@@ -129,7 +148,9 @@ namespace MathQuest.Battle.Tutorials
             foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
             {
                 if (child.name == name)
+                {
                     return child;
+                }
             }
 
             return null;

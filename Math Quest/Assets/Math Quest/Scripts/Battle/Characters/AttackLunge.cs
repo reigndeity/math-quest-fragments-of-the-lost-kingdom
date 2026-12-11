@@ -52,7 +52,9 @@ namespace MathQuest.Battle.Characters
         private void LateUpdate()
         {
             if (opponent == null)
+            {
                 return;
+            }
 
             // Where the character is without the dash. Checked per axis, because a clip may key only X or only Y:
             // an axis the Animator wrote this frame is already clean; any other still holds last frame's dash.

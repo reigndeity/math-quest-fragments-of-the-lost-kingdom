@@ -31,12 +31,16 @@ namespace MathQuest.Battle.Tutorials
             foreach (Transform child in transform)
             {
                 if (child.name.StartsWith("TutoriaOptionChoice") || child.name.StartsWith("TutorialOptionChoice"))
+                {
                     options.Add((RectTransform)child);
+                }
             }
 
             Transform found = transform.Find("SubmitButton");
             if (found != null)
+            {
                 submit = (RectTransform)found;
+            }
         }
 
         private void Awake()
@@ -44,10 +48,14 @@ namespace MathQuest.Battle.Tutorials
             // The Submit button's animation sets an absolute Y, which would move it away from where it is placed in
             // the prefab. This button is only a picture, so it simply stays where it is.
             if (submit != null && submit.TryGetComponent(out Animator animator))
+            {
                 animator.enabled = false;
+            }
 
             if (submit != null && submit.TryGetComponent(out CanvasGroup group))
+            {
                 group.alpha = 1f;
+            }
         }
 
         // Two glides and two presses, the last of which counts up to its touch-down.
@@ -56,13 +64,17 @@ namespace MathQuest.Battle.Tutorials
         protected override void ResetPieces()
         {
             foreach (RectTransform option in options)
+            {
                 Highlight(option, false);
+            }
         }
 
         protected override IEnumerator PlayLoop(int index, Action<float> report)
         {
             if (options.Count == 0 || submit == null)
+            {
                 yield break;
+            }
 
             RectTransform choice = options[(firstOption + index) % options.Count];
 
@@ -85,14 +97,20 @@ namespace MathQuest.Battle.Tutorials
         private void Highlight(RectTransform option, bool on)
         {
             if (option == null)
+            {
                 return;
+            }
 
             Transform marker = option.Find("Selected");
             if (marker != null)
+            {
                 marker.gameObject.SetActive(on);
+            }
 
             if (option.TryGetComponent(out Graphic picture))
+            {
                 picture.CrossFadeColor(on ? selectedTint : Color.white, on && Application.isPlaying ? tintFade : 0f, true, true);
+            }
         }
     }
 }

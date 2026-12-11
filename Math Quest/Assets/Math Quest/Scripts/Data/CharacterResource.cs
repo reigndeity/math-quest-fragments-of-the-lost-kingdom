@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 using MathQuest.Core.Save;
+using UnityEngine;
 
 namespace MathQuest.Data
 {
@@ -58,7 +58,9 @@ namespace MathQuest.Data
         public GameObject GetPrefab(PlayerCharacter chosen)
         {
             if (role == CharacterRole.Player && chosen == PlayerCharacter.Girl && girlPrefab != null)
+            {
                 return girlPrefab;
+            }
 
             return characterPrefab;
         }
@@ -70,7 +72,9 @@ namespace MathQuest.Data
             foreach (DifficultySkill entry in skills)
             {
                 if (entry != null && entry.difficulty == difficulty && entry.skill != null)
+                {
                     matches.Add(entry.skill);
+                }
             }
 
             return matches.Count == 0 ? null : matches[UnityEngine.Random.Range(0, matches.Count)];

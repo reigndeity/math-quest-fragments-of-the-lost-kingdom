@@ -15,7 +15,10 @@ namespace MathQuest.UI.Menu
 
         private void Apply()
         {
-            if (resetGameDataButton != null) resetGameDataButton.SetActive(showResetButton);
+            if (resetGameDataButton != null)
+            {
+                resetGameDataButton.SetActive(showResetButton);
+            }
         }
     }
 }

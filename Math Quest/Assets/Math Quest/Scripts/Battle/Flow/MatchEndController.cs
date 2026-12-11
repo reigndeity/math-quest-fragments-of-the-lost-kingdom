@@ -1,13 +1,13 @@
 using System.Collections;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Battle.Vfx;
 using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.Data;
 using MathQuest.UI.Menu;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.Battle.Flow
 {
@@ -78,18 +78,43 @@ namespace MathQuest.Battle.Flow
 
         private void Awake()
         {
-            if (matchEndPanel != null) matchEndPanel.SetActive(false);
+            if (matchEndPanel != null)
+            {
+                matchEndPanel.SetActive(false);
+            }
 
-            if (battle != null) battle.BattleEnded += OnBattleEnded;
-            if (restartButton != null) restartButton.onClick.AddListener(Restart);
-            if (returnToLevelSelectionButton != null) returnToLevelSelectionButton.onClick.AddListener(ReturnToLevelSelection);
+            if (battle != null)
+            {
+                battle.BattleEnded += OnBattleEnded;
+            }
+
+            if (restartButton != null)
+            {
+                restartButton.onClick.AddListener(Restart);
+            }
+
+            if (returnToLevelSelectionButton != null)
+            {
+                returnToLevelSelectionButton.onClick.AddListener(ReturnToLevelSelection);
+            }
         }
 
         private void OnDestroy()
         {
-            if (battle != null) battle.BattleEnded -= OnBattleEnded;
-            if (restartButton != null) restartButton.onClick.RemoveListener(Restart);
-            if (returnToLevelSelectionButton != null) returnToLevelSelectionButton.onClick.RemoveListener(ReturnToLevelSelection);
+            if (battle != null)
+            {
+                battle.BattleEnded -= OnBattleEnded;
+            }
+
+            if (restartButton != null)
+            {
+                restartButton.onClick.RemoveListener(Restart);
+            }
+
+            if (returnToLevelSelectionButton != null)
+            {
+                returnToLevelSelectionButton.onClick.RemoveListener(ReturnToLevelSelection);
+            }
         }
 
         private bool resultsShown;
@@ -102,13 +127,19 @@ namespace MathQuest.Battle.Flow
             AudioManager.Play(playerWon ? Sfx.Victory : Sfx.Defeat, 0.2f);
             // Only once: a second call would read the time this run just saved as the "old" best.
             if (resultsShown)
+            {
                 return;
+            }
+
             resultsShown = true;
 
             LevelResource level = battle.Level;
             wonLevel = playerWon ? level : null;
 
-            if (pause != null) pause.DisablePausing();
+            if (pause != null)
+            {
+                pause.DisablePausing();
+            }
 
             int stars = playerWon && level != null ? level.StarsForTime(answeringTime) : 0;
 
@@ -120,28 +151,56 @@ namespace MathQuest.Battle.Flow
 
             // A win is saved (a better result replaces the old one), and it opens the next level on the map.
             if (playerWon && level != null)
+            {
                 SaveSystem.RecordWin(level, stars, answeringTime);
+            }
 
-            if (title != null) title.text = playerWon ? victoryText : defeatText;
+            if (title != null)
+            {
+                title.text = playerWon ? victoryText : defeatText;
+            }
+
             Sprite bannerSprite = playerWon ? victoryBanner : defeatBanner;
-            if (banner != null && bannerSprite != null) banner.sprite = bannerSprite;
+            if (banner != null && bannerSprite != null)
+            {
+                banner.sprite = bannerSprite;
+            }
 
             // The current time starts at zero and counts up. The best time stands still: the old best, or the empty
             // text when there is none yet. If this run beats it, the sequence below counts it down.
-            if (currentTimeValue != null) currentTimeValue.text = Format(0f);
-            if (bestTimeValue != null) bestTimeValue.text = hadBest ? Format(previousBest) : "--:--";
+            if (currentTimeValue != null)
+            {
+                currentTimeValue.text = Format(0f);
+            }
+
+            if (bestTimeValue != null)
+            {
+                bestTimeValue.text = hadBest ? Format(previousBest) : "--:--";
+            }
 
             // The earned stars and the new best marker are not shown yet.
             foreach (GameObject fill in starFills)
             {
                 if (fill != null)
+                {
                     fill.SetActive(false);
+                }
             }
 
-            if (newHighscoreText != null) newHighscoreText.SetActive(false);
+            if (newHighscoreText != null)
+            {
+                newHighscoreText.SetActive(false);
+            }
 
-            if (blur != null && !blur.IsBlurred) blur.FadeIn();
-            if (matchEndPanel != null) matchEndPanel.SetActive(true);
+            if (blur != null && !blur.IsBlurred)
+            {
+                blur.FadeIn();
+            }
+
+            if (matchEndPanel != null)
+            {
+                matchEndPanel.SetActive(true);
+            }
 
             StartCoroutine(ResultSequence(answeringTime, stars, hadBest, previousBest, newBest));
         }
@@ -155,10 +214,14 @@ namespace MathQuest.Battle.Flow
             yield return CountTime(currentTimeValue, 0f, answeringTime, currentCountDuration);
 
             if (stars > 0)
+            {
                 StartCoroutine(PopInStars(stars));
+            }
 
             if (!newBest)
+            {
                 yield break;
+            }
 
             // A beat after the current time lands, the best time counts to this run's time: down from the old best,
             // or up from 00:00 when this is the first win.
@@ -166,8 +229,16 @@ namespace MathQuest.Battle.Flow
             yield return CountTime(bestTimeValue, hadBest ? previousBest : 0f, answeringTime, bestCountDuration);
 
             // Then "Best Time:" moves aside while the NewHighscoreText slides in (both play from their Animators).
-            if (bestTimeTextAnimator != null) bestTimeTextAnimator.SetBool(shiftParameter, true);
-            if (newHighscoreText != null) newHighscoreText.SetActive(true);
+            if (bestTimeTextAnimator != null)
+            {
+                bestTimeTextAnimator.SetBool(shiftParameter, true);
+            }
+
+            if (newHighscoreText != null)
+            {
+                newHighscoreText.SetActive(true);
+            }
+
             AudioManager.Play(Sfx.NewBest);
         }
 
@@ -175,7 +246,9 @@ namespace MathQuest.Battle.Flow
         private static IEnumerator CountTime(TMP_Text text, float from, float to, float duration)
         {
             if (text == null)
+            {
                 yield break;
+            }
 
             int lastShown = int.MinValue;
             for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
@@ -186,7 +259,10 @@ namespace MathQuest.Battle.Flow
                 int shown = to >= from ? Mathf.FloorToInt(value) : Mathf.CeilToInt(value);
                 text.text = FormatWhole(shown);
                 if (shown != lastShown && lastShown != int.MinValue)
+                {
                     AudioManager.Play(Sfx.TimeTick); // a tick each time the shown second changes
+                }
+
                 lastShown = shown;
                 yield return null;
             }
@@ -209,7 +285,9 @@ namespace MathQuest.Battle.Flow
                 }
 
                 if (i < stars - 1)
+                {
                     yield return new WaitForSecondsRealtime(starInterval);
+                }
             }
         }
 
@@ -243,12 +321,20 @@ namespace MathQuest.Battle.Flow
             // The act's map music starts now, while the screen covers, so the map opens with it already playing.
             ActResource act = LevelSession.Act;
             if (act != null)
+            {
                 AudioManager.PlayMusic(act.levelMapMusic);
+            }
             else
+            {
                 AudioManager.StopMusic();
+            }
+
             LevelSession.Clear();
             if (wonLevel != null)
+            {
                 LevelSession.MarkJustWon(wonLevel); // its stars pop in on the map
+            }
+
             MenuNavigation.OpenLevelSelection = true;
             SceneLoader.Replace(menuSceneName, gameObject.scene, useTransition);
         }

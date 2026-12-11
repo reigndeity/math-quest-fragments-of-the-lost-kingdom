@@ -1,6 +1,6 @@
 using System;
-using TMPro;
 using TexDrawLib;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,7 +33,9 @@ namespace MathQuest.Battle.Answers
             {
                 Transform found = transform.Find("Selected");
                 if (found != null)
+                {
                     selectedMarker = found.gameObject;
+                }
             }
 
             if (selectedMarker != null)
@@ -41,7 +43,9 @@ namespace MathQuest.Battle.Answers
                 // The marker is only a picture. If it caught clicks, it would sit on top of this
                 // option and keep it from being tapped.
                 foreach (Graphic graphic in selectedMarker.GetComponentsInChildren<Graphic>(true))
+                {
                     graphic.raycastTarget = false;
+                }
 
                 selectedMarker.SetActive(false);
             }
@@ -51,7 +55,9 @@ namespace MathQuest.Battle.Answers
         {
             bool isMath = !string.IsNullOrEmpty(text) && text.Contains("$");
             if (isMath)
+            {
                 EnsureMathLabel();
+            }
 
             if (isMath && mathLabel != null)
             {
@@ -64,7 +70,9 @@ namespace MathQuest.Battle.Answers
                 label.text = text;
                 label.gameObject.SetActive(true);
                 if (mathLabel != null)
+                {
                     mathLabel.gameObject.SetActive(false);
+                }
             }
 
             button.onClick.RemoveAllListeners();
@@ -74,7 +82,9 @@ namespace MathQuest.Battle.Answers
         private void EnsureMathLabel()
         {
             if (mathLabel != null)
+            {
                 return;
+            }
 
             RectTransform source = label.rectTransform;
             GameObject created = new("MathLabel", typeof(RectTransform));
@@ -93,7 +103,10 @@ namespace MathQuest.Battle.Answers
             mathLabel.overflow = TexDrawLib.Core.Overflow.DownScale;
             mathLabel.color = label.color;
             if (mathMaterial != null)
+            {
                 mathLabel.material = mathMaterial;
+            }
+
             mathLabel.raycastTarget = false; // clicks must reach the button
         }
 
@@ -104,7 +117,9 @@ namespace MathQuest.Battle.Answers
         public void Conceal()
         {
             if (animator != null)
+            {
                 animator.enabled = false;
+            }
 
             transform.localScale = Vector3.zero;
 
@@ -125,15 +140,21 @@ namespace MathQuest.Battle.Answers
             }
 
             if (animator != null)
+            {
                 animator.enabled = true; // starts its state from the beginning, scale 0 up to 1
+            }
             else
+            {
                 transform.localScale = Vector3.one;
+            }
         }
 
         public void SetSelected(bool selected)
         {
             if (selectedMarker != null)
+            {
                 selectedMarker.SetActive(selected);
+            }
         }
 
         public void SetInteractable(bool interactable)

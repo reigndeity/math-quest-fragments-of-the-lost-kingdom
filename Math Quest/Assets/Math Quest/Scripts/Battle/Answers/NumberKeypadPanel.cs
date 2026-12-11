@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Globalization;
+using MathQuest.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Audio;
 
 namespace MathQuest.Battle.Answers
 {
@@ -48,10 +48,14 @@ namespace MathQuest.Battle.Answers
         {
             value = 0;
             if (!hasInput)
+            {
                 return false;
+            }
 
             if (!double.TryParse(magnitude, NumberStyles.Float, CultureInfo.InvariantCulture, out double parsed))
+            {
                 return false;
+            }
 
             value = negative ? -parsed : parsed;
             return true;
@@ -61,7 +65,10 @@ namespace MathQuest.Battle.Answers
         {
             group = GetComponent<CanvasGroup>();
             if (group == null)
+            {
                 group = gameObject.AddComponent<CanvasGroup>();
+            }
+
             animator = GetComponent<Animator>();
 
             if (digitButtons.Length != 10)
@@ -98,7 +105,9 @@ namespace MathQuest.Battle.Answers
         public void Conceal()
         {
             if (animator != null)
+            {
                 animator.enabled = false;
+            }
 
             group.alpha = 0f;
             group.interactable = false;
@@ -115,9 +124,13 @@ namespace MathQuest.Battle.Answers
             group.blocksRaycasts = true;
 
             if (animator != null)
+            {
                 animator.enabled = true; // starts its state from the beginning
+            }
             else
+            {
                 StartCoroutine(FadeIn(fadeDuration));
+            }
         }
 
         /// <summary>Stops the keys reacting, for example once the answer is submitted.</summary>
@@ -144,14 +157,20 @@ namespace MathQuest.Battle.Answers
         {
             AudioManager.Play(Sfx.KeyPress);
             if (locked)
+            {
                 return;
+            }
 
             hasInput = true;
 
             if (magnitude == Zero)
+            {
                 magnitude = digit; // A lone 0 is replaced, so 0 then 7 reads 7, never 07.
+            }
             else if (CountDigits() < MaxDigits)
+            {
                 magnitude += digit;
+            }
 
             Changed();
         }
@@ -160,12 +179,16 @@ namespace MathQuest.Battle.Answers
         {
             AudioManager.Play(Sfx.KeyPress);
             if (locked)
+            {
                 return;
+            }
 
             hasInput = true;
 
             if (!magnitude.Contains('.'))
+            {
                 magnitude += ".";
+            }
 
             Changed();
         }
@@ -174,7 +197,9 @@ namespace MathQuest.Battle.Answers
         {
             AudioManager.Play(Sfx.KeyPress);
             if (locked)
+            {
                 return;
+            }
 
             hasInput = true;
             negative = !negative;
@@ -185,7 +210,9 @@ namespace MathQuest.Battle.Answers
         {
             AudioManager.Play(Sfx.KeyPress);
             if (locked)
+            {
                 return;
+            }
 
             ResetInput();
             Changed();
@@ -195,7 +222,9 @@ namespace MathQuest.Battle.Answers
         {
             AudioManager.Play(Sfx.KeyPress);
             if (locked)
+            {
                 return;
+            }
 
             if (magnitude.Length > 1)
             {
@@ -221,7 +250,9 @@ namespace MathQuest.Battle.Answers
             foreach (char character in magnitude)
             {
                 if (char.IsDigit(character))
+                {
                     count++;
+                }
             }
 
             return count;

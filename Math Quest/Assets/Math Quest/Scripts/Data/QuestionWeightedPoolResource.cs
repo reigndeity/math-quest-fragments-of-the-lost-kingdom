@@ -39,7 +39,9 @@ namespace MathQuest.Data
             foreach (WeightedQuestion entry in entries)
             {
                 if (entry != null && entry.question != null)
+                {
                     into.Add(entry.question);
+                }
             }
         }
 
@@ -51,18 +53,26 @@ namespace MathQuest.Data
             foreach (WeightedQuestion entry in entries)
             {
                 if (entry == null || entry.question == null || entry.weight <= 0f)
+                {
                     continue;
+                }
 
                 if (avoid != null && avoid.Contains(entry.question.question))
+                {
                     stale.Add(entry);
+                }
                 else
+                {
                     fresh.Add(entry);
+                }
             }
 
             int remaining = countOverride >= 0 ? countOverride : drawCount;
             remaining -= Draw(fresh, into, remaining);
             if (remaining > 0 && !allowRepeats)
+            {
                 Draw(stale, into, remaining);
+            }
         }
 
         // Draws up to 'count' questions from the candidates, favouring higher weights. Returns how many it drew.
@@ -73,7 +83,9 @@ namespace MathQuest.Data
             {
                 float total = 0f;
                 foreach (WeightedQuestion entry in candidates)
+                {
                     total += entry.weight;
+                }
 
                 float roll = Random.value * total;
                 int chosen = candidates.Count - 1;

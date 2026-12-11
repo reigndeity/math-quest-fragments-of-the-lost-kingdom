@@ -1,12 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Data;
 using MathQuest.UI.Common;
-
+using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 namespace MathQuest.Battle.Answers
@@ -88,7 +87,9 @@ namespace MathQuest.Battle.Answers
                 foreach (string tileId in placed)
                 {
                     if (tileId == null)
+                    {
                         return false;
+                    }
                 }
 
                 return placed.Length > 0;
@@ -110,7 +111,9 @@ namespace MathQuest.Battle.Answers
                 foreach (string tileId in placed)
                 {
                     if (tileId != null && answer != null && answer.TryGetTile(tileId, out ExpressionTile tile))
+                    {
                         parts.Add(tile.math);
+                    }
                 }
 
                 return string.Join(" ", parts);
@@ -121,7 +124,10 @@ namespace MathQuest.Battle.Answers
         {
             group = GetComponent<CanvasGroup>();
             if (group == null)
+            {
                 group = gameObject.AddComponent<CanvasGroup>();
+            }
+
             animator = GetComponent<Animator>();
         }
 
@@ -162,14 +168,21 @@ namespace MathQuest.Battle.Answers
         private void SetFlow(RectTransform container, bool flow)
         {
             if (container == null)
+            {
                 return;
+            }
 
             foreach (LayoutGroup layoutGroup in container.GetComponents<LayoutGroup>())
+            {
                 layoutGroup.enabled = !flow;
+            }
 
             FlowLayoutGroup flowLayout = container.GetComponent<FlowLayoutGroup>();
             if (flow && flowLayout == null)
+            {
                 flowLayout = container.gameObject.AddComponent<FlowLayoutGroup>();
+            }
+
             if (flowLayout != null)
             {
                 flowLayout.Spacing = wordSpacing;
@@ -190,10 +203,14 @@ namespace MathQuest.Battle.Answers
         private void SizeForWords(Component view, float width, float height)
         {
             if (!words)
+            {
                 return;
+            }
 
             if (!view.TryGetComponent(out LayoutElement element))
+            {
                 element = view.gameObject.AddComponent<LayoutElement>();
+            }
 
             element.preferredWidth = width;
             element.preferredHeight = height;
@@ -206,7 +223,9 @@ namespace MathQuest.Battle.Answers
         public void Conceal()
         {
             if (animator != null)
+            {
                 animator.enabled = false;
+            }
 
             group.alpha = 0f;
             group.interactable = false;
@@ -223,9 +242,13 @@ namespace MathQuest.Battle.Answers
             group.blocksRaycasts = true;
 
             if (animator != null)
+            {
                 animator.enabled = true; // starts its state from the beginning
+            }
             else
+            {
                 StartCoroutine(FadeIn(fadeDuration));
+            }
         }
 
         /// <summary>Stops the tiles and slots reacting, for example once the answer is submitted.</summary>
@@ -253,9 +276,14 @@ namespace MathQuest.Battle.Answers
         private void ClearViews()
         {
             foreach (ExpressionSlotView slot in slotViews)
+            {
                 Destroy(slot.gameObject);
+            }
+
             foreach (ExpressionTileView tile in tileViews.Values)
+            {
                 Destroy(tile.gameObject);
+            }
 
             slotViews.Clear();
             tileViews.Clear();
@@ -289,7 +317,9 @@ namespace MathQuest.Battle.Answers
             foreach (ExpressionTile tile in answer.Tiles)
             {
                 if (tile != null && Array.IndexOf(placed, tile.id) < 0)
+                {
                     pool.Add(tile);
+                }
             }
 
             // Shuffle so the pool order does not hint at the answer.
@@ -319,7 +349,9 @@ namespace MathQuest.Battle.Answers
         public bool BeginSlotDrag(int slotIndex, Vector2 screenPoint, Camera eventCamera)
         {
             if (slotIndex < 0 || slotIndex >= placed.Length || locked[slotIndex] || placed[slotIndex] == null)
+            {
                 return false;
+            }
 
             return BeginDrag(placed[slotIndex], slotIndex, screenPoint, eventCamera);
         }
@@ -327,10 +359,14 @@ namespace MathQuest.Battle.Answers
         public void UpdateDrag(Vector2 screenPoint, Camera eventCamera)
         {
             if (!dragging)
+            {
                 return;
+            }
 
             if (ghost != null)
+            {
                 MoveGhost(screenPoint, eventCamera);
+            }
 
             int over = SlotAt(screenPoint, eventCamera);
             hoverSlot = over >= 0 && !locked[over] ? over : -1;
@@ -340,7 +376,9 @@ namespace MathQuest.Battle.Answers
         public void EndDrag(Vector2 screenPoint, Camera eventCamera)
         {
             if (!dragging)
+            {
                 return;
+            }
 
             AudioManager.Play(Sfx.TileDrop);
             int target = SlotAt(screenPoint, eventCamera);
@@ -349,12 +387,16 @@ namespace MathQuest.Battle.Answers
             if (dragFromSlot < 0)
             {
                 if (overSlot)
+                {
                     placed[target] = dragTileId; // A tile already there returns to the pool.
+                }
             }
             else if (overSlot)
             {
                 if (target != dragFromSlot)
+                {
                     (placed[dragFromSlot], placed[target]) = (placed[target], placed[dragFromSlot]);
+                }
             }
             else if (RectangleContains(tileContainer, screenPoint, eventCamera))
             {
@@ -370,7 +412,9 @@ namespace MathQuest.Battle.Answers
         private bool BeginDrag(string tileId, int fromSlot, Vector2 screenPoint, Camera eventCamera)
         {
             if (!interactable || answer == null || !answer.TryGetTile(tileId, out ExpressionTile tile))
+            {
                 return false;
+            }
 
             ResetDrag();
             AudioManager.Play(Sfx.TilePick);
@@ -383,7 +427,9 @@ namespace MathQuest.Battle.Answers
                 ExpressionTileView ghostView = Instantiate(tilePrefab, DragLayer);
                 ghostView.Show(tile.math); // Never bound, so the ghost cannot start drags of its own.
                 if (words)
+                {
                     ((RectTransform)ghostView.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, WordWidth(tile.math));
+                }
 
                 CanvasGroup ghostGroup = ghostView.gameObject.AddComponent<CanvasGroup>();
                 ghostGroup.blocksRaycasts = false;
@@ -410,7 +456,9 @@ namespace MathQuest.Battle.Answers
         private void ResetDrag()
         {
             if (ghost != null)
+            {
                 Destroy(ghost);
+            }
 
             ghost = null;
             dragging = false;
@@ -424,7 +472,9 @@ namespace MathQuest.Battle.Answers
             for (int i = 0; i < slotViews.Count; i++)
             {
                 if (RectangleContains((RectTransform)slotViews[i].transform, screenPoint, eventCamera))
+                {
                     return i;
+                }
             }
 
             return -1;
@@ -445,7 +495,9 @@ namespace MathQuest.Battle.Answers
 
                 string math = string.Empty;
                 if (!dragSource && placed[i] != null && answer.TryGetTile(placed[i], out ExpressionTile tile))
+                {
                     math = tile.math;
+                }
 
                 Sprite look = locked[i] ? filledSlotSprite
                     : dragSource ? null

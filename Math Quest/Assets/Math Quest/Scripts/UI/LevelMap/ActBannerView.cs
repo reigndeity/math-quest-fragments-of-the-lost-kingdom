@@ -1,7 +1,7 @@
+using MathQuest.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Data;
 
 namespace MathQuest.UI.LevelMap
 {
@@ -22,28 +22,52 @@ namespace MathQuest.UI.LevelMap
         public void Show(ActResource act)
         {
             if (act == null)
+            {
                 return;
+            }
 
             Find();
             if (banner != null && act.mapBanner != null)
+            {
                 banner.sprite = act.mapBanner;
+            }
+
             if (overlay != null && act.mapBannerOverlay != null)
+            {
                 overlay.sprite = act.mapBannerOverlay;
+            }
+
             if (title != null)
             {
                 string text = !string.IsNullOrWhiteSpace(act.mapTitle) ? act.mapTitle : act.areaName;
                 if (!string.IsNullOrWhiteSpace(text))
+                {
                     title.text = text;
+                }
+
                 if (act.mapTitleColor.a > 0f)
+                {
                     title.color = act.mapTitleColor;
+                }
             }
         }
 
         private void Find()
         {
-            if (banner == null) banner = Child<Image>("Banner");
-            if (title == null) title = Child<TMP_Text>("Title");
-            if (overlay == null) overlay = Child<Image>("Overlay");
+            if (banner == null)
+            {
+                banner = Child<Image>("Banner");
+            }
+
+            if (title == null)
+            {
+                title = Child<TMP_Text>("Title");
+            }
+
+            if (overlay == null)
+            {
+                overlay = Child<Image>("Overlay");
+            }
         }
 
         private T Child<T>(string childName) where T : Component

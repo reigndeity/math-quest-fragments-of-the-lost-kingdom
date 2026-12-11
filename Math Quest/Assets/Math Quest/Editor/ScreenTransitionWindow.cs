@@ -1,9 +1,9 @@
 using System.Collections.Generic;
+using MathQuest.Battle.Answers;
+using MathQuest.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using MathQuest.Battle.Answers;
-using MathQuest.Core;
 
 namespace MathQuest.Editor
 {
@@ -87,11 +87,15 @@ namespace MathQuest.Editor
             using (new EditorGUI.DisabledScope(!Application.isPlaying))
             {
                 if (GUILayout.Button("Play transition", GUILayout.Height(26f)))
+                {
                     ScreenTransition.Run(() => { });
+                }
             }
 
             if (!Application.isPlaying)
+            {
                 EditorGUILayout.HelpBox("The preview plays in Play mode (the Game view).", MessageType.None);
+            }
         }
 
         // ----------------------------------------------------------------- places
@@ -99,7 +103,9 @@ namespace MathQuest.Editor
         {
             showPlaces = EditorGUILayout.Foldout(showPlaces, "Where it plays (open scenes)", true, EditorStyles.foldoutHeader);
             if (!showPlaces)
+            {
                 return;
+            }
 
             EditorGUILayout.HelpBox(
                 "Every button, panel or script in the open scenes that has a Use Transition tickbox. Tick the ones that should play the circle.",
@@ -111,20 +117,29 @@ namespace MathQuest.Editor
             foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (behaviour == null || behaviour.gameObject.scene.rootCount == 0 || EditorUtility.IsPersistent(behaviour))
+                {
                     continue;
+                }
 
                 var so = new SerializedObject(behaviour);
                 if (so.FindProperty("useTransition") == null)
+                {
                     continue;
+                }
 
                 string path = PathOf(behaviour.transform);
                 if (!string.IsNullOrEmpty(filter) && path.IndexOf(filter, System.StringComparison.OrdinalIgnoreCase) < 0
                     && behaviour.GetType().Name.IndexOf(filter, System.StringComparison.OrdinalIgnoreCase) < 0)
+                {
                     continue;
+                }
 
                 string key = behaviour.GetType().Name;
                 if (!groups.TryGetValue(key, out List<SerializedObject> list))
+                {
                     groups[key] = list = new List<SerializedObject>();
+                }
+
                 list.Add(so);
             }
 
@@ -138,19 +153,33 @@ namespace MathQuest.Editor
             {
                 int on = 0;
                 foreach (SerializedObject so in group.Value)
-                    if (so.FindProperty("useTransition").boolValue) on++;
+                {
+                    if (so.FindProperty("useTransition").boolValue)
+                    {
+                        on++;
+                    }
+                }
 
                 foldouts.TryGetValue(group.Key, out bool open);
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     open = EditorGUILayout.Foldout(open, group.Key + "  (" + on + " of " + group.Value.Count + " on)", true);
-                    if (GUILayout.Button("All on", GUILayout.Width(60f))) SetAll(group.Value, true);
-                    if (GUILayout.Button("All off", GUILayout.Width(60f))) SetAll(group.Value, false);
+                    if (GUILayout.Button("All on", GUILayout.Width(60f)))
+                    {
+                        SetAll(group.Value, true);
+                    }
+
+                    if (GUILayout.Button("All off", GUILayout.Width(60f)))
+                    {
+                        SetAll(group.Value, false);
+                    }
                 }
                 foldouts[group.Key] = open;
 
                 if (!open)
+                {
                     continue;
+                }
 
                 EditorGUI.indentLevel++;
                 foreach (SerializedObject so in group.Value)
@@ -178,7 +207,9 @@ namespace MathQuest.Editor
             SerializedProperty target = so.FindProperty("target");
             SerializedProperty action = so.FindProperty("action");
             if (target == null || action == null || target.objectReferenceValue == null)
+            {
                 return string.Empty;
+            }
 
             return "   [" + action.enumDisplayNames[action.enumValueIndex] + " " + target.objectReferenceValue.name + "]";
         }
@@ -210,7 +241,9 @@ namespace MathQuest.Editor
         private static void Save(params Object[] changed)
         {
             foreach (Object obj in changed)
+            {
                 EditorUtility.SetDirty(obj);
+            }
 
             AssetDatabase.SaveAssets();
         }
@@ -223,7 +256,9 @@ namespace MathQuest.Editor
         public override void OnInspectorGUI()
         {
             if (GUILayout.Button("Open the Screen Transition window", GUILayout.Height(28f)))
+            {
                 ScreenTransitionWindow.Open();
+            }
 
             EditorGUILayout.Space(4);
             DrawDefaultInspector();

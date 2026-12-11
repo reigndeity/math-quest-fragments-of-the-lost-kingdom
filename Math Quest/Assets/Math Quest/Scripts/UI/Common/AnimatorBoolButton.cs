@@ -1,6 +1,6 @@
+using MathQuest.Audio;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Audio;
 
 namespace MathQuest.UI.Common
 {
@@ -26,22 +26,32 @@ namespace MathQuest.UI.Common
 
         private void OnDestroy()
         {
-            if (button != null) button.onClick.RemoveListener(OnClick);
+            if (button != null)
+            {
+                button.onClick.RemoveListener(OnClick);
+            }
         }
 
         private void OnClick()
         {
             if (animator == null)
+            {
                 animator = GetComponentInParent<Animator>();
+            }
 
             if (animator != null)
             {
                 if (animator.GetBool(parameter) != value)
+                {
                     AudioManager.Play(value ? Sfx.SlideIn : Sfx.SlideOut); // opening slides in, closing slides out
+                }
+
                 animator.SetBool(parameter, value);
             }
             else
+            {
                 Debug.LogWarning($"{name} found no Animator to set {parameter} on.", this);
+            }
         }
     }
 }

@@ -1,7 +1,7 @@
 using System;
 using System.IO;
-using UnityEngine;
 using MathQuest.Data;
+using UnityEngine;
 
 namespace MathQuest.Core.Save
 {
@@ -72,7 +72,10 @@ namespace MathQuest.Core.Save
             get
             {
                 if (data == null)
+                {
                     Load();
+                }
+
                 return data;
             }
         }
@@ -99,7 +102,9 @@ namespace MathQuest.Core.Save
                 {
                     SaveData loaded = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
                     if (loaded != null)
+                    {
                         data = loaded;
+                    }
                 }
             }
             catch (Exception e)
@@ -139,10 +144,14 @@ namespace MathQuest.Core.Save
         public static void MarkTutorialSeen(AnswerMethod method)
         {
             if (HasSeenTutorial(method))
+            {
                 return;
+            }
 
             if (Data.seenTutorials == null)
+            {
                 Data.seenTutorials = new System.Collections.Generic.List<string>();
+            }
 
             Data.seenTutorials.Add(method.ToString());
             Save();
@@ -152,12 +161,16 @@ namespace MathQuest.Core.Save
         public static LevelRecord GetLevel(LevelResource level)
         {
             if (level == null)
+            {
                 return null;
+            }
 
             foreach (LevelRecord record in Data.levels)
             {
                 if (record.levelId == level.name)
+                {
                     return record;
+                }
             }
 
             return null;
@@ -170,7 +183,9 @@ namespace MathQuest.Core.Save
         public static void RecordWin(LevelResource level, int stars, float answeringTime)
         {
             if (level == null)
+            {
                 return;
+            }
 
             LevelRecord record = GetLevel(level);
             if (record == null)
@@ -181,7 +196,9 @@ namespace MathQuest.Core.Save
             {
                 record.stars = Mathf.Max(record.stars, stars);
                 if (record.bestTime <= 0f || answeringTime < record.bestTime)
+                {
                     record.bestTime = answeringTime;
+                }
             }
 
             Save();
@@ -198,7 +215,10 @@ namespace MathQuest.Core.Save
 
                 // Write to a temporary file first, so a crash half way never leaves a broken save.
                 if (File.Exists(FilePath))
+                {
                     File.Delete(FilePath);
+                }
+
                 File.Move(temp, FilePath);
             }
             catch (Exception e)
@@ -215,7 +235,9 @@ namespace MathQuest.Core.Save
             try
             {
                 if (File.Exists(FilePath))
+                {
                     File.Delete(FilePath);
+                }
             }
             catch (Exception e)
             {

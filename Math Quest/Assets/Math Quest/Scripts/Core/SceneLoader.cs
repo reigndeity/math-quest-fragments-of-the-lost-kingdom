@@ -19,12 +19,16 @@ namespace MathQuest.Core
         private static void SetEventSystems(Scene scene, bool enabled)
         {
             if (!scene.IsValid() || !scene.isLoaded)
+            {
                 return;
+            }
 
             foreach (GameObject root in scene.GetRootGameObjects())
             {
                 foreach (EventSystem eventSystem in root.GetComponentsInChildren<EventSystem>(true))
+                {
                     eventSystem.enabled = enabled;
+                }
             }
         }
 
@@ -32,10 +36,14 @@ namespace MathQuest.Core
         public static void Replace(string targetSceneName, Scene sceneToUnload)
         {
             if (isLoading)
+            {
                 return;
+            }
 
             if (SceneManager.GetSceneByName(targetSceneName).isLoaded)
+            {
                 return;
+            }
 
             SetEventSystems(sceneToUnload, false);
             AsyncOperation load = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
@@ -53,10 +61,14 @@ namespace MathQuest.Core
 
                 Scene target = SceneManager.GetSceneByName(targetSceneName);
                 if (target.IsValid())
+                {
                     SceneManager.SetActiveScene(target);
+                }
 
                 if (sceneToUnload.IsValid() && sceneToUnload.isLoaded)
+                {
                     SceneManager.UnloadSceneAsync(sceneToUnload);
+                }
             };
         }
 
@@ -82,18 +94,26 @@ namespace MathQuest.Core
             }
 
             if (isLoading || ScreenTransition.IsRunning)
+            {
                 return;
+            }
 
             if (style.HasValue)
+            {
                 ScreenTransition.Run(() => ReplaceRoutine(targetSceneName, sceneToUnload), style.Value);
+            }
             else
+            {
                 ScreenTransition.Run(() => ReplaceRoutine(targetSceneName, sceneToUnload));
+            }
         }
 
         private static IEnumerator ReplaceRoutine(string targetSceneName, Scene sceneToUnload)
         {
             if (SceneManager.GetSceneByName(targetSceneName).isLoaded)
+            {
                 yield break;
+            }
 
             SetEventSystems(sceneToUnload, false);
             AsyncOperation load = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Additive);
@@ -106,18 +126,25 @@ namespace MathQuest.Core
 
             isLoading = true;
             while (!load.isDone)
+            {
                 yield return null;
+            }
+
             isLoading = false;
 
             Scene target = SceneManager.GetSceneByName(targetSceneName);
             if (target.IsValid())
+            {
                 SceneManager.SetActiveScene(target);
+            }
 
             if (sceneToUnload.IsValid() && sceneToUnload.isLoaded)
             {
                 AsyncOperation unload = SceneManager.UnloadSceneAsync(sceneToUnload);
                 while (unload != null && !unload.isDone)
+                {
                     yield return null;
+                }
             }
         }
 
@@ -131,7 +158,9 @@ namespace MathQuest.Core
             }
 
             if (isLoading || ScreenTransition.IsRunning || !sceneToReload.IsValid() || !sceneToReload.isLoaded)
+            {
                 return;
+            }
 
             ScreenTransition.Run(() => ReloadRoutine(sceneToReload));
         }
@@ -142,7 +171,9 @@ namespace MathQuest.Core
 
             var before = new HashSet<int>();
             for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
                 before.Add(SceneManager.GetSceneAt(i).handle);
+            }
 
             SetEventSystems(sceneToReload, false);
             AsyncOperation load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
@@ -155,7 +186,10 @@ namespace MathQuest.Core
 
             isLoading = true;
             while (!load.isDone)
+            {
                 yield return null;
+            }
+
             isLoading = false;
 
             for (int i = 0; i < SceneManager.sceneCount; i++)
@@ -172,7 +206,9 @@ namespace MathQuest.Core
             {
                 AsyncOperation unload = SceneManager.UnloadSceneAsync(sceneToReload);
                 while (unload != null && !unload.isDone)
+                {
                     yield return null;
+                }
             }
         }
 
@@ -180,14 +216,18 @@ namespace MathQuest.Core
         public static void Reload(Scene sceneToReload)
         {
             if (isLoading || !sceneToReload.IsValid() || !sceneToReload.isLoaded)
+            {
                 return;
+            }
 
             string sceneName = sceneToReload.name;
 
             // Remember the scenes that exist now, so the new copy can be told apart from the old one.
             var before = new HashSet<int>();
             for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
                 before.Add(SceneManager.GetSceneAt(i).handle);
+            }
 
             SetEventSystems(sceneToReload, false);
             AsyncOperation load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
@@ -214,7 +254,9 @@ namespace MathQuest.Core
                 }
 
                 if (sceneToReload.IsValid() && sceneToReload.isLoaded)
+                {
                     SceneManager.UnloadSceneAsync(sceneToReload);
+                }
             };
         }
     }

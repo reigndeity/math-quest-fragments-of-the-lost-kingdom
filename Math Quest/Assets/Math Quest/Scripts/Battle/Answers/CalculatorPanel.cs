@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using MathQuest.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Audio;
 
 namespace MathQuest.Battle.Answers
 {
@@ -84,14 +84,18 @@ namespace MathQuest.Battle.Answers
             foreach (Key key in keys)
             {
                 if (key?.button == null || string.IsNullOrEmpty(key.input))
+                {
                     continue;
+                }
 
                 string input = key.input;
                 key.button.onClick.AddListener(() => Press(input));
             }
 
             if (backButton != null)
+            {
                 backButton.onClick.AddListener(() => BackPressed?.Invoke());
+            }
 
             Refresh();
         }
@@ -99,7 +103,10 @@ namespace MathQuest.Battle.Answers
         private void OnDisable()
         {
             if (resultText != null)
+            {
                 resultText.transform.localScale = Vector3.one;
+            }
+
             punch = null;
         }
 
@@ -130,7 +137,10 @@ namespace MathQuest.Battle.Answers
                 case "+": case "-": case "×": case "÷": Operator(input[0]); break;
                 default:
                     if (input.Length == 1 && char.IsDigit(input[0]))
+                    {
                         Digit(input[0]);
+                    }
+
                     break;
             }
 
@@ -157,11 +167,15 @@ namespace MathQuest.Battle.Answers
         {
             StartOverIfEvaluated();
             if (Full)
+            {
                 return;
+            }
 
             // A lone 0 at the start of a number is replaced, so 07 becomes 7.
             if (Last == '0' && CurrentNumber() == "0")
+            {
                 expression.Length--;
+            }
 
             expression.Append(digit);
         }
@@ -170,10 +184,15 @@ namespace MathQuest.Battle.Answers
         {
             StartOverIfEvaluated();
             if (Full || CurrentNumber().Contains('.'))
+            {
                 return;
+            }
 
             if (!char.IsDigit(Last))
+            {
                 expression.Append('0');
+            }
+
             expression.Append('.');
         }
 
@@ -184,16 +203,23 @@ namespace MathQuest.Battle.Answers
             {
                 justEvaluated = false;
                 if (expression.ToString().Contains('E'))
+                {
                     expression.Clear();
+                }
             }
 
             if (Full)
+            {
                 return;
+            }
 
             if (expression.Length == 0)
             {
                 if (op == '-')
+                {
                     expression.Append('-'); // a negative number to start with
+                }
+
                 return;
             }
 
@@ -207,19 +233,28 @@ namespace MathQuest.Battle.Answers
             }
 
             if (last == '(')
+            {
                 return;
+            }
 
             if (last == '.')
+            {
                 expression.Length--;
+            }
 
             // Typing an operator over another one swaps it (also a minus sign that was waiting for a number).
             while (expression.Length > 0 && IsOperator(Last))
+            {
                 expression.Length--;
+            }
 
             if (expression.Length == 0 || Last == '(')
             {
                 if (op == '-')
+                {
                     expression.Append('-');
+                }
+
                 return;
             }
 
@@ -230,17 +265,23 @@ namespace MathQuest.Battle.Answers
         {
             StartOverIfEvaluated();
             if (!Full)
+            {
                 expression.Append('(');
+            }
         }
 
         private void CloseBracket()
         {
             // Nothing to close right after a result.
             if (justEvaluated || Full || OpenBrackets() <= 0)
+            {
                 return;
+            }
 
             if (char.IsDigit(Last) || Last == ')')
+            {
                 expression.Append(')');
+            }
         }
 
         private void DeleteLast()
@@ -252,7 +293,10 @@ namespace MathQuest.Battle.Answers
             }
 
             if (expression.Length > 0)
+            {
                 expression.Length--;
+            }
+
             Refresh();
         }
 
@@ -260,7 +304,10 @@ namespace MathQuest.Battle.Answers
         {
             int start = expression.Length;
             while (start > 0 && (char.IsDigit(expression[start - 1]) || expression[start - 1] == '.'))
+            {
                 start--;
+            }
+
             return expression.ToString(start, expression.Length - start);
         }
 
@@ -269,8 +316,14 @@ namespace MathQuest.Battle.Answers
             int open = 0;
             for (int i = 0; i < expression.Length; i++)
             {
-                if (expression[i] == '(') open++;
-                else if (expression[i] == ')') open--;
+                if (expression[i] == '(')
+                {
+                    open++;
+                }
+                else if (expression[i] == ')')
+                {
+                    open--;
+                }
             }
 
             return open;
@@ -281,13 +334,17 @@ namespace MathQuest.Battle.Answers
         private void Evaluate()
         {
             if (expression.Length == 0 || justEvaluated)
+            {
                 return;
+            }
 
             // Missing closing brackets are added, like real calculators do; anything else unfinished
             // (5+, 3×, an empty bracket) is a Syntax Error.
             string typed = expression.ToString();
             for (int i = OpenBrackets(); i > 0; i--)
+            {
                 typed += ")";
+            }
 
             if (!TryCalculate(typed, out double value, out bool divideByZero))
             {
@@ -302,14 +359,19 @@ namespace MathQuest.Battle.Answers
             }
 
             if (expressionText != null)
+            {
                 expressionText.text = typed + " =";
+            }
 
             expression.Clear();
             expression.Append(Format(value));
             justEvaluated = true;
 
             if (resultText != null)
+            {
                 resultText.text = Format(value);
+            }
+
             Punch(shake: false);
         }
 
@@ -320,7 +382,9 @@ namespace MathQuest.Battle.Answers
 
             // The typing moves up to the small line so it can still be seen while the error takes the big line.
             if (expressionText != null)
+            {
                 expressionText.text = expression.ToString();
+            }
 
             if (resultText != null)
             {
@@ -334,11 +398,15 @@ namespace MathQuest.Battle.Answers
         private void HideError()
         {
             if (!showingError)
+            {
                 return;
+            }
 
             showingError = false;
             if (resultText != null)
+            {
                 resultText.color = resultColor;
+            }
         }
 
         // For the live result while typing: an unfinished end (5+) is left off and open brackets are closed.
@@ -346,10 +414,15 @@ namespace MathQuest.Battle.Answers
         {
             var text = new StringBuilder(expression.ToString());
             while (text.Length > 0 && (IsOperator(text[^1]) || text[^1] == '(' || text[^1] == '.'))
+            {
                 text.Length--;
+            }
 
             for (int i = OpenBracketsIn(text); i > 0; i--)
+            {
                 text.Append(')');
+            }
+
             return text.ToString();
         }
 
@@ -358,8 +431,14 @@ namespace MathQuest.Battle.Answers
             int open = 0;
             for (int i = 0; i < text.Length; i++)
             {
-                if (text[i] == '(') open++;
-                else if (text[i] == ')') open--;
+                if (text[i] == '(')
+                {
+                    open++;
+                }
+                else if (text[i] == ')')
+                {
+                    open--;
+                }
             }
 
             return Mathf.Max(0, open);
@@ -368,39 +447,61 @@ namespace MathQuest.Battle.Answers
         private void Refresh()
         {
             if (justEvaluated)
+            {
                 return; // the result stays up until the next key
+            }
 
             if (!previewWhileTyping)
             {
                 // Basic calculator: the typing is the big line; the small line stays empty until =.
                 if (expressionText != null)
+                {
                     expressionText.text = string.Empty;
+                }
+
                 if (resultText != null)
+                {
                     resultText.text = expression.Length == 0 ? "0" : expression.ToString();
+                }
+
                 return;
             }
 
             if (expressionText != null)
+            {
                 expressionText.text = expression.ToString();
+            }
 
             if (resultText == null)
+            {
                 return;
+            }
 
             if (expression.Length == 0)
+            {
                 resultText.text = "0";
+            }
             else if (TryCalculate(WithClosedBrackets(), out double preview, out _) && Math.Abs(preview) < largestResult)
+            {
                 resultText.text = Format(preview);
+            }
             else
+            {
                 resultText.text = string.Empty; // not a full calculation yet (= says what is wrong)
+            }
         }
 
         private static string Format(double value)
         {
             if (Math.Abs(value) < 1e-10)
+            {
                 value = 0;
+            }
 
             if (Math.Abs(value) >= 1e12)
+            {
                 return value.ToString("0.#####E+0", CultureInfo.InvariantCulture);
+            }
 
             return Math.Round(value, 8).ToString("0.########", CultureInfo.InvariantCulture);
         }
@@ -414,13 +515,18 @@ namespace MathQuest.Battle.Answers
             divideByZero = false;
 
             if (string.IsNullOrEmpty(text))
+            {
                 return false;
+            }
 
             try
             {
                 value = parser.Expression();
                 if (!parser.AtEnd || double.IsNaN(value) || double.IsInfinity(value))
+                {
                     return false;
+                }
+
                 return true;
             }
             catch (DivideByZeroException)
@@ -467,7 +573,10 @@ namespace MathQuest.Battle.Answers
                         char op = text[at++];
                         double right = Factor();
                         if (op == '÷' && Math.Abs(right) < 1e-15)
+                        {
                             throw new DivideByZeroException();
+                        }
+
                         value = op == '×' ? value * right : value / right;
                     }
                     else if (Peek == '(' || (char.IsDigit(Peek) && at > 0 && text[at - 1] == ')'))
@@ -491,17 +600,24 @@ namespace MathQuest.Battle.Answers
                     at++;
                     double inside = Expression();
                     if (Peek != ')')
+                    {
                         throw new FormatException();
+                    }
+
                     at++;
                     return inside;
                 }
 
                 int start = at;
                 while (char.IsDigit(Peek) || Peek == '.')
+                {
                     at++;
+                }
 
                 if (start == at)
+                {
                     throw new FormatException();
+                }
 
                 return double.Parse(text.Substring(start, at - start), NumberStyles.Float, CultureInfo.InvariantCulture);
             }
@@ -523,10 +639,15 @@ namespace MathQuest.Battle.Answers
         private void Punch(bool shake)
         {
             if (resultText == null || !isActiveAndEnabled)
+            {
                 return;
+            }
 
             if (punch != null)
+            {
                 StopCoroutine(punch);
+            }
+
             punch = StartCoroutine(PunchRoutine(shake));
         }
 

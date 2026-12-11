@@ -23,12 +23,16 @@ namespace MathQuest.Data
         public bool IsCorrect(double value)
         {
             if (Math.Abs(value - correctValue) < Tolerance)
+            {
                 return true;
+            }
 
             foreach (double alternate in alternateValues)
             {
                 if (Math.Abs(value - alternate) < Tolerance)
+                {
                     return true;
+                }
             }
 
             return false;

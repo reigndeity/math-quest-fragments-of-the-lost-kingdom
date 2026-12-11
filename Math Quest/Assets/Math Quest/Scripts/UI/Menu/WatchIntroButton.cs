@@ -1,7 +1,7 @@
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Core;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.UI.Menu
 {
@@ -31,19 +31,28 @@ namespace MathQuest.UI.Menu
 
         private void OnDestroy()
         {
-            if (button != null) button.onClick.RemoveListener(OnClick);
+            if (button != null)
+            {
+                button.onClick.RemoveListener(OnClick);
+            }
         }
 
         private void OnClick()
         {
             if (busy || cutscene == null || cutscene.IsPlaying || ScreenTransition.IsRunning)
+            {
                 return;
+            }
 
             busy = true;
             cutscene.Play(() => ScreenTransition.Run(() =>
             {
                 cutscene.Hide();
-                if (closeOnReturn != null) closeOnReturn.SetActive(false);
+                if (closeOnReturn != null)
+                {
+                    closeOnReturn.SetActive(false);
+                }
+
                 AudioManager.PlayTitleMusic(); // the cutscene faded the menu music out
                 busy = false;
             }));

@@ -1,7 +1,7 @@
 using System;
+using MathQuest.Data;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Data;
 
 namespace MathQuest.Battle.Vfx
 {
@@ -23,7 +23,9 @@ namespace MathQuest.Battle.Vfx
         public void Apply(ActResource act)
         {
             if (act == null)
+            {
                 return;
+            }
 
             Set(background3, act.background3);
             Set(background2, act.background2);
@@ -35,7 +37,9 @@ namespace MathQuest.Battle.Vfx
         private static void Set(Image image, Sprite sprite)
         {
             if (image != null && sprite != null)
+            {
                 image.sprite = sprite;
+            }
         }
     }
 }

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
+using MathQuest.Data;
 using UnityEditor;
 using UnityEngine;
-using MathQuest.Data;
 
 namespace MathQuest.Editor
 {
@@ -25,7 +25,9 @@ namespace MathQuest.Editor
             {
                 var vfx = AssetDatabase.LoadAssetAtPath<VfxResource>(AssetDatabase.GUIDToAssetPath(guid));
                 if (vfx != null)
+                {
                     ids.Add(vfx.Id);
+                }
             }
 
             ids.Sort(1, ids.Count - 1, System.StringComparer.OrdinalIgnoreCase);
@@ -43,7 +45,10 @@ namespace MathQuest.Editor
             EditorGUI.BeginChangeCheck();
             int picked = EditorGUI.Popup(position, label.text, index, ids.ToArray());
             if (EditorGUI.EndChangeCheck() && picked != index)
+            {
                 property.stringValue = picked == 0 ? string.Empty : ids[picked];
+            }
+
             EditorGUI.EndProperty();
         }
     }

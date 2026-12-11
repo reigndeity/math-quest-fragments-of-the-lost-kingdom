@@ -52,7 +52,9 @@ namespace MathQuest.Core.Save
         public static void MarkSeen(QuestionResource question)
         {
             if (question != null && !string.IsNullOrEmpty(question.question))
+            {
                 Seen.Add(question.question);
+            }
         }
 
         /// <summary>Forgets every seen question (used when the game data is reset).</summary>

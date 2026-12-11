@@ -1,12 +1,12 @@
 using System.Collections;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Battle.Characters;
 using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.UI.Common;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.UI.Menu
 {
@@ -111,24 +111,73 @@ namespace MathQuest.UI.Menu
             Prepare(returnButton, out returnRect, out returnGroup);
             Prepare(nameInput, out nameRect, out nameGroup);
 
-            if (proceedButton != null) proceedToggles = proceedButton.GetComponents<PanelToggleButton>();
-            if (returnButton != null) returnToggles = returnButton.GetComponents<PanelToggleButton>();
-            if (bannerHolder != null) bannerScenePosition = bannerHolder.anchoredPosition;
+            if (proceedButton != null)
+            {
+                proceedToggles = proceedButton.GetComponents<PanelToggleButton>();
+            }
 
-            if (boyButton != null) boyButton.onClick.AddListener(PickBoy);
-            if (girlButton != null) girlButton.onClick.AddListener(PickGirl);
-            if (nameInput != null) nameInput.onValueChanged.AddListener(OnNameChanged);
-            if (proceedButton != null) proceedButton.onClick.AddListener(Proceed);
-            if (returnButton != null) returnButton.onClick.AddListener(Return);
+            if (returnButton != null)
+            {
+                returnToggles = returnButton.GetComponents<PanelToggleButton>();
+            }
+
+            if (bannerHolder != null)
+            {
+                bannerScenePosition = bannerHolder.anchoredPosition;
+            }
+
+            if (boyButton != null)
+            {
+                boyButton.onClick.AddListener(PickBoy);
+            }
+
+            if (girlButton != null)
+            {
+                girlButton.onClick.AddListener(PickGirl);
+            }
+
+            if (nameInput != null)
+            {
+                nameInput.onValueChanged.AddListener(OnNameChanged);
+            }
+
+            if (proceedButton != null)
+            {
+                proceedButton.onClick.AddListener(Proceed);
+            }
+
+            if (returnButton != null)
+            {
+                returnButton.onClick.AddListener(Return);
+            }
         }
 
         private void OnDestroy()
         {
-            if (boyButton != null) boyButton.onClick.RemoveListener(PickBoy);
-            if (girlButton != null) girlButton.onClick.RemoveListener(PickGirl);
-            if (nameInput != null) nameInput.onValueChanged.RemoveListener(OnNameChanged);
-            if (proceedButton != null) proceedButton.onClick.RemoveListener(Proceed);
-            if (returnButton != null) returnButton.onClick.RemoveListener(Return);
+            if (boyButton != null)
+            {
+                boyButton.onClick.RemoveListener(PickBoy);
+            }
+
+            if (girlButton != null)
+            {
+                girlButton.onClick.RemoveListener(PickGirl);
+            }
+
+            if (nameInput != null)
+            {
+                nameInput.onValueChanged.RemoveListener(OnNameChanged);
+            }
+
+            if (proceedButton != null)
+            {
+                proceedButton.onClick.RemoveListener(Proceed);
+            }
+
+            if (returnButton != null)
+            {
+                returnButton.onClick.RemoveListener(Return);
+            }
         }
 
         private void OnEnable()
@@ -159,13 +208,18 @@ namespace MathQuest.UI.Menu
                 ? FindFigure(ref boyFigure, boyButton)
                 : FindFigure(ref girlFigure, girlButton);
             if (figure != null)
+            {
                 figure.Hop();
+            }
         }
 
         private static MathQuest.Battle.Characters.IdleMotion FindFigure(ref MathQuest.Battle.Characters.IdleMotion figure, Button button)
         {
             if (figure == null && button != null)
+            {
                 figure = button.GetComponentInChildren<MathQuest.Battle.Characters.IdleMotion>(true);
+            }
+
             return figure;
         }
 
@@ -173,7 +227,10 @@ namespace MathQuest.UI.Menu
 
         private void Proceed()
         {
-            if (busy || !CanProceed) return;
+            if (busy || !CanProceed)
+            {
+                return;
+            }
 
             if (!onNameStep)
             {
@@ -195,7 +252,13 @@ namespace MathQuest.UI.Menu
                 {
                     introCutscene.Hide();
                     foreach (PanelToggleButton toggle in proceedToggles)
-                        if (toggle != null) toggle.ApplyNow();
+                    {
+                        if (toggle != null)
+                        {
+                            toggle.ApplyNow();
+                        }
+                    }
+
                     busy = false;
                 }));
             }
@@ -203,7 +266,11 @@ namespace MathQuest.UI.Menu
 
         private void Return()
         {
-            if (busy) return;
+            if (busy)
+            {
+                return;
+            }
+
             Play(onNameStep ? GoToCharacterStep() : ExitToMenu());
         }
 
@@ -211,19 +278,33 @@ namespace MathQuest.UI.Menu
 
         private void ResetToStart()
         {
-            if (routine != null) StopCoroutine(routine);
+            if (routine != null)
+            {
+                StopCoroutine(routine);
+            }
+
             routine = null;
             onNameStep = false;
 
-            if (bannerHolder != null) bannerHolder.anchoredPosition = bannerScenePosition;
-            if (bannerText != null) bannerText.text = characterTitle;
+            if (bannerHolder != null)
+            {
+                bannerHolder.anchoredPosition = bannerScenePosition;
+            }
+
+            if (bannerText != null)
+            {
+                bannerText.text = characterTitle;
+            }
 
             Place(boyRect, boyGroup, BoyHidden, 0f);
             Place(girlRect, girlGroup, GirlHidden, 0f);
             Place(proceedRect, proceedGroup, Hidden(proceedRect), 0f);
             Place(returnRect, returnGroup, Hidden(returnRect), 0f);
             Place(nameRect, nameGroup, WithY(nameRect, nameHiddenY), 0f);
-            if (nameInput != null) nameInput.gameObject.SetActive(false);
+            if (nameInput != null)
+            {
+                nameInput.gameObject.SetActive(false);
+            }
 
             SetToggles(proceedToggles, false);
             SetToggles(returnToggles, false); // Return is handled here: it slides out instead of using the transition
@@ -237,7 +318,9 @@ namespace MathQuest.UI.Menu
 
             // When the panel opens under the loading circle, wait until the circle has gone.
             while (ScreenTransition.IsRunning)
+            {
                 yield return null;
+            }
 
             yield return MoveBanner(bannerCharacterY, false);
             yield return Gap();
@@ -261,11 +344,19 @@ namespace MathQuest.UI.Menu
             yield return Both(SlideFade(boyRect, boyGroup, BoyHidden, 0f), SlideFade(girlRect, girlGroup, GirlHidden, 0f));
             yield return Gap();
 
-            if (bannerText != null) bannerText.text = nameTitle;
+            if (bannerText != null)
+            {
+                bannerText.text = nameTitle;
+            }
+
             yield return MoveBanner(bannerNameY, true);
             yield return Gap();
 
-            if (nameInput != null) nameInput.gameObject.SetActive(true);
+            if (nameInput != null)
+            {
+                nameInput.gameObject.SetActive(true);
+            }
+
             yield return SlideFade(nameRect, nameGroup, WithY(nameRect, nameShownY), 1f);
 
             SetToggles(proceedToggles, introCutscene == null); // with a cutscene, the panels change after it instead
@@ -278,10 +369,18 @@ namespace MathQuest.UI.Menu
             Refresh();
 
             yield return SlideFade(nameRect, nameGroup, WithY(nameRect, nameHiddenY), 0f);
-            if (nameInput != null) nameInput.gameObject.SetActive(false);
+            if (nameInput != null)
+            {
+                nameInput.gameObject.SetActive(false);
+            }
+
             yield return Gap();
 
-            if (bannerText != null) bannerText.text = characterTitle;
+            if (bannerText != null)
+            {
+                bannerText.text = characterTitle;
+            }
+
             yield return MoveBanner(bannerCharacterY, true);
             yield return Gap();
 
@@ -305,18 +404,36 @@ namespace MathQuest.UI.Menu
             GameObject open = null, close = gameObject;
             foreach (PanelToggleButton toggle in returnToggles)
             {
-                if (toggle == null || toggle.Target == null) continue;
-                if (toggle.Action == PanelToggleButton.PanelAction.Show) open = toggle.Target;
-                else if (toggle.Action == PanelToggleButton.PanelAction.Hide) close = toggle.Target;
+                if (toggle == null || toggle.Target == null)
+                {
+                    continue;
+                }
+
+                if (toggle.Action == PanelToggleButton.PanelAction.Show)
+                {
+                    open = toggle.Target;
+                }
+                else if (toggle.Action == PanelToggleButton.PanelAction.Hide)
+                {
+                    close = toggle.Target;
+                }
             }
 
-            if (open != null) open.SetActive(true);
+            if (open != null)
+            {
+                open.SetActive(true);
+            }
+
             close.SetActive(false);
         }
 
         private void Play(IEnumerator steps)
         {
-            if (routine != null) StopCoroutine(routine);
+            if (routine != null)
+            {
+                StopCoroutine(routine);
+            }
+
             routine = StartCoroutine(Run(steps));
         }
 
@@ -338,11 +455,17 @@ namespace MathQuest.UI.Menu
         /// </summary>
         private IEnumerator MoveBanner(float targetY, bool anticipate)
         {
-            if (bannerHolder == null) yield break;
+            if (bannerHolder == null)
+            {
+                yield break;
+            }
 
             float startY = bannerHolder.anchoredPosition.y;
             float direction = Mathf.Sign(targetY - startY);
-            if (Mathf.Approximately(startY, targetY)) yield break;
+            if (Mathf.Approximately(startY, targetY))
+            {
+                yield break;
+            }
 
             if (anticipate && bannerAnticipation > 0f)
             {
@@ -356,7 +479,11 @@ namespace MathQuest.UI.Menu
             bool leaving = Mathf.Approximately(targetY, bannerScenePosition.y); // rising back off screen
             AudioManager.Play(leaving ? Sfx.SlideOut : Sfx.SlideIn);
             yield return Tween(bannerMoveDuration, t => SetBannerY(Mathf.Lerp(fromY, pastY, EaseOutCubic(t))));
-            if (!leaving) AudioManager.Play(Sfx.BannerLand); // it settles into place
+            if (!leaving)
+            {
+                AudioManager.Play(Sfx.BannerLand); // it settles into place
+            }
+
             yield return Tween(bannerSettleDuration, t => SetBannerY(Mathf.Lerp(pastY, targetY, EaseInOutSine(t))));
             SetBannerY(targetY);
         }
@@ -366,17 +493,27 @@ namespace MathQuest.UI.Menu
         /// <summary>Slides from where it is to <paramref name="to"/> while fading to <paramref name="alpha"/>.</summary>
         private IEnumerator SlideFade(RectTransform rect, CanvasGroup group, Vector2 to, float alpha)
         {
-            if (rect == null) yield break;
+            if (rect == null)
+            {
+                yield break;
+            }
 
             Vector2 from = rect.anchoredPosition;
             float fromAlpha = group != null ? group.alpha : 1f;
-            if (group != null) group.blocksRaycasts = false;
+            if (group != null)
+            {
+                group.blocksRaycasts = false;
+            }
+
             AudioManager.Play(alpha > fromAlpha ? Sfx.SlideIn : Sfx.SlideOut); // two at once (boy and girl) play as one
 
             yield return Tween(slideDuration, t =>
             {
                 rect.anchoredPosition = Vector2.LerpUnclamped(from, to, EaseOutCubic(t));
-                if (group != null) group.alpha = Mathf.Lerp(fromAlpha, alpha, t);
+                if (group != null)
+                {
+                    group.alpha = Mathf.Lerp(fromAlpha, alpha, t);
+                }
             });
 
             Place(rect, group, to, alpha);
@@ -424,8 +561,16 @@ namespace MathQuest.UI.Menu
 
         private static void Place(RectTransform rect, CanvasGroup group, Vector2 position, float alpha)
         {
-            if (rect != null) rect.anchoredPosition = position;
-            if (group == null) return;
+            if (rect != null)
+            {
+                rect.anchoredPosition = position;
+            }
+
+            if (group == null)
+            {
+                return;
+            }
+
             group.alpha = alpha;
             group.blocksRaycasts = alpha > 0f; // nothing faded out can be clicked
         }
@@ -436,29 +581,57 @@ namespace MathQuest.UI.Menu
         {
             rect = null;
             group = null;
-            if (component == null) return;
+            if (component == null)
+            {
+                return;
+            }
 
             rect = component.transform as RectTransform;
             if (!component.TryGetComponent(out group))
+            {
                 group = component.gameObject.AddComponent<CanvasGroup>(); // Proceed and Return need one to fade
+            }
         }
 
         private static void SetToggles(PanelToggleButton[] toggles, bool on)
         {
             foreach (PanelToggleButton toggle in toggles)
-                if (toggle != null) toggle.enabled = on;
+            {
+                if (toggle != null)
+                {
+                    toggle.enabled = on;
+                }
+            }
         }
 
         private void Refresh()
         {
-            if (boySelected != null) boySelected.SetActive(hasPicked && picked == PlayerCharacter.Boy);
-            if (girlSelected != null) girlSelected.SetActive(hasPicked && picked == PlayerCharacter.Girl);
-            if (proceedButton != null) proceedButton.interactable = CanProceed;
+            if (boySelected != null)
+            {
+                boySelected.SetActive(hasPicked && picked == PlayerCharacter.Boy);
+            }
+
+            if (girlSelected != null)
+            {
+                girlSelected.SetActive(hasPicked && picked == PlayerCharacter.Girl);
+            }
+
+            if (proceedButton != null)
+            {
+                proceedButton.interactable = CanProceed;
+            }
 
             // Nothing can be pressed while the panel is moving.
             bool still = !busy;
-            if (proceedGroup != null) proceedGroup.blocksRaycasts = still && proceedGroup.alpha > 0f;
-            if (returnGroup != null) returnGroup.blocksRaycasts = still && returnGroup.alpha > 0f;
+            if (proceedGroup != null)
+            {
+                proceedGroup.blocksRaycasts = still && proceedGroup.alpha > 0f;
+            }
+
+            if (returnGroup != null)
+            {
+                returnGroup.blocksRaycasts = still && returnGroup.alpha > 0f;
+            }
         }
     }
 }

@@ -43,7 +43,9 @@ namespace MathQuest.Core.Save
         {
             value = Mathf.Clamp01(value);
             if (Mathf.Approximately(Read(key), value))
+            {
                 return;
+            }
 
             // Kept in memory while a slider is dragged; Save() writes it to disk once the screen closes.
             PlayerPrefs.SetFloat(key, value);

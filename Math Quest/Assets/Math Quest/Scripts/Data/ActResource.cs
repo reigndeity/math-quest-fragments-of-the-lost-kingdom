@@ -124,16 +124,22 @@ namespace MathQuest.Data
             get
             {
                 if (mapPicture != null && mapPicture.rect.width > 0f)
+                {
                     return mapPicture.rect.height * MapReferenceWidth / mapPicture.rect.width;
+                }
 
                 if (levels.Count == 0)
+                {
                     return 0f;
+                }
 
                 float top = 0f;
                 foreach (ActLevelSlot slot in levels)
                 {
                     if (slot != null)
+                    {
                         top = Mathf.Max(top, slot.mapPosition.y);
+                    }
                 }
 
                 return top + NoPictureTopSpace;

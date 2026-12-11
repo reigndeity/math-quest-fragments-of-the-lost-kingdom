@@ -27,7 +27,9 @@ namespace MathQuest.Battle.Vfx
         private void Update()
         {
             if (destination == null)
+            {
                 return;
+            }
 
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
@@ -39,7 +41,9 @@ namespace MathQuest.Battle.Vfx
             {
                 destination = null;
                 if (finish)
+                {
                     Finish();
+                }
             }
         }
 
@@ -47,11 +51,15 @@ namespace MathQuest.Battle.Vfx
         private void Face(Vector3 target)
         {
             if (!face)
+            {
                 return;
+            }
 
             Vector3 direction = target - transform.position;
             if (direction.sqrMagnitude > 1e-8f)
+            {
                 transform.rotation = Quaternion.LookRotation(direction.normalized);
+            }
         }
 
         // Leaves the trails behind so they fade out where the effect ended, and removes the rest.
@@ -60,7 +68,9 @@ namespace MathQuest.Battle.Vfx
             foreach (ParticleSystem system in GetComponentsInChildren<ParticleSystem>())
             {
                 if (!system.gameObject.name.Contains("Trail"))
+                {
                     continue;
+                }
 
                 system.Stop(false, ParticleSystemStopBehavior.StopEmitting); // existing particles fade, no new ones
                 system.transform.SetParent(null, true);

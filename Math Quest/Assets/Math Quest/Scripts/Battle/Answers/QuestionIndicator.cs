@@ -31,7 +31,9 @@ namespace MathQuest.Battle.Answers
         private void EnsureReferences()
         {
             if (group != null)
+            {
                 return;
+            }
 
             group = GetComponent<CanvasGroup>();
             rect = (RectTransform)transform;
@@ -69,10 +71,14 @@ namespace MathQuest.Battle.Answers
             EnsureReferences();
 
             if (!hasPicture || !isActiveAndEnabled)
+            {
                 return;
+            }
 
             if (playing != null)
+            {
                 StopCoroutine(playing);
+            }
 
             playing = StartCoroutine(PlayRoutine());
         }

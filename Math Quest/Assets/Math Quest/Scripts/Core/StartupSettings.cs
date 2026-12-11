@@ -1,5 +1,5 @@
-using UnityEngine;
 using MathQuest.Data;
+using UnityEngine;
 
 namespace MathQuest.Core
 {

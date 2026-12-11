@@ -1,9 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using TexDrawLib;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Battle.Answers;
 using MathQuest.Battle.Characters;
@@ -12,6 +9,9 @@ using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.Data;
 using MathQuest.Testing;
+using TexDrawLib;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.Battle.Flow
 {
@@ -240,14 +240,22 @@ namespace MathQuest.Battle.Flow
             AudioManager.PlayMusic(level != null ? level.BattleMusicIn(act) : act != null ? act.battleMusic : null);
 
             if (submitButton == null)
+            {
                 Debug.LogError("BattleController needs the Submit Button assigned.", this);
+            }
             else
+            {
                 submitButton.onClick.AddListener(OnSubmitPressed);
+            }
 
             if (questionAndAnswer == null)
+            {
                 Debug.LogError("BattleController needs the Question And Answer CanvasGroup assigned.", this);
+            }
             else
+            {
                 baseAlpha = questionAndAnswer.alpha;
+            }
         }
 
         private void Start()
@@ -276,30 +284,40 @@ namespace MathQuest.Battle.Flow
         private void ShowActBackground()
         {
             if (act == null)
+            {
                 return;
+            }
 
             if (level != null && !act.Contains(level))
+            {
                 Debug.LogWarning($"{level.name} is not in {act.name}'s level list.", this);
+            }
 
             backgroundLayers.Apply(act);
 
             if (act.ambience != null)
             {
                 foreach (ActAmbience entry in act.ambience)
+                {
                     SpawnAmbience(entry);
+                }
             }
         }
 
         private void SpawnAmbience(ActAmbience entry)
         {
             if (ambienceHolder == null || entry == null || entry.prefab == null)
+            {
                 return;
+            }
 
             GameObject ambience = Instantiate(entry.prefab, ambienceHolder, false);
             ambience.name = entry.prefab.name;
 
             if (ambience.transform is RectTransform)
+            {
                 return; // a UI prefab: it lays itself out inside the holder
+            }
 
             // A particle effect: the Canvas is tiny in the world, so keep the prefab's own size,
             // and draw it at the entry's depth.
@@ -309,18 +327,24 @@ namespace MathQuest.Battle.Flow
                 size.x / Mathf.Max(1e-5f, parentScale.x), size.y / Mathf.Max(1e-5f, parentScale.y), size.z / Mathf.Max(1e-5f, parentScale.z));
 
             foreach (Renderer renderer in ambience.GetComponentsInChildren<Renderer>(true))
+            {
                 renderer.sortingOrder = entry.sortingOrder;
+            }
         }
 
         private IEnumerator Begin()
         {
             if (characters != null)
+            {
                 characters.Apply(level);
+            }
 
             // Arriving from the menu (or restarting) plays the loading transition. The intro only starts counting once
             // the screen is clear again, so none of it is missed whatever the transition's timings are.
             while (ScreenTransition.IsRunning)
+            {
                 yield return null;
+            }
 
             yield return new WaitForSeconds(startDelay);
 
@@ -385,32 +409,50 @@ namespace MathQuest.Battle.Flow
             // 1. Prepare everything while it is invisible, so nothing re-lays out later.
             SetGroup(0f, false);
             if (calculator != null)
+            {
                 calculator.ResetForQuestion(); // a new question: back to answering, calculator cleared
+            }
+
             questionAndAnswer.gameObject.SetActive(true); // may be inactive in the scene; its children need it on
             answerArea.gameObject.SetActive(true);
             if (submitArea != null)
+            {
                 submitArea.SetActive(true);
+            }
+
             submitButton.gameObject.SetActive(false); // appears after the input, with its own animation
 
             questionBox.Prepare(question.question); // fitted now; its own animation waits for Reveal
             if (questionIndicator != null)
+            {
                 questionIndicator.Prepare(AskerSprite(question));
+            }
+
             SpawnAnswerInput(question);             // options spawned hidden, answer area sized for all of them
             questionBox.Conceal();
 
             // 2. The blur, then the holder, then the question box, then the options.
             if (!practiceMode && !blurShown)
+            {
                 blur.FadeIn();
+            }
+
             yield return new WaitForSeconds(holderFadeDelay);
 
             FadeGroup(1f, holderFadeDuration, true);
             if (calculator != null)
+            {
                 calculator.ShowButton(); // fades in with the holder
+            }
+
             answerStartedAt = practiceMode ? -1f : Time.time; // the player can start answering now (practice time is not counted)
             yield return new WaitForSeconds(questionBoxDelay);
 
             if (answerFitter != null)
+            {
                 answerFitter.SetFollowPaused(true); // the question box slides in; the answers stay put
+            }
+
             questionBox.Reveal();
             StartCoroutine(ResumeFollowAfter(questionBoxAnimationTime));
             StartCoroutine(PlayIndicatorAfter(questionBoxAnimationTime));
@@ -424,10 +466,14 @@ namespace MathQuest.Battle.Flow
         private Sprite AskerSprite(QuestionResource question)
         {
             if (practiceMode && practiceGuide != null)
+            {
                 return practiceGuide.askerSprite;
+            }
 
             if (question.askedByGuide != null)
+            {
                 return question.askedByGuide.askerSprite;
+            }
 
             return level != null && level.enemy != null ? level.enemy.askerSprite : null;
         }
@@ -437,14 +483,18 @@ namespace MathQuest.Battle.Flow
         {
             yield return new WaitForSeconds(seconds);
             if (questionIndicator != null)
+            {
                 questionIndicator.Play();
+            }
         }
 
         private IEnumerator ResumeFollowAfter(float seconds)
         {
             yield return new WaitForSeconds(seconds);
             if (answerFitter != null)
+            {
                 answerFitter.SetFollowPaused(false);
+            }
         }
 
         // The answer input's entrance, then the submit button. Each question type has its own timing.
@@ -485,7 +535,9 @@ namespace MathQuest.Battle.Flow
             {
                 panel.RevealOption(i);
                 if (i < panel.OptionCount - 1)
+                {
                     yield return new WaitForSeconds(multipleChoice.optionInterval);
+                }
             }
         }
 
@@ -494,7 +546,9 @@ namespace MathQuest.Battle.Flow
             hintText = DescribeAnswer(question.answer);
             RefreshHintLabel();
             if (debug != null && debug.ShowAnswerHint)
+            {
                 UnityEngine.Debug.Log($"[Answer hint] {question.name}: {PlainMath(hintText)}", this); // the Console cannot draw math
+            }
 
             switch (question.answer)
             {
@@ -513,7 +567,10 @@ namespace MathQuest.Battle.Flow
                         : (Submission?)null;
 
                     if (answerFitter != null)
+                    {
                         answerFitter.Fit(PreferredHeight(panel));
+                    }
+
                     break;
 
                 case NumberAnswerResource number:
@@ -536,7 +593,10 @@ namespace MathQuest.Battle.Flow
                         : (Submission?)null;
 
                     if (answerFitter != null)
+                    {
                         answerFitter.Fit(PreferredHeight(pad));
+                    }
+
                     break;
 
                 case ExpressionBuilderAnswerResource expression:
@@ -556,7 +616,9 @@ namespace MathQuest.Battle.Flow
                     {
                         submitButton.interactable = builderPanel.AllFilled;
                         if (answerFitter != null && expression.WordTiles)
+                        {
                             answerFitter.Fit(PreferredHeight(builderPanel));
+                        }
                     });
                     builderPanel.Conceal();
                     submitButton.interactable = false;
@@ -565,7 +627,10 @@ namespace MathQuest.Battle.Flow
                         : (Submission?)null;
 
                     if (answerFitter != null)
+                    {
                         answerFitter.Fit(PreferredHeight(builderPanel));
+                    }
+
                     break;
 
                 default:
@@ -593,7 +658,9 @@ namespace MathQuest.Battle.Flow
         private static string PlainMath(string math)
         {
             if (string.IsNullOrEmpty(math))
+            {
                 return math;
+            }
 
             string text = math.Replace("$", string.Empty);
             var fraction = new System.Text.RegularExpressions.Regex(@"\\frac\{([^{}]*)\}\{([^{}]*)\}");
@@ -624,7 +691,9 @@ namespace MathQuest.Battle.Flow
                     return number.CorrectValue.ToString("0.####");
                 case ExpressionBuilderAnswerResource expression:
                     if (expression.AcceptedArrangements.Count == 0)
+                    {
                         return "(no accepted arrangement)";
+                    }
 
                     // One line per accepted arrangement, the tiles in slot order.
                     var lines = new List<string>();
@@ -632,7 +701,9 @@ namespace MathQuest.Battle.Flow
                     {
                         var parts = new List<string>();
                         foreach (string tileId in arrangement.tileIds)
+                        {
                             parts.Add(expression.TryGetTile(tileId, out ExpressionTile tile) ? tile.math : tileId);
+                        }
 
                         lines.Add(string.Join(" ", parts));
                     }
@@ -656,16 +727,22 @@ namespace MathQuest.Battle.Flow
             if (hintLabel == null)
             {
                 if (!visible)
+                {
                     return;
+                }
 
                 hintLabel = CreateHintLabel();
                 if (hintLabel == null)
+                {
                     return;
+                }
 
                 // The answer panel has its own Canvas above the characters, so the hint needs one that is higher still.
                 Canvas hintCanvas = hintLabel.gameObject.GetComponent<Canvas>();
                 if (hintCanvas == null)
+                {
                     hintCanvas = hintLabel.gameObject.AddComponent<Canvas>();
+                }
 
                 hintCanvas.overrideSorting = true;
                 hintCanvas.sortingOrder = HintSortingOrder;
@@ -684,10 +761,14 @@ namespace MathQuest.Battle.Flow
         {
             Canvas canvas = questionAndAnswer != null ? questionAndAnswer.GetComponentInParent<Canvas>() : null;
             if (canvas == null)
+            {
                 return null;
+            }
 
             if (debug != null && debug.AnswerHintPrefab != null)
+            {
                 return Instantiate(debug.AnswerHintPrefab, canvas.rootCanvas.transform, false);
+            }
 
             var go = new GameObject("AnswerHint (debug)", typeof(RectTransform));
             var rect = (RectTransform)go.transform;
@@ -712,7 +793,9 @@ namespace MathQuest.Battle.Flow
         {
             Submission? submission = readAnswer?.Invoke();
             if (submission == null)
+            {
                 return; // nothing selected yet
+            }
 
             if (answerStartedAt >= 0f)
             {
@@ -730,13 +813,22 @@ namespace MathQuest.Battle.Flow
             readAnswer = null;
             submitButton.interactable = false;
             if (calculator != null)
+            {
                 calculator.HideButton();
+            }
+
             if (answerUi != null && answerUi.TryGetComponent(out MultipleChoicePanel panel))
+            {
                 panel.Lock();
+            }
             else if (answerUi != null && answerUi.TryGetComponent(out NumberKeypadPanel pad))
+            {
                 pad.Lock();
+            }
             else if (answerUi != null && answerUi.TryGetComponent(out ExpressionBuilderPanel expressionPanel))
+            {
                 expressionPanel.Lock();
+            }
 
             OnAnswered(activeQuestion, submission.Value.text, submission.Value.correct);
         }
@@ -749,7 +841,9 @@ namespace MathQuest.Battle.Flow
 
             // Only practice (with the guide) chimes or buzzes: there the quick feedback helps. In battle the attack says it.
             if (practiceMode)
+            {
                 AudioManager.Play(correct ? Sfx.Correct : Sfx.Wrong);
+            }
 
             if (practiceMode)
             {
@@ -777,9 +871,13 @@ namespace MathQuest.Battle.Flow
             {
                 AddEnemyLines(lines, question.tauntDialogue);
                 if (question.explainedByGuide != null)
+                {
                     AddLines(lines, question.solutionDialogue, DialogueSpeaker.Guide);
+                }
                 else
+                {
                     AddEnemyLines(lines, question.solutionDialogue);
+                }
             }
 
             return lines;
@@ -793,12 +891,16 @@ namespace MathQuest.Battle.Flow
         private static void AddLines(List<DialogueLine> into, List<string> texts, DialogueSpeaker speaker)
         {
             if (texts == null)
+            {
                 return;
+            }
 
             foreach (string text in texts)
             {
                 if (!string.IsNullOrWhiteSpace(text))
+                {
                     into.Add(new DialogueLine { speaker = speaker, text = text });
+                }
             }
         }
 
@@ -840,7 +942,9 @@ namespace MathQuest.Battle.Flow
                 // Dev: a skill picked on the DebugController replaces the random pick.
                 SkillResource forced = debug != null ? debug.ForcedSkill(attacker) : null;
                 if (forced != null)
+                {
                     skill = forced;
+                }
 
                 string trigger = skill != null && !string.IsNullOrEmpty(skill.attackTrigger)
                     ? skill.attackTrigger
@@ -862,7 +966,9 @@ namespace MathQuest.Battle.Flow
 
                     events.SkillRequested -= onSkill;
                     if (!requested)
+                    {
                         Debug.LogWarning($"The {trigger} animation never fired its PlaySkill animation event.", this);
+                    }
                 }
 
                 // The attacker's skill for this question's difficulty: Start steps play, the hit
@@ -873,12 +979,18 @@ namespace MathQuest.Battle.Flow
 
                 // The attack's own sound if it has one; else the effect's own sound; else the shared slash or lunge.
                 if (skill != null && skill.attackSound != null)
+                {
                     AudioManager.PlayClip(skill.attackSound, skill.attackSoundVolume);
+                }
                 else if (run == null || !run.HasOwnSound)
+                {
                     AudioManager.Play(attacker == CharacterRole.Player ? Sfx.PlayerAttack : Sfx.EnemyAttack);
+                }
 
                 if (run != null && run.ImpactDelay > 0f)
+                {
                     yield return new WaitForSeconds(run.ImpactDelay);
+                }
 
                 characters.Damage(loser, damagePerHit);
                 run?.Impact();
@@ -893,18 +1005,26 @@ namespace MathQuest.Battle.Flow
                 {
                     List<DialogueLine> guideLines = reply.FindAll(line => line.speaker == DialogueSpeaker.Guide);
                     if (loser == CharacterRole.Player && question.explainedByGuide != null && guideLines.Count > 0)
+                    {
                         StartCoroutine(GuideThenEnding(guideLines, question));
+                    }
                     else
+                    {
                         StartCoroutine(PlayEnding(playerWon: loser == CharacterRole.Enemy));
+                    }
 
                     yield break;
                 }
             }
 
             if (reply.Count > 0)
+            {
                 StartCoroutine(PlayReply(reply, question));
+            }
             else
+            {
                 AfterReply();
+            }
         }
 
         // The enemy's lines first, then, if the guide has lines, it fades in and says them.
@@ -917,7 +1037,9 @@ namespace MathQuest.Battle.Flow
             yield return PlayAndWait(enemyPart);
 
             if (guidePart.Count > 0)
+            {
                 yield return RunGuide(guidePart, failed, finalLoss: false);
+            }
 
             AfterReply();
         }
@@ -938,21 +1060,29 @@ namespace MathQuest.Battle.Flow
             blur.FadeIn();
             yield return new WaitForSeconds(blur.FadeInDuration); // the blur finishes first, then the book appears
             if (guideStage != null)
+            {
                 yield return guideStage.Show(failed.explainedByGuide);
+            }
 
             yield return PlayAndWait(explanation);
 
             practiceSolved = false;
             GuideResource guide = failed.explainedByGuide;
             if (guide != null && guide.maxPracticeQuestions > 0)
+            {
                 yield return PracticeLoop(failed, praiseOnCorrect: !finalLoss);
+            }
 
             if (finalLoss && guide != null)
+            {
                 yield return PlayAndWait(GuideLine(practiceSolved ? guide.tryAgainPraiseLines : guide.tryAgainLines));
+            }
 
             // Leaves the way it came: the book pops out first, then the blur fades away.
             if (guideStage != null)
+            {
                 yield return guideStage.Hide();
+            }
 
             blur.FadeOut(blurFadeOutDuration);
             yield return new WaitForSeconds(blurFadeOutDuration);
@@ -992,7 +1122,9 @@ namespace MathQuest.Battle.Flow
                 }
 
                 if (cycle.Count == 0)
+                {
                     break; // nothing similar to practise with
+                }
 
                 // A new question while the cycle is still filling, otherwise the next one round again.
                 QuestionResource practice = attempt < cycle.Count ? cycle[attempt] : cycle[attempt % cycle.Count];
@@ -1001,14 +1133,18 @@ namespace MathQuest.Battle.Flow
 
                 // The question takes the screen: the book steps aside (the asker picture still shows it).
                 if (guideStage != null)
+                {
                     yield return guideStage.ShrinkBook();
+                }
 
                 practiceMode = true;
                 practiceResult = null;
                 LevelSession.MarkSeen(practice); // the next levels will not ask it again soon
                 openRoutine = StartCoroutine(OpenAnswerPanel(practice));
                 while (practiceResult == null)
+                {
                     yield return null;
+                }
 
                 practiceMode = false;
                 bool correct = practiceResult.Value;
@@ -1016,13 +1152,18 @@ namespace MathQuest.Battle.Flow
 
                 // Then it pops back in to react.
                 if (guideStage != null)
+                {
                     yield return guideStage.PopBook();
+                }
 
                 if (correct)
                 {
                     practiceSolved = true;
                     if (praiseOnCorrect)
+                    {
                         yield return PlayAndWait(GuideLine(guide.praiseLines));
+                    }
+
                     break;
                 }
 
@@ -1049,17 +1190,23 @@ namespace MathQuest.Battle.Flow
         {
             var lines = new List<DialogueLine>();
             if (texts == null)
+            {
                 return lines;
+            }
 
             var valid = new List<string>();
             foreach (string text in texts)
             {
                 if (!string.IsNullOrWhiteSpace(text))
+                {
                     valid.Add(text);
+                }
             }
 
             if (valid.Count > 0)
+            {
                 lines.Add(new DialogueLine { speaker = DialogueSpeaker.Guide, text = valid[UnityEngine.Random.Range(0, valid.Count)] });
+            }
 
             return lines;
         }
@@ -1078,14 +1225,18 @@ namespace MathQuest.Battle.Flow
                 foreach (LevelQuestionPool entry in level.questionPools)
                 {
                     if (entry != null && entry.pool != null)
+                    {
                         entry.pool.CollectAll(all);
+                    }
                 }
             }
 
             foreach (QuestionPoolResource pool in guide.practicePools)
             {
                 if (pool != null)
+                {
                     pool.CollectAll(all);
+                }
             }
 
             var sameDifficulty = new List<QuestionResource>();
@@ -1095,18 +1246,24 @@ namespace MathQuest.Battle.Flow
             foreach (QuestionResource candidate in all)
             {
                 if (candidate == null || candidate.answer == null || used.Contains(candidate) || candidate.question == failed.question)
+                {
                     continue;
+                }
 
                 if (!seenTexts.Add(candidate.question))
+                {
                     continue; // the same question listed in two pools
+                }
 
                 if (avoidBattleQuestions && questions.Exists(asked => asked != null && asked.question == candidate.question))
+                {
                     continue;
+                }
 
                 if (candidate.topic != failed.topic || candidate.answer.GetType() != failed.answer.GetType())
+                {
                     continue;
-
-                (candidate.difficulty == failed.difficulty ? sameDifficulty : otherDifficulty).Add(candidate);
+                } (candidate.difficulty == failed.difficulty ? sameDifficulty : otherDifficulty).Add(candidate);
             }
 
             return Closest(failed, sameDifficulty.Count > 0 ? sameDifficulty : otherDifficulty);
@@ -1118,18 +1275,26 @@ namespace MathQuest.Battle.Flow
         private void TakeOutOfBattle(QuestionResource practised)
         {
             if (practised == null || level == null)
+            {
                 return;
+            }
 
             for (int i = questions.Count - 1; i > questionIndex; i--)
             {
                 if (questions[i] == null || questions[i].question != practised.question)
+                {
                     continue;
+                }
 
                 QuestionResource replacement = FreshQuestion(questions[i], practised);
                 if (replacement != null)
+                {
                     questions[i] = replacement;
+                }
                 else
+                {
                     questions.RemoveAt(i);
+                }
             }
         }
 
@@ -1141,18 +1306,29 @@ namespace MathQuest.Battle.Flow
             foreach (LevelQuestionPool entry in level.questionPools)
             {
                 if (entry != null && entry.pool != null)
+                {
                     entry.pool.CollectAll(all);
+                }
             }
 
             var fresh = new List<QuestionResource>();
             foreach (QuestionResource candidate in all)
             {
                 if (candidate == null || candidate.difficulty != replaced.difficulty || candidate.question == practised.question)
+                {
                     continue;
+                }
+
                 if (LevelSession.SeenQuestions.Contains(candidate.question))
+                {
                     continue;
+                }
+
                 if (questions.Exists(q => q != null && q.question == candidate.question))
+                {
                     continue;
+                }
+
                 fresh.Add(candidate);
             }
             List<QuestionResource> sameTopic = fresh.FindAll(q => q.topic == replaced.topic);
@@ -1164,7 +1340,9 @@ namespace MathQuest.Battle.Flow
         private static QuestionResource Closest(QuestionResource failed, List<QuestionResource> candidates)
         {
             if (candidates.Count == 0)
+            {
                 return null;
+            }
 
             QuestionSimilarity.Shape target = QuestionSimilarity.Of(failed.question);
             var scores = new float[candidates.Count];
@@ -1173,14 +1351,18 @@ namespace MathQuest.Battle.Flow
             {
                 scores[i] = QuestionSimilarity.Score(target, QuestionSimilarity.Of(candidates[i].question));
                 if (scores[i] > best)
+                {
                     best = scores[i];
+                }
             }
 
             var closest = new List<QuestionResource>();
             for (int i = 0; i < candidates.Count; i++)
             {
                 if (scores[i] >= best - CloseEnough)
+                {
                     closest.Add(candidates[i]);
+                }
             }
             return closest[UnityEngine.Random.Range(0, closest.Count)];
         }
@@ -1188,12 +1370,16 @@ namespace MathQuest.Battle.Flow
         private IEnumerator PlayAndWait(List<DialogueLine> lines)
         {
             if (lines.Count == 0)
+            {
                 yield break;
+            }
 
             bool finished = false;
             dialogue.PlayLines(lines, () => finished = true);
             while (!finished)
+            {
                 yield return null;
+            }
         }
 
         private void AfterReply()
@@ -1223,16 +1409,23 @@ namespace MathQuest.Battle.Flow
             CharacterRole loser = playerWon ? CharacterRole.Enemy : CharacterRole.Player;
             CharacterRole winner = playerWon ? CharacterRole.Player : CharacterRole.Enemy;
             if (!fadeOnlyDefeatedStats)
+            {
                 StartCoroutine(characters.FadeStats(winner, 0f, statsFadeOutDuration));
+            }
+
             yield return characters.FadeStats(loser, 0f, statsFadeOutDuration);
 
             if (playerWon && !dissolveAfterVictoryDialogue)
+            {
                 yield return characters.Dissolve(CharacterRole.Enemy, defeatDissolveDuration);
+            }
 
             bool finished = false;
             dialogue.PlayLines(lines, () => finished = true);
             while (!finished)
+            {
                 yield return null;
+            }
 
             if (playerWon && dissolveAfterVictoryDialogue)
             {
@@ -1264,7 +1457,9 @@ namespace MathQuest.Battle.Flow
         private void SetGroup(float alpha, bool takesInput)
         {
             if (questionAndAnswer == null)
+            {
                 return;
+            }
 
             if (fadeRoutine != null)
             {
@@ -1283,7 +1478,9 @@ namespace MathQuest.Battle.Flow
         {
             baseAlpha = alpha;
             if (questionAndAnswer != null)
+            {
                 questionAndAnswer.alpha = baseAlpha * pauseVisibility;
+            }
         }
 
         /// <summary>
@@ -1293,10 +1490,14 @@ namespace MathQuest.Battle.Flow
         public void SetQuestionHiddenByPause(bool hidden, float duration)
         {
             if (questionAndAnswer == null)
+            {
                 return;
+            }
 
             if (pauseVisibilityRoutine != null)
+            {
                 StopCoroutine(pauseVisibilityRoutine);
+            }
 
             pauseVisibilityRoutine = StartCoroutine(PauseVisibilityRoutine(hidden ? 0f : 1f, Mathf.Max(0.01f, duration)));
         }
@@ -1322,10 +1523,14 @@ namespace MathQuest.Battle.Flow
         private void FadeGroup(float target, float duration, bool takesInput)
         {
             if (questionAndAnswer == null)
+            {
                 return;
+            }
 
             if (fadeRoutine != null)
+            {
                 StopCoroutine(fadeRoutine);
+            }
 
             // Fading in takes input from the start; fading out stops taking it at once.
             questionAndAnswer.interactable = takesInput;
@@ -1352,10 +1557,14 @@ namespace MathQuest.Battle.Flow
         private void HidePanelContents()
         {
             if (calculator != null)
+            {
                 calculator.ResetForQuestion();
+            }
 
             if (answerUi != null)
+            {
                 Destroy(answerUi);
+            }
 
             answerUi = null;
             readAnswer = null;
@@ -1366,7 +1575,10 @@ namespace MathQuest.Battle.Flow
             }
 
             if (submitArea != null)
+            {
                 submitArea.SetActive(false);
+            }
+
             if (answerFitter != null)
             {
                 answerFitter.Clear();
@@ -1379,7 +1591,9 @@ namespace MathQuest.Battle.Flow
 
             // Nothing in it is shown between questions, so the holder can rest switched off.
             if (questionAndAnswer != null)
+            {
                 questionAndAnswer.gameObject.SetActive(false);
+            }
         }
     }
 }

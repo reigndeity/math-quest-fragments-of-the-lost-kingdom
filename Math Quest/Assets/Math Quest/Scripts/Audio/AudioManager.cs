@@ -1,10 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using MathQuest.Core;
+using MathQuest.Core.Save;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using MathQuest.Core;
-using MathQuest.Core.Save;
 
 namespace MathQuest.Audio
 {
@@ -54,7 +54,9 @@ namespace MathQuest.Audio
         private static void Create()
         {
             if (instance != null)
+            {
                 return;
+            }
 
             var go = new GameObject("AudioManager");
             DontDestroyOnLoad(go);
@@ -65,12 +67,17 @@ namespace MathQuest.Audio
         {
             library = Resources.Load<AudioLibrary>(LibraryName);
             if (library == null)
+            {
                 Debug.LogWarning("No AudioLibrary in a Resources folder: the game plays no sounds.");
+            }
 
             gameObject.AddComponent<AudioListener>(); // the only listener: it lasts across scene changes
 
             for (int i = 0; i < SfxVoices; i++)
+            {
                 sfxSources.Add(NewSource(loop: false));
+            }
+
             for (int i = 0; i < music.Length; i++)
             {
                 // Each music player on its own child, so each can have its own filter.
@@ -110,7 +117,9 @@ namespace MathQuest.Audio
             GameSettings.Changed -= ApplyVolumes;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             if (instance == this)
+            {
                 instance = null;
+            }
         }
 
         // ---- Sound effects --------------------------------------------------------------------------------------------
@@ -119,11 +128,16 @@ namespace MathQuest.Audio
         public static void Play(Sfx sound)
         {
             if (instance == null || instance.library == null || !instance.library.TryGet(sound, out AudioLibrary.SfxEntry entry))
+            {
                 return;
+            }
 
             float now = Time.unscaledTime;
             if (entry.minInterval > 0f && instance.lastPlayed.TryGetValue(sound, out float last) && now - last < entry.minInterval)
+            {
                 return; // pressed again too quickly: do not stack the same sound
+            }
+
             instance.lastPlayed[sound] = now;
 
             AudioSource voice = instance.sfxSources[instance.nextVoice];
@@ -132,7 +146,9 @@ namespace MathQuest.Audio
             voice.PlayOneShot(entry.Pick(), entry.volume);
 
             if (entry.vibrate)
+            {
                 Haptics.Tap(entry.vibrationDuration, entry.vibrationStrength); // follows the player's vibration switch
+            }
         }
 
         /// <summary>
@@ -142,7 +158,9 @@ namespace MathQuest.Audio
         public static void PlayClip(AudioClip clip, float volume = 1f, float pitchVariation = 0.04f)
         {
             if (instance == null || clip == null)
+            {
                 return;
+            }
 
             AudioSource voice = instance.sfxSources[instance.nextVoice];
             instance.nextVoice = (instance.nextVoice + 1) % instance.sfxSources.Count;
@@ -154,7 +172,9 @@ namespace MathQuest.Audio
         public static void PlayPitched(Sfx sound, float pitch)
         {
             if (instance == null || instance.library == null || !instance.library.TryGet(sound, out AudioLibrary.SfxEntry entry))
+            {
                 return;
+            }
 
             AudioSource voice = instance.sfxSources[instance.nextVoice];
             instance.nextVoice = (instance.nextVoice + 1) % instance.sfxSources.Count;
@@ -166,12 +186,18 @@ namespace MathQuest.Audio
         public static void Play(Sfx sound, float delay)
         {
             if (instance == null)
+            {
                 return;
+            }
 
             if (delay <= 0f)
+            {
                 Play(sound);
+            }
             else
+            {
                 instance.StartCoroutine(instance.PlayLater(sound, delay));
+            }
         }
 
         /// <summary>The results screen's star sound for the star at this index (0, 1, 2), rising in pitch.</summary>
@@ -202,7 +228,9 @@ namespace MathQuest.Audio
         public static void PlayMusic(AudioClip clip, float fadeIn = 0.8f)
         {
             if (instance == null)
+            {
                 return;
+            }
 
             if (clip == null)
             {
@@ -211,30 +239,46 @@ namespace MathQuest.Audio
             }
 
             if (instance.musicRoutine != null && instance.pendingClip == clip)
+            {
                 return; // already on its way to this track
+            }
 
             AudioSource current = instance.music[instance.currentMusic];
             if (instance.musicRoutine != null)
+            {
                 instance.StopCoroutine(instance.musicRoutine);
+            }
+
             instance.CancelScheduled();
             instance.pendingClip = clip;
 
             if (current.isPlaying && current.clip == clip)
+            {
                 instance.musicRoutine = instance.StartCoroutine(instance.Resume(fadeIn));
+            }
             else if (!current.isPlaying)
+            {
                 instance.musicRoutine = instance.StartCoroutine(instance.StartFresh(clip, fadeIn));
+            }
             else
+            {
                 instance.musicRoutine = instance.StartCoroutine(instance.ChangeOnBeat(clip));
+            }
         }
 
         /// <summary>Fades the music out and stops it.</summary>
         public static void StopMusic(float fadeOut = 0.6f)
         {
             if (instance == null)
+            {
                 return;
+            }
 
             if (instance.musicRoutine != null)
+            {
                 instance.StopCoroutine(instance.musicRoutine);
+            }
+
             instance.CancelScheduled();
             instance.pendingClip = null;
             instance.musicRoutine = instance.StartCoroutine(instance.FadeAllOut(fadeOut));
@@ -250,11 +294,16 @@ namespace MathQuest.Audio
         public static void SetHeartbeat(bool on)
         {
             if (instance == null || instance.heartbeat == null || instance.heartbeatOn == on)
+            {
                 return;
+            }
 
             instance.heartbeatOn = on;
             if (instance.heartbeatRoutine != null)
+            {
                 instance.StopCoroutine(instance.heartbeatRoutine);
+            }
+
             instance.heartbeatRoutine = instance.StartCoroutine(instance.FadeHeartbeat(on ? 1f : 0f));
         }
 
@@ -266,7 +315,9 @@ namespace MathQuest.Audio
         {
             if (instance == null || !instance.heartbeatOn || instance.heartbeat == null
                 || instance.library == null || instance.library.heartbeat == null)
+            {
                 return;
+            }
 
             instance.heartbeat.PlayOneShot(instance.library.heartbeat);
         }
@@ -285,14 +336,19 @@ namespace MathQuest.Audio
             heartbeatLevel = target;
             ApplyVolumes();
             if (target <= 0f)
+            {
                 heartbeat.Stop(); // cut a beat still ringing
+            }
+
             heartbeatRoutine = null;
         }
 
         public static void SetMusicDucked(bool duck)
         {
             if (instance == null)
+            {
                 return;
+            }
 
             instance.ducked = duck;
             instance.ApplyVolumes();
@@ -304,7 +360,11 @@ namespace MathQuest.Audio
             int other = 1 - currentMusic;
             musicFilters[currentMusic].cutoffFrequency = OpenCutoff;
             yield return FadeBoth(currentMusic, 1f, other, 0f, fade);
-            if (musicLevels[other] <= 0f) music[other].Stop();
+            if (musicLevels[other] <= 0f)
+            {
+                music[other].Stop();
+            }
+
             Done();
         }
 
@@ -333,7 +393,9 @@ namespace MathQuest.Audio
             float position = (float)oldTrack.timeSamples / oldTrack.clip.frequency;
             double wait = halfBar - position % halfBar;
             if (wait < 0.06)
+            {
                 wait += halfBar;
+            }
 
             double beat = AudioSettings.dspTime + wait;
             newTrack.Stop();
@@ -346,7 +408,9 @@ namespace MathQuest.Audio
             waitingForBeat = to;
 
             while (AudioSettings.dspTime < beat)
+            {
                 yield return null;
+            }
 
             waitingForBeat = -1;
             currentMusic = to;
@@ -426,18 +490,24 @@ namespace MathQuest.Audio
         private void ApplyVolumes()
         {
             foreach (AudioSource source in sfxSources)
+            {
                 source.volume = GameSettings.SoundVolume;
+            }
 
             float own = library != null ? library.musicVolume : 0.55f;
             float duck = ducked && library != null ? library.pausedMusicLevel : 1f;
 
             if (heartbeat != null)
+            {
                 heartbeat.volume = GameSettings.SoundVolume * (library != null ? library.heartbeatVolume : 0.4f) * duck * heartbeatLevel;
+            }
 
             for (int i = 0; i < music.Length; i++)
             {
                 if (music[i] != null)
+                {
                     music[i].volume = GameSettings.MusicVolume * own * duck * musicLevels[i];
+                }
             }
         }
 
@@ -449,12 +519,16 @@ namespace MathQuest.Audio
             {
                 // This object listens for the whole game; a camera's own listener would make two.
                 foreach (AudioListener listener in root.GetComponentsInChildren<AudioListener>(true))
+                {
                     listener.enabled = false;
+                }
 
                 foreach (Button button in root.GetComponentsInChildren<Button>(true))
                 {
                     if (!button.TryGetComponent(out NoClickSound _))
+                    {
                         button.onClick.AddListener(PlayClick);
+                    }
                 }
             }
         }

@@ -14,12 +14,21 @@ namespace MathQuest.UI.Menu
         private void Awake()
         {
             if (!MenuNavigation.OpenLevelSelection)
+            {
                 return;
+            }
 
             MenuNavigation.OpenLevelSelection = false;
 
-            if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
-            if (levelSelectionPanel != null) levelSelectionPanel.SetActive(true);
+            if (mainMenuPanel != null)
+            {
+                mainMenuPanel.SetActive(false);
+            }
+
+            if (levelSelectionPanel != null)
+            {
+                levelSelectionPanel.SetActive(true);
+            }
         }
     }
 }

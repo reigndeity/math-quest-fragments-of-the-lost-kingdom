@@ -1,7 +1,7 @@
 using System.Collections;
+using MathQuest.Audio;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Audio;
 
 namespace MathQuest.Battle.Characters
 {
@@ -86,11 +86,20 @@ namespace MathQuest.Battle.Characters
         private void Initialize()
         {
             if (initialized)
+            {
                 return;
+            }
 
             initialized = true;
-            if (barFill != null) barColor = barFill.color;
-            if (iconFill != null) iconColor = iconFill.color;
+            if (barFill != null)
+            {
+                barColor = barFill.color;
+            }
+
+            if (iconFill != null)
+            {
+                iconColor = iconFill.color;
+            }
 
             children = new RectTransform[transform.childCount];
             childHomes = new Vector2[children.Length];
@@ -98,7 +107,9 @@ namespace MathQuest.Battle.Characters
             {
                 children[i] = transform.GetChild(i) as RectTransform;
                 if (children[i] != null)
+                {
                     childHomes[i] = children[i].anchoredPosition;
+                }
             }
         }
 
@@ -140,7 +151,9 @@ namespace MathQuest.Battle.Characters
         {
             beatSound = withSound;
             if (critical == on)
+            {
                 return;
+            }
 
             critical = on;
             beatClock = beatInterval * 0.5f; // the first beat comes quickly, so the change is noticed
@@ -151,10 +164,15 @@ namespace MathQuest.Battle.Characters
         {
             Initialize();
             if (!isActiveAndEnabled)
+            {
                 return;
+            }
 
             if (appear != null)
+            {
                 StopCoroutine(appear);
+            }
+
             appear = StartCoroutine(AppearRoutine());
         }
 
@@ -194,15 +212,22 @@ namespace MathQuest.Battle.Characters
         private static void SetStrip(Image icon, Image bar, float amount, float share)
         {
             if (icon != null)
+            {
                 icon.fillAmount = share > 0f ? Mathf.Clamp01(amount / share) : (amount > 0f ? 1f : 0f);
+            }
+
             if (bar != null)
+            {
                 bar.fillAmount = share < 1f ? Mathf.Clamp01((amount - share) / (1f - share)) : 0f;
+            }
         }
 
         private float HeartShare()
         {
             if (heartShare >= 0f)
+            {
                 return heartShare;
+            }
 
             float icon = heartIcon != null ? heartIcon.rect.width : 0f;
             float bar = barFill != null ? barFill.rectTransform.rect.width : 0f;
@@ -232,14 +257,23 @@ namespace MathQuest.Battle.Characters
                 {
                     beatClock -= beatInterval;
                     if (beatSound)
+                    {
                         AudioManager.HeartbeatPulse(); // its thumps are placed on the lub and dub below
+                    }
                 }
                 beat = Heartbeat(beatClock);
                 offset += Random.insideUnitCircle * tremble;
             }
 
-            if (barFill != null) barFill.color = Color.Lerp(barColor, Color.white, beat * beatGlow);
-            if (iconFill != null) iconFill.color = Color.Lerp(iconColor, Color.white, beat * beatGlow);
+            if (barFill != null)
+            {
+                barFill.color = Color.Lerp(barColor, Color.white, beat * beatGlow);
+            }
+
+            if (iconFill != null)
+            {
+                iconFill.color = Color.Lerp(iconColor, Color.white, beat * beatGlow);
+            }
 
             float heartScale = Mathf.Lerp(1f, beatScale, beat) * (1f + Mathf.Sin(punch * Mathf.PI) * 0.25f);
             ApplyPose(offset, heartScale);
@@ -252,12 +286,16 @@ namespace MathQuest.Battle.Characters
                 for (int i = 0; i < children.Length; i++)
                 {
                     if (children[i] != null)
+                    {
                         children[i].anchoredPosition = childHomes[i] + offset;
+                    }
                 }
             }
 
             if (heartIcon != null)
+            {
                 heartIcon.localScale = Vector3.one * heartScale;
+            }
 
             transform.localScale = new Vector3(appearScale, appearScale, 1f);
         }

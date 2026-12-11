@@ -1,11 +1,11 @@
 using System.Collections;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.Data;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.UI.LevelMap
 {
@@ -63,16 +63,23 @@ namespace MathQuest.UI.LevelMap
 
         private void Awake()
         {
-            if (playButton != null) playButton.onClick.AddListener(Play);
+            if (playButton != null)
+            {
+                playButton.onClick.AddListener(Play);
+            }
 
             // Tapping a star shows what that star asks for.
             for (int i = 0; i < stars.Length; i++)
             {
                 if (stars[i] == null)
+                {
                     continue;
+                }
 
                 if (!stars[i].TryGetComponent(out LevelStarTap tap))
+                {
                     tap = stars[i].gameObject.AddComponent<LevelStarTap>();
+                }
 
                 int index = i;
                 tap.Tapped += () => ShowRequirement(index);
@@ -81,7 +88,10 @@ namespace MathQuest.UI.LevelMap
 
         private void OnDestroy()
         {
-            if (playButton != null) playButton.onClick.RemoveListener(Play);
+            if (playButton != null)
+            {
+                playButton.onClick.RemoveListener(Play);
+            }
         }
 
         public void Show(LevelNode node)
@@ -91,10 +101,16 @@ namespace MathQuest.UI.LevelMap
             int earned = node != null ? node.Stars : 0;
             for (int i = 0; i < stars.Length; i++)
             {
-                if (stars[i] == null) continue;
+                if (stars[i] == null)
+                {
+                    continue;
+                }
 
                 Transform fill = stars[i].Find(starFillName);
-                if (fill != null) fill.gameObject.SetActive(i < earned);
+                if (fill != null)
+                {
+                    fill.gameObject.SetActive(i < earned);
+                }
             }
 
             if (bestTimeValue != null)
@@ -108,16 +124,26 @@ namespace MathQuest.UI.LevelMap
             HideAllRequirements();
             shownRequirement = -1;
 
-            if (!gameObject.activeSelf) AudioManager.Play(Sfx.SlideIn);
+            if (!gameObject.activeSelf)
+            {
+                AudioManager.Play(Sfx.SlideIn);
+            }
+
             gameObject.SetActive(true);
 
             if (stars.Length > 0)
+            {
                 ShowRequirement(stars.Length - 1, requirementDelay);
+            }
         }
 
         public void Hide()
         {
-            if (gameObject.activeSelf && gameObject.activeInHierarchy) AudioManager.Play(Sfx.SlideOut); // only when it was open
+            if (gameObject.activeSelf && gameObject.activeInHierarchy)
+            {
+                AudioManager.Play(Sfx.SlideOut); // only when it was open
+            }
+
             gameObject.SetActive(false);
         }
 
@@ -131,7 +157,9 @@ namespace MathQuest.UI.LevelMap
         private void FindRequirements()
         {
             if (requirements != null)
+            {
                 return;
+            }
 
             requirements = new RectTransform[stars.Length];
             requirementRest = new Vector2[stars.Length];
@@ -141,25 +169,33 @@ namespace MathQuest.UI.LevelMap
             {
                 Transform found = stars[i] != null ? stars[i].Find(requirementName) : null;
                 if (found == null)
+                {
                     continue;
+                }
 
                 requirements[i] = (RectTransform)found;
                 requirementRest[i] = requirements[i].anchoredPosition;
                 requirementGroups[i] = found.GetComponent<CanvasGroup>();
                 if (requirementGroups[i] == null)
+                {
                     requirementGroups[i] = found.gameObject.AddComponent<CanvasGroup>();
+                }
             }
         }
 
         private void HideAllRequirements()
         {
             if (requirements == null)
+            {
                 return;
+            }
 
             foreach (RectTransform requirement in requirements)
             {
                 if (requirement != null)
+                {
                     requirement.gameObject.SetActive(false);
+                }
             }
         }
 
@@ -176,10 +212,14 @@ namespace MathQuest.UI.LevelMap
         {
             FindRequirements();
             if (requirements == null || index < 0 || index >= requirements.Length || requirements[index] == null)
+            {
                 return;
+            }
 
             if (index == shownRequirement)
+            {
                 return; // already showing
+            }
 
             if (slideRoutine != null)
             {
@@ -194,18 +234,26 @@ namespace MathQuest.UI.LevelMap
 
             // Show() calls this just as the panel switches on, so wait until it is on before sliding.
             if (isActiveAndEnabled)
+            {
                 slideRoutine = StartCoroutine(SlideIn(index, delay));
+            }
             else
+            {
                 StartCoroutine(StartWhenActive(index, delay));
+            }
         }
 
         private IEnumerator StartWhenActive(int index, float delay)
         {
             while (!isActiveAndEnabled)
+            {
                 yield return null;
+            }
 
             if (shownRequirement == index)
+            {
                 slideRoutine = StartCoroutine(SlideIn(index, delay));
+            }
         }
 
         // Fades in while sliding from the offset to its place, both at once.
@@ -220,7 +268,9 @@ namespace MathQuest.UI.LevelMap
             bubble.anchoredPosition = rest + requirementSlideOffset;
 
             if (delay > 0f)
+            {
                 yield return new WaitForSecondsRealtime(delay);
+            }
 
             for (float time = 0f; time < requirementSlideDuration; time += Time.unscaledDeltaTime)
             {
@@ -241,18 +291,28 @@ namespace MathQuest.UI.LevelMap
         {
             Transform label = FindDeep(requirements[index], requirementValueName);
             if (label == null || !label.TryGetComponent(out TMP_Text text))
+            {
                 return;
+            }
 
             LevelResource level = Current != null ? Current.Level : null;
             if (level == null)
+            {
                 return;
+            }
 
             if (index == 0)
+            {
                 text.text = winText;
+            }
             else if (index == 1)
+            {
                 text.text = TimeFormat.Minutes(level.twoStarTime);
+            }
             else
+            {
                 text.text = TimeFormat.Minutes(level.threeStarTime);
+            }
         }
 
         private static Transform FindDeep(Transform parent, string childName)
@@ -260,11 +320,15 @@ namespace MathQuest.UI.LevelMap
             foreach (Transform child in parent)
             {
                 if (child.name == childName)
+                {
                     return child;
+                }
 
                 Transform found = FindDeep(child, childName);
                 if (found != null)
+                {
                     return found;
+                }
             }
 
             return null;
@@ -274,7 +338,9 @@ namespace MathQuest.UI.LevelMap
         public void Play()
         {
             if (Current == null || Current.Level == null || map == null || map.Act == null)
+            {
                 return;
+            }
 
             LevelSession.Set(map.Act, Current.Level);
             AudioManager.PlayMusic(Current.Level.BattleMusicIn(map.Act)); // changes while the screen covers, so the battle opens with its music

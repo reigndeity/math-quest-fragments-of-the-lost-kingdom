@@ -1,7 +1,7 @@
 using System.Collections;
+using MathQuest.Audio;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Audio;
 
 namespace MathQuest.Battle.Characters
 {
@@ -68,11 +68,15 @@ namespace MathQuest.Battle.Characters
         private void Initialize()
         {
             if (initialized)
+            {
                 return;
+            }
 
             initialized = true;
             if (fill != null && fill.TryGetComponent(out fillImage))
+            {
                 fillColor = fillImage.color;
+            }
 
             children = new RectTransform[transform.childCount];
             childHomes = new Vector2[children.Length];
@@ -80,7 +84,9 @@ namespace MathQuest.Battle.Characters
             {
                 children[i] = transform.GetChild(i) as RectTransform;
                 if (children[i] != null)
+                {
                     childHomes[i] = children[i].anchoredPosition;
+                }
             }
         }
 
@@ -103,9 +109,14 @@ namespace MathQuest.Battle.Characters
             StopShot();
             ResetFill();
             if (fill != null)
+            {
                 fill.SetActive(filled);
+            }
+
             if (!filled)
+            {
                 SetCritical(false);
+            }
         }
 
         /// <summary>Loses the heart with the flash, swell and spin-away. Final: the fight's last heart, a harder break.</summary>
@@ -127,7 +138,9 @@ namespace MathQuest.Battle.Characters
         {
             Initialize();
             if (!isActiveAndEnabled)
+            {
                 return;
+            }
 
             shotScale = Vector3.zero;
             Play(AppearRoutine(delay));
@@ -138,7 +151,9 @@ namespace MathQuest.Battle.Characters
         {
             Initialize();
             if (isActiveAndEnabled && shot == null)
+            {
                 Play(BumpRoutine(delay));
+            }
         }
 
         /// <summary>On: beats and trembles (the last heart left). With Sound, each beat also plays the heartbeat sound.</summary>
@@ -146,12 +161,16 @@ namespace MathQuest.Battle.Characters
         {
             beatSound = withSound;
             if (critical == on)
+            {
                 return;
+            }
 
             critical = on;
             beatClock = beatInterval * 0.5f; // first beat comes quickly, so the change is noticed
             if (!on && fillImage != null && shot == null)
+            {
                 fillImage.color = fillColor;
+            }
         }
 
         private void LateUpdate()
@@ -166,14 +185,18 @@ namespace MathQuest.Battle.Characters
                 {
                     beatClock -= beatInterval;
                     if (beatSound)
+                    {
                         AudioManager.HeartbeatPulse(); // its thumps are placed on the lub and dub below
+                    }
                 }
 
                 beat = Heartbeat(beatClock);
                 jitter = Random.insideUnitCircle * tremble;
 
                 if (fillImage != null && shot == null)
+                {
                     fillImage.color = Color.Lerp(fillColor, Color.white, beat * beatGlow);
+                }
             }
 
             Vector3 scale = shotScale * Mathf.Lerp(1f, beatScale, beat);
@@ -200,12 +223,16 @@ namespace MathQuest.Battle.Characters
             transform.localRotation = Quaternion.Euler(0f, 0f, angle);
 
             if (children == null)
+            {
                 return;
+            }
 
             for (int i = 0; i < children.Length; i++)
             {
                 if (children[i] != null)
+                {
                     children[i].anchoredPosition = childHomes[i] + offset;
+                }
             }
         }
 
@@ -213,7 +240,9 @@ namespace MathQuest.Battle.Characters
         {
             shotScale = Vector3.zero;
             if (delay > 0f)
+            {
                 yield return new WaitForSeconds(delay);
+            }
 
             for (float t = 0f; t < appearDuration; t += Time.deltaTime)
             {
@@ -236,7 +265,10 @@ namespace MathQuest.Battle.Characters
             {
                 float k = t / flash;
                 if (fillImage != null)
+                {
                     fillImage.color = Color.Lerp(fillColor, Color.white, k);
+                }
+
                 fillTransform.localScale = Vector3.one * Mathf.Lerp(1f, 1.35f, k);
                 shotScale = Vector3.one * Mathf.Lerp(1f, 1.15f, k);
                 yield return null;
@@ -273,7 +305,9 @@ namespace MathQuest.Battle.Characters
         private IEnumerator BumpRoutine(float delay)
         {
             if (delay > 0f)
+            {
                 yield return new WaitForSeconds(delay);
+            }
 
             const float length = 0.22f;
             for (float t = 0f; t < length; t += Time.deltaTime)
@@ -296,7 +330,10 @@ namespace MathQuest.Battle.Characters
         private void StopShot()
         {
             if (shot != null)
+            {
                 StopCoroutine(shot);
+            }
+
             shot = null;
             shotScale = Vector3.one;
             shotAngle = 0f;
@@ -314,12 +351,16 @@ namespace MathQuest.Battle.Characters
         private void ResetFill()
         {
             if (fill == null)
+            {
                 return;
+            }
 
             fill.transform.localScale = Vector3.one;
             fill.transform.localRotation = Quaternion.identity;
             if (fillImage != null)
+            {
                 fillImage.color = fillColor;
+            }
         }
 
         private static float EaseOutBack(float k)

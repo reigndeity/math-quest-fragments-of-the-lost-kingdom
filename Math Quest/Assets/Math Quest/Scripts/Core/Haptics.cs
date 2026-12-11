@@ -28,7 +28,9 @@ namespace MathQuest.Core
                 PlayerPrefs.SetInt(PrefKey, value ? 1 : 0);
                 PlayerPrefs.Save();
                 if (!value)
+                {
                     Cancel();
+                }
             }
         }
 
@@ -36,7 +38,9 @@ namespace MathQuest.Core
         public static void PlayCurve(float duration, AnimationCurve curve, float strength)
         {
             if (!Enabled || duration <= 0f || strength <= 0f)
+            {
                 return;
+            }
 
             BuildWaveform(duration, curve, strength, out long[] timings, out int[] amplitudes);
             PlayWaveform(timings, amplitudes);
@@ -46,7 +50,9 @@ namespace MathQuest.Core
         public static void Tap(float duration = 0.05f, float strength = 0.6f)
         {
             if (!Enabled || duration <= 0f || strength <= 0f)
+            {
                 return;
+            }
 
             PlayWaveform(new[] { (long)Mathf.RoundToInt(duration * 1000f) }, new[] { ToAmplitude(strength) });
         }

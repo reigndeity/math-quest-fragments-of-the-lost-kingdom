@@ -26,22 +26,30 @@ namespace MathQuest.Battle.Characters
         public void Refresh()
         {
             if (grid == null)
+            {
                 grid = GetComponent<GridLayoutGroup>();
+            }
 
             if (grid == null)
+            {
                 return;
+            }
 
             int count = 0;
             foreach (Transform child in transform)
             {
                 if (child.gameObject.activeSelf)
+                {
                     count++;
+                }
             }
 
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             int columns = Mathf.Clamp(count, 1, Mathf.Max(1, maxPerRow));
             if (grid.constraintCount != columns)
+            {
                 grid.constraintCount = columns;
+            }
         }
     }
 }

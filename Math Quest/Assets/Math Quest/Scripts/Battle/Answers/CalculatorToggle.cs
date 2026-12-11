@@ -139,7 +139,9 @@ namespace MathQuest.Battle.Answers
             }
 
             if (answerFitter != null)
+            {
                 answerFitter.SetFollowPaused(false);
+            }
 
             SetIcon();
             SetButton(false, false);
@@ -152,7 +154,9 @@ namespace MathQuest.Battle.Answers
         public void HideButton()
         {
             if (buttonShown)
+            {
                 SetButton(true, false);
+            }
         }
 
         // ---- Swapping ----------------------------------------------------------------------
@@ -160,15 +164,21 @@ namespace MathQuest.Battle.Answers
         public void Toggle()
         {
             if (inCalculator)
+            {
                 ShowAnswer();
+            }
             else
+            {
                 ShowCalculator();
+            }
         }
 
         public void ShowCalculator()
         {
             if (inCalculator || calculator == null || answerGroup == null)
+            {
                 return;
+            }
 
             inCalculator = true;
             SetIcon();
@@ -178,7 +188,9 @@ namespace MathQuest.Battle.Answers
         public void ShowAnswer()
         {
             if (!inCalculator || calculator == null || answerGroup == null)
+            {
                 return;
+            }
 
             inCalculator = false;
             SetIcon();
@@ -189,7 +201,9 @@ namespace MathQuest.Battle.Answers
         {
             // The answers stay exactly where they are while hidden, so they come back the same.
             if (answerFitter != null)
+            {
                 answerFitter.SetFollowPaused(true);
+            }
 
             answerGroup.interactable = false;
             answerGroup.blocksRaycasts = false;
@@ -259,7 +273,10 @@ namespace MathQuest.Battle.Answers
             answerGroup.blocksRaycasts = true;
 
             if (answerFitter != null)
+            {
                 answerFitter.SetFollowPaused(false);
+            }
+
             swap = null;
         }
 
@@ -268,13 +285,17 @@ namespace MathQuest.Battle.Answers
         {
             Transform root = calculator.transform;
             for (int i = 0; i < root.childCount; i++)
+            {
                 root.GetChild(i).localScale = Vector3.one * 0.85f;
+            }
 
             for (int i = 0; i < root.childCount; i++)
             {
                 StartCoroutine(Pop(root.GetChild(i)));
                 if (rowStagger > 0f)
+                {
                     yield return new WaitForSecondsRealtime(rowStagger);
+                }
             }
         }
 
@@ -284,13 +305,18 @@ namespace MathQuest.Battle.Answers
             for (float t = 0f; t < length; t += Time.unscaledDeltaTime)
             {
                 if (part == null)
+                {
                     yield break;
+                }
+
                 part.localScale = Vector3.one * Mathf.LerpUnclamped(0.85f, 1f, EaseOutBack(t / length));
                 yield return null;
             }
 
             if (part != null)
+            {
                 part.localScale = Vector3.one;
+            }
         }
 
         private void Play(IEnumerator routine)
@@ -302,14 +328,19 @@ namespace MathQuest.Battle.Answers
         private void StopSwap()
         {
             if (swap != null)
+            {
                 StopCoroutine(swap);
+            }
+
             swap = null;
             rise = 0f;
 
             if (calculator != null)
             {
                 foreach (Transform part in calculator.transform)
+                {
                     part.localScale = Vector3.one;
+                }
             }
         }
 
@@ -318,10 +349,14 @@ namespace MathQuest.Battle.Answers
         private void LateUpdate()
         {
             if (calculator != null && calculator.gameObject.activeSelf)
+            {
                 Place();
+            }
 
             if (buttonShown && buttonGroup != null)
+            {
                 buttonGroup.alpha = FollowedAlpha();
+            }
         }
 
         // Top edge just under the question box (or level with the answers' holder), plus the rise animation.
@@ -350,11 +385,15 @@ namespace MathQuest.Battle.Answers
         private void SetIcon()
         {
             if (buttonIcon == null)
+            {
                 return;
+            }
 
             Sprite sprite = inCalculator ? answerIcon : calculatorIcon;
             if (sprite != null)
+            {
                 buttonIcon.sprite = sprite;
+            }
         }
 
         // The button has no animation of its own: while shown it is exactly as visible as QuestionAndAnswerHolder,
@@ -363,7 +402,9 @@ namespace MathQuest.Battle.Answers
         {
             buttonShown = shown;
             if (calculatorButton == null)
+            {
                 return;
+            }
 
             calculatorButton.gameObject.SetActive(shown);
             if (buttonGroup != null)
@@ -377,7 +418,10 @@ namespace MathQuest.Battle.Answers
         private float FollowedAlpha()
         {
             if (followedGroup == null)
+            {
                 return 1f;
+            }
+
             return followedGroup.gameObject.activeInHierarchy ? followedGroup.alpha : 0f;
         }
 

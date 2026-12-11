@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MathQuest.Battle.Answers;
 using TexDrawLib;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Battle.Answers;
 
 namespace MathQuest.Battle.Tutorials
 {
@@ -44,30 +44,41 @@ namespace MathQuest.Battle.Tutorials
             {
                 Transform tile = transform.Find(name);
                 if (tile != null)
+                {
                     tiles.Add((RectTransform)tile);
+                }
             }
 
             foreach (string name in new[] { "ExpressionSlot", "ExpressionSlot (1)", "ExpressionSlot (2)" })
             {
                 Transform slot = transform.Find(name);
                 if (slot != null)
+                {
                     slots.Add((RectTransform)slot);
+                }
             }
 
             Transform found = transform.Find("SubmitButton");
             if (found != null)
+            {
                 submit = (RectTransform)found;
+            }
         }
 
         private void Awake()
         {
             // The demo is only a picture: nothing in it can be tapped or dragged by the player.
             if (!TryGetComponent(out CanvasGroup group))
+            {
                 group = gameObject.AddComponent<CanvasGroup>();
+            }
+
             group.blocksRaycasts = false;
 
             if (submit != null && submit.TryGetComponent(out CanvasGroup submitGroup))
+            {
                 submitGroup.alpha = 1f;
+            }
 
             // Remember where every tile starts, to put it back each loop.
             tileHome = new Vector2[tiles.Count];
@@ -78,7 +89,9 @@ namespace MathQuest.Battle.Tutorials
                 tileHome[i] = tiles[i].anchoredPosition;
                 tileSibling[i] = tiles[i].GetSiblingIndex();
                 if (!tiles[i].TryGetComponent(out tileGroup[i]))
+                {
                     tileGroup[i] = tiles[i].gameObject.AddComponent<CanvasGroup>();
+                }
             }
 
             ResetPieces(); // the slots start out looking empty
@@ -97,7 +110,9 @@ namespace MathQuest.Battle.Tutorials
             }
 
             foreach (RectTransform slot in slots)
+            {
                 ShowSlot(slot, string.Empty, null);
+            }
         }
 
         private static string TextOf(RectTransform tile)
@@ -109,14 +124,18 @@ namespace MathQuest.Battle.Tutorials
         private static void ShowSlot(RectTransform slot, string math, Sprite sprite)
         {
             if (slot != null && slot.TryGetComponent(out ExpressionSlotView view))
+            {
                 view.Show(math, sprite);
+            }
         }
 
         protected override IEnumerator PlayLoop(int index, Action<float> report)
         {
             int count = Mathf.Min(tiles.Count, slots.Count);
             if (count == 0 || submit == null)
+            {
                 yield break;
+            }
 
             // Each tile (and finally Submit) gets an equal share of the progress; the last tap lands on 1.
             float span = 0.9f / (count + 1);

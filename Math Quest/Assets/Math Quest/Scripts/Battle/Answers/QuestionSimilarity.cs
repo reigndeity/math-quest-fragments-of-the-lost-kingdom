@@ -46,7 +46,10 @@ namespace MathQuest.Battle.Answers
             // The math's shape: numbers become N, letters V; operators, brackets and commands like \frac stay.
             var math = new StringBuilder();
             foreach (Match m in MathPart.Matches(text))
+            {
                 math.Append(m.Groups[1].Value).Append(' ');
+            }
+
             shape.Math = math.Length > 0 ? MathTokens(math.ToString()) : null;
 
             Match quote = Quoted.Match(text);
@@ -71,7 +74,9 @@ namespace MathQuest.Battle.Answers
             int mathA = a.Math != null ? a.Math.Length : 0;
             int mathB = b.Math != null ? b.Math.Length : 0;
             if (mathA <= 1 && mathB <= 1)
+            {
                 return words;
+            }
 
             float math = mathA == 0 || mathB == 0 ? 0f : Ratio(a.Math, b.Math);
             return WordsWeight * words + (1f - WordsWeight) * math;
@@ -94,11 +99,17 @@ namespace MathQuest.Battle.Answers
             {
                 string t = m.Value;
                 if (char.IsDigit(t[0]))
+                {
                     tokens.Add("N");
+                }
                 else if (t.Length == 1 && char.IsLetter(t[0]))
+                {
                     tokens.Add("V");
+                }
                 else
+                {
                     tokens.Add(t);
+                }
             }
             return tokens.ToArray();
         }
@@ -107,9 +118,14 @@ namespace MathQuest.Battle.Answers
         private static float Ratio(string[] a, string[] b)
         {
             if (a.Length == 0 && b.Length == 0)
+            {
                 return 1f;
+            }
+
             if (a.Length == 0 || b.Length == 0)
+            {
                 return 0f;
+            }
 
             var row = new int[b.Length + 1];
             for (int i = 1; i <= a.Length; i++)

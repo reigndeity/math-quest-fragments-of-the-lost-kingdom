@@ -1,6 +1,6 @@
+using MathQuest.Core.Save;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Core.Save;
 
 namespace MathQuest.UI.Menu
 {
@@ -21,7 +21,10 @@ namespace MathQuest.UI.Menu
 
         private void OnDestroy()
         {
-            if (button != null) button.onClick.RemoveListener(Reset);
+            if (button != null)
+            {
+                button.onClick.RemoveListener(Reset);
+            }
         }
 
         private void Reset() => SaveSystem.Reset();

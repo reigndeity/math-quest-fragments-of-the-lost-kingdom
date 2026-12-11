@@ -1,5 +1,5 @@
-using UnityEditor;
 using MathQuest.Data;
+using UnityEditor;
 
 namespace MathQuest.Editor
 {
@@ -31,7 +31,10 @@ namespace MathQuest.Editor
                 if (property.propertyPath == "m_Script")
                 {
                     using (new EditorGUI.DisabledScope(true))
+                    {
                         EditorGUILayout.PropertyField(property);
+                    }
+
                     continue;
                 }
 
@@ -47,7 +50,9 @@ namespace MathQuest.Editor
                 EditorGUILayout.PropertyField(property, true);
 
                 if (property.propertyPath == "displayName" && !showPlayerFields)
+                {
                     EditorGUILayout.HelpBox("An enemy's hearts are set per level: Enemy Hearts in the Level Resource.", MessageType.None);
+                }
             }
 
             serializedObject.ApplyModifiedProperties();

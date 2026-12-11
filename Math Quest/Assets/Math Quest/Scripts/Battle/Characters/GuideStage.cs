@@ -1,8 +1,8 @@
 using System.Collections;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Data;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.Battle.Characters
 {
@@ -51,22 +51,30 @@ namespace MathQuest.Battle.Characters
         private void EnsureReferences()
         {
             if (group != null)
+            {
                 return;
+            }
 
             group = GetOrAdd(gameObject);
             if (dialogueHolder != null)
+            {
                 bubbleGroup = GetOrAdd(dialogueHolder.gameObject);
+            }
 
             // Never swallow the taps that move the dialogue on.
             foreach (Graphic graphic in GetComponentsInChildren<Graphic>(true))
+            {
                 graphic.raycastTarget = false;
+            }
         }
 
         private static CanvasGroup GetOrAdd(GameObject target)
         {
             CanvasGroup found = target.GetComponent<CanvasGroup>();
             if (found == null)
+            {
                 found = target.AddComponent<CanvasGroup>();
+            }
 
             found.interactable = false;
             found.blocksRaycasts = false;
@@ -83,29 +91,43 @@ namespace MathQuest.Battle.Characters
             AudioManager.Play(Sfx.GuideAppear);
 
             if (guideImage == null && book != null)
+            {
                 guideImage = book.GetComponentInChildren<Image>(true);
+            }
+
             if (guide != null && guide.defaultSprite != null && guideImage != null)
+            {
                 guideImage.sprite = guide.defaultSprite;
+            }
 
             group.alpha = 1f;
             if (bubbleGroup != null)
+            {
                 bubbleGroup.alpha = 0f;
+            }
+
             if (book != null)
+            {
                 book.localScale = Vector3.zero;
+            }
 
             gameObject.SetActive(true);
 
             yield return PopBook();
 
             if (bubbleGroup != null)
+            {
                 yield return Fade(bubbleGroup, 1f, bubbleFadeInDuration);
+            }
         }
 
         /// <summary>The book pops in: scale 0, up past full size, then settles at 1.</summary>
         public IEnumerator PopBook()
         {
             if (book == null)
+            {
                 yield break;
+            }
 
             book.localScale = Vector3.zero;
             yield return Scale(book, 0f, popOvershoot, popUpDuration, EaseOutCubic);
@@ -116,7 +138,9 @@ namespace MathQuest.Battle.Characters
         public IEnumerator ShrinkBook()
         {
             if (book != null)
+            {
                 yield return Scale(book, book.localScale.x, 0f, hideBookDuration, SmoothStep);
+            }
         }
 
         /// <summary>
@@ -128,7 +152,9 @@ namespace MathQuest.Battle.Characters
             EnsureReferences();
 
             if (bubbleGroup != null)
+            {
                 yield return Fade(bubbleGroup, 0f, bubbleFadeInDuration);
+            }
 
             if (book != null)
             {

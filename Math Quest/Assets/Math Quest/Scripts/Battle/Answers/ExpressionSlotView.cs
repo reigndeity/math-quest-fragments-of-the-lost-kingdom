@@ -33,7 +33,9 @@ namespace MathQuest.Battle.Answers
         {
             label.text = math ?? string.Empty;
             if (background == null)
+            {
                 return;
+            }
 
             if (!emptySpriteKnown)
             {
@@ -59,13 +61,17 @@ namespace MathQuest.Battle.Answers
         public void OnDrag(PointerEventData eventData)
         {
             if (dragging)
+            {
                 owner.UpdateDrag(eventData.position, eventData.pressEventCamera);
+            }
         }
 
         public void OnEndDrag(PointerEventData eventData)
         {
             if (!dragging)
+            {
                 return;
+            }
 
             dragging = false;
             owner.EndDrag(eventData.position, eventData.pressEventCamera);

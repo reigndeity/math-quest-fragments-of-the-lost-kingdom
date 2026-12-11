@@ -1,6 +1,6 @@
+using MathQuest.Data;
 using TexDrawLib;
 using UnityEngine;
-using MathQuest.Data;
 
 namespace MathQuest.Testing
 {
@@ -49,7 +49,9 @@ namespace MathQuest.Testing
         public SkillResource ForcedSkill(CharacterRole attacker)
         {
             if (!isActiveAndEnabled)
+            {
                 return null;
+            }
 
             return attacker == CharacterRole.Enemy ? enemySkill : playerSkill;
         }

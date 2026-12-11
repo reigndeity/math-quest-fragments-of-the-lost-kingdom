@@ -38,7 +38,9 @@ namespace MathQuest.UI.Common
 
             // Straighten the text again.
             if (text != null && text.isActiveAndEnabled)
+            {
                 text.ForceMeshUpdate();
+            }
         }
 
 #if UNITY_EDITOR
@@ -48,7 +50,9 @@ namespace MathQuest.UI.Common
         private void LateUpdate()
         {
             if (!settingsChanged || text == null)
+            {
                 return;
+            }
 
             settingsChanged = false;
             text.ForceMeshUpdate(); // rebuilds straight, and the rebuild event bends it
@@ -58,19 +62,25 @@ namespace MathQuest.UI.Common
         private void OnTextRebuilt(Object rebuilt)
         {
             if (rebuilt == text)
+            {
                 Bend();
+            }
         }
 
         private void Bend()
         {
             TMP_TextInfo info = text.textInfo;
             if (info == null || info.characterCount == 0)
+            {
                 return;
+            }
 
             float arc = arcDegrees * Mathf.Deg2Rad;
             float width = text.textBounds.size.x;
             if (arc < 0.0001f || width <= 0f)
+            {
                 return; // straight
+            }
 
             float centerX = text.textBounds.center.x;
             float radius = width / arc; // the text keeps its length along the curve
@@ -80,7 +90,9 @@ namespace MathQuest.UI.Common
             {
                 TMP_CharacterInfo character = info.characterInfo[i];
                 if (!character.isVisible)
+                {
                     continue;
+                }
 
                 Vector3[] vertices = info.meshInfo[character.materialReferenceIndex].vertices;
                 int v = character.vertexIndex;
@@ -97,7 +109,9 @@ namespace MathQuest.UI.Common
                 Quaternion turn = Quaternion.Euler(0f, 0f, -side * angle * Mathf.Rad2Deg);
 
                 for (int j = 0; j < 4; j++)
+                {
                     vertices[v + j] = placed + turn * (vertices[v + j] - pivot);
+                }
             }
 
             text.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);

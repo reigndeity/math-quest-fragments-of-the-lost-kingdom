@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
+using MathQuest.Data;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;
-using MathQuest.Data;
 
 namespace MathQuest.Editor
 {
@@ -46,7 +46,9 @@ namespace MathQuest.Editor
         private static bool OpenFromProject(int instanceId, int line)
         {
             if (EditorUtility.InstanceIDToObject(instanceId) is not VfxResource vfx)
+            {
                 return false;
+            }
 
             Open();
             GetWindow<VfxEditorWindow>().Select(vfx);
@@ -82,7 +84,9 @@ namespace MathQuest.Editor
         private void Select(VfxResource vfx)
         {
             if (selected == vfx)
+            {
                 return;
+            }
 
             selected = vfx;
             DestroyImmediate(selectedEditor);
@@ -97,7 +101,9 @@ namespace MathQuest.Editor
             {
                 var vfx = AssetDatabase.LoadAssetAtPath<VfxResource>(AssetDatabase.GUIDToAssetPath(guid));
                 if (vfx != null)
+                {
                     all.Add(vfx);
+                }
             }
 
             all.Sort((a, b) => string.Compare(a.Id, b.Id, StringComparison.OrdinalIgnoreCase));
@@ -107,11 +113,15 @@ namespace MathQuest.Editor
             {
                 var skill = AssetDatabase.LoadAssetAtPath<SkillResource>(AssetDatabase.GUIDToAssetPath(guid));
                 if (skill != null)
+                {
                     skills.Add(skill);
+                }
             }
 
             if (selected == null)
+            {
                 Select(null);
+            }
         }
 
         private void OnGUI()
@@ -131,26 +141,37 @@ namespace MathQuest.Editor
             EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
             search = GUILayout.TextField(search, EditorStyles.toolbarSearchField);
             if (GUILayout.Button("+ New", EditorStyles.toolbarButton, GUILayout.Width(50f)))
+            {
                 CreateNew();
+            }
+
             EditorGUILayout.EndHorizontal();
 
             listScroll = EditorGUILayout.BeginScrollView(listScroll);
             foreach (VfxResource vfx in all)
             {
                 if (vfx == null)
+                {
                     continue;
+                }
 
                 if (!string.IsNullOrEmpty(search) && vfx.Id.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0)
+                {
                     continue;
+                }
 
                 bool isSelected = vfx == selected;
                 var style = new GUIStyle(EditorStyles.label) { padding = new RectOffset(8, 4, 3, 3) };
                 Rect row = EditorGUILayout.GetControlRect(false, 22f);
 
                 if (isSelected)
+                {
                     EditorGUI.DrawRect(row, new Color(0.24f, 0.45f, 0.75f, 0.5f));
+                }
                 else if (row.Contains(Event.current.mousePosition))
+                {
                     EditorGUI.DrawRect(row, new Color(1f, 1f, 1f, 0.06f));
+                }
 
                 GUI.Label(row, vfx.Id, style);
 
@@ -221,9 +242,15 @@ namespace MathQuest.Editor
             }
 
             if (GUILayout.Button("Ping", EditorStyles.toolbarButton, GUILayout.Width(40f)))
+            {
                 EditorGUIUtility.PingObject(selected);
+            }
+
             if (GUILayout.Button("Delete", EditorStyles.toolbarButton, GUILayout.Width(50f)))
+            {
                 DeleteSelected();
+            }
+
             EditorGUILayout.EndHorizontal();
 
             if (selected == null)
@@ -254,7 +281,9 @@ namespace MathQuest.Editor
             GUILayout.Space(6f);
 
             if (selectedEditor != null)
+            {
                 selectedEditor.OnInspectorGUI();
+            }
 
             DrawUsedBy(selected);
 
@@ -269,7 +298,9 @@ namespace MathQuest.Editor
         private void DeleteSelected()
         {
             if (!EditorUtility.DisplayDialog("Delete VFX", $"Move '{selected.Id}' to the trash?", "Delete", "Cancel"))
+            {
                 return;
+            }
 
             string path = AssetDatabase.GetAssetPath(selected);
             Select(null);
@@ -297,10 +328,14 @@ namespace MathQuest.Editor
             foreach (Canvas canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (EditorUtility.IsPersistent(canvas) || !canvas.gameObject.scene.IsValid())
+                {
                     continue;
+                }
 
                 if (!canvas.isRootCanvas && !canvas.overrideSorting)
+                {
                     continue; // follows its parent, so it is not a layer of its own
+                }
 
                 sceneCanvases++;
                 string note = canvas.isRootCanvas ? "  (everything that has no Canvas of its own)" : string.Empty;
@@ -312,7 +347,9 @@ namespace MathQuest.Editor
             foreach (VfxStep step in vfx.steps)
             {
                 if (step == null || step.kind != VfxStepKind.Spawn || step.prefab == null)
+                {
                     continue;
+                }
 
                 rows.Add(new LayerRow { Order = step.sortingOrder, Label = "VFX: " + step.prefab.name, IsVfx = true });
             }
@@ -321,7 +358,9 @@ namespace MathQuest.Editor
 
             EditorGUILayout.LabelField("Layers   front (top) to back", EditorStyles.boldLabel);
             if (sceneCanvases == 0)
+            {
                 EditorGUILayout.HelpBox("No Canvas found. Open the Battle scene to list its layers.", MessageType.Info);
+            }
 
             foreach (LayerRow row in rows)
             {
@@ -341,7 +380,9 @@ namespace MathQuest.Editor
         private static void DrawTimeline(VfxResource vfx)
         {
             if (vfx.steps == null || vfx.steps.Count == 0)
+            {
                 return;
+            }
 
             float impact = vfx.impactDelay;
             float endAt = impact + vfx.replyDelay;
@@ -411,9 +452,13 @@ namespace MathQuest.Editor
 
                 var bar = new Rect(X(begins[i]), y + 2f, Mathf.Max(3f, X(ends[i]) - X(begins[i])), rowHeight - 4f);
                 if (step.kind == VfxStepKind.CameraShake)
+                {
                     EditorGUI.DrawRect(bar, new Color(0.8f, 0.6f, 1f, 0.7f)); // shakes are purple
+                }
                 else
+                {
                     EditorGUI.DrawRect(bar, new Color(color.r, color.g, color.b, step.travel ? 0.9f : 0.45f));
+                }
             }
 
             GUI.Label(new Rect(area.x + 6f, area.y + 2f, labelWidth, 14f), "Timeline", EditorStyles.miniBoldLabel);
@@ -437,7 +482,9 @@ namespace MathQuest.Editor
             foreach (SkillResource skill in skills)
             {
                 if (skill == null || skill.vfxId != vfx.Id)
+                {
                     continue;
+                }
 
                 any = true;
                 if (GUILayout.Button(skill.name, EditorStyles.linkLabel))
@@ -448,7 +495,9 @@ namespace MathQuest.Editor
             }
 
             if (!any)
+            {
                 EditorGUILayout.LabelField("No skill uses this VFX yet.", EditorStyles.centeredGreyMiniLabel);
+            }
         }
     }
 }

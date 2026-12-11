@@ -1,6 +1,6 @@
+using MathQuest.Data;
 using UnityEditor;
 using UnityEngine;
-using MathQuest.Data;
 
 namespace MathQuest.Editor
 {
@@ -57,7 +57,9 @@ namespace MathQuest.Editor
 
             // The list changed size, so end this layout pass; the next one draws the new list.
             if (changed)
+            {
                 GUIUtility.ExitGUI();
+            }
         }
 
         private void DrawSection(SerializedProperty steps, VfxTrigger trigger, string title, Color color)
@@ -69,7 +71,9 @@ namespace MathQuest.Editor
             GUI.Label(new Rect(bar.x + 10f, bar.y + 2f, bar.width - 80f, 18f), title, EditorStyles.boldLabel);
 
             if (GUI.Button(new Rect(bar.xMax - 64f, bar.y + 1f, 62f, 20f), "+ Step"))
+            {
                 pendingAdd = (int)trigger;
+            }
 
             if (GUI.Button(new Rect(bar.xMax - 136f, bar.y + 1f, 70f, 20f), "+ Shake"))
             {
@@ -82,16 +86,21 @@ namespace MathQuest.Editor
             {
                 SerializedProperty step = steps.GetArrayElementAtIndex(i);
                 if (step.FindPropertyRelative("trigger").enumValueIndex != (int)trigger)
+                {
                     continue;
+                }
 
                 shown++;
                 if (DrawStep(step))
+                {
                     pendingRemove = i;
+                }
             }
 
             if (shown == 0)
+            {
                 EditorGUILayout.LabelField("Nothing here.", EditorStyles.centeredGreyMiniLabel);
-
+            }
         }
 
         private static void AddStep(SerializedProperty steps, VfxTrigger trigger, bool shake)
@@ -139,7 +148,10 @@ namespace MathQuest.Editor
                 : prefab != null ? prefab.name : "(no prefab)";
             step.isExpanded = EditorGUILayout.Foldout(step.isExpanded, title, true, EditorStyles.foldoutHeader);
             if (GUILayout.Button("X", GUILayout.Width(22f)))
+            {
                 remove = true;
+            }
+
             EditorGUILayout.EndHorizontal();
 
             if (step.isExpanded && isShake)
@@ -229,7 +241,9 @@ namespace MathQuest.Editor
             SerializedProperty more = step.FindPropertyRelative("sortingOrder"); // any child: its isExpanded is the foldout state
             more.isExpanded = EditorGUILayout.Foldout(more.isExpanded, "More", true);
             if (!more.isExpanded)
+            {
                 return;
+            }
 
             EditorGUI.indentLevel++;
 
@@ -239,14 +253,20 @@ namespace MathQuest.Editor
             SerializedProperty rotationMode = step.FindPropertyRelative("rotationMode");
             EditorGUILayout.PropertyField(rotationMode, new GUIContent("Rotation"));
             if (rotationMode.enumValueIndex == (int)VfxRotationMode.Custom)
+            {
                 EditorGUILayout.PropertyField(step.FindPropertyRelative("rotation"), new GUIContent(" "));
+            }
 
             SerializedProperty scaleMode = step.FindPropertyRelative("scaleMode");
             EditorGUILayout.PropertyField(scaleMode, new GUIContent("Size"));
             if (scaleMode.enumValueIndex == (int)VfxScaleMode.Multiply)
+            {
                 EditorGUILayout.PropertyField(step.FindPropertyRelative("scale"), new GUIContent(" "));
+            }
             else if (scaleMode.enumValueIndex == (int)VfxScaleMode.Custom)
+            {
                 EditorGUILayout.PropertyField(step.FindPropertyRelative("customScale"), new GUIContent(" "));
+            }
 
             EditorGUILayout.PropertyField(step.FindPropertyRelative("parentToAnchor"), new GUIContent("Follow character"));
             EditorGUILayout.PropertyField(step.FindPropertyRelative("lifetime"), new GUIContent("Lifetime (s)"));

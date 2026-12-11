@@ -43,7 +43,9 @@ namespace MathQuest.UI.Common
             dragging = Mathf.Abs(delta.x) >= Mathf.Abs(delta.y); // mostly up or down: not a swipe
             velocity = 0f;
             if (!dragging)
+            {
                 return;
+            }
 
             DragStarted?.Invoke();
             Dragging?.Invoke(delta.x);
@@ -52,7 +54,9 @@ namespace MathQuest.UI.Common
         public void OnDrag(PointerEventData eventData)
         {
             if (!dragging)
+            {
                 return;
+            }
 
             float dt = Mathf.Max(Time.unscaledDeltaTime, 1e-4f);
             velocity = Mathf.Lerp(velocity, eventData.delta.x / dt, 0.5f); // smoothed, so one jittery frame does not count
@@ -62,7 +66,9 @@ namespace MathQuest.UI.Common
         public void OnEndDrag(PointerEventData eventData)
         {
             if (!dragging)
+            {
                 return;
+            }
 
             dragging = false;
             float distance = eventData.position.x - eventData.pressPosition.x;
@@ -70,13 +76,19 @@ namespace MathQuest.UI.Common
 
             int direction = 0;
             if (Mathf.Abs(velocity) >= width * flickSpeed)
+            {
                 direction = velocity < 0f ? 1 : -1; // a flick goes the way it was moving
+            }
             else if (Mathf.Abs(distance) >= width * minDistance)
+            {
                 direction = distance < 0f ? 1 : -1;
+            }
 
             Released?.Invoke(direction);
             if (direction != 0)
+            {
                 Swiped?.Invoke(direction);
+            }
         }
     }
 }

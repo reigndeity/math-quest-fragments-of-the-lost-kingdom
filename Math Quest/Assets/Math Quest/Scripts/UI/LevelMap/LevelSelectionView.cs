@@ -1,5 +1,5 @@
-using UnityEngine;
 using MathQuest.Audio;
+using UnityEngine;
 
 namespace MathQuest.UI.LevelMap
 {
@@ -16,24 +16,44 @@ namespace MathQuest.UI.LevelMap
 
         private void Awake()
         {
-            if (map != null) map.LevelClicked += OnLevelClicked;
+            if (map != null)
+            {
+                map.LevelClicked += OnLevelClicked;
+            }
         }
 
         private void OnDestroy()
         {
-            if (map != null) map.LevelClicked -= OnLevelClicked;
+            if (map != null)
+            {
+                map.LevelClicked -= OnLevelClicked;
+            }
         }
 
         private void OnEnable()
         {
-            if (map != null && map.Act != null) AudioManager.PlayMusic(map.Act.levelMapMusic); // this act's map music
-            if (infoPanel != null) infoPanel.Hide();
-            if (confirmation != null) confirmation.SetActive(false);
+            if (map != null && map.Act != null)
+            {
+                AudioManager.PlayMusic(map.Act.levelMapMusic); // this act's map music
+            }
+
+            if (infoPanel != null)
+            {
+                infoPanel.Hide();
+            }
+
+            if (confirmation != null)
+            {
+                confirmation.SetActive(false);
+            }
         }
 
         private void OnLevelClicked(LevelNode node)
         {
-            if (infoPanel != null) infoPanel.Show(node);
+            if (infoPanel != null)
+            {
+                infoPanel.Show(node);
+            }
         }
     }
 }

@@ -48,7 +48,10 @@ namespace MathQuest.UI.Common
             CollectChildren();
             float widest = 0f;
             foreach (RectTransform child in children)
+            {
                 widest = Mathf.Max(widest, ChildSize(child).x);
+            }
+
             preferredWidthValue = widest + padding.horizontal;
         }
 
@@ -92,7 +95,9 @@ namespace MathQuest.UI.Common
         private void SetDirty()
         {
             if (IsActive())
+            {
                 LayoutRebuilder.MarkLayoutForRebuild(Rect);
+            }
         }
 
         private void CollectChildren()
@@ -101,10 +106,14 @@ namespace MathQuest.UI.Common
             foreach (Transform t in transform)
             {
                 if (t is not RectTransform child || !child.gameObject.activeInHierarchy)
+                {
                     continue;
+                }
 
                 if (child.TryGetComponent(out ILayoutIgnorer ignorer) && ignorer.ignoreLayout)
+                {
                     continue;
+                }
 
                 children.Add(child);
             }
@@ -126,16 +135,22 @@ namespace MathQuest.UI.Common
                 if (end || (line.Count > 0 && added > available))
                 {
                     if (place)
+                    {
                         PlaceLine(line, lineWidth, lineHeight, y, available);
+                    }
 
                     if (line.Count > 0)
+                    {
                         y += lineHeight + spacing.y;
+                    }
 
                     line.Clear();
                     lineWidth = 0f;
                     lineHeight = 0f;
                     if (end)
+                    {
                         break;
+                    }
 
                     added = size.x;
                 }

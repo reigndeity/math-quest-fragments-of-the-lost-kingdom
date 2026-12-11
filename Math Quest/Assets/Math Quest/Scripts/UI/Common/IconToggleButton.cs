@@ -35,7 +35,11 @@ namespace MathQuest.UI.Common
 
             if (slider != null)
             {
-                if (slider.value > 0f) lastVolume = slider.value;
+                if (slider.value > 0f)
+                {
+                    lastVolume = slider.value;
+                }
+
                 isOn = slider.value > 0f;
                 slider.onValueChanged.AddListener(OnSliderChanged);
             }
@@ -45,8 +49,15 @@ namespace MathQuest.UI.Common
 
         private void OnDestroy()
         {
-            if (button != null) button.onClick.RemoveListener(Toggle);
-            if (slider != null) slider.onValueChanged.RemoveListener(OnSliderChanged);
+            if (button != null)
+            {
+                button.onClick.RemoveListener(Toggle);
+            }
+
+            if (slider != null)
+            {
+                slider.onValueChanged.RemoveListener(OnSliderChanged);
+            }
         }
 
         public void Toggle() => SetOn(!isOn);
@@ -55,7 +66,10 @@ namespace MathQuest.UI.Common
         {
             if (slider != null)
             {
-                if (!value && slider.value > 0f) lastVolume = slider.value;
+                if (!value && slider.value > 0f)
+                {
+                    lastVolume = slider.value;
+                }
                 // The slider's change callback updates the icon and raises OnToggled.
                 slider.value = value ? (lastVolume > 0f ? lastVolume : slider.maxValue) : slider.minValue;
                 return;
@@ -66,7 +80,11 @@ namespace MathQuest.UI.Common
 
         private void OnSliderChanged(float value)
         {
-            if (value > 0f) lastVolume = value;
+            if (value > 0f)
+            {
+                lastVolume = value;
+            }
+
             Apply(value > 0f);
         }
 
@@ -75,12 +93,18 @@ namespace MathQuest.UI.Common
             bool changed = isOn != value;
             isOn = value;
             Refresh();
-            if (changed) OnToggled.Invoke(isOn);
+            if (changed)
+            {
+                OnToggled.Invoke(isOn);
+            }
         }
 
         private void Refresh()
         {
-            if (icon != null) icon.sprite = isOn ? onSprite : offSprite;
+            if (icon != null)
+            {
+                icon.sprite = isOn ? onSprite : offSprite;
+            }
         }
 
 #if UNITY_EDITOR

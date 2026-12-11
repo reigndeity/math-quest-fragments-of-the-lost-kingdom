@@ -1,12 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Battle.Characters;
 using MathQuest.Battle.Vfx;
 using MathQuest.Data;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.Testing
 {
@@ -61,7 +61,9 @@ namespace MathQuest.Testing
             get
             {
                 if (showAll)
+                {
                     return playerAttacks ? playerSkills : skills;
+                }
 
                 List<SkillResource> own = Equipped(playerAttacks ? player : Enemy);
                 return own.Count > 0 || !playerAttacks ? own : playerSkills;
@@ -73,11 +75,16 @@ namespace MathQuest.Testing
         {
             var list = new List<SkillResource>();
             if (character == null)
+            {
                 return list;
+            }
+
             foreach (DifficultySkill entry in character.skills)
             {
                 if (entry != null && entry.skill != null && !list.Contains(entry.skill))
+                {
                     list.Add(entry.skill);
+                }
             }
             return list;
         }
@@ -87,12 +94,20 @@ namespace MathQuest.Testing
         private void ShowCharacters()
         {
             if (characters == null)
+            {
                 return;
+            }
 
             if (player != null)
+            {
                 characters.Apply(player, previewHearts);
+            }
+
             if (Enemy != null)
+            {
                 characters.Apply(Enemy, previewHearts);
+            }
+
             characters.SetStatsAlpha(CharacterRole.Player, 1f);
             characters.SetStatsAlpha(CharacterRole.Enemy, 1f);
         }
@@ -108,7 +123,9 @@ namespace MathQuest.Testing
             {
                 CharacterResource target = defender == CharacterRole.Player ? player : Enemy;
                 if (target != null)
+                {
                     characters.Apply(target, previewHearts);
+                }
             }
 
             // The same steps as BattleController.HitThenReply: a wrong answer (the enemy attacks) or a right one (the player).
@@ -120,10 +137,15 @@ namespace MathQuest.Testing
                 Action onSkill = () => requested = true;
                 events.SkillRequested += onSkill;
                 for (float waited = 0f; !requested && waited < attackEventTimeout; waited += Time.deltaTime)
+                {
                     yield return null;
+                }
+
                 events.SkillRequested -= onSkill;
                 if (!requested)
+                {
                     status += $"  (no PlaySkill event in {trigger})";
+                }
             }
             else
             {
@@ -133,12 +155,18 @@ namespace MathQuest.Testing
             VfxRun run = vfx != null ? vfx.Begin(skill, attacker, defender) : null;
             // The attack's own sound if it has one; else the effect's own sound; else the shared slash or lunge.
             if (skill != null && skill.attackSound != null)
+            {
                 AudioManager.PlayClip(skill.attackSound, skill.attackSoundVolume);
+            }
             else if (run == null || !run.HasOwnSound)
+            {
                 AudioManager.Play(attacker == CharacterRole.Player ? Sfx.PlayerAttack : Sfx.EnemyAttack);
+            }
 
             if (run != null && run.ImpactDelay > 0f)
+            {
                 yield return new WaitForSeconds(run.ImpactDelay);
+            }
 
             characters.Damage(defender, 1);
             run?.Impact();
@@ -154,7 +182,9 @@ namespace MathQuest.Testing
         {
             CharacterResource enemy = Enemy;
             if (characters == null || enemy == null)
+            {
                 yield break;
+            }
 
             busy = true;
             status = enemy.defeatDissolve != null ? $"Dissolve: {enemy.defeatDissolve.name}" : "No Defeat Dissolve set";
@@ -169,7 +199,11 @@ namespace MathQuest.Testing
         {
             foreach (SkillResource skill in Skills)
             {
-                if (skill == null) continue;
+                if (skill == null)
+                {
+                    continue;
+                }
+
                 yield return Attack(skill);
                 yield return new WaitForSeconds(playAllGap);
             }
@@ -214,7 +248,11 @@ namespace MathQuest.Testing
             RectTransform row = MakeRow(panelRect);
             MakeButton(row, "Next enemy", () =>
             {
-                if (enemies.Count == 0) return;
+                if (enemies.Count == 0)
+                {
+                    return;
+                }
+
                 enemyIndex = (enemyIndex + 1) % enemies.Count;
                 ShowCharacters();
                 BuildSkillButtons(); // this enemy's own attacks
@@ -255,11 +293,21 @@ namespace MathQuest.Testing
         // The attacks, Buttons Per Row to a row.
         private void BuildSkillButtons()
         {
-            if (skillArea == null) return;
-            foreach (Button b in skillButtons) buttons.Remove(b);
+            if (skillArea == null)
+            {
+                return;
+            }
+
+            foreach (Button b in skillButtons)
+            {
+                buttons.Remove(b);
+            }
+
             skillButtons.Clear();
             for (int i = skillArea.childCount - 1; i >= 0; i--)
+            {
                 Destroy(skillArea.GetChild(i).gameObject);
+            }
 
             List<SkillResource> list = Skills;
             int perRow = Mathf.Max(1, buttonsPerRow);
@@ -269,7 +317,11 @@ namespace MathQuest.Testing
                 for (int j = i; j < Mathf.Min(i + perRow, list.Count); j++)
                 {
                     SkillResource skill = list[j];
-                    if (skill == null) continue;
+                    if (skill == null)
+                    {
+                        continue;
+                    }
+
                     string label = skill.name.Replace("SkillResource_Enemy_", "").Replace("SkillResource_Player_", "");
                     MakeButton(row, label, () => StartCoroutine(Attack(skill)));
                     skillButtons.Add(buttons[^1]);
@@ -280,9 +332,14 @@ namespace MathQuest.Testing
         private void Update()
         {
             if (statusText != null)
+            {
                 statusText.text = $"{(playerAttacks ? "Player" : "Enemy")} {(showAll ? "(all)" : "(equipped)")}   |   {(Enemy != null ? Enemy.displayName : "no enemy")}   |   {status}";
+            }
+
             foreach (Button b in buttons)
+            {
                 b.interactable = !busy;
+            }
         }
 
         private static Font UiFont => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -329,7 +386,10 @@ namespace MathQuest.Testing
             text.text = content;
             text.raycastTarget = false;
             if (height > 0f)
+            {
                 go.AddComponent<LayoutElement>().preferredHeight = height;
+            }
+
             return text;
         }
     }

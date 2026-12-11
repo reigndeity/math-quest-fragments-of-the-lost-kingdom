@@ -132,7 +132,9 @@ namespace MathQuest.Core
             color = baseColor;
             accent = accentColor;
             foreach (Cell cell in cells)
+            {
                 cell.image.color = ToneColor(cell.tone);
+            }
         }
 
         /// <summary>Covers the screen, calls the action while covered, then uncovers.</summary>
@@ -156,30 +158,41 @@ namespace MathQuest.Core
         private IEnumerator PlayRoutine(WipeStyle style, Func<IEnumerator> whileCovered)
         {
             if (IsRunning)
+            {
                 yield break;
+            }
 
             IsRunning = true;
             Build(style);
             if (blocker != null)
+            {
                 blocker.gameObject.SetActive(true);
+            }
 
             yield return Run(false, coverDuration / speed);
 
             IEnumerator work = whileCovered?.Invoke();
             if (work != null)
+            {
                 yield return StartCoroutine(work);
+            }
 
             // A couple of frames for the new screen to start, then a moment of being covered.
             yield return null;
             yield return null;
             if (holdDuration > 0f)
+            {
                 yield return new WaitForSecondsRealtime(holdDuration / speed);
+            }
 
             yield return Run(true, revealDuration / speed);
 
             Clear();
             if (blocker != null)
+            {
                 blocker.gameObject.SetActive(false);
+            }
+
             IsRunning = false;
         }
 
@@ -208,7 +221,9 @@ namespace MathQuest.Core
                 bool visible = amount > 0.001f;
                 cell.image.enabled = visible;
                 if (!visible)
+                {
                     continue;
+                }
 
                 cell.rect.localScale = cell.kind == 1 ? new Vector3(amount, 1f, 1f)
                                      : cell.kind == 2 ? new Vector3(1f, amount, 1f)
@@ -223,7 +238,9 @@ namespace MathQuest.Core
             foreach (Cell cell in cells)
             {
                 if (cell.rect != null)
+                {
                     Destroy(cell.rect.gameObject);
+                }
             }
 
             cells.Clear();
@@ -237,9 +254,14 @@ namespace MathQuest.Core
             Canvas.ForceUpdateCanvases();
             Vector2 screen = cellRoot.rect.size;
             if (screen.sqrMagnitude < 1f)
+            {
                 screen = ((RectTransform)cellRoot.root).rect.size;
+            }
+
             if (screen.sqrMagnitude < 1f)
+            {
                 screen = new Vector2(Screen.width, Screen.height);
+            }
 
             switch (style)
             {
@@ -295,9 +317,13 @@ namespace MathQuest.Core
                     // The piece's pivot is the edge it grows from.
                     Vector2 pivot;
                     if (kind == 1)
+                    {
                         pivot = new Vector2(flip ? 1f : 0f, 0.5f);                  // sideways: from the left or the right
+                    }
                     else
+                    {
                         pivot = new Vector2(0.5f, (rows == 2 ? r == 0 : !flip) ? 1f : 0f); // up/down: from the top or the bottom
+                    }
 
                     Vector2 size = new Vector2(w + 2f, h + 2f);
                     Vector2 center = new Vector2((c + 0.5f) * w, -(r + 0.5f) * h);
@@ -349,7 +375,9 @@ namespace MathQuest.Core
             Vector2 middle = new Vector2((cols - 1) * 0.5f, (rows - 1) * 0.5f);
             float[] columnOffset = new float[cols];
             for (int c = 0; c < cols; c++)
+            {
                 columnOffset[c] = UnityEngine.Random.value;
+            }
 
             int[,] spiral = style == WipeStyle.PixelSpiral ? SpiralOrder(cols, rows) : null;
             float min = float.MaxValue;
@@ -398,7 +426,9 @@ namespace MathQuest.Core
             for (int r = 0; r < rows; r++)
             {
                 for (int c = 0; c < cols; c++)
+                {
                     result[c, r] = (result[c, r] - min) / range;
+                }
             }
 
             return result;
@@ -412,19 +442,35 @@ namespace MathQuest.Core
 
             while (left <= right && top <= bottom)
             {
-                for (int c = left; c <= right; c++) order[c, top] = step++;
+                for (int c = left; c <= right; c++)
+                {
+                    order[c, top] = step++;
+                }
+
                 top++;
-                for (int r = top; r <= bottom; r++) order[right, r] = step++;
+                for (int r = top; r <= bottom; r++)
+                {
+                    order[right, r] = step++;
+                }
+
                 right--;
                 if (top <= bottom)
                 {
-                    for (int c = right; c >= left; c--) order[c, bottom] = step++;
+                    for (int c = right; c >= left; c--)
+                    {
+                        order[c, bottom] = step++;
+                    }
+
                     bottom--;
                 }
 
                 if (left <= right)
                 {
-                    for (int r = bottom; r >= top; r--) order[left, r] = step++;
+                    for (int r = bottom; r >= top; r--)
+                    {
+                        order[left, r] = step++;
+                    }
+
                     left++;
                 }
             }

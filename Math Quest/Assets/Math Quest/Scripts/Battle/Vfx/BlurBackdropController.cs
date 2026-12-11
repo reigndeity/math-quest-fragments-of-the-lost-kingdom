@@ -45,7 +45,9 @@ namespace MathQuest.Battle.Vfx
         private void EnsureInitialized()
         {
             if (group != null)
+            {
                 return;
+            }
 
             if (image == null)
             {
@@ -56,7 +58,9 @@ namespace MathQuest.Battle.Vfx
             // Fading the group blends between the sharp live battle (0) and the full blur (1).
             group = image.GetComponent<CanvasGroup>();
             if (group == null)
+            {
                 group = image.gameObject.AddComponent<CanvasGroup>();
+            }
 
             group.alpha = 0f;
             group.interactable = false;
@@ -71,7 +75,10 @@ namespace MathQuest.Battle.Vfx
         public IEnumerator Capture()
         {
             EnsureInitialized();
-            if (group == null) yield break;
+            if (group == null)
+            {
+                yield break;
+            }
 
             StopFade();
             targetAlpha = 0f;
@@ -84,7 +91,10 @@ namespace MathQuest.Battle.Vfx
         public void FadeIn(float duration = -1f)
         {
             EnsureInitialized();
-            if (group == null) return;
+            if (group == null)
+            {
+                return;
+            }
 
             image.enabled = true;
             StartFade(1f, false, duration >= 0f ? duration : fadeInDuration);
@@ -94,7 +104,10 @@ namespace MathQuest.Battle.Vfx
         public void FadeOut(float duration = -1f)
         {
             EnsureInitialized();
-            if (group == null) return;
+            if (group == null)
+            {
+                return;
+            }
 
             StartFade(0f, true, duration >= 0f ? duration : fadeOutDuration);
         }
@@ -108,7 +121,11 @@ namespace MathQuest.Battle.Vfx
 
         private void StopFade()
         {
-            if (fade != null) StopCoroutine(fade);
+            if (fade != null)
+            {
+                StopCoroutine(fade);
+            }
+
             fade = null;
         }
 
@@ -125,7 +142,11 @@ namespace MathQuest.Battle.Vfx
             }
 
             group.alpha = target;
-            if (hideWhenDone) image.enabled = false;
+            if (hideWhenDone)
+            {
+                image.enabled = false;
+            }
+
             fade = null;
         }
 

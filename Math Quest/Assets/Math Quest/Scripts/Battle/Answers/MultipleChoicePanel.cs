@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 using MathQuest.Audio;
 using MathQuest.Data;
+using UnityEngine;
 
 namespace MathQuest.Battle.Answers
 {
@@ -57,7 +57,10 @@ namespace MathQuest.Battle.Answers
                 view.Bind(answer.Options[i], () => Select(index));
                 view.SetSelected(false);
                 if (concealed)
+                {
                     view.Conceal();
+                }
+
                 options.Add(view);
             }
         }
@@ -66,7 +69,9 @@ namespace MathQuest.Battle.Answers
         public void RevealOption(int index)
         {
             if (index >= 0 && index < options.Count)
+            {
                 options[index].Reveal();
+            }
         }
 
         /// <summary>Stops the options reacting to taps, for example once the answer is submitted.</summary>
@@ -74,18 +79,24 @@ namespace MathQuest.Battle.Answers
         {
             locked = true;
             foreach (OptionChoiceView view in options)
+            {
                 view.SetInteractable(false);
+            }
         }
 
         private void Select(int index)
         {
             if (locked || index == SelectedIndex)
+            {
                 return;
+            }
 
             SelectedIndex = index;
             AudioManager.Play(Sfx.OptionSelect);
             for (int i = 0; i < options.Count; i++)
+            {
                 options[i].SetSelected(i == index);
+            }
 
             selectionChanged?.Invoke();
         }

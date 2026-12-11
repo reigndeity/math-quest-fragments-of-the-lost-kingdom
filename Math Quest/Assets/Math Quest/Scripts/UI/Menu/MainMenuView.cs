@@ -1,9 +1,9 @@
+using MathQuest.Core;
+using MathQuest.Core.Save;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
-using MathQuest.Core;
-using MathQuest.Core.Save;
 
 namespace MathQuest.UI.Menu
 {
@@ -35,12 +35,18 @@ namespace MathQuest.UI.Menu
 
         private void Awake()
         {
-            if (startButton != null) startButton.onClick.AddListener(OnStartPressed);
+            if (startButton != null)
+            {
+                startButton.onClick.AddListener(OnStartPressed);
+            }
         }
 
         private void OnDestroy()
         {
-            if (startButton != null) startButton.onClick.RemoveListener(OnStartPressed);
+            if (startButton != null)
+            {
+                startButton.onClick.RemoveListener(OnStartPressed);
+            }
         }
 
         private void OnEnable()
@@ -57,14 +63,18 @@ namespace MathQuest.UI.Menu
         private void Refresh()
         {
             if (startLabel != null)
+            {
                 startLabel.text = SaveSystem.HasSave ? continueText : newGameText;
+            }
         }
 
         private void OnStartPressed()
         {
             GameObject next = SaveSystem.HasSave ? actSelectionPanel : characterCreationPanel;
             if (next == null)
+            {
                 return;
+            }
 
             // New Game: the menu animates itself away, then the character creation opens and plays its own entry.
             if (!SaveSystem.HasSave && intro != null)
@@ -74,9 +84,13 @@ namespace MathQuest.UI.Menu
             }
 
             if (useTransition)
+            {
                 ScreenTransition.Run(() => Switch(next));
+            }
             else
+            {
                 Switch(next);
+            }
         }
 
         private void Switch(GameObject next)

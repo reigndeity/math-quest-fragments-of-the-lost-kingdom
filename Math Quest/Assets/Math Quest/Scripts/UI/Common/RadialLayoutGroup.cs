@@ -127,13 +127,17 @@ namespace MathQuest.UI.Common
             CollectChildren();
             int count = children.Count;
             if (count == 0)
+            {
                 return;
+            }
 
             float step = StepDegrees(count);
             float sign = direction == Direction.Clockwise ? -1f : 1f; // angles grow counter-clockwise
             float start = OriginDegrees() + originOffset;
             if (alignment == Alignment.Center)
+            {
                 start -= sign * step * (count - 1) / 2f;
+            }
 
             Vector2 radii = Radii();
 
@@ -150,12 +154,16 @@ namespace MathQuest.UI.Common
                 // The anchored position is where the pivot goes. Shift it so the child's middle lands on the
                 // circle instead, so a child with an off-centre pivot is not pushed off the circle.
                 if (centerOnCircle)
+                {
                     point += Vector2.Scale(child.pivot - new Vector2(0.5f, 0.5f), child.rect.size);
+                }
 
                 child.anchoredPosition = point;
 
                 if (rotateChildren)
+                {
                     child.localRotation = Quaternion.Euler(0f, 0f, angle * Mathf.Rad2Deg - 90f + rotationOffset);
+                }
             }
         }
 
@@ -163,7 +171,9 @@ namespace MathQuest.UI.Common
         private float StepDegrees(int count)
         {
             if (count <= 1)
+            {
                 return 0f;
+            }
 
             // A full circle has as many gaps as children (the last one wraps to the first); an arc has one fewer.
             bool fullCircle = arc >= 359.99f;
@@ -192,12 +202,16 @@ namespace MathQuest.UI.Common
 
             DrivenTransformProperties driven = DrivenTransformProperties.Anchors | DrivenTransformProperties.AnchoredPosition;
             if (rotateChildren)
+            {
                 driven |= DrivenTransformProperties.Rotation;
+            }
 
             for (int i = 0; i < Rect.childCount; i++)
             {
                 if (Rect.GetChild(i) is not RectTransform child || !child.gameObject.activeInHierarchy || Ignored(child))
+                {
                     continue;
+                }
 
                 children.Add(child);
                 tracker.Add(this, child, driven); // greys these fields out in the child's Inspector
@@ -210,7 +224,9 @@ namespace MathQuest.UI.Common
             foreach (ILayoutIgnorer ignorer in ignorers)
             {
                 if (ignorer.ignoreLayout)
+                {
                     return true;
+                }
             }
 
             return false;
@@ -219,7 +235,9 @@ namespace MathQuest.UI.Common
         private void SetDirty()
         {
             if (!IsActive())
+            {
                 return;
+            }
 
             LayoutRebuilder.MarkLayoutForRebuild(Rect);
         }
@@ -232,7 +250,10 @@ namespace MathQuest.UI.Common
             float start = OriginDegrees() + originOffset;
             float sign = direction == Direction.Clockwise ? -1f : 1f;
             if (alignment == Alignment.Center && arc < 359.99f)
+            {
                 start -= sign * arc / 2f; // a centred group uses the arc on both sides of the origin
+            }
+
             const int segments = 64;
 
             Gizmos.color = new Color(1f, 0.85f, 0.2f, 0.9f);

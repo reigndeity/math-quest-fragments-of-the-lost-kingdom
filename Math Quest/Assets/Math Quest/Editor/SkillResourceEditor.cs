@@ -1,6 +1,6 @@
+using MathQuest.Data;
 using UnityEditor;
 using UnityEngine;
-using MathQuest.Data;
 
 namespace MathQuest.Editor
 {
@@ -24,7 +24,9 @@ namespace MathQuest.Editor
             SerializedProperty attackSound = serializedObject.FindProperty("attackSound");
             EditorGUILayout.PropertyField(attackSound);
             if (attackSound.objectReferenceValue != null)
+            {
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("attackSoundVolume"));
+            }
 
             if (!string.IsNullOrEmpty(vfxId.stringValue))
             {
@@ -32,7 +34,9 @@ namespace MathQuest.Editor
                     "Timing, placement and effects come from this VFX. Open it to change them.", MessageType.None);
 
                 if (GUILayout.Button("Select this VFX"))
+                {
                     PingVfx(vfxId.stringValue);
+                }
             }
             else
             {
@@ -63,14 +67,18 @@ namespace MathQuest.Editor
 
             showOverrides = EditorGUILayout.Foldout(showOverrides, "Overrides (rotation, size, offset)", true);
             if (!showOverrides)
+            {
                 return;
+            }
 
             EditorGUI.indentLevel++;
 
             SerializedProperty overrideRotation = serializedObject.FindProperty("overrideRotation");
             EditorGUILayout.PropertyField(overrideRotation);
             if (overrideRotation.boolValue)
+            {
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("rotation"));
+            }
 
             SerializedProperty overrideScale = serializedObject.FindProperty("overrideScale");
             EditorGUILayout.PropertyField(overrideScale);

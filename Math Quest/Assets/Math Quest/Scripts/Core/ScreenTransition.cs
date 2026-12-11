@@ -88,7 +88,9 @@ namespace MathQuest.Core
         {
             IEnumerator routine = work?.Invoke();
             if (routine == null)
+            {
                 return;
+            }
 
             // Without a transition object there is nothing to run a coroutine on, so finish it in one go.
             while (routine.MoveNext()) { }
@@ -116,16 +118,23 @@ namespace MathQuest.Core
         private void Awake()
         {
             if (wipe == null)
+            {
                 wipe = GetComponent<ScreenWipe>();
+            }
+
             if (wipe == null)
+            {
                 wipe = gameObject.AddComponent<ScreenWipe>();
+            }
 
             // The circle this transition used to have (and its logo) are no longer part of it.
             foreach (string old in new[] { "Circle", "Logo" })
             {
                 Transform leftover = transform.Find(old);
                 if (leftover != null)
+                {
                     leftover.gameObject.SetActive(false);
+                }
             }
         }
 
@@ -136,9 +145,14 @@ namespace MathQuest.Core
                 // Two things asked for at once (for example a Hide and a Show on one button): they share one
                 // transition. Before the screen is covered they just wait their turn; after, they run at once.
                 if (!covered)
+                {
                     pending.Add(work);
+                }
                 else
+                {
                     StartCoroutine(work());
+                }
+
                 return;
             }
 
@@ -167,7 +181,9 @@ namespace MathQuest.Core
             {
                 IEnumerator routine = pending[i]?.Invoke();
                 if (routine != null)
+                {
                     yield return StartCoroutine(routine);
+                }
             }
 
             pending.Clear();

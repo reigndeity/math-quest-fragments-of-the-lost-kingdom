@@ -44,7 +44,9 @@ namespace MathQuest.Battle.Answers
             {
                 availability = GetComponent<CanvasGroup>();
                 if (availability == null)
+                {
                     availability = gameObject.AddComponent<CanvasGroup>();
+                }
             }
 
             availability.alpha = available ? 1f : 0f;
@@ -59,13 +61,17 @@ namespace MathQuest.Battle.Answers
         public void OnDrag(PointerEventData eventData)
         {
             if (dragging)
+            {
                 owner.UpdateDrag(eventData.position, eventData.pressEventCamera);
+            }
         }
 
         public void OnEndDrag(PointerEventData eventData)
         {
             if (!dragging)
+            {
                 return;
+            }
 
             dragging = false;
             owner.EndDrag(eventData.position, eventData.pressEventCamera);

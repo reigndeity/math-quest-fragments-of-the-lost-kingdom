@@ -66,7 +66,9 @@ namespace MathQuest.Battle.Vfx
             foreach (Layer layer in layers)
             {
                 if (layer?.target == null)
+                {
                     continue;
+                }
 
                 layer.home = layer.target.anchoredPosition;
                 layer.baseScale = layer.target.localScale;
@@ -91,14 +93,23 @@ namespace MathQuest.Battle.Vfx
         private static void Enable(InputDevice device)
         {
             if (device != null && !device.enabled)
+            {
                 InputSystem.EnableDevice(device);
+            }
         }
 
         private void Update()
         {
             Vector2 target = Read();
-            if (invertSideways) target.x = -target.x;
-            if (invertUpDown) target.y = -target.y;
+            if (invertSideways)
+            {
+                target.x = -target.x;
+            }
+
+            if (invertUpDown)
+            {
+                target.y = -target.y;
+            }
 
             tilt = Vector2.SmoothDamp(tilt, target, ref tiltVelocity, smoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
 
@@ -112,7 +123,9 @@ namespace MathQuest.Battle.Vfx
             foreach (Layer layer in layers)
             {
                 if (layer?.target == null)
+                {
                     continue;
+                }
 
                 layer.target.anchoredPosition = layer.home + new Vector2(tilt.x, tilt.y * verticalAmount) * layer.strength;
 
@@ -144,7 +157,9 @@ namespace MathQuest.Battle.Vfx
             {
                 gravity = gravitySensor.gravity.ReadValue();
                 if (gravity.sqrMagnitude > 0.01f)
+                {
                     return true;
+                }
             }
 
             Accelerometer accelerometer = Accelerometer.current;
@@ -152,7 +167,9 @@ namespace MathQuest.Battle.Vfx
             {
                 gravity = accelerometer.acceleration.ReadValue();
                 if (gravity.sqrMagnitude > 0.01f)
+                {
                     return true;
+                }
             }
 
             gravity = Vector3.zero;

@@ -82,10 +82,14 @@ namespace MathQuest.Battle.Answers
         private void Update()
         {
             if (shownQuestion == null || !box.gameObject.activeInHierarchy)
+            {
                 return;
+            }
 
             if (CurrentSettings() != fittedWith)
+            {
                 Fit(shownQuestion);
+            }
         }
 
         private (float, float, float, float, VerticalAlign, float) CurrentSettings()
@@ -150,7 +154,9 @@ namespace MathQuest.Battle.Answers
         private void OnValidate()
         {
             if (minFontSize > maxFontSize)
+            {
                 minFontSize = maxFontSize;
+            }
         }
     }
 }

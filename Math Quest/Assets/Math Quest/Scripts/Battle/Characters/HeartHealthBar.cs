@@ -35,7 +35,9 @@ namespace MathQuest.Battle.Characters
         {
             Current = Mathf.Clamp(value, 0, hearts.Length);
             for (int i = 0; i < hearts.Length; i++)
+            {
                 hearts[i].SetFilled(i < Current);
+            }
         }
     }
 }

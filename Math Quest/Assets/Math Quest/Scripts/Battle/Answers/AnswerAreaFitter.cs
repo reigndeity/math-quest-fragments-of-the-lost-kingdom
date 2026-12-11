@@ -72,7 +72,9 @@ namespace MathQuest.Battle.Answers
         private void Update()
         {
             if (hasContent && !followPaused && Key() != fittedWith)
+            {
                 Apply();
+            }
         }
 
         private (float, float, float, VerticalAlign, float, bool, float, float, float) Key()
@@ -107,15 +109,21 @@ namespace MathQuest.Battle.Answers
             float holderHeight = Holder.rect.height;
             float top;
             if (below != null)
+            {
                 top = BelowEdge() - gapBelow; // right under the question box
+            }
             else
+            {
                 top = align == VerticalAlign.Top ? 0f
                     : align == VerticalAlign.Middle ? -(holderHeight - total) * 0.5f
                     : -(holderHeight - total);
+            }
 
             PlaceFromTop(answerArea, top, answerWidth, answerHeight);
             if (submitActive)
+            {
                 PlaceFromTop(submitArea, top - answerHeight - gap, submitWidth, submitHeight);
+            }
         }
 
         // Anchors the rect to the top centre of the holder and sets its top edge and size.

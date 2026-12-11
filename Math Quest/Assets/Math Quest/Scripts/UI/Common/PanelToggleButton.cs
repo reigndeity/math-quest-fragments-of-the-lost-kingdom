@@ -1,6 +1,6 @@
+using MathQuest.Core;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Core;
 
 namespace MathQuest.UI.Common
 {
@@ -34,18 +34,28 @@ namespace MathQuest.UI.Common
 
         private void OnDestroy()
         {
-            if (button != null) button.onClick.RemoveListener(OnClick);
+            if (button != null)
+            {
+                button.onClick.RemoveListener(OnClick);
+            }
         }
 
         private void OnClick()
         {
             // Switched off by a script (the Character Creation steps do this): the click does nothing.
-            if (!enabled || target == null) return;
+            if (!enabled || target == null)
+            {
+                return;
+            }
 
             if (useTransition)
+            {
                 ScreenTransition.Run(Apply);
+            }
             else
+            {
                 Apply();
+            }
         }
 
         /// <summary>Opens, closes or toggles the target now, without the button (and without a transition).</summary>
@@ -53,7 +63,10 @@ namespace MathQuest.UI.Common
 
         private void Apply()
         {
-            if (target == null) return;
+            if (target == null)
+            {
+                return;
+            }
 
             switch (action)
             {

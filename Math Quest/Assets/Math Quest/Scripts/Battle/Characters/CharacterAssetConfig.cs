@@ -1,12 +1,12 @@
 using System;
 using System.Collections;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Battle.Vfx;
 using MathQuest.Core.Save;
 using MathQuest.Data;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.Battle.Characters
 {
@@ -88,7 +88,9 @@ namespace MathQuest.Battle.Characters
         {
             playerNameOverride = typedName;
             if (player != null)
+            {
                 Apply(player, levelPlayerHearts);
+            }
         }
 
         /// <summary>Shows the player and the level's enemy.</summary>
@@ -96,14 +98,22 @@ namespace MathQuest.Battle.Characters
         {
             levelPlayerHearts = level != null ? level.playerHearts : 0;
             if (player != null)
+            {
                 Apply(player, levelPlayerHearts);
+            }
             else
+            {
                 Debug.LogWarning("CharacterAssetConfig has no Player character assigned.", this);
+            }
 
             if (level != null && level.enemy != null)
+            {
                 Apply(level.enemy, level.EnemyHearts);
+            }
             else
+            {
                 Debug.LogWarning("The level has no Enemy character assigned.", this);
+            }
         }
 
         private static readonly int DissolveId = Shader.PropertyToID("_Dissolve");
@@ -113,7 +123,9 @@ namespace MathQuest.Battle.Characters
         {
             CanvasGroup group = SlotFor(role).statsGroup;
             if (group != null)
+            {
                 group.alpha = alpha;
+            }
         }
 
         public enum StatsTransition
@@ -133,7 +145,9 @@ namespace MathQuest.Battle.Characters
         {
             CanvasGroup group = SlotFor(role).statsGroup;
             if (group == null)
+            {
                 yield break;
+            }
 
             if (statsTransition == StatsTransition.Squash)
             {
@@ -202,12 +216,16 @@ namespace MathQuest.Battle.Characters
             CharacterSlot slot = SlotFor(role);
             Material source = slot.character != null ? slot.character.defeatDissolve : null;
             if (source == null || slot.spawned == null)
+            {
                 yield break;
+            }
 
             var material = new Material(source);
             material.SetFloat(DissolveId, 0f);
             foreach (Image image in slot.spawned.GetComponentsInChildren<Image>())
+            {
                 image.material = material;
+            }
 
             float elapsed = 0f;
             while (elapsed < seconds)
@@ -244,7 +262,9 @@ namespace MathQuest.Battle.Characters
         private void UpdateHeartbeat(CharacterSlot slot)
         {
             if (slot == playerSlot)
+            {
                 AudioManager.SetHeartbeat(IsLastHit(slot));
+            }
         }
 
         // Leaving the battle (the menu, a restart, the next scene) never leaves the heartbeat going.
@@ -268,7 +288,9 @@ namespace MathQuest.Battle.Characters
 
             HeartView[] hearts = Hearts(slot);
             for (int i = 0; i < hearts.Length; i++)
+            {
                 hearts[i].Appear(i * heartAppearStagger);
+            }
         }
 
         private static HeartView[] Hearts(CharacterSlot slot) =>
@@ -298,7 +320,9 @@ namespace MathQuest.Battle.Characters
             for (int i = 0; i < slot.health && i < hearts.Length; i++)
             {
                 if (lost >= 0)
+                {
                     hearts[i].Bump((lost - i) * heartBumpStagger);
+                }
             }
 
             UpdateCritical(slot, hearts);
@@ -312,7 +336,9 @@ namespace MathQuest.Battle.Characters
         {
             bool lastOne = slot.health == 1 && hearts.Length > 1;
             for (int i = 0; i < hearts.Length; i++)
+            {
                 hearts[i].SetCritical(lastOne && i == 0, slot == playerSlot);
+            }
         }
 
         /// <summary>The skill the character on this side uses for a question difficulty, or null.</summary>
@@ -341,11 +367,16 @@ namespace MathQuest.Battle.Characters
             }
 
             if (slot.heartHolder == null)
+            {
                 return;
+            }
 
             HeartView[] hearts = Hearts(slot);
             for (int i = 0; i < hearts.Length; i++)
+            {
                 hearts[i].SetFilled(i < slot.health);
+            }
+
             UpdateCritical(slot, hearts);
         }
 
@@ -362,14 +393,21 @@ namespace MathQuest.Battle.Characters
         {
             var animators = new System.Collections.Generic.List<Animator>();
             if (slot.modelHolder != null && slot.modelHolder.TryGetComponent(out Animator onHolder))
+            {
                 animators.Add(onHolder);
+            }
+
             if (slot.spawned != null)
+            {
                 animators.AddRange(slot.spawned.GetComponentsInChildren<Animator>());
+            }
 
             foreach (Animator animator in animators)
             {
                 if (animator.runtimeAnimatorController == null)
+                {
                     continue;
+                }
 
                 foreach (AnimatorControllerParameter parameter in animator.parameters)
                 {
@@ -418,10 +456,14 @@ namespace MathQuest.Battle.Characters
         {
             RectTransform holder = SlotFor(role).modelHolder;
             if (holder == null)
+            {
                 return null;
+            }
 
             if (!holder.TryGetComponent(out CharacterAnimationEvents events) && holder.TryGetComponent(out Animator _))
+            {
                 events = holder.gameObject.AddComponent<CharacterAnimationEvents>();
+            }
 
             return events;
         }
@@ -437,7 +479,9 @@ namespace MathQuest.Battle.Characters
             // The player is the boy or the girl the player chose, under the name they typed. Both come from
             // the save (loaded now if it has not been yet); the Display Name is only the fallback.
             if (isPlayer)
+            {
                 _ = SaveSystem.Data;
+            }
 
             SpawnModel(slot, isPlayer ? character.GetPrefab(PlayerProfile.Character) : character.characterPrefab);
             ApplyModelLayout(slot, character.modelScale, character.modelOffset);
@@ -448,9 +492,13 @@ namespace MathQuest.Battle.Characters
                 if (isPlayer)
                 {
                     if (!string.IsNullOrEmpty(playerNameOverride))
+                    {
                         shownName = playerNameOverride;
+                    }
                     else if (!string.IsNullOrWhiteSpace(PlayerProfile.PlayerName))
+                    {
                         shownName = PlayerProfile.PlayerName;
+                    }
                 }
 
                 slot.nameText.text = shownName;
@@ -460,7 +508,9 @@ namespace MathQuest.Battle.Characters
             UpdateHeartbeat(slot); // a fresh battle starts with full hearts, so this stops any heartbeat left over
 
             if (slot.nameText != null && slot.nameText.transform.parent is RectTransform statsBox)
+            {
                 LayoutRebuilder.ForceRebuildLayoutImmediate(statsBox);
+            }
         }
 
         // Model Scale grows the model from its feet (the bottom of its rect, where the Root anchor is) so it keeps standing
@@ -488,17 +538,34 @@ namespace MathQuest.Battle.Characters
             // Back to where they were designed, so changing characters never stacks the moves.
             if (!slot.restKnown)
             {
-                if (dialogue != null) slot.dialogueRest = dialogue.localPosition;
-                if (stats != null) slot.statsRest = stats.localPosition;
+                if (dialogue != null)
+                {
+                    slot.dialogueRest = dialogue.localPosition;
+                }
+
+                if (stats != null)
+                {
+                    slot.statsRest = stats.localPosition;
+                }
+
                 slot.restKnown = true;
             }
-            if (dialogue != null) dialogue.localPosition = slot.dialogueRest;
-            if (stats != null) stats.localPosition = slot.statsRest;
+            if (dialogue != null)
+            {
+                dialogue.localPosition = slot.dialogueRest;
+            }
+
+            if (stats != null)
+            {
+                stats.localPosition = slot.statsRest;
+            }
 
             bool scaled = !Mathf.Approximately(scale, 1f);
             bool moved = modelOffset != Vector2.zero;
             if ((!scaled && !moved) || slot.spawned == null || slot.spawned.transform is not RectTransform model)
+            {
                 return;
+            }
 
             VfxAnchors anchors = slot.spawned.GetComponentInChildren<VfxAnchors>();
             Transform top = anchors != null ? anchors.Get(VfxAnchorPoint.Top) : null;
@@ -516,13 +583,20 @@ namespace MathQuest.Battle.Characters
             }
 
             if (moved)
+            {
                 model.anchoredPosition += modelOffset; // in the holder's own UI units
+            }
 
             // The bubble follows the head and the name and hearts follow the middle, however far they went.
             if (dialogue != null && top != null)
+            {
                 dialogue.position += Flat(top.position - topBefore);
+            }
+
             if (stats != null && center != null)
+            {
                 stats.position += Flat(center.position - centerBefore);
+            }
         }
 
         private static Vector3 Flat(Vector3 v) => new Vector3(v.x, v.y, 0f);
@@ -530,10 +604,14 @@ namespace MathQuest.Battle.Characters
         private void SpawnModel(CharacterSlot slot, GameObject prefab)
         {
             if (slot.modelHolder == null || prefab == null)
+            {
                 return;
+            }
 
             if (slot.spawned != null)
+            {
                 Destroy(slot.spawned);
+            }
 
             slot.spawned = Instantiate(prefab, slot.modelHolder, false);
             slot.spawned.name = prefab.name;
@@ -551,7 +629,9 @@ namespace MathQuest.Battle.Characters
         {
             slot.maxHealth = count;
             if (slot.heartHolder == null)
+            {
                 return;
+            }
 
             // Bar or hearts, as Gameplay Config says: each spawns into its own holder, and the other holder is hidden.
             // Either way the health is the same whole number.
@@ -559,7 +639,9 @@ namespace MathQuest.Battle.Characters
                           && slot.healthBarHolder != null && healthBarPrefab != null;
             slot.heartHolder.gameObject.SetActive(!useBar);
             if (slot.healthBarHolder != null)
+            {
                 slot.healthBarHolder.gameObject.SetActive(useBar);
+            }
 
             if (useBar)
             {
@@ -573,7 +655,9 @@ namespace MathQuest.Battle.Characters
             foreach (Transform child in slot.heartHolder)
             {
                 if (child.gameObject.activeSelf)
+                {
                     shown++;
+                }
             }
 
             // Remove extras from the end.
@@ -581,7 +665,9 @@ namespace MathQuest.Battle.Characters
             {
                 Transform child = slot.heartHolder.GetChild(i);
                 if (!child.gameObject.activeSelf)
+                {
                     continue;
+                }
 
                 child.gameObject.SetActive(false); // the layout stops counting it right away
                 Destroy(child.gameObject);
@@ -589,7 +675,9 @@ namespace MathQuest.Battle.Characters
             }
 
             if (heartPrefab == null && shown < count)
+            {
                 Debug.LogError("CharacterAssetConfig needs the Heart Prefab (HealthHearts) assigned.", this);
+            }
 
             while (shown < count && heartPrefab != null)
             {
@@ -602,7 +690,9 @@ namespace MathQuest.Battle.Characters
             ShowFilledHearts(slot);
 
             if (slot.heartHolder.TryGetComponent(out HeartRowLimiter limiter))
+            {
                 limiter.Refresh();
+            }
         }
 
         // The bar spawns into the HealthbarSlot, like hearts into the HeartHolder. The stats box's layout would resize the
@@ -615,7 +705,9 @@ namespace MathQuest.Battle.Characters
             {
                 // Clear anything left in the slot (a bar placed there while designing, for example).
                 for (int i = holder.childCount - 1; i >= 0; i--)
+                {
                     Destroy(holder.GetChild(i).gameObject);
+                }
 
                 slot.bar = Instantiate(healthBarPrefab, holder, false);
                 slot.bar.name = healthBarPrefab.name;
@@ -626,7 +718,10 @@ namespace MathQuest.Battle.Characters
                 Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(rect);
 
                 if (!holder.TryGetComponent(out LayoutElement layout))
+                {
                     layout = holder.gameObject.AddComponent<LayoutElement>();
+                }
+
                 layout.preferredWidth = bounds.size.x;
                 layout.preferredHeight = bounds.size.y;
 

@@ -22,7 +22,9 @@ namespace MathQuest.Battle.Characters
         {
             canvas = GetComponent<Canvas>();
             if (canvas != null)
+            {
                 defaultSortingOrder = canvas.sortingOrder;
+            }
         }
 
         /// <summary>

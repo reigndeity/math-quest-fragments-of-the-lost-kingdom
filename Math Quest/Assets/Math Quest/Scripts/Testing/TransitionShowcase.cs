@@ -1,8 +1,8 @@
 using System;
+using MathQuest.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Core;
 
 namespace MathQuest.Testing
 {
@@ -58,7 +58,9 @@ namespace MathQuest.Testing
         public void PlayStyle(int style)
         {
             if (Busy)
+            {
                 return;
+            }
 
             WipeStyle chosen = (WipeStyle)style;
             SetStatus(Pretty(chosen));
@@ -68,7 +70,9 @@ namespace MathQuest.Testing
         public void PlayRandom()
         {
             if (Busy)
+            {
                 return;
+            }
 
             Array values = Enum.GetValues(typeof(WipeStyle));
             PlayStyle((int)values.GetValue(UnityEngine.Random.Range(0, values.Length)));
@@ -100,25 +104,41 @@ namespace MathQuest.Testing
 
         private void ShowPage()
         {
-            if (page != null) page.color = onPageB ? pageColorB : pageColorA;
-            if (pageLabel != null) pageLabel.text = onPageB ? "Scene B" : "Scene A";
+            if (page != null)
+            {
+                page.color = onPageB ? pageColorB : pageColorA;
+            }
+
+            if (pageLabel != null)
+            {
+                pageLabel.text = onPageB ? "Scene B" : "Scene A";
+            }
         }
 
         private void ApplySpeed()
         {
             wipe.Speed = Speeds[speedIndex];
-            if (speedLabel != null) speedLabel.text = $"Speed {Speeds[speedIndex]:0.##}x";
+            if (speedLabel != null)
+            {
+                speedLabel.text = $"Speed {Speeds[speedIndex]:0.##}x";
+            }
         }
 
         private void ApplyPalette()
         {
             wipe.SetPalette(PaletteBase[paletteIndex], PaletteAccent[paletteIndex]);
-            if (colorLabel != null) colorLabel.text = $"Color: {PaletteNames[paletteIndex]}";
+            if (colorLabel != null)
+            {
+                colorLabel.text = $"Color: {PaletteNames[paletteIndex]}";
+            }
         }
 
         private void SetStatus(string text)
         {
-            if (statusLabel != null) statusLabel.text = text;
+            if (statusLabel != null)
+            {
+                statusLabel.text = text;
+            }
         }
 
         // "PixelWave" -> "Pixel Wave"

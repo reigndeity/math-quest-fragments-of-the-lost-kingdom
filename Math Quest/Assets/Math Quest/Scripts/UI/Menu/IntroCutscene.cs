@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.Video;
 using MathQuest.Audio;
 using MathQuest.Core;
 using MathQuest.Core.Save;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace MathQuest.UI.Menu
 {
@@ -83,7 +83,9 @@ namespace MathQuest.UI.Menu
             AudioManager.StopMusic(fadeToBlack);
             player.Prepare();
             for (float waited = 0f; !player.isPrepared && waited < loadTimeout; waited += Time.unscaledDeltaTime)
+            {
                 yield return null;
+            }
 
             StartCoroutine(Run(done));
         }
@@ -91,7 +93,11 @@ namespace MathQuest.UI.Menu
         /// <summary>Switches the cutscene off (call it while the next screen's transition covers it).</summary>
         public void Hide()
         {
-            if (player != null) player.Stop();
+            if (player != null)
+            {
+                player.Stop();
+            }
+
             IsPlaying = false;
             gameObject.SetActive(false);
         }
@@ -100,14 +106,18 @@ namespace MathQuest.UI.Menu
         {
             // The pixels uncover the black screen first; then the video fades in.
             while (ScreenTransition.IsRunning)
+            {
                 yield return null;
+            }
 
             if (player.isPrepared)
             {
                 picture.enabled = true;
                 player.Play();
                 while (player.frame <= 0 && player.isPlaying)
+                {
                     yield return null; // the first frame is up, so the fade in shows the video, not an empty texture
+                }
 
                 float loud = TargetVolume();
                 yield return Fade(fadeIn, k => { SetBlack(1f - k); sound.volume = loud * k; });
@@ -139,14 +149,19 @@ namespace MathQuest.UI.Menu
         public void Skip()
         {
             if (IsPlaying)
+            {
                 skipRequested = true;
+            }
+
             ShowSkip(false);
         }
 
         private void ShowSkip(bool show)
         {
             if (skipButton != null)
+            {
                 skipButton.gameObject.SetActive(show);
+            }
         }
 
         private float TargetVolume() => volume * GameSettings.MusicVolume;
@@ -154,7 +169,9 @@ namespace MathQuest.UI.Menu
         private void SetBlack(float alpha)
         {
             if (black != null)
+            {
                 black.color = new Color(0f, 0f, 0f, alpha);
+            }
         }
 
         private static IEnumerator Fade(float seconds, Action<float> step)
@@ -171,7 +188,9 @@ namespace MathQuest.UI.Menu
         private void Build()
         {
             if (player != null)
+            {
                 return;
+            }
 
             var rect = (RectTransform)transform;
             Stretch(rect);
@@ -190,7 +209,10 @@ namespace MathQuest.UI.Menu
 
             // Behind the video, black fills whatever the video does not cover (the bars when it fits the screen).
             if (!TryGetComponent(out Image backing))
+            {
                 backing = gameObject.AddComponent<Image>();
+            }
+
             backing.color = Color.black;
             backing.raycastTarget = true;
 
@@ -237,7 +259,9 @@ namespace MathQuest.UI.Menu
         private void OnDestroy()
         {
             if (texture != null)
+            {
                 texture.Release();
+            }
         }
     }
 }

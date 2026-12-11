@@ -72,17 +72,24 @@ namespace MathQuest.Data
         private void OnValidate()
         {
             if (enemy != null && enemy.role != CharacterRole.Enemy)
+            {
                 Debug.LogWarning($"{name}: '{enemy.name}' is not an Enemy character.", this);
+            }
 
             if (twoStarTime < threeStarTime)
+            {
                 twoStarTime = threeStarTime;
+            }
         }
 
         /// <summary>Stars for finishing this level in the given answering time: 3, 2, or 1 (finishing always earns 1).</summary>
         public int StarsForTime(float seconds)
         {
             if (seconds <= threeStarTime)
+            {
                 return 3;
+            }
+
             return seconds <= twoStarTime ? 2 : 1;
         }
 
@@ -104,7 +111,9 @@ namespace MathQuest.Data
             foreach (LevelQuestionPool entry in questionPools)
             {
                 if (entry != null && entry.pool != null)
+                {
                     Draw(entry.pool, entry.overrideCount ? entry.questionCount : entry.pool.DefaultCount, seen, picked, result);
+                }
             }
 
             // Spares: one more from each pool in turn. A pool that only has repeats left adds nothing.
@@ -115,9 +124,14 @@ namespace MathQuest.Data
                 foreach (LevelQuestionPool entry in questionPools)
                 {
                     if (result.Count >= minimumCount)
+                    {
                         break;
+                    }
+
                     if (entry != null && entry.pool != null && Draw(entry.pool, 1, seen, picked, result) > 0)
+                    {
                         added = true;
+                    }
                 }
             }
             return result;
@@ -129,7 +143,9 @@ namespace MathQuest.Data
             List<QuestionResource> result)
         {
             if (count <= 0)
+            {
                 return 0;
+            }
 
             if (seen != null)
             {
@@ -139,7 +155,9 @@ namespace MathQuest.Data
                 foreach (QuestionResource question in all)
                 {
                     if (question != null && !seen.Contains(question.question) && !picked.Contains(question.question))
+                    {
                         unseen.Add(question.question);
+                    }
                 }
 
                 if (unseen.Count < count)
@@ -148,14 +166,18 @@ namespace MathQuest.Data
                     foreach (QuestionResource question in all)
                     {
                         if (question != null)
+                        {
                             seen.Remove(question.question);
+                        }
                     }
                 }
             }
 
             var avoid = new HashSet<string>(picked);
             if (seen != null)
+            {
                 avoid.UnionWith(seen);
+            }
 
             var draw = new List<QuestionResource>();
             pool.Pick(draw, count, avoid);
@@ -164,7 +186,10 @@ namespace MathQuest.Data
             foreach (QuestionResource question in draw)
             {
                 if (question == null || !picked.Add(question.question))
+                {
                     continue; // already in this run
+                }
+
                 result.Add(question);
                 added++;
             }

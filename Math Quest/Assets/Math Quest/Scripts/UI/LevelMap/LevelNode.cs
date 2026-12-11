@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
+using MathQuest.Audio;
+using MathQuest.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using MathQuest.Audio;
-using MathQuest.Data;
 
 namespace MathQuest.UI.LevelMap
 {
@@ -75,11 +75,13 @@ namespace MathQuest.UI.LevelMap
         private void Awake()
         {
             if (button != null)
+            {
                 button.onClick.AddListener(() =>
                 {
                     AudioManager.Play(Sfx.LevelSelect);
                     Clicked?.Invoke(this);
                 });
+            }
         }
 
         public void Setup(int index, LevelResource level)
@@ -87,7 +89,10 @@ namespace MathQuest.UI.LevelMap
             Index = index;
             Level = level;
             if (numberText != null)
+            {
                 numberText.text = Number.ToString();
+            }
+
             Refresh();
         }
 
@@ -99,7 +104,10 @@ namespace MathQuest.UI.LevelMap
             Stars = state == LevelNodeState.Completed ? Mathf.Clamp(stars, 0, this.stars.Length) : 0;
             BestTime = state == LevelNodeState.Completed ? bestTime : 0f;
             if (!CanSelect)
+            {
                 IsSelected = false;
+            }
+
             Refresh();
         }
 
@@ -130,20 +138,28 @@ namespace MathQuest.UI.LevelMap
             SetActive(statsHolder, IsSelected && completed);
 
             if (button != null)
+            {
                 button.interactable = !locked;
+            }
 
             for (int i = 0; i < stars.Length; i++)
             {
                 if (stars[i] == null)
+                {
                     continue;
+                }
 
                 Transform fill = stars[i].Find(starFillName);
                 if (fill != null)
+                {
                     fill.gameObject.SetActive(i < Stars && (revealedStars < 0 || i < revealedStars));
+                }
             }
 
             if (timeText != null && completed)
+            {
                 timeText.text = string.Format(timeFormat, FormatTime(BestTime));
+            }
         }
 
         /// <summary>Hides the earned stars until <see cref="PopInStars"/> shows them.</summary>
@@ -172,7 +188,9 @@ namespace MathQuest.UI.LevelMap
                 }
 
                 if (i < Stars - 1)
+                {
                     yield return new WaitForSecondsRealtime(interval);
+                }
             }
 
             yield return new WaitForSecondsRealtime(duration);
@@ -203,7 +221,9 @@ namespace MathQuest.UI.LevelMap
         private static void SetActive(GameObject target, bool active)
         {
             if (target != null && target.activeSelf != active)
+            {
                 target.SetActive(active);
+            }
         }
     }
 }

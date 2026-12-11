@@ -1,6 +1,6 @@
+using MathQuest.Data;
 using TMPro;
 using UnityEngine;
-using MathQuest.Data;
 
 namespace MathQuest.UI.ActSelection
 {
@@ -32,13 +32,20 @@ namespace MathQuest.UI.ActSelection
 
         private void OnEnable()
         {
-            if (selection != null) selection.ActChanged += OnActChanged;
+            if (selection != null)
+            {
+                selection.ActChanged += OnActChanged;
+            }
+
             Refresh();
         }
 
         private void OnDisable()
         {
-            if (selection != null) selection.ActChanged -= OnActChanged;
+            if (selection != null)
+            {
+                selection.ActChanged -= OnActChanged;
+            }
         }
 
         private void OnActChanged(ActId act)
@@ -51,10 +58,14 @@ namespace MathQuest.UI.ActSelection
             ActResource act = selection != null ? selection.CurrentActResource : null;
 
             if (title != null)
+            {
                 title.text = act != null && !string.IsNullOrWhiteSpace(act.areaName) ? act.areaName : string.Empty;
+            }
 
             if (storyText != null)
+            {
                 storyText.text = act != null && !string.IsNullOrWhiteSpace(act.story) ? act.story : emptyText;
+            }
 
             ShowLessons(act);
         }
@@ -62,26 +73,34 @@ namespace MathQuest.UI.ActSelection
         private void ShowLessons(ActResource act)
         {
             if (lessonList == null || lessonCard == null)
+            {
                 return;
+            }
 
             // Throw away the cards of the act shown before (the template stays).
             for (int i = lessonList.childCount - 1; i >= 0; i--)
             {
                 GameObject child = lessonList.GetChild(i).gameObject;
                 if (child != lessonCard)
+                {
                     Destroy(child);
+                }
             }
 
             lessonCard.SetActive(false);
 
             if (act == null || act.lessons == null)
+            {
                 return;
+            }
 
             int number = 0;
             foreach (string lesson in act.lessons)
             {
                 if (string.IsNullOrWhiteSpace(lesson))
+                {
                     continue;
+                }
 
                 number++;
                 GameObject card = Instantiate(lessonCard, lessonList, false);
@@ -98,7 +117,9 @@ namespace MathQuest.UI.ActSelection
         {
             Transform child = FindDeep(card, childName);
             if (child != null && child.TryGetComponent(out TMP_Text text))
+            {
                 text.text = value;
+            }
         }
 
         private static Transform FindDeep(Transform parent, string childName)
@@ -106,11 +127,15 @@ namespace MathQuest.UI.ActSelection
             foreach (Transform child in parent)
             {
                 if (child.name == childName)
+                {
                     return child;
+                }
 
                 Transform found = FindDeep(child, childName);
                 if (found != null)
+                {
                     return found;
+                }
             }
 
             return null;

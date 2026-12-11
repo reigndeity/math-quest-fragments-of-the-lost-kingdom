@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using MathQuest.Audio;
 using MathQuest.Core;
 using MathQuest.Core.Save;
+using UnityEngine;
 
 namespace MathQuest.UI.Menu
 {
@@ -96,7 +96,10 @@ namespace MathQuest.UI.Menu
             if (initialFade == null)
             {
                 Transform cover = transform.Find("InitialFade");
-                if (cover != null) cover.TryGetComponent(out initialFade);
+                if (cover != null)
+                {
+                    cover.TryGetComponent(out initialFade);
+                }
             }
 
             if (floaters.Count == 0 && title != null)
@@ -104,7 +107,9 @@ namespace MathQuest.UI.Menu
                 foreach (CanvasGroup group in title.GetComponentsInChildren<CanvasGroup>(true))
                 {
                     if (group.name.StartsWith("Floater_"))
+                    {
                         floaters.Add(group);
+                    }
                 }
             }
 
@@ -120,10 +125,16 @@ namespace MathQuest.UI.Menu
             if (playButton != null)
             {
                 playRect = playButton.transform as RectTransform;
-                if (playRect != null) playRest = playRect.anchoredPosition;
+                if (playRect != null)
+                {
+                    playRest = playRect.anchoredPosition;
+                }
             }
 
-            if (title != null) titleRest = title.anchoredPosition;
+            if (title != null)
+            {
+                titleRest = title.anchoredPosition;
+            }
         }
 
         /// <summary>
@@ -132,7 +143,11 @@ namespace MathQuest.UI.Menu
         /// </summary>
         public void PlayExit(System.Action done)
         {
-            if (exiting) return;
+            if (exiting)
+            {
+                return;
+            }
+
             if (!isActiveAndEnabled)
             {
                 done?.Invoke();
@@ -152,25 +167,44 @@ namespace MathQuest.UI.Menu
             // Nothing can be pressed on the way out.
             foreach (CanvasGroup group in new[] { playButton, settingButton, aboutButton })
             {
-                if (group == null) continue;
+                if (group == null)
+                {
+                    continue;
+                }
+
                 group.interactable = false;
                 group.blocksRaycasts = false;
             }
 
             // 1. The corner buttons fade out.
-            if (settingButton != null) StartCoroutine(Fade(settingButton, 0f, exitCornerFadeDuration));
-            if (aboutButton != null) StartCoroutine(Fade(aboutButton, 0f, exitCornerFadeDuration));
+            if (settingButton != null)
+            {
+                StartCoroutine(Fade(settingButton, 0f, exitCornerFadeDuration));
+            }
+
+            if (aboutButton != null)
+            {
+                StartCoroutine(Fade(aboutButton, 0f, exitCornerFadeDuration));
+            }
+
             yield return Wait(exitCornerFadeDuration);
 
             // 2. The Play button drops out of the bottom, and a moment later the title flies out of the top.
             if (playRect != null)
+            {
                 StartCoroutine(Throw(playRect, playButton, -1f, playExitDistance, playExitDuration));
+            }
+
             yield return Wait(titleExitDelay);
 
             if (title != null)
+            {
                 yield return Throw(title, null, 1f, titleExitDistance, titleExitDuration);
+            }
             else
+            {
                 yield return Wait(playExitDuration);
+            }
 
             exiting = false;
             done?.Invoke();
@@ -184,13 +218,18 @@ namespace MathQuest.UI.Menu
             Vector2 gone = start + new Vector2(0f, direction * distance);
 
             if (exitAnticipation > 0f)
+            {
                 yield return Tween(exitAnticipationDuration, t => rect.anchoredPosition = Vector2.Lerp(start, pulled, EaseOutSine(t)));
+            }
 
             float fromAlpha = fade != null ? fade.alpha : 1f;
             yield return Tween(duration, t =>
             {
                 rect.anchoredPosition = Vector2.LerpUnclamped(pulled, gone, EaseIn(t));
-                if (fade != null) fade.alpha = Mathf.Lerp(fromAlpha, 0f, t);
+                if (fade != null)
+                {
+                    fade.alpha = Mathf.Lerp(fromAlpha, 0f, t);
+                }
             });
             rect.anchoredPosition = gone;
         }
@@ -200,7 +239,9 @@ namespace MathQuest.UI.Menu
             // Coming back to the main menu (not the first launch): the title music starts now, while the screen covers,
             // like every other screen's music. Only the very first intro saves it for after its own sounds.
             if (initialFadeDone)
+            {
                 AudioManager.PlayTitleMusic();
+            }
 
             SaveSystem.Changed += RefreshAboutButton; // a reset in Settings hides it again
             RefreshAboutButton();
@@ -212,7 +253,9 @@ namespace MathQuest.UI.Menu
         private void RefreshAboutButton()
         {
             if (aboutButton != null)
+            {
                 aboutButton.gameObject.SetActive(SaveSystem.HasSave);
+            }
         }
 
         private void OnDisable()
@@ -225,13 +268,20 @@ namespace MathQuest.UI.Menu
 
         private void Update()
         {
-            if (!bobbing) return;
+            if (!bobbing)
+            {
+                return;
+            }
 
             bobTime += Time.unscaledDeltaTime;
             float angular = Mathf.PI * 2f / bobPeriod;
             for (int i = 0; i < floaterRects.Count; i++)
             {
-                if (floaterRects[i] == null) continue;
+                if (floaterRects[i] == null)
+                {
+                    continue;
+                }
+
                 float y = Mathf.Sin(bobTime * angular * bobSpeed[i] + bobPhase[i]) * bobHeight;
                 floaterRects[i].anchoredPosition = floaterRest[i] + new Vector2(0f, y);
             }
@@ -240,7 +290,9 @@ namespace MathQuest.UI.Menu
         private IEnumerator Play()
         {
             while (ScreenTransition.IsRunning)
+            {
                 yield return null;
+            }
 
             // 0. When the game has just started: the black cover fades away first.
             if (initialFade != null && !initialFadeDone)
@@ -248,7 +300,10 @@ namespace MathQuest.UI.Menu
                 initialFadeDone = true;
                 yield return Fade(initialFade, 0f, initialFadeDuration);
             }
-            if (startDelay > 0f) yield return Wait(startDelay);
+            if (startDelay > 0f)
+            {
+                yield return Wait(startDelay);
+            }
 
             // 1. The title pops in (its sound rises with it and hits as it reaches full size).
             AudioManager.Play(Sfx.TitlePop);
@@ -268,7 +323,10 @@ namespace MathQuest.UI.Menu
                     StartCoroutine(Fade(floaters[i], 1f, floaterFadeDuration));
                     AudioManager.PlayPitched(Sfx.FloaterSparkle, FloaterPitch(i)); // each one a step higher
                 }
-                if (floaterFadeStagger > 0f) yield return Wait(floaterFadeStagger);
+                if (floaterFadeStagger > 0f)
+                {
+                    yield return Wait(floaterFadeStagger);
+                }
             }
             yield return Wait(floaterFadeDuration);
             yield return Wait(gap);
@@ -280,18 +338,32 @@ namespace MathQuest.UI.Menu
                 Vector2 from = playRest - new Vector2(0f, playSlideDistance);
                 yield return Tween(playDuration, t =>
                 {
-                    if (playRect != null) playRect.anchoredPosition = Vector2.LerpUnclamped(from, playRest, EaseOut(t));
+                    if (playRect != null)
+                    {
+                        playRect.anchoredPosition = Vector2.LerpUnclamped(from, playRest, EaseOut(t));
+                    }
+
                     playButton.alpha = t;
                 });
                 SetGroup(playButton, 1f);
-                if (playRect != null) playRect.anchoredPosition = playRest;
+                if (playRect != null)
+                {
+                    playRect.anchoredPosition = playRest;
+                }
             }
             yield return Wait(gap);
 
             // 4. Then the corner buttons fade in together, and the music starts with them.
             AudioManager.PlayTitleMusic(0.25f);
-            if (settingButton != null) StartCoroutine(Fade(settingButton, 1f, cornerFadeDuration));
-            if (aboutButton != null) StartCoroutine(Fade(aboutButton, 1f, cornerFadeDuration));
+            if (settingButton != null)
+            {
+                StartCoroutine(Fade(settingButton, 1f, cornerFadeDuration));
+            }
+
+            if (aboutButton != null)
+            {
+                StartCoroutine(Fade(aboutButton, 1f, cornerFadeDuration));
+            }
         }
 
         // ------------------------------------------------------------ helpers
@@ -317,10 +389,17 @@ namespace MathQuest.UI.Menu
             for (int i = 0; i < floaters.Count; i++)
             {
                 SetGroup(floaters[i], 0f);
-                if (i < floaterRects.Count && floaterRects[i] != null) floaterRects[i].anchoredPosition = floaterRest[i]; // lists are empty after a recompile in Play mode
+                if (i < floaterRects.Count && floaterRects[i] != null)
+                {
+                    floaterRects[i].anchoredPosition = floaterRest[i]; // lists are empty after a recompile in Play mode
+                }
             }
             SetGroup(playButton, 0f);
-            if (playRect != null) playRect.anchoredPosition = playRest;
+            if (playRect != null)
+            {
+                playRect.anchoredPosition = playRest;
+            }
+
             SetGroup(settingButton, 0f);
             SetGroup(aboutButton, 0f);
         }
@@ -328,7 +407,11 @@ namespace MathQuest.UI.Menu
         private void ShowAllNow()
         {
             exiting = false;
-            if (initialFadeDone) SetCover(0f); // before the first fade the cover stays black, so nothing flashes
+            if (initialFadeDone)
+            {
+                SetCover(0f); // before the first fade the cover stays black, so nothing flashes
+            }
+
             if (title != null)
             {
                 SetScale(title, 1f);
@@ -337,10 +420,17 @@ namespace MathQuest.UI.Menu
             for (int i = 0; i < floaters.Count; i++)
             {
                 SetGroup(floaters[i], 1f);
-                if (i < floaterRects.Count && floaterRects[i] != null) floaterRects[i].anchoredPosition = floaterRest[i]; // lists are empty after a recompile in Play mode
+                if (i < floaterRects.Count && floaterRects[i] != null)
+                {
+                    floaterRects[i].anchoredPosition = floaterRest[i]; // lists are empty after a recompile in Play mode
+                }
             }
             SetGroup(playButton, 1f);
-            if (playRect != null) playRect.anchoredPosition = playRest;
+            if (playRect != null)
+            {
+                playRect.anchoredPosition = playRest;
+            }
+
             SetGroup(settingButton, 1f);
             SetGroup(aboutButton, 1f);
         }
@@ -355,7 +445,11 @@ namespace MathQuest.UI.Menu
         // The black cover never catches taps, whatever its alpha.
         private void SetCover(float alpha)
         {
-            if (initialFade == null) return;
+            if (initialFade == null)
+            {
+                return;
+            }
+
             initialFade.alpha = alpha;
             initialFade.interactable = false;
             initialFade.blocksRaycasts = false;
@@ -364,7 +458,11 @@ namespace MathQuest.UI.Menu
         // Faded out means it cannot be pressed either.
         private static void SetGroup(CanvasGroup group, float alpha)
         {
-            if (group == null) return;
+            if (group == null)
+            {
+                return;
+            }
+
             group.alpha = alpha;
             group.interactable = alpha > 0.99f;
             group.blocksRaycasts = alpha > 0.99f;
@@ -384,7 +482,10 @@ namespace MathQuest.UI.Menu
 
         private static IEnumerator Wait(float seconds)
         {
-            if (seconds > 0f) yield return new WaitForSecondsRealtime(seconds);
+            if (seconds > 0f)
+            {
+                yield return new WaitForSecondsRealtime(seconds);
+            }
         }
 
         private static float EaseOut(float t) => 1f - (1f - t) * (1f - t) * (1f - t);

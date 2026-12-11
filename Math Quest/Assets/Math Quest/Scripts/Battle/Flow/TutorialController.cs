@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Battle.Tutorials;
 using MathQuest.Core.Save;
 using MathQuest.Data;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.Battle.Flow
 {
@@ -63,10 +63,14 @@ namespace MathQuest.Battle.Flow
         {
             panelGroup = GetComponent<CanvasGroup>();
             if (panelGroup == null)
+            {
                 panelGroup = gameObject.AddComponent<CanvasGroup>();
+            }
 
             if (closeButton != null)
+            {
                 closeButton.onClick.AddListener(() => closeRequested = true);
+            }
 
             // Hidden until a question needs it.
             gameObject.SetActive(false);
@@ -79,7 +83,9 @@ namespace MathQuest.Battle.Flow
         public bool NeedsTutorial(AnswerMethod method, bool force = false)
         {
             if (FindDemo(method) == null)
+            {
                 return false;
+            }
 
             return force || alwaysShow || !SaveSystem.HasSeenTutorial(method);
         }
@@ -89,20 +95,29 @@ namespace MathQuest.Battle.Flow
         {
             TutorialDemo prefab = FindDemo(method);
             if (prefab == null)
+            {
                 yield break;
+            }
 
             closeRequested = false;
             countdownDone = false;
 
             if (countdownFill != null)
+            {
                 countdownFill.fillAmount = 1f;
+            }
+
             if (closeButton != null)
+            {
                 closeButton.interactable = false;
+            }
 
             // Switching the panel on starts the entrance animations of the holder, the countdown and the button.
             gameObject.SetActive(true);
             if (countdownAnimator != null)
+            {
                 countdownAnimator.SetBool(doneParameter, false);
+            }
 
             TutorialDemo demo = Instantiate(prefab, holder, false);
             demo.name = prefab.name;
@@ -110,10 +125,14 @@ namespace MathQuest.Battle.Flow
             demo.Play(handPrefab, transform, OnProgress);
 
             while (!closeRequested)
+            {
                 yield return null;
+            }
 
             if (closeButton != null)
+            {
                 closeButton.interactable = false;
+            }
 
             SaveSystem.MarkTutorialSeen(method);
 
@@ -128,10 +147,14 @@ namespace MathQuest.Battle.Flow
         public void SetHiddenByPause(bool hidden, float duration)
         {
             if (panelGroup == null)
+            {
                 return;
+            }
 
             if (hideRoutine != null)
+            {
                 StopCoroutine(hideRoutine);
+            }
 
             if (!gameObject.activeInHierarchy)
             {
@@ -150,7 +173,9 @@ namespace MathQuest.Battle.Flow
 
             // Hidden means untouchable straight away; shown means touchable once it is back.
             if (hidden)
+            {
                 panelGroup.blocksRaycasts = false;
+            }
 
             for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
             {
@@ -166,7 +191,9 @@ namespace MathQuest.Battle.Flow
         private void OnProgress(float progress)
         {
             if (countdownFill != null)
+            {
                 countdownFill.fillAmount = 1f - Mathf.Clamp01(progress);
+            }
 
             if (progress >= 1f && !countdownDone)
             {
@@ -180,12 +207,16 @@ namespace MathQuest.Battle.Flow
         private IEnumerator FinishCountdown()
         {
             if (countdownAnimator != null)
+            {
                 countdownAnimator.SetBool(doneParameter, true);
+            }
 
             yield return new WaitForSeconds(countdownFadeDuration);
 
             if (closeButton != null)
+            {
                 closeButton.interactable = true;
+            }
         }
 
         private TutorialDemo FindDemo(AnswerMethod method)
@@ -193,7 +224,9 @@ namespace MathQuest.Battle.Flow
             foreach (DemoEntry entry in demos)
             {
                 if (entry != null && entry.method == method && entry.prefab != null)
+                {
                     return entry.prefab;
+                }
             }
 
             return null;

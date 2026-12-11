@@ -47,7 +47,9 @@ namespace MathQuest.UI.Common
             Apply();
 
             if (image != null && image.texture != null && image.texture.wrapMode != TextureWrapMode.Repeat)
+            {
                 Debug.LogWarning($"{name}: set {image.texture.name}'s Wrap Mode to Repeat so the pattern can repeat.", this);
+            }
         }
 #endif
 
@@ -74,7 +76,9 @@ namespace MathQuest.UI.Common
         private void Apply()
         {
             if (image == null || rect == null)
+            {
                 return;
+            }
 
             Vector2 tile = TileSize();
             Vector2 size = rect.rect.size;
@@ -85,8 +89,16 @@ namespace MathQuest.UI.Common
         {
             Vector2 tile = tileSize;
             Texture texture = image != null ? image.texture : null;
-            if (tile.x <= 0f) tile.x = texture != null ? texture.width : 100f;
-            if (tile.y <= 0f) tile.y = texture != null ? texture.height : 100f;
+            if (tile.x <= 0f)
+            {
+                tile.x = texture != null ? texture.width : 100f;
+            }
+
+            if (tile.y <= 0f)
+            {
+                tile.y = texture != null ? texture.height : 100f;
+            }
+
             return new Vector2(Mathf.Max(1f, tile.x), Mathf.Max(1f, tile.y));
         }
     }

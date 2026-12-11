@@ -36,7 +36,9 @@ namespace MathQuest.Data
             foreach (QuestionResource question in questions)
             {
                 if (question != null)
+                {
                     into.Add(question);
+                }
             }
         }
 
@@ -47,11 +49,15 @@ namespace MathQuest.Data
             foreach (QuestionResource question in questions)
             {
                 if (question != null)
+                {
                     valid.Add(question);
+                }
             }
 
             if (valid.Count == 0)
+            {
                 return;
+            }
 
             switch (strategy)
             {
@@ -73,7 +79,9 @@ namespace MathQuest.Data
             }
 
             if (countOverride >= 0 && countOverride < valid.Count)
+            {
                 valid.RemoveRange(countOverride, valid.Count - countOverride); // keep the first N
+            }
 
             into.AddRange(valid);
         }

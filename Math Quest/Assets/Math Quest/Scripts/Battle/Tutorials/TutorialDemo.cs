@@ -65,7 +65,9 @@ namespace MathQuest.Battle.Tutorials
 
                 // The hand is only a picture; it must never catch a tap.
                 foreach (Graphic graphic in hand.GetComponentsInChildren<Graphic>(true))
+                {
                     graphic.raycastTarget = false;
+                }
 
                 hand.gameObject.SetActive(false);
             }
@@ -108,7 +110,9 @@ namespace MathQuest.Battle.Tutorials
         {
             // The hand is not a child of the demo, so it goes with it here.
             if (hand != null)
+            {
                 Destroy(hand.gameObject);
+            }
         }
 
         private IEnumerator Run()
@@ -130,7 +134,9 @@ namespace MathQuest.Battle.Tutorials
                 yield return PlayLoop(index, t =>
                 {
                     if (counted == 0 && t >= 1f)
+                    {
                         contacted = true; // the countdown itself runs on time, see RunCountdown
+                    }
                 });
 
                 index++;
@@ -160,7 +166,9 @@ namespace MathQuest.Battle.Tutorials
         protected IEnumerator MoveHand(Vector3 worldTarget, Action<float> step = null)
         {
             if (hand == null)
+            {
                 yield break;
+            }
 
             Vector3 from = hand.position;
             for (float time = 0f; time < moveTime; time += Time.deltaTime)
@@ -189,7 +197,9 @@ namespace MathQuest.Battle.Tutorials
                 // Down for the first half, back up for the second.
                 float dip = t < 0.5f ? t * 2f : (1f - t) * 2f;
                 if (hand != null)
+                {
                     hand.localScale = Vector3.one * Mathf.Lerp(1f, pressScale, dip);
+                }
 
                 if (!touched && t >= 0.5f)
                 {
@@ -209,7 +219,9 @@ namespace MathQuest.Battle.Tutorials
             }
 
             if (hand != null)
+            {
                 hand.localScale = Vector3.one;
+            }
 
             step?.Invoke(1f);
         }
@@ -221,7 +233,9 @@ namespace MathQuest.Battle.Tutorials
         protected IEnumerator DragHand(Vector3 worldTarget, Transform carried, Action<float> step = null)
         {
             if (hand == null)
+            {
                 yield break;
+            }
 
             StartCoroutine(Ripple());
             hand.localScale = Vector3.one * pressScale;
@@ -234,14 +248,19 @@ namespace MathQuest.Battle.Tutorials
                 Vector3 position = Vector3.LerpUnclamped(from, worldTarget, t * t * (3f - 2f * t));
                 hand.position = position;
                 if (carried != null)
+                {
                     carried.position = carriedFrom + (position - from);
+                }
+
                 step?.Invoke(t);
                 yield return null;
             }
 
             hand.position = worldTarget;
             if (carried != null)
+            {
                 carried.position = carriedFrom + (worldTarget - from);
+            }
 
             // Let go.
             hand.localScale = Vector3.one;
@@ -254,7 +273,9 @@ namespace MathQuest.Battle.Tutorials
         protected IEnumerator PressedLook(Graphic image, float seconds = 0.3f, Color? tint = null)
         {
             if (image == null)
+            {
                 yield break;
+            }
 
             Color normal = image.color;
             Vector3 scale = image.rectTransform.localScale;
@@ -269,7 +290,9 @@ namespace MathQuest.Battle.Tutorials
         private IEnumerator Ripple()
         {
             if (handRipple == null || rippleImage == null)
+            {
                 yield break;
+            }
 
             handRipple.gameObject.SetActive(true);
             const float duration = 0.4f;

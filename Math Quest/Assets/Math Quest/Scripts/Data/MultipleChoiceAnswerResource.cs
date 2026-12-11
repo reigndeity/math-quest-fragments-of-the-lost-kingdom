@@ -36,7 +36,9 @@ namespace MathQuest.Data
         private void OnValidate()
         {
             if (options.Count > 0)
+            {
                 correctIndex = Mathf.Clamp(correctIndex, 0, options.Count - 1);
+            }
         }
     }
 }

@@ -1,13 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
-using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.Data;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace MathQuest.UI.LevelMap
 {
@@ -90,7 +90,9 @@ namespace MathQuest.UI.LevelMap
         private void Start()
         {
             if (act != null)
+            {
                 Show(act);
+            }
         }
 
         /// <summary>Clears the map and shows this act's levels.</summary>
@@ -99,23 +101,36 @@ namespace MathQuest.UI.LevelMap
             act = actToShow;
             Clear();
             if (act == null)
+            {
                 return;
+            }
 
             if (banner != null)
+            {
                 banner.Show(act); // this act's title, banner and decoration
+            }
 
             if (!editorPreview && isActiveAndEnabled)
+            {
                 AudioManager.PlayMusic(act.levelMapMusic); // this act's level map music
+            }
 
             if (!editorPreview && Application.isPlaying && ambience != null)
+            {
                 ambience.Show(act); // this act's fireflies and the like
+            }
 
             if (levelPrefab == null)
+            {
                 return;
+            }
 
             RectTransform map = EnsureContent(editorPreview);
             if (!editorPreview && Application.isPlaying && ambience != null)
+            {
                 ambience.Follow(map); // the fireflies scroll with the map
+            }
+
             EnsureScrolling(map);
             float mapHeight = SizeContent(map);
             ShowMapArt(map, editorPreview, mapHeight);
@@ -126,12 +141,16 @@ namespace MathQuest.UI.LevelMap
             {
                 ActLevelSlot slot = act.levels[i];
                 if (slot == null)
+                {
                     continue;
+                }
 
                 GameObject level = Instantiate(levelPrefab, map, false);
                 level.name = $"Level {i + 1}";
                 if (editorPreview)
+                {
                     level.hideFlags = HideFlags.DontSave; // a preview is never saved into the scene
+                }
 
                 var rect = (RectTransform)level.transform;
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f); // bottom middle of the map
@@ -159,7 +178,9 @@ namespace MathQuest.UI.LevelMap
             ApplyProgress();
             Select(CurrentLevel());
             if (!editorPreview)
+            {
                 CelebrateJustWon();
+            }
 
             if (editorPreview)
             {
@@ -171,7 +192,9 @@ namespace MathQuest.UI.LevelMap
 
                 // The layout of a map that was just built (or just switched on) can still settle for a frame.
                 if (isActiveAndEnabled)
+                {
                     StartCoroutine(CenterNextFrame());
+                }
             }
         }
 
@@ -179,10 +202,14 @@ namespace MathQuest.UI.LevelMap
         public void Select(LevelNode node)
         {
             if (node == null || !node.CanSelect || node == Selected)
+            {
                 return;
+            }
 
             if (Selected != null)
+            {
                 Selected.SetSelected(false);
+            }
 
             Selected = node;
             Selected.SetSelected(true);
@@ -227,12 +254,16 @@ namespace MathQuest.UI.LevelMap
         public void RefreshProgress()
         {
             if (nodes.Count == 0)
+            {
                 return;
+            }
 
             ApplyProgress();
 
             if (Selected != null && !Selected.CanSelect)
+            {
                 Selected = null;
+            }
 
             Select(CurrentLevel());
         }
@@ -242,11 +273,15 @@ namespace MathQuest.UI.LevelMap
             SaveSystem.Changed += RefreshProgress;
             RefreshProgress(); // coming back to the map after a battle
             if (nodes.Count > 0)
+            {
                 CelebrateJustWon();
+            }
 
             // The map is on screen again (for example after a battle): scroll to where the player is up to.
             if (centerOnCurrentLevel && nodes.Count > 0)
+            {
                 StartCoroutine(CenterNextFrame());
+            }
         }
 
         private void OnDisable()
@@ -260,11 +295,15 @@ namespace MathQuest.UI.LevelMap
         {
             LevelResource won = LevelSession.TakeJustWon();
             if (won == null || !isActiveAndEnabled)
+            {
                 return;
+            }
 
             LevelNode node = nodes.Find(n => n.Level == won && n.State == LevelNodeState.Completed);
             if (node == null || node.Stars == 0)
+            {
                 return;
+            }
 
             node.HideStarsForPopIn();
             StartCoroutine(PopInStarsAfterTransition(node));
@@ -274,12 +313,16 @@ namespace MathQuest.UI.LevelMap
         {
             yield return null; // the transition may only start covering the screen this frame
             while (MathQuest.Core.ScreenTransition.IsRunning)
+            {
                 yield return null;
+            }
 
             yield return new WaitForSecondsRealtime(starsStartDelay);
             // Run on the level itself, so it simply stops if the map is rebuilt meanwhile.
             if (node != null && node.isActiveAndEnabled)
+            {
                 node.StartCoroutine(node.PopInStars(starInterval, starPopDuration, starPopStartScale));
+            }
         }
 
         // The level to preselect: the newest unlocked one, or the last finished one if every level is done.
@@ -289,9 +332,14 @@ namespace MathQuest.UI.LevelMap
             foreach (LevelNode node in nodes)
             {
                 if (node.State == LevelNodeState.Unlocked)
+                {
                     return node;
+                }
+
                 if (node.State == LevelNodeState.Completed)
+                {
                     lastCompleted = node;
+                }
             }
 
             return lastCompleted;
@@ -301,7 +349,10 @@ namespace MathQuest.UI.LevelMap
         public void Clear()
         {
             foreach (GameObject level in spawned)
+            {
                 DestroyObject(level);
+            }
+
             spawned.Clear();
             nodes.Clear();
             Selected = null;
@@ -321,7 +372,9 @@ namespace MathQuest.UI.LevelMap
                     {
                         GameObject child = map.GetChild(i).gameObject;
                         if ((child.hideFlags & HideFlags.DontSave) != 0)
+                        {
                             DestroyImmediate(child);
+                        }
                     }
                 }
             }
@@ -338,14 +391,18 @@ namespace MathQuest.UI.LevelMap
         {
             LevelNode current = CurrentLevel();
             if (current != null)
+            {
                 CenterOn(current);
+            }
         }
 
         /// <summary>Scrolls so this level is in the middle of the scroll area (it stops at the edge near the ends of the map).</summary>
         public void CenterOn(LevelNode node)
         {
             if (node == null || content == null || !TryGetComponent(out ScrollRect scroll))
+            {
                 return;
+            }
 
             Canvas.ForceUpdateCanvases();
 
@@ -370,7 +427,9 @@ namespace MathQuest.UI.LevelMap
         public void ScrollToBottom()
         {
             if (!TryGetComponent(out ScrollRect scroll))
+            {
                 return;
+            }
 
             Canvas.ForceUpdateCanvases();
             scroll.verticalNormalizedPosition = 0f;
@@ -390,7 +449,10 @@ namespace MathQuest.UI.LevelMap
                 var go = new GameObject(ContentName, typeof(RectTransform));
                 go.layer = gameObject.layer;
                 if (editorPreview)
+                {
                     go.hideFlags = HideFlags.DontSave;
+                }
+
                 content = (RectTransform)go.transform;
                 content.SetParent(transform, false);
             }
@@ -414,7 +476,10 @@ namespace MathQuest.UI.LevelMap
             scroll.vertical = true;
 
             if (!TryGetComponent(out RectMask2D mask))
+            {
                 mask = gameObject.AddComponent<RectMask2D>();
+            }
+
             mask.softness = new Vector2Int(0, edgeFade); // fade the top and bottom, keep the sides sharp
         }
 
@@ -423,7 +488,9 @@ namespace MathQuest.UI.LevelMap
         private void OnValidate()
         {
             if (TryGetComponent(out RectMask2D mask))
+            {
                 mask.softness = new Vector2Int(0, edgeFade);
+            }
         }
 #endif
 
@@ -443,15 +510,21 @@ namespace MathQuest.UI.LevelMap
         {
             Transform oldPath = map.Find(OldPathName);
             if (oldPath != null)
+            {
                 DestroyObject(oldPath.gameObject);
+            }
 
             RectTransform holder = Holder(map, ArtName, editorPreview);
             holder.SetSiblingIndex(0); // behind the levels
             for (int i = holder.childCount - 1; i >= 0; i--)
+            {
                 DestroyObject(holder.GetChild(i).gameObject);
+            }
 
             if (act.mapPicture == null)
+            {
                 return;
+            }
 
             var rect = (RectTransform)Picture(holder, "Map", act.mapPicture, editorPreview).transform;
             rect.anchorMin = new Vector2(0f, 0f);
@@ -465,12 +538,17 @@ namespace MathQuest.UI.LevelMap
         {
             Transform found = map.Find(holderName);
             if (found != null)
+            {
                 return (RectTransform)found;
+            }
 
             var go = new GameObject(holderName, typeof(RectTransform));
             go.layer = gameObject.layer;
             if (editorPreview)
+            {
                 go.hideFlags = HideFlags.DontSave;
+            }
+
             var rect = (RectTransform)go.transform;
             rect.SetParent(map, false);
             rect.anchorMin = Vector2.zero;
@@ -484,7 +562,10 @@ namespace MathQuest.UI.LevelMap
             var go = new GameObject(pictureName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             go.layer = gameObject.layer;
             if (editorPreview)
+            {
                 go.hideFlags = HideFlags.DontSave;
+            }
+
             go.transform.SetParent(parent, false);
             var image = go.GetComponent<Image>();
             image.sprite = sprite;
@@ -508,19 +589,27 @@ namespace MathQuest.UI.LevelMap
         private static void DestroyObject(GameObject target)
         {
             if (target == null)
+            {
                 return;
+            }
 
             if (Application.isPlaying)
+            {
                 Destroy(target);
+            }
             else
+            {
                 DestroyImmediate(target);
+            }
         }
 
         private void SetNumber(Transform level, int number)
         {
             Transform label = FindDeep(level, numberTextName);
             if (label != null && label.TryGetComponent(out TMP_Text text))
+            {
                 text.text = number.ToString();
+            }
         }
 
         private static Transform FindDeep(Transform parent, string childName)
@@ -528,11 +617,15 @@ namespace MathQuest.UI.LevelMap
             foreach (Transform child in parent)
             {
                 if (child.name == childName)
+                {
                     return child;
+                }
 
                 Transform found = FindDeep(child, childName);
                 if (found != null)
+                {
                     return found;
+                }
             }
 
             return null;

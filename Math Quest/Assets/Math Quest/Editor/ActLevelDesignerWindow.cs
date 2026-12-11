@@ -1,10 +1,10 @@
 using System.Collections.Generic;
+using MathQuest.Data;
+using MathQuest.UI.LevelMap;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using MathQuest.Data;
-using MathQuest.UI.LevelMap;
 
 namespace MathQuest.Editor
 {
@@ -66,7 +66,9 @@ namespace MathQuest.Editor
         private static bool OpenFromProject(int instanceId, int line)
         {
             if (EditorUtility.InstanceIDToObject(instanceId) is not ActResource actResource)
+            {
                 return false;
+            }
 
             Open();
             GetWindow<ActLevelDesignerWindow>().Select(actResource);
@@ -81,7 +83,9 @@ namespace MathQuest.Editor
             Undo.undoRedoPerformed += OnUndoRedo;
             Refresh();
             if (act == null && acts.Count > 0)
+            {
                 Select(acts[0]);
+            }
         }
 
         private void OnDisable() => Undo.undoRedoPerformed -= OnUndoRedo;
@@ -93,7 +97,10 @@ namespace MathQuest.Editor
         {
             serializedAct?.Update();
             if (act != null && selectedSlot >= act.levels.Count)
+            {
                 selectedSlot = act.levels.Count - 1;
+            }
+
             UpdateLivePreview();
             Repaint();
         }
@@ -105,7 +112,9 @@ namespace MathQuest.Editor
             {
                 var found = AssetDatabase.LoadAssetAtPath<ActResource>(AssetDatabase.GUIDToAssetPath(guid));
                 if (found != null)
+                {
                     acts.Add(found);
+                }
             }
 
             acts.Sort((a, b) => a.act.CompareTo(b.act));
@@ -138,7 +147,10 @@ namespace MathQuest.Editor
 
             // A script reload keeps the act but not its SerializedObject.
             if (serializedAct == null || serializedAct.targetObject != act)
+            {
                 serializedAct = new SerializedObject(act);
+            }
+
             serializedAct.Update();
 
             EditorGUILayout.BeginVertical();
@@ -164,15 +176,23 @@ namespace MathQuest.Editor
                 var style = new GUIStyle(EditorStyles.label) { fontStyle = item == act ? FontStyle.Bold : FontStyle.Normal };
                 Rect row = EditorGUILayout.GetControlRect(false, 22f);
                 if (item == act)
+                {
                     EditorGUI.DrawRect(row, new Color(0.24f, 0.48f, 0.9f, 0.35f));
+                }
+
                 if (GUI.Button(row, $"{label}   ({item.levels.Count})", style))
+                {
                     Select(item);
+                }
             }
 
             EditorGUILayout.EndScrollView();
 
             if (act != null && GUILayout.Button("Ping Asset"))
+            {
                 EditorGUIUtility.PingObject(act);
+            }
+
             EditorGUILayout.EndVertical();
         }
 
@@ -184,21 +204,33 @@ namespace MathQuest.Editor
             EditorGUI.BeginChangeCheck();
             zoom = GUILayout.HorizontalSlider(zoom, 0.12f, 0.7f, GUILayout.Width(110f));
             if (EditorGUI.EndChangeCheck())
+            {
                 EditorPrefs.SetFloat(ZoomKey, zoom);
+            }
 
             GUILayout.Space(10f);
             EditorGUI.BeginChangeCheck();
             snap = GUILayout.Toggle(snap, new GUIContent("Snap", "Dragged levels land on a grid of this many UI units."), EditorStyles.toolbarButton, GUILayout.Width(44f));
             if (EditorGUI.EndChangeCheck())
+            {
                 EditorPrefs.SetBool(SnapKey, snap);
+            }
+
             using (new EditorGUI.DisabledScope(!snap))
+            {
                 snapSize = Mathf.Max(1f, EditorGUILayout.FloatField(snapSize, EditorStyles.toolbarTextField, GUILayout.Width(36f)));
+            }
 
             GUILayout.Space(10f);
             if (GUILayout.Button(new GUIContent("Add Level", "Adds the next level above the last one."), EditorStyles.toolbarButton, GUILayout.Width(70f)))
+            {
                 AddSlot(NextPosition());
+            }
+
             if (GUILayout.Button(new GUIContent("Bottom", "Scrolls the map to level 1."), EditorStyles.toolbarButton, GUILayout.Width(52f)))
+            {
                 scrollToBottomNextPaint = true;
+            }
 
             GUILayout.FlexibleSpace();
             GUILayout.Label($"{act.levels.Count} levels   map height {act.MapHeight:0}   area {area.x:0} x {area.y:0}{(areaFromScene ? "" : " (default: no Level Map View in the scene)")}", EditorStyles.miniLabel);
@@ -231,7 +263,9 @@ namespace MathQuest.Editor
         private void DrawMap()
         {
             if (Event.current.type == EventType.Layout && !dragging)
+            {
                 ReadArea();
+            }
 
             float height = CanvasHeight;
             var content = new Rect(0f, 0f, area.x * zoom + Pad * 2f, height * zoom + Pad * 2f);
@@ -249,7 +283,9 @@ namespace MathQuest.Editor
             var mapRect = new Rect(Pad, Pad, area.x * zoom, height * zoom);
 
             if (Event.current.type == EventType.Repaint)
+            {
                 PaintMap(mapRect, height);
+            }
 
             HandleMapInput(mapRect, height);
             GUI.EndScrollView();
@@ -299,7 +335,9 @@ namespace MathQuest.Editor
             foreach (ActLevelSlot slot in act.levels)
             {
                 if (slot != null)
+                {
                     points.Add(MapToGui(slot.mapPosition, height));
+                }
             }
 
             if (points.Count > 1)
@@ -321,7 +359,9 @@ namespace MathQuest.Editor
             {
                 ActLevelSlot slot = act.levels[i];
                 if (slot == null)
+                {
                     continue;
+                }
 
                 Vector2 c = MapToGui(slot.mapPosition, height);
                 bool selected = i == selectedSlot;
@@ -407,7 +447,9 @@ namespace MathQuest.Editor
             for (int i = act.levels.Count - 1; i >= 0; i--) // topmost drawn first
             {
                 if (act.levels[i] != null && Vector2.Distance(mouse, MapToGui(act.levels[i].mapPosition, height)) <= radius)
+                {
                     return i;
+                }
             }
 
             return -1;
@@ -420,7 +462,9 @@ namespace MathQuest.Editor
         private Vector2 NextPosition()
         {
             if (act.levels.Count == 0)
+            {
                 return new Vector2(0f, 300f);
+            }
 
             Vector2 last = act.levels[^1].mapPosition;
             float x = Mathf.Abs(last.x) < 1f ? 220f : -last.x;
@@ -435,9 +479,13 @@ namespace MathQuest.Editor
             panelScroll = EditorGUILayout.BeginScrollView(panelScroll);
 
             if (selectedSlot >= 0 && selectedSlot < act.levels.Count)
+            {
                 DrawSelectedSlot();
+            }
             else
+            {
                 EditorGUILayout.HelpBox("Drag a level to move it. Double-click empty space to add one. Delete removes the selected level.", MessageType.None);
+            }
 
             EditorGUILayout.Space(8f);
             DrawActSettings();
@@ -466,13 +514,17 @@ namespace MathQuest.Editor
             using (new EditorGUI.DisabledScope(selectedSlot == 0))
             {
                 if (GUILayout.Button(new GUIContent("◀ Earlier", "Swaps this level's resource with the one before it. The spots on the map stay.")))
+                {
                     SwapLevels(selectedSlot, selectedSlot - 1);
+                }
             }
 
             using (new EditorGUI.DisabledScope(selectedSlot == act.levels.Count - 1))
             {
                 if (GUILayout.Button(new GUIContent("Later ▶", "Swaps this level's resource with the one after it. The spots on the map stay.")))
+                {
                     SwapLevels(selectedSlot, selectedSlot + 1);
+                }
             }
 
             EditorGUILayout.EndHorizontal();
@@ -518,18 +570,28 @@ namespace MathQuest.Editor
             }
 
             using (new EditorGUI.DisabledScope(true))
+            {
                 EditorGUILayout.ObjectField("Level Map View", view, typeof(LevelMapView), true);
+            }
 
             EditorGUI.BeginChangeCheck();
             livePreview = EditorGUILayout.ToggleLeft(new GUIContent("Live preview", "While previewing, the scene follows your edits here."), livePreview);
             if (EditorGUI.EndChangeCheck())
+            {
                 EditorPrefs.SetBool(LiveKey, livePreview);
+            }
 
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button(new GUIContent("Preview In Scene", "Spawns this act's levels into the scene. They are never saved with it.")))
+            {
                 Preview(view);
+            }
+
             if (GUILayout.Button("Clear Preview"))
+            {
                 view.Clear();
+            }
+
             EditorGUILayout.EndHorizontal();
 
             EditorGUILayout.HelpBox("The scroll area keeps its size. The levels go in a LevelMapContent child it makes, which grows with the act. A Scroll Rect and a Rect Mask 2D are added to the area if missing.", MessageType.None);
@@ -584,11 +646,15 @@ namespace MathQuest.Editor
         private void UpdateLivePreview()
         {
             if (!livePreview || Application.isPlaying)
+            {
                 return;
+            }
 
             LevelMapView view = FindView();
             if (view != null && view.Act == act && view.SpawnedLevels.Count > 0)
+            {
                 view.Show(act, true);
+            }
         }
 
         private void ReadArea()
@@ -624,7 +690,9 @@ namespace MathQuest.Editor
         {
             covers.Clear();
             if (view == null)
+            {
                 return;
+            }
 
             RectTransform areaRect = view.Area;
             Rect inArea = areaRect.rect;
@@ -632,7 +700,9 @@ namespace MathQuest.Editor
             {
                 // Only the cover itself has to be on: its panel is often switched off while editing other screens.
                 if (cover == null || !cover.gameObject.activeSelf)
+                {
                     continue;
+                }
 
                 cover.GetWorldCorners(corners); // 0 bottom left, 2 top right
                 Vector3 min = areaRect.InverseTransformPoint(corners[0]);
@@ -641,7 +711,9 @@ namespace MathQuest.Editor
                 float top = Mathf.Max(0f, inArea.yMax - max.y);
                 float bottom = Mathf.Min(inArea.height, inArea.yMax - min.y);
                 if (bottom <= top)
+                {
                     continue; // does not reach into the area
+                }
 
                 float xMin = Mathf.Max(min.x, inArea.xMin) - inArea.center.x;
                 float xMax = Mathf.Min(max.x, inArea.xMax) - inArea.center.x;
@@ -653,7 +725,9 @@ namespace MathQuest.Editor
         private void PaintCovers(Rect mapRect, float height)
         {
             if (covers.Count == 0)
+            {
                 return;
+            }
 
             float mapTop = ContentHeight; // the content's height, as LevelMapView sizes it
             bool sameWindow = mapTop - area.y < 1f;
@@ -662,7 +736,9 @@ namespace MathQuest.Editor
             {
                 PaintCover(cover, mapTop, height, "covers this when scrolled to the top");
                 if (!sameWindow)
+                {
                     PaintCover(cover, area.y, height, "covers this at the bottom (level 1's screen)");
+                }
             }
         }
 
@@ -686,7 +762,9 @@ namespace MathQuest.Editor
         private void PaintMapArt(float height)
         {
             if (act.mapPicture != null)
+            {
                 DrawSprite(act.mapPicture, 0f, WidthFitHeight(act.mapPicture), height, 1f);
+            }
         }
 
         // A sprite across the area's width from areaBottom to areaTop; fraction crops it from the top (a tile cut at the map's top).

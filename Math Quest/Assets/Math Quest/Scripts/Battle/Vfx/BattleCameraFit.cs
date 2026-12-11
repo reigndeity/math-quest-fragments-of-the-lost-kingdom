@@ -36,16 +36,22 @@ namespace MathQuest.Battle.Vfx
         private void Fit()
         {
             if (cam == null || battleCanvas == null)
+            {
                 return;
+            }
 
             float height = battleCanvas.rect.height;
             if (height <= 0f)
+            {
                 return;
+            }
 
             // Never smaller than designed: a screen that is wider than designed already shows the full design height.
             float size = designSize * Mathf.Max(1f, height / designHeight);
             if (!Mathf.Approximately(cam.orthographicSize, size))
+            {
                 cam.orthographicSize = size;
+            }
         }
     }
 }

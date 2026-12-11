@@ -23,7 +23,7 @@ plus splitting the two oversized files.
 | Braces always, Allman style | Yes, applied by the formatter (not by hand) |
 | Comments explain *why*, not *what*; no redundant or noise comments | Yes: the main clean-up |
 | No commented-out code | Yes |
-| Files below 1,000 lines | Yes: the two big files are split by responsibility |
+| Files below 1,000 lines | Only as a smell check: a long file is fine if it does one job; editor scripts are exempt |
 | `default` for serialized fields with no value | Yes, where a field has no starting value |
 | Keep it simple; boy scout rule | Yes: no new packages, no new frameworks |
 | Code analysis, nullable structs, log levels, enum flags | Already fine or not applicable; nothing to change |
@@ -87,5 +87,5 @@ Editor/                 unchanged (its own assembly)
 2. **Braces and formatting.** Add an `.editorconfig` with the brace rules and run the .NET formatter (already
    installed with the .NET SDK, nothing to download). Mechanical and exact.
 3. **Comments and tooltips,** folder by folder, compiling after each folder.
-4. **Split the two big files** by responsibility (for example the battle's question flow, guide practice and match end
-   into their own classes). The riskiest stage, so it goes last, with a full battle play-test.
+4. **Big files: review only.** `BattleController` and `DialogueChatBox` are split only if, after the comment clean-up,
+   one clearly does more than one job. Length alone is not a reason, and editor scripts are never split for size.

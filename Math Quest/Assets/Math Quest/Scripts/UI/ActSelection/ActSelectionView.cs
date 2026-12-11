@@ -1,13 +1,13 @@
 using System;
 using System.Collections;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.Data;
 using MathQuest.UI.Common;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MathQuest.UI.ActSelection
 {
@@ -121,17 +121,23 @@ namespace MathQuest.UI.ActSelection
         private static bool HasAboutInfo(ActResource act)
         {
             if (act == null)
+            {
                 return false;
+            }
 
             if (!string.IsNullOrWhiteSpace(act.story))
+            {
                 return true;
+            }
 
             if (act.lessons != null)
             {
                 foreach (string lesson in act.lessons)
                 {
                     if (!string.IsNullOrWhiteSpace(lesson))
+                    {
                         return true;
+                    }
                 }
             }
 
@@ -152,18 +158,39 @@ namespace MathQuest.UI.ActSelection
 
         private void Awake()
         {
-            if (islandImage != null) defaultIsland = islandImage.sprite;
-            if (islandSlider == null && islandImage != null) islandSlider = islandImage.rectTransform.parent as RectTransform;
+            if (islandImage != null)
+            {
+                defaultIsland = islandImage.sprite;
+            }
+
+            if (islandSlider == null && islandImage != null)
+            {
+                islandSlider = islandImage.rectTransform.parent as RectTransform;
+            }
+
             if (islandSlider != null)
             {
                 sliderHome = islandSlider.anchoredPosition;
                 if (fadeWhileSliding && !islandSlider.TryGetComponent(out sliderGroup))
+                {
                     sliderGroup = islandSlider.gameObject.AddComponent<CanvasGroup>();
+                }
             }
-            if (lockedTint != null) lockedTint.TryGetComponent(out lockedImage);
+            if (lockedTint != null)
+            {
+                lockedTint.TryGetComponent(out lockedImage);
+            }
 
-            if (previousButton != null) previousButton.onClick.AddListener(Previous);
-            if (nextButton != null) nextButton.onClick.AddListener(Next);
+            if (previousButton != null)
+            {
+                previousButton.onClick.AddListener(Previous);
+            }
+
+            if (nextButton != null)
+            {
+                nextButton.onClick.AddListener(Next);
+            }
+
             if (swipe != null)
             {
                 swipe.DragStarted += OnDragStarted;
@@ -174,8 +201,16 @@ namespace MathQuest.UI.ActSelection
 
         private void OnDestroy()
         {
-            if (previousButton != null) previousButton.onClick.RemoveListener(Previous);
-            if (nextButton != null) nextButton.onClick.RemoveListener(Next);
+            if (previousButton != null)
+            {
+                previousButton.onClick.RemoveListener(Previous);
+            }
+
+            if (nextButton != null)
+            {
+                nextButton.onClick.RemoveListener(Next);
+            }
+
             if (swipe != null)
             {
                 swipe.DragStarted -= OnDragStarted;
@@ -189,14 +224,20 @@ namespace MathQuest.UI.ActSelection
             AudioManager.PlayTitleMusic(); // back from an act's level map
             SaveSystem.Changed += Refresh; // a reset clears the stars
             Refresh();
-            if (countUpOnOpen) StartCountUp();
+            if (countUpOnOpen)
+            {
+                StartCountUp();
+            }
         }
 
         private void OnDisable()
         {
             SaveSystem.Changed -= Refresh;
             countRoutine = null;
-            if (slideRoutine != null) FinishSlide();
+            if (slideRoutine != null)
+            {
+                FinishSlide();
+            }
         }
 
         public void Next() => Move(1);
@@ -207,13 +248,19 @@ namespace MathQuest.UI.ActSelection
         private void OnDragStarted()
         {
             if (islandSlider == null)
+            {
                 return;
+            }
 
             if (slideRoutine != null)
             {
                 StopCoroutine(slideRoutine);
                 slideRoutine = null;
-                if (!slideShownAct) ShowNewAct(); // it was still sliding out: show the act it was going to
+                if (!slideShownAct)
+                {
+                    ShowNewAct(); // it was still sliding out: show the act it was going to
+                }
+
                 slideShownAct = false;
             }
 
@@ -226,11 +273,16 @@ namespace MathQuest.UI.ActSelection
         private void OnDragging(float pixels)
         {
             if (islandSlider == null || slideRoutine != null)
+            {
                 return;
+            }
 
             float x = dragStartX + pixels / canvasScale;
             bool pastEdge = (x > 0f && index == 0) || (x < 0f && index == Acts.Length - 1);
-            if (pastEdge) x *= edgeResistance;
+            if (pastEdge)
+            {
+                x *= edgeResistance;
+            }
 
             ShowIslandAt(x);
         }
@@ -247,18 +299,26 @@ namespace MathQuest.UI.ActSelection
 
             int target = Mathf.Clamp(index + direction, 0, Acts.Length - 1);
             if (direction != 0 && target != index)
+            {
                 Move(direction);
+            }
             else if (isActiveAndEnabled)
+            {
                 slideRoutine = StartCoroutine(SpringBack());
+            }
             else
+            {
                 ShowIslandAt(0f);
+            }
         }
 
         private void ShowIslandAt(float x)
         {
             islandSlider.anchoredPosition = sliderHome + new Vector2(x, 0f);
             if (sliderGroup != null && fadeWhileSliding && slideDistance > 0f)
+            {
                 sliderGroup.alpha = 1f - Mathf.Clamp01(Mathf.Abs(x) / slideDistance);
+            }
         }
 
         private IEnumerator SpringBack()
@@ -272,14 +332,21 @@ namespace MathQuest.UI.ActSelection
             }
 
             ShowIslandAt(0f);
-            if (sliderGroup != null) sliderGroup.alpha = 1f;
+            if (sliderGroup != null)
+            {
+                sliderGroup.alpha = 1f;
+            }
+
             slideRoutine = null;
         }
 
         private void Move(int step)
         {
             int target = Mathf.Clamp(index + step, 0, Acts.Length - 1);
-            if (target == index) return;
+            if (target == index)
+            {
+                return;
+            }
 
             index = target;
 
@@ -290,14 +357,22 @@ namespace MathQuest.UI.ActSelection
             }
 
             // A slide still running (fast taps or swipes) is taken over from wherever the island is right now: no snap.
-            if (slideRoutine != null) StopCoroutine(slideRoutine);
+            if (slideRoutine != null)
+            {
+                StopCoroutine(slideRoutine);
+            }
+
             slideRoutine = StartCoroutine(SlideTo(step > 0 ? 1 : -1));
         }
 
         private void ShowNewAct()
         {
             Refresh();
-            if (countUpOnActChange) StartCountUp();
+            if (countUpOnActChange)
+            {
+                StartCountUp();
+            }
+
             ActChanged?.Invoke(CurrentAct);
         }
 
@@ -317,42 +392,76 @@ namespace MathQuest.UI.ActSelection
             float remaining = slideDistance > 0f ? Mathf.Clamp01(Vector2.Distance(from, outSpot) / slideDistance) : 0f;
             float outTime = slideOutDuration * remaining;
             if (sliderGroup != null && fadeWhileSliding && fromAlpha < 0.05f)
+            {
                 outTime = 0f; // it had only just started coming in and is not visible yet: swap straight away
+            }
+
             for (float time = 0f; time < outTime; time += Time.unscaledDeltaTime)
             {
                 float t = time / outTime;
                 float eased = remaining >= 0.999f ? t * t : t; // speeds up from rest; keeps its pace if already moving
                 islandSlider.anchoredPosition = Vector2.LerpUnclamped(from, outSpot, eased);
-                if (sliderGroup != null && fadeWhileSliding) sliderGroup.alpha = Mathf.Lerp(fromAlpha, 0f, eased);
+                if (sliderGroup != null && fadeWhileSliding)
+                {
+                    sliderGroup.alpha = Mathf.Lerp(fromAlpha, 0f, eased);
+                }
+
                 yield return null;
             }
 
             ShowNewAct();
             slideShownAct = true;
             islandSlider.anchoredPosition = inSpot;
-            if (sliderGroup != null && fadeWhileSliding) sliderGroup.alpha = 0f;
+            if (sliderGroup != null && fadeWhileSliding)
+            {
+                sliderGroup.alpha = 0f;
+            }
 
             for (float time = 0f; time < slideInDuration; time += Time.unscaledDeltaTime)
             {
                 float t = time / slideInDuration;
                 islandSlider.anchoredPosition = Vector2.LerpUnclamped(inSpot, sliderHome, EaseOutBack(t, slideOvershoot));
-                if (sliderGroup != null && fadeWhileSliding) sliderGroup.alpha = Mathf.Clamp01(t * 2f);
+                if (sliderGroup != null && fadeWhileSliding)
+                {
+                    sliderGroup.alpha = Mathf.Clamp01(t * 2f);
+                }
+
                 yield return null;
             }
 
             islandSlider.anchoredPosition = sliderHome;
-            if (sliderGroup != null) sliderGroup.alpha = 1f;
+            if (sliderGroup != null)
+            {
+                sliderGroup.alpha = 1f;
+            }
+
             slideRoutine = null;
         }
 
         // Stops a running slide with the island home and the current act shown.
         private void FinishSlide()
         {
-            if (slideRoutine != null) StopCoroutine(slideRoutine);
+            if (slideRoutine != null)
+            {
+                StopCoroutine(slideRoutine);
+            }
+
             slideRoutine = null;
-            if (islandSlider != null) islandSlider.anchoredPosition = sliderHome;
-            if (sliderGroup != null) sliderGroup.alpha = 1f;
-            if (!slideShownAct) ShowNewAct();
+            if (islandSlider != null)
+            {
+                islandSlider.anchoredPosition = sliderHome;
+            }
+
+            if (sliderGroup != null)
+            {
+                sliderGroup.alpha = 1f;
+            }
+
+            if (!slideShownAct)
+            {
+                ShowNewAct();
+            }
+
             slideShownAct = false;
         }
 
@@ -360,7 +469,11 @@ namespace MathQuest.UI.ActSelection
         private static float EaseOutBack(float t, float overshoot)
         {
             t = Mathf.Clamp01(t);
-            if (overshoot <= 0f) return EaseOut(t);
+            if (overshoot <= 0f)
+            {
+                return EaseOut(t);
+            }
+
             float c = overshoot * 25f; // overshoot 0.04 gives about 4% past the end
             float u = t - 1f;
             return 1f + (c + 1f) * u * u * u + c * u * u;
@@ -379,17 +492,23 @@ namespace MathQuest.UI.ActSelection
                 foreach (ActLevelSlot slot in resource.levels)
                 {
                     if (slot == null || slot.level == null)
+                    {
                         continue;
+                    }
 
                     levelCount++;
                     LevelRecord record = SaveSystem.GetLevel(slot.level);
                     if (record != null)
+                    {
                         collected += Mathf.Clamp(record.stars, 0, starsPerLevel);
+                    }
                 }
             }
 
             if (levelCount == 0)
+            {
                 levelCount = defaultLevelCount;
+            }
 
             return (collected, levelCount * starsPerLevel);
         }
@@ -411,13 +530,20 @@ namespace MathQuest.UI.ActSelection
             }
 
             Sprite overlay = useLockedArt ? lockedArt : island;
-            if (lockedImage != null && overlay != null) lockedImage.sprite = overlay;
+            if (lockedImage != null && overlay != null)
+            {
+                lockedImage.sprite = overlay;
+            }
         }
 
         // Shows the shown act's stars straight away, stopping any count in progress.
         private void RefreshStars()
         {
-            if (countRoutine != null) StopCoroutine(countRoutine);
+            if (countRoutine != null)
+            {
+                StopCoroutine(countRoutine);
+            }
+
             countRoutine = null;
 
             (int collected, int total) = GetStars(CurrentAct);
@@ -427,8 +553,16 @@ namespace MathQuest.UI.ActSelection
 
         private void StartCountUp()
         {
-            if (!isActiveAndEnabled) return;
-            if (countRoutine != null) StopCoroutine(countRoutine);
+            if (!isActiveAndEnabled)
+            {
+                return;
+            }
+
+            if (countRoutine != null)
+            {
+                StopCoroutine(countRoutine);
+            }
+
             countRoutine = StartCoroutine(CountUp());
         }
 
@@ -447,8 +581,14 @@ namespace MathQuest.UI.ActSelection
 
             // When the panel opens under the loading circle, wait until it has gone.
             while (ScreenTransition.IsRunning)
+            {
                 yield return null;
-            if (countStartDelay > 0f) yield return new WaitForSecondsRealtime(countStartDelay);
+            }
+
+            if (countStartDelay > 0f)
+            {
+                yield return new WaitForSecondsRealtime(countStartDelay);
+            }
 
             float end = Mathf.Max(delayFillDuration, delayLead + countDuration);
             for (float time = 0f; time < end; time += Time.unscaledDeltaTime)
@@ -472,29 +612,75 @@ namespace MathQuest.UI.ActSelection
 
         private void ShowStars(int shown, int total, float fill, float delay)
         {
-            if (currentStars != null) currentStars.text = shown.ToString();
-            if (maxStars != null) maxStars.text = total.ToString();
-            if (progressSlider != null) progressSlider.normalizedValue = fill;
-            if (progressDelaySlider != null) progressDelaySlider.normalizedValue = delay;
+            if (currentStars != null)
+            {
+                currentStars.text = shown.ToString();
+            }
+
+            if (maxStars != null)
+            {
+                maxStars.text = total.ToString();
+            }
+
+            if (progressSlider != null)
+            {
+                progressSlider.normalizedValue = fill;
+            }
+
+            if (progressDelaySlider != null)
+            {
+                progressDelaySlider.normalizedValue = delay;
+            }
         }
 
         private void Refresh()
         {
-            if (actLabel != null) actLabel.text = string.Format(labelFormat, (int)CurrentAct);
-            if (lockedTint != null) lockedTint.SetActive(IsCurrentActLocked);
+            if (actLabel != null)
+            {
+                actLabel.text = string.Format(labelFormat, (int)CurrentAct);
+            }
+
+            if (lockedTint != null)
+            {
+                lockedTint.SetActive(IsCurrentActLocked);
+            }
+
             RefreshIsland();
 
-            if (proceedButton != null) proceedButton.interactable = !IsCurrentActLocked;
-            if (aboutButton != null) aboutButton.interactable = HasAboutInfo(CurrentActResource);
-            if (previousButton != null) previousButton.interactable = index > 0;
-            if (nextButton != null) nextButton.interactable = index < Acts.Length - 1;
+            if (proceedButton != null)
+            {
+                proceedButton.interactable = !IsCurrentActLocked;
+            }
+
+            if (aboutButton != null)
+            {
+                aboutButton.interactable = HasAboutInfo(CurrentActResource);
+            }
+
+            if (previousButton != null)
+            {
+                previousButton.interactable = index > 0;
+            }
+
+            if (nextButton != null)
+            {
+                nextButton.interactable = index < Acts.Length - 1;
+            }
 
             RefreshStars();
 
-            if (indicators == null) return;
+            if (indicators == null)
+            {
+                return;
+            }
+
             for (int i = 0; i < indicators.Length; i++)
             {
-                if (indicators[i] == null) continue;
+                if (indicators[i] == null)
+                {
+                    continue;
+                }
+
                 indicators[i].gameObject.SetActive(i < Acts.Length);
                 indicators[i].color = i == index ? activeColor : inactiveColor;
             }

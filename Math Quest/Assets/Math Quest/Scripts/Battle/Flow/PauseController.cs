@@ -1,13 +1,13 @@
 using System.Collections;
-using TMPro;
-using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Battle.Vfx;
 using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.Data;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace MathQuest.Battle.Flow
 {
@@ -74,27 +74,67 @@ namespace MathQuest.Battle.Flow
             pauseButton = GetComponent<Button>();
             pauseButton.onClick.AddListener(Pause);
 
-            if (resumeButton != null) resumeButton.onClick.AddListener(Resume);
-            if (settingsButton != null) settingsButton.onClick.AddListener(OpenSettings);
-            if (menuButton != null) menuButton.onClick.AddListener(OpenMenuConfirmation);
-            if (confirmButton != null) confirmButton.onClick.AddListener(LeaveToMenu);
+            if (resumeButton != null)
+            {
+                resumeButton.onClick.AddListener(Resume);
+            }
+
+            if (settingsButton != null)
+            {
+                settingsButton.onClick.AddListener(OpenSettings);
+            }
+
+            if (menuButton != null)
+            {
+                menuButton.onClick.AddListener(OpenMenuConfirmation);
+            }
+
+            if (confirmButton != null)
+            {
+                confirmButton.onClick.AddListener(LeaveToMenu);
+            }
         }
 
         private void OnDestroy()
         {
-            if (pauseButton != null) pauseButton.onClick.RemoveListener(Pause);
-            if (resumeButton != null) resumeButton.onClick.RemoveListener(Resume);
-            if (settingsButton != null) settingsButton.onClick.RemoveListener(OpenSettings);
-            if (menuButton != null) menuButton.onClick.RemoveListener(OpenMenuConfirmation);
-            if (confirmButton != null) confirmButton.onClick.RemoveListener(LeaveToMenu);
+            if (pauseButton != null)
+            {
+                pauseButton.onClick.RemoveListener(Pause);
+            }
+
+            if (resumeButton != null)
+            {
+                resumeButton.onClick.RemoveListener(Resume);
+            }
+
+            if (settingsButton != null)
+            {
+                settingsButton.onClick.RemoveListener(OpenSettings);
+            }
+
+            if (menuButton != null)
+            {
+                menuButton.onClick.RemoveListener(OpenMenuConfirmation);
+            }
+
+            if (confirmButton != null)
+            {
+                confirmButton.onClick.RemoveListener(LeaveToMenu);
+            }
 
             // Never leave the game frozen for the next scene.
-            if (IsPaused) Time.timeScale = 1f;
+            if (IsPaused)
+            {
+                Time.timeScale = 1f;
+            }
         }
 
         public void Pause()
         {
-            if (IsPaused) return;
+            if (IsPaused)
+            {
+                return;
+            }
 
             IsPaused = true;
             Time.timeScale = 0f;
@@ -106,13 +146,20 @@ namespace MathQuest.Battle.Flow
 
             // If a question is open the background is already blurred; leave that blur alone.
             blurredByPause = blur != null && !blur.IsBlurred;
-            if (blurredByPause) blur.FadeIn();
+            if (blurredByPause)
+            {
+                blur.FadeIn();
+            }
 
             if (hideQuestionWhilePaused && battle != null)
+            {
                 battle.SetQuestionHiddenByPause(true, questionHideDuration);
+            }
 
             if (tutorial != null)
+            {
                 tutorial.SetHiddenByPause(true, questionHideDuration);
+            }
 
             // Paused again while the panel was still closing: stop that and start the opening over.
             if (closeRoutine != null)
@@ -121,16 +168,30 @@ namespace MathQuest.Battle.Flow
                 closeRoutine = null;
             }
 
-            if (settingsHolder != null) settingsHolder.SetActive(false);
-            if (confirmationHolder != null) confirmationHolder.SetActive(false);
+            if (settingsHolder != null)
+            {
+                settingsHolder.SetActive(false);
+            }
+
+            if (confirmationHolder != null)
+            {
+                confirmationHolder.SetActive(false);
+            }
 
             if (pausePanel != null)
             {
-                if (pausePanel.activeSelf) pausePanel.SetActive(false); // switching it on again restarts its Animator
+                if (pausePanel.activeSelf)
+                {
+                    pausePanel.SetActive(false); // switching it on again restarts its Animator
+                }
+
                 pausePanel.SetActive(true);
             }
 
-            if (pauseAnimator != null) pauseAnimator.SetBool(pausedParameter, true);
+            if (pauseAnimator != null)
+            {
+                pauseAnimator.SetBool(pausedParameter, true);
+            }
         }
 
         /// <summary>Called when the match ends: the pause button stops working (and an open pause closes).</summary>
@@ -139,17 +200,31 @@ namespace MathQuest.Battle.Flow
             Resume();
 
             // Awake has not run yet if the button's canvas was still off.
-            if (pauseButton == null) pauseButton = GetComponent<Button>();
+            if (pauseButton == null)
+            {
+                pauseButton = GetComponent<Button>();
+            }
+
             pauseButton.interactable = false;
         }
 
         private void RefreshRequirements()
         {
             LevelResource level = battle != null ? battle.Level : null;
-            if (level == null) return;
+            if (level == null)
+            {
+                return;
+            }
 
-            if (twoStarTimeText != null) twoStarTimeText.text = FormatMinutes(level.twoStarTime);
-            if (threeStarTimeText != null) threeStarTimeText.text = FormatMinutes(level.threeStarTime);
+            if (twoStarTimeText != null)
+            {
+                twoStarTimeText.text = FormatMinutes(level.twoStarTime);
+            }
+
+            if (threeStarTimeText != null)
+            {
+                threeStarTimeText.text = FormatMinutes(level.threeStarTime);
+            }
         }
 
         private static string FormatMinutes(float seconds)
@@ -160,21 +235,32 @@ namespace MathQuest.Battle.Flow
 
         public void Resume()
         {
-            if (!IsPaused) return;
+            if (!IsPaused)
+            {
+                return;
+            }
 
             IsPaused = false;
             Time.timeScale = 1f;
             AudioManager.SetMusicDucked(false);
             AudioManager.Play(Sfx.SlideOut);
 
-            if (blurredByPause && blur != null) blur.FadeOut();
+            if (blurredByPause && blur != null)
+            {
+                blur.FadeOut();
+            }
+
             blurredByPause = false;
 
             if (hideQuestionWhilePaused && battle != null)
+            {
                 battle.SetQuestionHiddenByPause(false, questionHideDuration);
+            }
 
             if (tutorial != null)
+            {
                 tutorial.SetHiddenByPause(false, questionHideDuration);
+            }
 
             // The panel plays its closing animation (the game is already running again), then switches off.
             if (pauseAnimator != null && pausePanel != null && pausePanel.activeInHierarchy)
@@ -190,9 +276,20 @@ namespace MathQuest.Battle.Flow
 
         private void HidePanelNow()
         {
-            if (settingsHolder != null) settingsHolder.SetActive(false);
-            if (confirmationHolder != null) confirmationHolder.SetActive(false);
-            if (pausePanel != null) pausePanel.SetActive(false);
+            if (settingsHolder != null)
+            {
+                settingsHolder.SetActive(false);
+            }
+
+            if (confirmationHolder != null)
+            {
+                confirmationHolder.SetActive(false);
+            }
+
+            if (pausePanel != null)
+            {
+                pausePanel.SetActive(false);
+            }
         }
 
         private IEnumerator HidePanelAfterClose()
@@ -205,7 +302,9 @@ namespace MathQuest.Battle.Flow
             {
                 AnimatorStateInfo info = pauseAnimator.GetCurrentAnimatorStateInfo(0);
                 if (info.IsName(inactiveStateName) && info.normalizedTime >= 1f)
+                {
                     break;
+                }
 
                 waited += Time.unscaledDeltaTime;
                 yield return null;
@@ -217,12 +316,18 @@ namespace MathQuest.Battle.Flow
 
         private void OpenSettings()
         {
-            if (settingsHolder != null) settingsHolder.SetActive(true);
+            if (settingsHolder != null)
+            {
+                settingsHolder.SetActive(true);
+            }
         }
 
         private void OpenMenuConfirmation()
         {
-            if (confirmationHolder != null) confirmationHolder.SetActive(true);
+            if (confirmationHolder != null)
+            {
+                confirmationHolder.SetActive(true);
+            }
         }
 
         private void LeaveToMenu()

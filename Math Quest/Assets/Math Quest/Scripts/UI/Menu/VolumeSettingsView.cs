@@ -1,6 +1,6 @@
+using MathQuest.Core.Save;
 using UnityEngine;
 using UnityEngine.UI;
-using MathQuest.Core.Save;
 
 namespace MathQuest.UI.Menu
 {
@@ -18,22 +18,44 @@ namespace MathQuest.UI.Menu
 
         private void Awake()
         {
-            if (soundSlider != null) soundSlider.onValueChanged.AddListener(OnSoundChanged);
-            if (musicSlider != null) musicSlider.onValueChanged.AddListener(OnMusicChanged);
+            if (soundSlider != null)
+            {
+                soundSlider.onValueChanged.AddListener(OnSoundChanged);
+            }
+
+            if (musicSlider != null)
+            {
+                musicSlider.onValueChanged.AddListener(OnMusicChanged);
+            }
         }
 
         private void OnDestroy()
         {
-            if (soundSlider != null) soundSlider.onValueChanged.RemoveListener(OnSoundChanged);
-            if (musicSlider != null) musicSlider.onValueChanged.RemoveListener(OnMusicChanged);
+            if (soundSlider != null)
+            {
+                soundSlider.onValueChanged.RemoveListener(OnSoundChanged);
+            }
+
+            if (musicSlider != null)
+            {
+                musicSlider.onValueChanged.RemoveListener(OnMusicChanged);
+            }
         }
 
         private void OnEnable()
         {
             // Setting .value (not just the number) makes the mute icons update too.
             loading = true;
-            if (soundSlider != null) soundSlider.value = Mathf.Lerp(soundSlider.minValue, soundSlider.maxValue, GameSettings.SoundVolume);
-            if (musicSlider != null) musicSlider.value = Mathf.Lerp(musicSlider.minValue, musicSlider.maxValue, GameSettings.MusicVolume);
+            if (soundSlider != null)
+            {
+                soundSlider.value = Mathf.Lerp(soundSlider.minValue, soundSlider.maxValue, GameSettings.SoundVolume);
+            }
+
+            if (musicSlider != null)
+            {
+                musicSlider.value = Mathf.Lerp(musicSlider.minValue, musicSlider.maxValue, GameSettings.MusicVolume);
+            }
+
             loading = false;
         }
 
@@ -43,25 +65,33 @@ namespace MathQuest.UI.Menu
         private void OnApplicationPause(bool paused)
         {
             if (paused)
+            {
                 GameSettings.Save();
+            }
         }
 
         private void OnApplicationFocus(bool focused)
         {
             if (!focused)
+            {
                 GameSettings.Save();
+            }
         }
 
         private void OnSoundChanged(float value)
         {
             if (!loading && soundSlider != null)
+            {
                 GameSettings.SoundVolume = Mathf.InverseLerp(soundSlider.minValue, soundSlider.maxValue, value);
+            }
         }
 
         private void OnMusicChanged(float value)
         {
             if (!loading && musicSlider != null)
+            {
                 GameSettings.MusicVolume = Mathf.InverseLerp(musicSlider.minValue, musicSlider.maxValue, value);
+            }
         }
     }
 }

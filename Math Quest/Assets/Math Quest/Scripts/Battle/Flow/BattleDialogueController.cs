@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
 using MathQuest.Audio;
 using MathQuest.Battle.Dialogue;
 using MathQuest.Core.Save;
 using MathQuest.Data;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace MathQuest.Battle.Flow
 {
@@ -91,7 +91,9 @@ namespace MathQuest.Battle.Flow
         private void Update()
         {
             if (current == null || chatBox.Hash == fitHash)
+            {
                 return;
+            }
 
             fitHash = chatBox.Hash;
             current.Refit();
@@ -137,7 +139,9 @@ namespace MathQuest.Battle.Flow
 
             box.Typed += OnHeldTyped;
             if (!box.IsTyping)
+            {
                 OnHeldTyped();
+            }
         }
 
         public void ClearBubble()
@@ -184,18 +188,26 @@ namespace MathQuest.Battle.Flow
         private void OnLetterTyped(char letter)
         {
             if (sound.beeps == null || sound.beeps.Length == 0)
+            {
                 return;
+            }
 
             if (!sound.beepOnSpaces && char.IsWhiteSpace(letter))
+            {
                 return;
+            }
 
             letterCount++;
             if (letterCount % Mathf.Max(1, sound.everyNthLetter) != 0)
+            {
                 return;
+            }
 
             AudioClip clip = sound.beeps[UnityEngine.Random.Range(0, sound.beeps.Length)];
             if (clip == null)
+            {
                 return;
+            }
 
             if (beepSource == null)
             {
@@ -211,7 +223,9 @@ namespace MathQuest.Battle.Flow
         private void OnHeldTyped()
         {
             if (mode != Mode.Hold)
+            {
                 return;
+            }
 
             Action callback = onFinished;
             Release();
@@ -224,7 +238,10 @@ namespace MathQuest.Battle.Flow
             {
                 case Mode.Hold:
                     if (current != null && current.IsTyping)
+                    {
                         current.Skip();
+                    }
+
                     break;
 
                 case Mode.Lines:
@@ -259,13 +276,17 @@ namespace MathQuest.Battle.Flow
         private void SetTappable(bool tappable)
         {
             if (tapArea != null)
+            {
                 tapArea.interactable = tappable;
+            }
         }
 
         private void DestroyChatBox()
         {
             if (current != null)
+            {
                 Destroy(current.gameObject);
+            }
 
             current = null;
         }

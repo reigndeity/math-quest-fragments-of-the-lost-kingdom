@@ -1,10 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using MathQuest.Battle.Characters;
 using MathQuest.Core;
 using MathQuest.Core.Save;
 using MathQuest.Data;
+using UnityEngine;
 
 namespace MathQuest.Battle.Vfx
 {
@@ -36,11 +36,16 @@ namespace MathQuest.Battle.Vfx
                 foreach (VfxStep step in Steps)
                 {
                     if (step == null || step.prefab == null)
+                    {
                         continue;
+                    }
+
                     foreach (AudioSource source in step.prefab.GetComponentsInChildren<AudioSource>(true))
                     {
                         if (source.clip != null)
+                        {
                             return true;
+                        }
                     }
                 }
                 return false;
@@ -110,13 +115,17 @@ namespace MathQuest.Battle.Vfx
         private VfxRun CreateRun(SkillResource skill, CharacterRole caster, CharacterRole target)
         {
             if (skill == null)
+            {
                 return new VfxRun(this, new List<VfxStep>(), caster, target, 0f);
+            }
 
             // A skill with a VFX id uses that VFX.
             if (!string.IsNullOrWhiteSpace(skill.vfxId))
             {
                 if (TryGetVfx(skill.vfxId, out VfxResource vfx))
+                {
                     return new VfxRun(this, vfx.steps, caster, target, vfx.impactDelay, vfx.replyDelay);
+                }
 
                 Debug.LogWarning(
                     $"{skill.name}: no VFX with the id '{skill.vfxId}'. VFX assets must be in a Resources/VfxResource folder.", this);
@@ -152,15 +161,23 @@ namespace MathQuest.Battle.Vfx
             foreach (VfxStep step in run.Steps)
             {
                 if (step == null || step.trigger != trigger)
+                {
                     continue;
+                }
 
                 if (step.kind == VfxStepKind.Spawn && step.prefab == null)
+                {
                     continue;
+                }
 
                 if (step.delay > 0f)
+                {
                     StartCoroutine(SpawnAfter(step, run));
+                }
                 else
+                {
                     Spawn(step, run);
+                }
             }
         }
 
@@ -173,7 +190,9 @@ namespace MathQuest.Battle.Vfx
         private void Update()
         {
             if (shakeTarget == null)
+            {
                 return;
+            }
 
             if (shakes.Count == 0)
             {
@@ -231,13 +250,17 @@ namespace MathQuest.Battle.Vfx
 
             // The phone buzzes along with the screen: same length, same strength curve.
             if (step.vibrate)
+            {
                 Haptics.PlayCurve(step.shakeDuration, step.shakeCurve, step.vibrationStrength);
+            }
         }
 
         private void OnDisable()
         {
             if (shaking && shakeTarget != null)
+            {
                 shakeTarget.anchoredPosition = shakeRestPosition;
+            }
 
             shakes.Clear();
             shaking = false;
@@ -269,7 +292,9 @@ namespace MathQuest.Battle.Vfx
             // Effects that carry their own sound play it themselves, not through the AudioManager, so give them
             // the Sound slider here (same frame as Instantiate, before the audio is heard).
             foreach (AudioSource source in instance.GetComponentsInChildren<AudioSource>(true))
+            {
                 source.volume *= GameSettings.SoundVolume;
+            }
 
             Vector3 size = step.scaleMode switch
             {
@@ -292,14 +317,18 @@ namespace MathQuest.Battle.Vfx
             }
 
             foreach (Renderer renderer in instance.GetComponentsInChildren<Renderer>(true))
+            {
                 renderer.sortingOrder = step.sortingOrder;
+            }
 
             if (step.travel)
             {
                 Transform destination = FindAnchor(step.travelTo, step.travelAnchor, run);
                 if (destination != null)
+                {
                     instance.AddComponent<VfxMover>().Begin(
                         () => WorldPosition(destination), step.travelDuration, step.faceTravelDirection, step.finishOnArrival);
+                }
             }
 
             Destroy(instance, step.lifetime);
@@ -310,7 +339,9 @@ namespace MathQuest.Battle.Vfx
         private Transform FindAnchor(VfxPosition position, VfxAnchorPoint anchor, VfxRun run)
         {
             if (characters == null)
+            {
                 return null;
+            }
 
             CharacterRole side = position == VfxPosition.Target ? run.Target : run.Caster;
             VfxAnchors anchors = characters.GetAnchors(side);
@@ -325,9 +356,13 @@ namespace MathQuest.Battle.Vfx
                 foreach (VfxResource resource in Resources.LoadAll<VfxResource>(ResourcesFolder))
                 {
                     if (library.ContainsKey(resource.Id))
+                    {
                         Debug.LogWarning($"Two VFX share the id '{resource.Id}'. Ids must be unique.", resource);
+                    }
                     else
+                    {
                         library[resource.Id] = resource;
+                    }
                 }
             }
 
@@ -353,7 +388,9 @@ namespace MathQuest.Battle.Vfx
                 // Overlay anchors are in screen pixels: convert them to the world.
                 Camera camera = Camera.main;
                 if (camera != null)
+                {
                     return camera.ScreenToWorldPoint(new Vector3(point.position.x, point.position.y, Mathf.Abs(camera.transform.position.z)));
+                }
             }
 
             return point.position;
