@@ -41,6 +41,8 @@ namespace MathQuest.UI
         [SerializeField, Min(0)] private int edgeFade = 120;
         [Tooltip("Optional. The act's banner on the level map (on LevelEnvironmentHolder): filled from the act it shows.")]
         [SerializeField] private ActBannerView banner;
+        [Tooltip("Optional. Shows the act's Level Map Ambience (for example fireflies) over the map.")]
+        [SerializeField] private LevelMapAmbience ambience;
         [Tooltip("Optional, only for the Act Level Designer: UI drawn over the scroll area, like the act banner "
                  + "(LevelEnvironmentHolder). The designer shades where each one covers the map, so levels can be placed clear of it.")]
         [SerializeField] private RectTransform[] coveredBy = new RectTransform[0];
@@ -103,10 +105,15 @@ namespace MathQuest.UI
             if (!editorPreview && isActiveAndEnabled)
                 AudioManager.PlayMusic(act.levelMapMusic); // this act's level map music
 
+            if (!editorPreview && Application.isPlaying && ambience != null)
+                ambience.Show(act); // this act's fireflies and the like
+
             if (levelPrefab == null)
                 return;
 
             RectTransform map = EnsureContent(editorPreview);
+            if (!editorPreview && Application.isPlaying && ambience != null)
+                ambience.Follow(map); // the fireflies scroll with the map
             EnsureScrolling(map);
             float mapHeight = SizeContent(map);
             ShowMapArt(map, editorPreview, mapHeight);

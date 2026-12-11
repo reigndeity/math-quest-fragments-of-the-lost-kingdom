@@ -107,6 +107,11 @@ namespace MathQuest.Data
                  + "See Sorting Order on an entry for where each number draws.")]
         public List<ActAmbience> ambience = new();
 
+        [Header("Level map ambience")]
+        [Tooltip("Effects shown over this act's level map (by LevelMapAmbience in the Menu scene), drawn the same size as in "
+                 + "battle. Sorting Order only orders them among themselves here.")]
+        public List<ActAmbience> mapAmbience = new();
+
         /// <summary>Map height used when there is no Map Picture yet: this much above the highest level.</summary>
         private const float NoPictureTopSpace = 400f;
 

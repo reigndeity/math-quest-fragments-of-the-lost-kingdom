@@ -48,7 +48,9 @@ MonoBehaviour:
   levelMapMusic: {fileID: 8300000, guid: 21f02aaf4f3c71b4b92e8f9e35affee0, type: 3}
   battleMusic: {fileID: 8300000, guid: 6a01e14cb05e2994db0848bcd30bf1da, type: 3}
   mapPicture: {fileID: 21300000, guid: 63a254231bf22b64ba2776eccb53998a, type: 3}
-  mapTitle: "The Overgrown\nValley of Variables"
+  mapTitle: 'The Overgrown
+
+    Valley of Variables'
   mapBanner: {fileID: 779819565877610567, guid: fdf7a1b66cd821644ab47409246f65dd, type: 3}
   mapBannerOverlay: {fileID: -3842137266171123239, guid: fdf7a1b66cd821644ab47409246f65dd, type: 3}
   mapTitleColor: {r: 0.14117648, g: 0.21960786, b: 0.08627451, a: 1}
@@ -61,4 +63,7 @@ MonoBehaviour:
   - prefab: {fileID: 151008, guid: 6fd3dd626230b244f80a741b439898b8, type: 3}
     sortingOrder: 105
   - prefab: {fileID: 151008, guid: a724e94bf64b27b418f7867b2ee921ed, type: 3}
+    sortingOrder: 105
+  mapAmbience:
+  - prefab: {fileID: 151008, guid: 6fd3dd626230b244f80a741b439898b8, type: 3}
     sortingOrder: 105
