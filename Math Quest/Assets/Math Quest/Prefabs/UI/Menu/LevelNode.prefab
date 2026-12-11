@@ -379,7 +379,7 @@ GameObject:
   - component: {fileID: 1071478574455989326}
   - component: {fileID: 6353888046914681194}
   m_Layer: 5
-  m_Name: Level (New Design)
+  m_Name: LevelNode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

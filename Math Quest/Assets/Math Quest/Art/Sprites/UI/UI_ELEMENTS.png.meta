@@ -117,17 +117,11 @@ TextureImporter:
       213: 3851841787027722307
     second: UI_HEART_OUTLINE
   - first:
-      213: 7199673220283150885
-    second: UI_BUTTON_ROUND_GREY
-  - first:
       213: 2504162184074610891
     second: UI_ICON_LOCK_DARK
   - first:
       213: 8580331985999331164
     second: UI_BUTTON_GREY
-  - first:
-      213: 4912972854104343809
-    second: UI_ICON_PADLOCK
   - first:
       213: 6136055649344828245
     second: UI_PANEL_GREY
@@ -143,9 +137,6 @@ TextureImporter:
   - first:
       213: 2393596770473320475
     second: UI_ROUNDED_SQUARE_WHITE
-  - first:
-      213: 6537101709415482698
-    second: UI_ROUNDED_SQUARE_OUTLINE
   - first:
       213: 3977085648267000270
     second: UI_SHADOW
@@ -1127,28 +1118,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: UI_BUTTON_ROUND_GREY
-      rect:
-        serializedVersion: 2
-        x: 376
-        y: 154
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 348df4fcae424a9688975ffa24c75f56
-      internalID: 7199673220283150885
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: UI_ICON_LOCK_DARK
       rect:
         serializedVersion: 2
@@ -1188,28 +1157,6 @@ TextureImporter:
       bones: []
       spriteID: dfec2a264554432b81705b3f5552c696
       internalID: 8580331985999331164
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_ICON_PADLOCK
-      rect:
-        serializedVersion: 2
-        x: 478
-        y: 154
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c41cca3863e8454e81fbc4651d15027b
-      internalID: 4912972854104343809
       vertices: []
       indices:
       edges: []
@@ -1320,28 +1267,6 @@ TextureImporter:
       bones: []
       spriteID: 7de45351fff24b55802fdb793fb2563e
       internalID: 2393596770473320475
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_ROUNDED_SQUARE_OUTLINE
-      rect:
-        serializedVersion: 2
-        x: 138
-        y: 120
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 6, y: 6, z: 6, w: 6}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a5580b595e44493a6b6a11547996abf
-      internalID: 6537101709415482698
       vertices: []
       indices:
       edges: []
@@ -1576,16 +1501,13 @@ TextureImporter:
       UI_DIALOGUE_BUBBLE_TAIL: 1043478541161372733
       UI_HEART: 1175633053836368472
       UI_HEART_OUTLINE: 3851841787027722307
-      UI_BUTTON_ROUND_GREY: 7199673220283150885
       UI_ICON_LOCK_DARK: 2504162184074610891
       UI_BUTTON_GREY: 8580331985999331164
-      UI_ICON_PADLOCK: 4912972854104343809
       UI_PANEL_GREY: 6136055649344828245
       UI_RIBBON_WHITE: 8225902707983808911
       UI_PANEL_GREY_ALT: 445754318554315381
       UI_PANEL_WHITE: 1359910799301768725
       UI_ROUNDED_SQUARE_WHITE: 2393596770473320475
-      UI_ROUNDED_SQUARE_OUTLINE: 6537101709415482698
       UI_SHADOW: 3977085648267000270
       UI_STAR_SMALL: 4215821441563934175
       UI_STAR: 7391421176434168598
