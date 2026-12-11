@@ -10,7 +10,7 @@ namespace MathQuest.Audio
 {
     /// <summary>
     /// Plays the game's sound effects and music. It starts by itself when the game starts and lasts across scenes, so no
-    /// scene needs to hold it. Clips and their volumes come from Resources/AudioLibrary (the title music too); each act's
+    /// scene needs to hold it. Clips and their volumes come from Resources/Config/AudioLibrary (the title music too); each act's
     /// level map and battle music come from its ActResource. The player's Sound and Music volumes (Settings) apply on top.
     ///
     /// It also holds the game's one Audio Listener, so something is always listening, even while scenes swap; the
@@ -21,7 +21,7 @@ namespace MathQuest.Audio
     /// </summary>
     public sealed class AudioManager : MonoBehaviour
     {
-        private const string LibraryName = "AudioLibrary";
+        private const string LibraryName = "Config/AudioLibrary";
         private const int SfxVoices = 8; // enough sources for overlapping sounds, each with its own pitch
         private const float OpenCutoff = 22000f;  // the filter wide open: the music sounds as it is
         private const float MuffledCutoff = 450f; // the filter closed: the music sounds far away, as if behind a wall

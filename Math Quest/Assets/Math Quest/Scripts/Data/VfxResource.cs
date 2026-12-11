@@ -132,11 +132,11 @@ namespace MathQuest.Data
     /// <summary>
     /// A skill's visual effect: a list of steps that happen at the start of the skill, at the
     /// moment of impact, or at its end. Skills refer to it by Id. Keep these assets in a
-    /// Resources/VFX folder: that is where the game looks for them.
+    /// Resources/VfxResource folder: that is where the game looks for them.
     /// </summary>
     [CreateAssetMenu(
         fileName = "VFX_New",
-        menuName = "Math Quest/Resources/VFX")]
+        menuName = "Math Quest/VFX Resource")]
     public sealed class VfxResource : ScriptableObject
     {
         [Tooltip("The name skills use to refer to this VFX. Leave empty to use the asset's name. Must be unique.")]

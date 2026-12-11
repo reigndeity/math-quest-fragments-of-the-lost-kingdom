@@ -1,6 +1,6 @@
 namespace MathQuest.Audio
 {
-    /// <summary>Every sound effect in the game. Each one gets its clip and volume on Resources/AudioLibrary.</summary>
+    /// <summary>Every sound effect in the game. Each one gets its clip and volume on Resources/Config/AudioLibrary.</summary>
     public enum Sfx
     {
         UiClick,

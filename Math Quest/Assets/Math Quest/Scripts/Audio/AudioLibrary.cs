@@ -5,7 +5,7 @@ using UnityEngine;
 namespace MathQuest.Audio
 {
     /// <summary>
-    /// All of the game's sounds in one place. Lives at Resources/AudioLibrary so the AudioManager finds it on its own.
+    /// All of the game's sounds in one place. Lives at Resources/Config/AudioLibrary so the AudioManager finds it on its own.
     /// Change a clip or its volume here; the code only says which sound to play.
     /// </summary>
     [CreateAssetMenu(fileName = "AudioLibrary", menuName = "Math Quest/Audio Library")]

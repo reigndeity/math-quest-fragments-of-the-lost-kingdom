@@ -1,3 +1,4 @@
+using MathQuest.Data;
 using UnityEngine;
 
 namespace MathQuest.Bootstrap
@@ -8,15 +9,12 @@ namespace MathQuest.Bootstrap
     /// </summary>
     public static class StartupSettings
     {
-        /// <summary>How many frames a second the game aims for. Android would otherwise default to 30.</summary>
-        public const int TargetFrameRate = 60;
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Apply()
         {
             // Only a target: a phone that cannot keep up simply runs slower. VSync is off in the quality settings,
-            // so this value is the one that counts.
-            Application.targetFrameRate = TargetFrameRate;
+            // so this value is the one that counts. Set it on Resources/Config/GameConfig.
+            Application.targetFrameRate = GameConfig.CurrentTargetFrameRate;
         }
     }
 }

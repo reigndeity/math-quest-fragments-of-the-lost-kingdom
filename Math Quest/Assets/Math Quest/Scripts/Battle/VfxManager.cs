@@ -64,13 +64,13 @@ namespace MathQuest.Battle
     }
 
     /// <summary>
-    /// Plays skills. A skill points at a VFX by id (a VfxResource in a Resources/VFX folder), and
+    /// Plays skills. A skill points at a VFX by id (a VfxResource in a Resources/VfxResource folder), and
     /// the VFX lists what to spawn where and when. The battle only says "begin this skill from
     /// caster to target", then "impact" and "end".
     /// </summary>
     public sealed class VfxManager : MonoBehaviour
     {
-        private const string ResourcesFolder = "VFX";
+        private const string ResourcesFolder = "VfxResource";
 
         [Tooltip("Knows where each character is, so anchors can be found on whoever is currently shown.")]
         [SerializeField] private CharacterAssetConfig characters;
@@ -117,7 +117,7 @@ namespace MathQuest.Battle
                     return new VfxRun(this, vfx.steps, caster, target, vfx.impactDelay, vfx.replyDelay);
 
                 Debug.LogWarning(
-                    $"{skill.name}: no VFX with the id '{skill.vfxId}'. VFX assets must be in a Resources/VFX folder.", this);
+                    $"{skill.name}: no VFX with the id '{skill.vfxId}'. VFX assets must be in a Resources/VfxResource folder.", this);
                 return new VfxRun(this, new List<VfxStep>(), caster, target, 0f);
             }
 

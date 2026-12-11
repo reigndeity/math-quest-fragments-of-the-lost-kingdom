@@ -14,7 +14,7 @@ namespace MathQuest.Editor
     /// </summary>
     public sealed class VfxEditorWindow : EditorWindow
     {
-        private const string NewVfxFolder = "Assets/Math Quest/Resources/VFX";
+        private const string NewVfxFolder = "Assets/Math Quest/Resources/VfxResource";
         private const float ListWidth = 230f;
         private const float DetailMaxWidth = 620f; // with Narrow on, the editor stops growing here
         private const string NarrowKey = "MathQuest.VfxEditor.Narrow2";
@@ -172,7 +172,7 @@ namespace MathQuest.Editor
         {
             if (!AssetDatabase.IsValidFolder(NewVfxFolder))
             {
-                Debug.LogWarning($"{NewVfxFolder} does not exist. Create it first: VFX must be in a Resources/VFX folder.");
+                Debug.LogWarning($"{NewVfxFolder} does not exist. Create it first: VFX must be in a Resources/VfxResource folder.");
                 return;
             }
 
@@ -238,10 +238,10 @@ namespace MathQuest.Editor
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.BeginVertical(GUILayout.MaxWidth(MaxWidth));
 
-            if (!AssetDatabase.GetAssetPath(selected).Contains("/Resources/VFX/"))
+            if (!AssetDatabase.GetAssetPath(selected).Contains("/Resources/VfxResource/"))
             {
                 EditorGUILayout.HelpBox(
-                    "This VFX is not in a Resources/VFX folder, so the game will not find it. Move it there.", MessageType.Warning);
+                    "This VFX is not in a Resources/VfxResource folder, so the game will not find it. Move it there.", MessageType.Warning);
             }
 
             if (showLayers)

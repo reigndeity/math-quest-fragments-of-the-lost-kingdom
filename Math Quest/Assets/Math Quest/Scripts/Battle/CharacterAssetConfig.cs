@@ -74,7 +74,7 @@ namespace MathQuest.Battle
         [SerializeField] private GameObject heartPrefab;
 
         [Header("Health bar")]
-        [Tooltip("The Healthbar prefab. Shown instead of the hearts when Resources/GameplayConfig's Health Display is Bar. "
+        [Tooltip("The Healthbar prefab. Shown instead of the hearts when Resources/Config/GameConfig's Health Display is Bar. "
                  + "It goes in the stats box right where the HeartHolder is.")]
         [SerializeField] private HealthBarView healthBarPrefab;
 
@@ -553,7 +553,7 @@ namespace MathQuest.Battle
 
             // Bar or hearts, as Gameplay Config says: each spawns into its own holder, and the other holder is hidden.
             // Either way the health is the same whole number.
-            bool useBar = GameplayConfig.CurrentHealthDisplay == HealthDisplay.Bar
+            bool useBar = GameConfig.CurrentHealthDisplay == HealthDisplay.Bar
                           && slot.healthBarHolder != null && healthBarPrefab != null;
             slot.heartHolder.gameObject.SetActive(!useBar);
             if (slot.healthBarHolder != null)

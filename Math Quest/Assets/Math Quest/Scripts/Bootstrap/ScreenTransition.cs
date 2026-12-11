@@ -22,7 +22,7 @@ namespace MathQuest.Bootstrap
     /// </summary>
     public sealed class ScreenTransition : MonoBehaviour
     {
-        private const string ResourceName = "ScreenTransition";
+        private const string ResourceName = "Systems/ScreenTransition";
 
         private static ScreenTransition instance;
 
@@ -106,7 +106,7 @@ namespace MathQuest.Bootstrap
                 }
 
                 instance = Instantiate(prefab);
-                instance.name = ResourceName;
+                instance.name = "ScreenTransition";
                 DontDestroyOnLoad(instance.gameObject);
             }
 
