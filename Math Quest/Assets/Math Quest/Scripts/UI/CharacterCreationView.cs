@@ -37,6 +37,9 @@ namespace MathQuest.UI
         [Header("Proceed and Return")]
         [Tooltip("Step 1: works once a character is picked. Step 2: works once a name is typed too.")]
         [SerializeField] private Button proceedButton;
+        [Tooltip("Optional. Plays after the name is confirmed, before the pixel transition opens the next panel. Empty: "
+                 + "Proceed opens the next panel straight away, as before.")]
+        [SerializeField] private IntroCutscene introCutscene;
         [SerializeField] private Button returnButton;
 
         [Header("Banner")]
@@ -163,6 +166,19 @@ namespace MathQuest.UI
             PlayerProfile.Character = picked;
             PlayerProfile.PlayerName = EnteredName;
             SaveSystem.StartNewGame(picked, EnteredName);
+
+            // The intro cutscene plays first; when it ends on black, the pixel transition opens the next panel.
+            if (introCutscene != null)
+            {
+                busy = true;
+                introCutscene.Play(() => ScreenTransition.Run(() =>
+                {
+                    introCutscene.Hide();
+                    foreach (PanelToggleButton toggle in proceedToggles)
+                        if (toggle != null) toggle.ApplyNow();
+                    busy = false;
+                }));
+            }
         }
 
         private void Return()
@@ -232,7 +248,7 @@ namespace MathQuest.UI
             if (nameInput != null) nameInput.gameObject.SetActive(true);
             yield return SlideFade(nameRect, nameGroup, WithY(nameRect, nameShownY), 1f);
 
-            SetToggles(proceedToggles, true);
+            SetToggles(proceedToggles, introCutscene == null); // with a cutscene, the panels change after it instead
         }
 
         private IEnumerator GoToCharacterStep()

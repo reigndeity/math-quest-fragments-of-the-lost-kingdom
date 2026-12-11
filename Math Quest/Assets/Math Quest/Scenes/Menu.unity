@@ -3677,6 +3677,61 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8590534417005797933, guid: 4465ff92a4d8c0643b6b8825f56c4996, type: 3}
   m_PrefabInstance: {fileID: 906085347}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &613199796
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 613199798}
+  - component: {fileID: 613199797}
+  m_Layer: 5
+  m_Name: IntroCutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &613199797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613199796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a363c5d73da455248ad3aae7ef54c6e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IntroCutscene
+  clip: {fileID: 32900000, guid: 41ca4865c21e15b43aef73262a68d488, type: 3}
+  fillScreen: 0
+  fadeToBlack: 0.5
+  fadeIn: 0.8
+  fadeOut: 1
+  volume: 1
+  loadTimeout: 10
+--- !u!224 &613199798
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613199796}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1817771405}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &613460071
 GameObject:
   m_ObjectHideFlags: 0
@@ -4468,6 +4523,7 @@ MonoBehaviour:
   girlSelected: {fileID: 1635160044}
   nameInput: {fileID: 157686011}
   proceedButton: {fileID: 2004093161}
+  introCutscene: {fileID: 613199797}
   returnButton: {fileID: 938495377}
   bannerHolder: {fileID: 1784466075}
   bannerText: {fileID: 610807608922876884}
@@ -9800,6 +9856,7 @@ RectTransform:
   - {fileID: 658974095}
   - {fileID: 1875579468}
   - {fileID: 906085348}
+  - {fileID: 613199798}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

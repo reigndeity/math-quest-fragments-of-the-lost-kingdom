@@ -48,6 +48,9 @@ namespace MathQuest.UI
                 Apply();
         }
 
+        /// <summary>Opens, closes or toggles the target now, without the button (and without a transition).</summary>
+        public void ApplyNow() => Apply();
+
         private void Apply()
         {
             if (target == null) return;

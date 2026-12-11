@@ -26,29 +26,28 @@ MonoBehaviour:
   lockedIslandSprite: {fileID: 0}
   levels:
   - level: {fileID: 11400000, guid: cb5716dfddd64895a4b8f2c17eedf822, type: 2}
-    mapPosition: {x: 140, y: 1180}
+    mapPosition: {x: 140, y: 540}
   - level: {fileID: 11400000, guid: 9a9e6c8199f045108ced953c23e44e9c, type: 2}
-    mapPosition: {x: -200, y: 1440}
+    mapPosition: {x: -360, y: 920}
   - level: {fileID: 11400000, guid: 3a9dcdda9a584b889c31bd679efeb2e4, type: 2}
-    mapPosition: {x: 20, y: 1700}
+    mapPosition: {x: -40, y: 1260}
   - level: {fileID: 11400000, guid: 34168fc2d0d747279965497b0a1eae7e, type: 2}
-    mapPosition: {x: 160, y: 2060}
+    mapPosition: {x: 380, y: 1600}
   - level: {fileID: 11400000, guid: 18b1fc268af144d3bc89749539e9c912, type: 2}
-    mapPosition: {x: -260, y: 2340}
+    mapPosition: {x: 60, y: 1980}
   - level: {fileID: 11400000, guid: de5f506f990b4042ace5418812a0d84d, type: 2}
-    mapPosition: {x: 80, y: 2620}
+    mapPosition: {x: -380, y: 2240}
   - level: {fileID: 11400000, guid: efc13072e0ce41fe92b880ea3f39c7ef, type: 2}
-    mapPosition: {x: 100, y: 2940}
+    mapPosition: {x: -120, y: 2600}
   - level: {fileID: 11400000, guid: bfcb2207620a4ef9856a7eae94266202, type: 2}
-    mapPosition: {x: -260, y: 3120}
+    mapPosition: {x: 340, y: 2880}
   - level: {fileID: 11400000, guid: b341e99bd5624a788a9b040257d32c9d, type: 2}
-    mapPosition: {x: 0, y: 3420}
+    mapPosition: {x: 80, y: 3160}
   - level: {fileID: 11400000, guid: fa65a4e6c4d44319934844a9f2ec279e, type: 2}
-    mapPosition: {x: -80, y: 3820}
-  levelSelectionBackground: {fileID: 0}
+    mapPosition: {x: -40, y: 3540}
   levelMapMusic: {fileID: 8300000, guid: 21f02aaf4f3c71b4b92e8f9e35affee0, type: 3}
   battleMusic: {fileID: 8300000, guid: 6a01e14cb05e2994db0848bcd30bf1da, type: 3}
-  mapPicture: {fileID: 21300000, guid: 4fc8e073d67439a4f814cc48115c5f52, type: 3}
+  mapPicture: {fileID: 21300000, guid: 8e3f6dfd6f3b9534195a2ffa08b857ae, type: 3}
   background3: {fileID: 532808523598318773, guid: f592a81957bf1824496565054f45724e, type: 3}
   background2: {fileID: 6629812147117271838, guid: a1118b91548173c4797c8e33ed5dcb75, type: 3}
   fillerGround: {fileID: -3878557786174838139, guid: c173fa4075b04994a9124397685f550b, type: 3}
