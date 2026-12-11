@@ -7191,7 +7191,7 @@ MonoBehaviour:
   resumeButton: {fileID: 1218881692}
   pauseAnimator: {fileID: 8035186681433732286}
   pausedParameter: Paused
-  inactiveStateName: State_Inactive
+  inactiveStateName: Inactive
   blur: {fileID: 1125829678}
   battle: {fileID: 198591249}
   hideQuestionWhilePaused: 1

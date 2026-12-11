@@ -29,7 +29,7 @@ namespace MathQuest.Battle
         [SerializeField] private Animator pauseAnimator;
         [SerializeField] private string pausedParameter = "Paused";
         [Tooltip("The state that plays while closing. The panel is switched off once it has finished.")]
-        [SerializeField] private string inactiveStateName = "State_Inactive";
+        [SerializeField] private string inactiveStateName = "Inactive";
 
         [Header("Background blur (optional)")]
         [Tooltip("The BlurBackdropController. The background blurs while the game is paused.")]
