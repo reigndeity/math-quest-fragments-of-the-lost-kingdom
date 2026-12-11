@@ -28,10 +28,17 @@ namespace MathQuest.Battle
     {
         [Header("Float (up and down)")]
         [Tooltip("How far it floats up and down, as a fraction of its height. 0 = off. About 0.02 to 0.05 for something "
-                 + "that hovers.")]
+                 + "that hovers; add a little Drift and Sway for a floatier feel.")]
         [SerializeField, Range(0f, 0.15f)] private float floatHeight;
         [Tooltip("Seconds for one float up and back down.")]
         [SerializeField, Min(0.1f)] private float floatPeriod = 2.4f;
+
+        [Header("Drift (side to side)")]
+        [Tooltip("How far it drifts left and right, as a fraction of its height. 0 = off. With Float on and a different "
+                 + "period, the two together trace a soft looping path, which feels floatier than straight up and down.")]
+        [SerializeField, Range(0f, 0.15f)] private float driftWidth;
+        [Tooltip("Seconds for one drift there and back. Pick something unlike Float Period (for example 1.5 times it).")]
+        [SerializeField, Min(0.1f)] private float driftPeriod = 3.6f;
 
         [Header("Breathe (taller and thinner, then back)")]
         [Tooltip("How much taller it gets at the top of a breath, as a fraction of its height. 0 = off. About 0.015 to "
@@ -67,7 +74,7 @@ namespace MathQuest.Battle
         private RectTransform rect;
         private Transform feet;
         private float startTime;
-        private float floatPhase, breathePhase, swayPhase;
+        private float floatPhase, breathePhase, swayPhase, driftPhase;
         private float hopStart = -1f; // when the running hop started; below 0 = no hop
 
         // What this added last frame, taken off again before adding this frame's.
@@ -94,6 +101,7 @@ namespace MathQuest.Battle
             floatPhase = randomStart ? Random.value : 0f;
             breathePhase = randomStart ? Random.value : 0f;
             swayPhase = randomStart ? Random.value : 0f;
+            driftPhase = randomStart ? Random.value : 0f;
         }
 
         private void OnDisable()
@@ -180,6 +188,7 @@ namespace MathQuest.Battle
             float height = rect != null ? rect.rect.height : 1f;
 
             float rise = floatHeight > 0f ? Wave(time, floatPeriod, floatPhase) * floatHeight * height : 0f;
+            float drift = driftWidth > 0f ? Wave(time, driftPeriod, driftPhase) * driftWidth * height : 0f;
             float breath = breatheAmount > 0f ? (Wave(time, breathePeriod, breathePhase) * 0.5f + 0.5f) * breatheAmount : 0f;
             float angle = swayAngle > 0f ? Wave(time, swayPeriod, swayPhase) * swayAngle : 0f;
 
@@ -194,7 +203,7 @@ namespace MathQuest.Battle
             Vector3 baseScale = transform.localScale;
             Vector2 keepFeet = Vector2.Scale(foot - moved, baseScale);
 
-            addedPosition = new Vector3(keepFeet.x, keepFeet.y + rise * baseScale.y, 0f);
+            addedPosition = new Vector3(keepFeet.x + drift * baseScale.x, keepFeet.y + rise * baseScale.y, 0f);
             addedAngle = angle;
             addedScale = scale;
 

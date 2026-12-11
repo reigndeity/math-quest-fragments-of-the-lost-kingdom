@@ -285,8 +285,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   floatHeight: 0.04
   floatPeriod: 2.4
+  driftWidth: 0.012
+  driftPeriod: 3.6
   breatheAmount: 0.015
-  breathePeriod: 3.0
-  swayAngle: 0
+  breathePeriod: 2.6
+  swayAngle: 1.2
   swayPeriod: 3.2
   randomStart: 1
