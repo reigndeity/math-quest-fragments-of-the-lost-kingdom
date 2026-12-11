@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - Well done! You got it right.
+  - "You... named it right."
   tauntDialogue:
-  - Nope! Not even close.
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - "Replace $a$ with $-7$ and $b$ with $18$: $\\frac{4((-7)+5)-18}{6}$."
   - "The top is $-26$ and the bottom is $6$, so $-26\\div 6=-\\frac{13}{3}$."

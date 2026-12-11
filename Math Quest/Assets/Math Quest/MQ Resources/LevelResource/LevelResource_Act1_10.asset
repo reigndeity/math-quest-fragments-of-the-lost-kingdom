@@ -17,19 +17,19 @@ MonoBehaviour:
   enemyHearts: 10
   startDialogue:
   - speaker: 1
-    text: I am the last guard of this realm. Prove that you master it all!
+    text: "You have come to trim me. Everyone always does. I will not be contained. I am endless. I am free."
   - speaker: 0
-    text: I've come too far to stop now.
+    text: "I see wildness, but I don't see a mess. Let me show you your pattern."
   victoryDialogue:
   - speaker: 1
-    text: No... how did you solve all of that?!
+    text: "I thought if I stayed messy, I would never be incomplete. You saw me... and now I can see myself."
   - speaker: 0
-    text: Math wins again!
+    text: "Your endlessness isn't a flaw. It's your signature."
   defeatDialogue:
   - speaker: 1
-    text: Hehehe... come back when you have studied!
+    text: "You see only tangles. Look again: every branch repeats the whole."
   - speaker: 0
-    text: I'll be back...
+    text: "I'll find your pattern. I'll be back."
   questionPools:
   - pool: {fileID: 11400000, guid: b75aa8a4f9ba43e0bbd3b575a1ad7dc4, type: 2}
     overrideCount: 1

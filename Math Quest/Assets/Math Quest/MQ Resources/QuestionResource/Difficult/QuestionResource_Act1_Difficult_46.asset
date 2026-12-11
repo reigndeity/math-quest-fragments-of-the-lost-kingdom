@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - Hmph... correct. Lucky guess?
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - Wrong! Better luck next time.
+  - "See? Names just tangle you up."
   solutionDialogue:
   - The coefficient is the number multiplied by the variable part, sign included.
   - For $5w$ it is $5$.

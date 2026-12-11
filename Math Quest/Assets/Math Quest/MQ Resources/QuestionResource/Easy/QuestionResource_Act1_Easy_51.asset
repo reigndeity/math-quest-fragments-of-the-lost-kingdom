@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - Well done! You got it right.
+  - "You... named it right."
   tauntDialogue:
-  - Nope! Not even close.
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - A constant term has no variable.
   - In $6x+7$ it is $7$ (keep its sign).

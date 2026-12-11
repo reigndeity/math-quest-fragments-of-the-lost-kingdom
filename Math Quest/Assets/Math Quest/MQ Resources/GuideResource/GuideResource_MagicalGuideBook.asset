@@ -18,12 +18,12 @@ MonoBehaviour:
   maxPracticeQuestions: 5
   practicePools: []
   practiceIntroLines:
-  - Let's try a similar one!
+  - "Let's look at one just like it."
   retryIntroLines:
-  - Let's try another one!
+  - "Not quite. Let's try another, slowly this time."
   praiseLines:
-  - Well done! You got it!
+  - "There it is. You saw it clearly."
   tryAgainPraiseLines:
-  - Great job, you've got it now! Let's give it another try!
+  - "You understand it now. Go back and show them."
   tryAgainLines:
-  - Don't give up! Look at it again, and let's try once more!
+  - "Uncertainty is the beginning of wisdom. Look again, and try once more."

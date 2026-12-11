@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - Hmph... correct. Lucky guess?
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - Wrong! Better luck next time.
+  - "See? Names just tangle you up."
   solutionDialogue:
   - "$\\frac{3}{4}t$ is three-fourths of a number $t$, and $2t$ is the product of 2 and $t$."
   - "The plus sign means one is added to the other."

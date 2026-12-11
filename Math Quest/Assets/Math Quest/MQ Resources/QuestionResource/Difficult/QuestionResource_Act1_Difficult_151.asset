@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Well done! You got it right."
+  - "You... named it right."
   tauntDialogue:
-  - "Nope! Not even close."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - "Replace $a$ with $6$ and $b$ with $-2$: $\\frac{(6-(-2))^2+3(6)(-2)}{6+(-2)}$."
   - "The top is $28$ and the bottom is $4$, so $28\\div 4=7$."

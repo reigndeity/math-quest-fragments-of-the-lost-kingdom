@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CharacterResource_Enemy_Act1_Wisp_V1
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
   role: 1
-  displayName: WISP_V1
+  displayName: Verdant Wisp
   maxHearts: 3
   characterPrefab: {fileID: 3509842088010357834, guid: 81ec943a4f23485089fccf0dd5782b65, type: 3}
   girlPrefab: {fileID: 0}

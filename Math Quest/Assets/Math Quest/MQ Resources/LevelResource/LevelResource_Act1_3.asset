@@ -17,19 +17,19 @@ MonoBehaviour:
   enemyHearts: 5
   startDialogue:
   - speaker: 1
-    text: No more warm-ups. These expressions have fractions, powers and brackets!
+    text: "The Sages wanted me straight. I grew crooked: powers, brackets, fractions. Still want to name me?"
   - speaker: 0
-    text: I'm ready for them.
+    text: "Crooked doesn't mean wrong. Every twist still has a name."
   victoryDialogue:
   - speaker: 1
-    text: Not a single part escaped you...
+    text: "Not one knot escaped you... and you didn't flinch."
   - speaker: 0
-    text: Every expression is just a set of parts.
+    text: "Every expression is just a set of parts, twists included."
   defeatDialogue:
   - speaker: 1
-    text: Check every sign and every exponent before you answer!
+    text: "You lost your way in my knots. Check every sign and every exponent."
   - speaker: 0
-    text: Let me try again.
+    text: "Let me try again."
   questionPools:
   - pool: {fileID: 11400000, guid: ecac35fe843a4a66af1be5bf85b99f6b, type: 2}
     overrideCount: 1

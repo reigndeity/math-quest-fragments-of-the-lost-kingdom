@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - Well done! You got it right.
+  - "You... named it right."
   tauntDialogue:
-  - Nope! Not even close.
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - "$-m^2$ means $-1m^2$."
   - "So the coefficient of $m^2$ is $-1$."

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CharacterResource_Enemy_Act1_Bush_V2
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
   role: 1
-  displayName: BUSH_V2
+  displayName: Bushwick
   maxHearts: 3
   characterPrefab: {fileID: 3509842088010357834, guid: 03ef425f9d81af246bd3af05c26e8b36, type: 3}
   girlPrefab: {fileID: 0}

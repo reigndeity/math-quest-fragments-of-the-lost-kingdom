@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CharacterResource_Enemy_Act1_Treant_V1
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
   role: 1
-  displayName: TREANT_V1
+  displayName: Gnarl
   maxHearts: 3
   characterPrefab: {fileID: 3509842088010357834, guid: 7c8d1f0ef090445ba4a575bf082c395c, type: 3}
   girlPrefab: {fileID: 0}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CharacterResource_Enemy_Act1_Null_1_V1
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
   role: 1
-  displayName: NULL1_V1
+  displayName: Sprout
   maxHearts: 3
   characterPrefab: {fileID: 3509842088010357834, guid: ca95ad02b555d614b9ccf6d05c9c0d60, type: 3}
   girlPrefab: {fileID: 0}

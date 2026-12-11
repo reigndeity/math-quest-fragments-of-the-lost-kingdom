@@ -17,17 +17,17 @@ MonoBehaviour:
   enemyHearts: 7
   startDialogue:
   - speaker: 1
-    text: "Enough words. Here are numbers: put them in place of the letters!"
+    text: "Letters everywhere. Numbers would only pin me down... wouldn't they?"
   - speaker: 0
-    text: "Replace the letters, then calculate."
+    text: "They won't. Put numbers in place of the letters and see what you become."
   victoryDialogue:
   - speaker: 1
-    text: "Your arithmetic is sharp..."
+    text: "So that's my value... it's not so scary."
   - speaker: 0
     text: "Substitute first, simplify second."
   defeatDialogue:
   - speaker: 1
-    text: "Replace each letter first, then follow the order of operations!"
+    text: "Tangled! Replace each letter first, then follow the order of operations."
   - speaker: 0
     text: "Time to practice."
   questionPools:

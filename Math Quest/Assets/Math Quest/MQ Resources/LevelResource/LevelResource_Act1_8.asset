@@ -17,17 +17,17 @@ MonoBehaviour:
   enemyHearts: 10
   startDialogue:
   - speaker: 1
-    text: "Now the numbers get messy: exponents, brackets and negatives."
+    text: "I'm ash and splinters: negatives, brackets, powers. The Sages gave up on trees like me."
   - speaker: 0
-    text: "Order of operations. I remember."
+    text: "I won't. Order of operations, I remember."
   victoryDialogue:
   - speaker: 1
-    text: "Tch... you kept your signs straight."
+    text: "You kept every sign straight... even the negative ones."
   - speaker: 0
     text: "Brackets first, then powers, then the rest."
   defeatDialogue:
   - speaker: 1
-    text: "Watch out for negative numbers inside brackets!"
+    text: "Burned by a minus sign! Watch the negative numbers inside brackets."
   - speaker: 0
     text: "I'll be careful."
   questionPools:

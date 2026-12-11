@@ -17,17 +17,17 @@ MonoBehaviour:
   enemyHearts: 7
   startDialogue:
   - speaker: 1
-    text: "Now my phrases get longer. Watch every word."
+    text: "My words grow long and shadowy. The longer they get, the less anyone tries to read them."
   - speaker: 0
-    text: "I'll take it one piece at a time."
+    text: "Then I'll read every word, one piece at a time."
   victoryDialogue:
   - speaker: 1
-    text: "Hmph... you split the phrases well."
+    text: "You stayed... through every word. No one has before."
   - speaker: 0
     text: "Build it piece by piece, then join the pieces."
   defeatDialogue:
   - speaker: 1
-    text: "Break the phrase into pieces first, then join them!"
+    text: "Lost in the shade already? Break the phrase into pieces first, then join them."
   - speaker: 0
     text: "One more try."
   questionPools:

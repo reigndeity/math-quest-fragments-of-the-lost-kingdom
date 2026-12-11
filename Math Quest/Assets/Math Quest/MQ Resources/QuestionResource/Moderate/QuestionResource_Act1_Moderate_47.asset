@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - Well done! You got it right.
+  - "You... named it right."
   tauntDialogue:
-  - Nope! Not even close.
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - The degree of a term is the sum of the exponents on its variables.
   - $2x^2$ and $-9xy$ have degree 2, and $y^3$ has degree 3.

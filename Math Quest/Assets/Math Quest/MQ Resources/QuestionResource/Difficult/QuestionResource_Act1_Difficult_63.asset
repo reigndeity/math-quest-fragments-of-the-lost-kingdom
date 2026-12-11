@@ -20,9 +20,9 @@ MonoBehaviour:
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - Well done! You got it right.
+  - "You... named it right."
   tauntDialogue:
-  - Nope! Not even close.
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - "The difference between $x^4$ and twice its square is $x^4-2x^2$; the sum with eight is $x^4-2x^2+8$."
   - "Three times that, all over four: $\\frac{3(x^4-2x^2+8)}{4}$."

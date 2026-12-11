@@ -17,19 +17,19 @@ MonoBehaviour:
   enemyHearts: 10
   startDialogue:
   - speaker: 1
-    text: "Time to put everything together: parts, phrases and numbers."
+    text: "Parts, phrases and numbers, all at once. The Bramble ahead is waiting. Are you ready?"
   - speaker: 0
-    text: "I've learned a lot on this road."
+    text: "I've learned a lot on this road. I'm ready."
   victoryDialogue:
   - speaker: 1
-    text: "You have learned well... but the final guard is stronger."
+    text: "Then go. The Bramble has been alone a long time. Please... be gentle with it."
   - speaker: 0
-    text: "Then I'll face him next."
+    text: "Nothing will be lost. I promise."
   defeatDialogue:
   - speaker: 1
-    text: "You forgot something along the way. Review and return!"
+    text: "You dropped something along the way. Review it, then come back."
   - speaker: 0
-    text: "I'll be back..."
+    text: "I'll be back."
   questionPools:
   - pool: {fileID: 11400000, guid: ecac35fe843a4a66af1be5bf85b99f6b, type: 2}
     overrideCount: 1

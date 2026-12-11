@@ -17,17 +17,17 @@ MonoBehaviour:
   enemyHearts: 5
   startDialogue:
   - speaker: 1
-    text: "You made it past the gate, but can you count the terms?"
+    text: "I'm just a pile of leaves. Why count what can't be told apart?"
   - speaker: 0
-    text: "Terms, coefficients... bring them on."
+    text: "Even a pile has parts. Plus and minus signs show where each term begins."
   victoryDialogue:
   - speaker: 1
-    text: "Impossible... you read every sign correctly!"
+    text: "Each leaf... its own term. I never noticed."
   - speaker: 0
-    text: "Plus and minus signs split the terms."
+    text: "You were never just a pile."
   defeatDialogue:
   - speaker: 1
-    text: "Terms are separated by plus and minus signs. Remember that!"
+    text: "Too many leaves to count! Watch the plus and minus signs: they split the terms."
   - speaker: 0
     text: "I'll look closer next time."
   questionPools:

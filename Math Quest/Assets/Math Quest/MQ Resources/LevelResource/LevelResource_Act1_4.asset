@@ -17,19 +17,19 @@ MonoBehaviour:
   enemyHearts: 5
   startDialogue:
   - speaker: 1
-    text: The next gate only speaks in words. Turn my phrases into algebra!
+    text: "Go no further! Names are chains! Labels are cages! If nothing is clear, nothing can be wrong!"
   - speaker: 0
-    text: Words into math... I can do that.
+    text: "What if a name is just how the world says hello? Let's turn your words into algebra."
   victoryDialogue:
   - speaker: 1
-    text: You speak algebra fluently...
+    text: "Words with a shape... and still free? I never thought that could be."
   - speaker: 0
-    text: '"More than" adds and "less than" subtracts.'
+    text: "Knowing who you are gives you a place to grow from. Like a seed."
   defeatDialogue:
   - speaker: 1
-    text: Careful! "Less than" flips the order.
+    text: "See? Words are slippery! Careful: \"less than\" flips the order."
   - speaker: 0
-    text: I'll get it next time.
+    text: "I'll get it next time."
   questionPools:
   - pool: {fileID: 11400000, guid: cca5f0162aac401598feb68b77e2f8c3, type: 2}
     overrideCount: 1

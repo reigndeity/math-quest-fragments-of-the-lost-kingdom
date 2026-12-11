@@ -17,17 +17,17 @@ MonoBehaviour:
   enemyHearts: 7
   startDialogue:
   - speaker: 1
-    text: "Brackets, fractions and powers hide inside these phrases."
+    text: "I burn bright so no one gets close. My phrases hide brackets, fractions and powers."
   - speaker: 0
-    text: "I'll find them."
+    text: "I'm not afraid of the heat. I'll find what's hiding."
   victoryDialogue:
   - speaker: 1
-    text: "How did you decode all that?!"
+    text: "You read me... and didn't get burned. Huh. That's new."
   - speaker: 0
     text: "Translating is just careful reading."
   defeatDialogue:
   - speaker: 1
-    text: "Reread the phrase. Every little word matters!"
+    text: "Too hot to handle! Reread the phrase: every little word matters."
   - speaker: 0
     text: "I'll read it slower."
   questionPools:

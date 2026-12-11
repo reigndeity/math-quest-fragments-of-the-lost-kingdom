@@ -17,21 +17,19 @@ MonoBehaviour:
   enemyHearts: 5
   startDialogue:
   - speaker: 1
-    text: Halt, traveler! Nobody passes this gate without a little test.
+    text: "Stay back! Out here nothing has a name... and nothing can be wrong."
   - speaker: 0
-    text: A test? Fine. What do I need to know?
-  - speaker: 1
-    text: 'The parts of an algebraic expression: variables, constants and coefficients.'
+    text: "A name isn't a cage. Let me show you: every part of an expression has one."
   victoryDialogue:
   - speaker: 1
-    text: Hmph... you know your parts.
+    text: "Variable... constant... coefficient. Names that don't hurt?"
   - speaker: 0
-    text: One gate down. Onward!
+    text: "They just help us see each other clearly."
   defeatDialogue:
   - speaker: 1
-    text: Even the basics slip away from you! Go and study.
+    text: "See? Names only tangle you up. Letters are variables, lone numbers are constants."
   - speaker: 0
-    text: I'll be back...
+    text: "Then I'll learn them properly and come back."
   questionPools:
   - pool: {fileID: 11400000, guid: c59061f84431478b8c5edf9ebe147b96, type: 2}
     overrideCount: 1
