@@ -11,7 +11,8 @@ namespace MathQuest.UI
 {
     /// <summary>
     /// On the ActSelectionPanel. Shows one act at a time (ActId order) and lets the player move between them
-    /// with the previous / next buttons or by swiping the island. Updates the act label, the locked tint,
+    /// with the previous / next buttons or by swiping the island (it follows the finger, then carries on to the next act or
+    /// springs back when let go). Updates the act label, the locked tint,
     /// the button interactability and the indicator dots.
     /// </summary>
     public sealed class ActSelectionView : MonoBehaviour
@@ -85,6 +86,13 @@ namespace MathQuest.UI
         [Tooltip("On: the island also fades out and in while it slides.")]
         [SerializeField] private bool fadeWhileSliding = true;
 
+        [Header("Island drag (swiping)")]
+        [Tooltip("Dragging past the first or last act: how much the island still moves with the finger (0 = not at all, "
+                 + "1 = fully), so it feels like a rubber band.")]
+        [SerializeField, Range(0f, 1f)] private float edgeResistance = 0.3f;
+        [Tooltip("Seconds the island takes to spring back when a drag is let go without changing act.")]
+        [SerializeField, Min(0.01f)] private float springBackDuration = 0.2f;
+
         [Header("Unlocking")]
         [Tooltip("Placeholder until saving exists: how many acts, counted from Act 1, are unlocked.")]
         [SerializeField, Min(1)] private int unlockedActCount = 1;
@@ -99,6 +107,8 @@ namespace MathQuest.UI
         private CanvasGroup sliderGroup;
         private Vector2 sliderHome;
         private bool slideShownAct; // the running slide has already swapped in the new act
+        private float dragStartX; // where the island was (from home) when the drag started
+        private float canvasScale = 1f; // screen pixels per UI unit
 
         /// <summary>The act currently shown.</summary>
         public ActId CurrentAct => Acts[index];
@@ -152,14 +162,24 @@ namespace MathQuest.UI
 
             if (previousButton != null) previousButton.onClick.AddListener(Previous);
             if (nextButton != null) nextButton.onClick.AddListener(Next);
-            if (swipe != null) swipe.Swiped += OnSwiped;
+            if (swipe != null)
+            {
+                swipe.DragStarted += OnDragStarted;
+                swipe.Dragging += OnDragging;
+                swipe.Released += OnReleased;
+            }
         }
 
         private void OnDestroy()
         {
             if (previousButton != null) previousButton.onClick.RemoveListener(Previous);
             if (nextButton != null) nextButton.onClick.RemoveListener(Next);
-            if (swipe != null) swipe.Swiped -= OnSwiped;
+            if (swipe != null)
+            {
+                swipe.DragStarted -= OnDragStarted;
+                swipe.Dragging -= OnDragging;
+                swipe.Released -= OnReleased;
+            }
         }
 
         private void OnEnable()
@@ -181,7 +201,78 @@ namespace MathQuest.UI
 
         public void Previous() => Move(-1);
 
-        private void OnSwiped(int direction) => Move(direction);
+        // The finger takes hold of the island, from wherever it is (even halfway through a slide).
+        private void OnDragStarted()
+        {
+            if (islandSlider == null)
+                return;
+
+            if (slideRoutine != null)
+            {
+                StopCoroutine(slideRoutine);
+                slideRoutine = null;
+                if (!slideShownAct) ShowNewAct(); // it was still sliding out: show the act it was going to
+                slideShownAct = false;
+            }
+
+            Canvas canvas = islandSlider.GetComponentInParent<Canvas>();
+            canvasScale = canvas != null ? Mathf.Max(1e-4f, canvas.rootCanvas.scaleFactor) : 1f;
+            dragStartX = islandSlider.anchoredPosition.x - sliderHome.x;
+        }
+
+        // The island follows the finger. Past the first or last act it only gives a little, like a rubber band.
+        private void OnDragging(float pixels)
+        {
+            if (islandSlider == null || slideRoutine != null)
+                return;
+
+            float x = dragStartX + pixels / canvasScale;
+            bool pastEdge = (x > 0f && index == 0) || (x < 0f && index == Acts.Length - 1);
+            if (pastEdge) x *= edgeResistance;
+
+            ShowIslandAt(x);
+        }
+
+        // Let go: carry on to the next act from where the island is, or spring back if it was not a swipe (or there is
+        // no act that way).
+        private void OnReleased(int direction)
+        {
+            if (islandSlider == null)
+            {
+                Move(direction);
+                return;
+            }
+
+            int target = Mathf.Clamp(index + direction, 0, Acts.Length - 1);
+            if (direction != 0 && target != index)
+                Move(direction);
+            else if (isActiveAndEnabled)
+                slideRoutine = StartCoroutine(SpringBack());
+            else
+                ShowIslandAt(0f);
+        }
+
+        private void ShowIslandAt(float x)
+        {
+            islandSlider.anchoredPosition = sliderHome + new Vector2(x, 0f);
+            if (sliderGroup != null && fadeWhileSliding && slideDistance > 0f)
+                sliderGroup.alpha = 1f - Mathf.Clamp01(Mathf.Abs(x) / slideDistance);
+        }
+
+        private IEnumerator SpringBack()
+        {
+            float from = islandSlider.anchoredPosition.x - sliderHome.x;
+            slideShownAct = true; // nothing new to show
+            for (float time = 0f; time < springBackDuration; time += Time.unscaledDeltaTime)
+            {
+                ShowIslandAt(Mathf.Lerp(from, 0f, EaseOut(time / springBackDuration)));
+                yield return null;
+            }
+
+            ShowIslandAt(0f);
+            if (sliderGroup != null) sliderGroup.alpha = 1f;
+            slideRoutine = null;
+        }
 
         private void Move(int step)
         {
