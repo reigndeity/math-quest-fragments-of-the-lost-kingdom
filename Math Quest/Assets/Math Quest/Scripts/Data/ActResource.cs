@@ -49,7 +49,7 @@ namespace MathQuest.Data
         public string displayName;
 
         [Header("About (shown on the About Act panel)")]
-        [Tooltip("The name of the place, for example The Overgrown Valley of Variables.")]
+        [Tooltip("The name of the place, for example The Overgrown Valley of Variables. Also the title on the level map's banner.")]
         public string areaName;
 
         [Tooltip("A few short sentences about the act. Keep it to about 250 characters so it fits the panel.")]
@@ -82,6 +82,16 @@ namespace MathQuest.Data
                  + "so the scroll stops at its top edge. Place the levels on its path in Math Quest > Act Level Designer.")]
         [FormerlySerializedAs("mapTile")]
         public Sprite mapPicture;
+
+        [Header("Level map banner (LevelEnvironmentHolder)")]
+        [Tooltip("The banner's title, with line breaks where you want them. Empty uses the Area Name.")]
+        [TextArea(1, 3)] public string mapTitle;
+        [Tooltip("The banner behind the act's title on the level map. Empty keeps the scene's own.")]
+        public Sprite mapBanner;
+        [Tooltip("The decoration drawn over the banner, for example Act 1's vines. Empty keeps the scene's own.")]
+        public Sprite mapBannerOverlay;
+        [Tooltip("The colour of the banner's title. Fully transparent (the default) keeps the scene's own colour.")]
+        public Color mapTitleColor = new(0f, 0f, 0f, 0f);
 
         [Header("Battle background (back to front)")]
         [Tooltip("The furthest layer, drawn first. Empty keeps what the Battle scene already shows.")]

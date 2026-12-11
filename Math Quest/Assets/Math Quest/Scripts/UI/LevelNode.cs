@@ -25,7 +25,6 @@ namespace MathQuest.UI
     ///                          Locked   Unlocked            Completed
     ///   Locked                 on       off                 off
     ///   LevelStarLayoutHolder  off      on (empty stars)    on (best stars filled)
-    ///   Selected               off      on when selected    on when selected
     ///   LevelStatsHolder       off      off                 on when selected
     ///
     /// Tapping an unlocked or completed level selects it (LevelMapView keeps one selected at a time).
@@ -39,7 +38,6 @@ namespace MathQuest.UI
 
         [Header("Shown by state")]
         [SerializeField] private GameObject lockedObject;
-        [SerializeField] private GameObject selectedObject;
         [Tooltip("Optional. The \"you are here\" marker: shown only on the current (unlocked, not yet finished) level.")]
         [SerializeField] private GameObject pointerObject;
         [SerializeField] private GameObject statsHolder;
@@ -128,7 +126,6 @@ namespace MathQuest.UI
 
             SetActive(lockedObject, locked);
             SetActive(starHolder, !locked);
-            SetActive(selectedObject, IsSelected);
             SetActive(pointerObject, State == LevelNodeState.Unlocked);
             SetActive(statsHolder, IsSelected && completed);
 

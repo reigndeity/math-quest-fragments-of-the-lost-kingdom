@@ -39,6 +39,8 @@ namespace MathQuest.UI
         [SerializeField] private float scrollSensitivity = 30f;
         [Tooltip("How far, in UI units, levels fade out at the top and bottom edges of the scroll area instead of being cut off. 0 is a hard edge.")]
         [SerializeField, Min(0)] private int edgeFade = 120;
+        [Tooltip("Optional. The act's banner on the level map (on LevelEnvironmentHolder): filled from the act it shows.")]
+        [SerializeField] private ActBannerView banner;
         [Tooltip("Optional, only for the Act Level Designer: UI drawn over the scroll area, like the act banner "
                  + "(LevelEnvironmentHolder). The designer shades where each one covers the map, so levels can be placed clear of it.")]
         [SerializeField] private RectTransform[] coveredBy = new RectTransform[0];
@@ -94,6 +96,9 @@ namespace MathQuest.UI
             Clear();
             if (act == null)
                 return;
+
+            if (banner != null)
+                banner.Show(act); // this act's title, banner and decoration
 
             if (!editorPreview && isActiveAndEnabled)
                 AudioManager.PlayMusic(act.levelMapMusic); // this act's level map music

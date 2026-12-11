@@ -490,6 +490,14 @@ namespace MathQuest.Editor
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.PropertyField(serializedAct.FindProperty("displayName"));
             EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapPicture)), new GUIContent("Map Picture"));
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Level map banner", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.areaName)), new GUIContent("Area Name"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapTitle)), new GUIContent("Banner Title", "With line breaks where you want them. Empty uses the Area Name."));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapBanner)), new GUIContent("Banner"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapBannerOverlay)), new GUIContent("Overlay"));
+            EditorGUILayout.PropertyField(serializedAct.FindProperty(nameof(ActResource.mapTitleColor)), new GUIContent("Title Color"));
             if (EditorGUI.EndChangeCheck())
             {
                 serializedAct.ApplyModifiedProperties();
