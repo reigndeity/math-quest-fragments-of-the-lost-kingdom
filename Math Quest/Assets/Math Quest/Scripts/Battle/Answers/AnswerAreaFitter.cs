@@ -3,12 +3,8 @@ using UnityEngine;
 namespace MathQuest.Battle.Answers
 {
     /// <summary>
-    /// Sizes the answer area to its content and stacks the submit area right underneath it.
-    /// Put this on AnswerAndSubmitHolder. With 4 options the answer area is short and the
-    /// submit area sits close under it; with 6 options both grow and the submit area moves down.
-    ///
-    /// With a "Below" rect set (the question box), the stack starts just under it and follows
-    /// it as it grows or shrinks. Without one, the stack is aligned inside the holder instead.
+    /// Sizes the answer area to its content and stacks the submit area right underneath it. Put this on
+    /// AnswerAndSubmitHolder.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class AnswerAreaFitter : MonoBehaviour
@@ -18,11 +14,11 @@ namespace MathQuest.Battle.Answers
         [Header("References")]
         [Tooltip("The area the answer inputs are spawned into.")]
         [SerializeField] private RectTransform answerArea;
-        [Tooltip("The submit area. Optional: leave empty if there is none. When it is inactive it is left out of the stack.")]
+        [Tooltip("The submit area. Optional: leave empty if there is none.")]
         [SerializeField] private RectTransform submitArea;
 
         [Header("Follow the question box")]
-        [Tooltip("Optional. Drag the QuestionBox here: the stack then starts just under it and follows it as it resizes. Align is ignored while this is set.")]
+        [Tooltip("Optional. Drag the QuestionBox here: the stack then starts just under it and follows it as it resizes.")]
         [SerializeField] private RectTransform below;
         [Tooltip("Space between the bottom of that box and the answer area.")]
         [SerializeField] private float gapBelow = 40f;
@@ -32,7 +28,7 @@ namespace MathQuest.Battle.Answers
         [SerializeField, Min(0f)] private float minAnswerHeight = 200f;
         [Tooltip("Space between the answer area and the submit area.")]
         [SerializeField] private float gap = 25f;
-        [Tooltip("Used only when Below is empty: where the stack sits inside the holder. Top keeps the answers where they are and lets the submit area move up.")]
+        [Tooltip("Used only when Below is empty: where the stack sits inside the holder.")]
         [SerializeField] private VerticalAlign align = VerticalAlign.Top;
 
         private RectTransform Holder => (RectTransform)transform;
@@ -44,8 +40,8 @@ namespace MathQuest.Battle.Answers
         private (float, float, float, VerticalAlign, float, bool, float, float, float) fittedWith;
 
         /// <summary>
-        /// Call after the answer input has been spawned, with the height its content needs
-        /// (for example the grid's preferred height).
+        /// Call after the answer input has been spawned, with the height its content needs (for example the grid's
+        /// preferred height).
         /// </summary>
         public void Fit(float height)
         {
@@ -59,16 +55,12 @@ namespace MathQuest.Battle.Answers
             hasContent = false;
         }
 
-        /// <summary>
-        /// While paused the stack does not follow the question box. Pause it while the question
-        /// box animates in, otherwise the answers would slide along with it.
-        /// </summary>
+        /// <summary>While paused the stack does not follow the question box.</summary>
         public void SetFollowPaused(bool paused)
         {
             followPaused = paused;
         }
 
-        // Re-applies when a value is tuned in the Inspector, or the holder or submit area is resized.
         private void Update()
         {
             if (hasContent && !followPaused && Key() != fittedWith)
@@ -85,7 +77,6 @@ namespace MathQuest.Battle.Answers
                     below != null ? BelowEdge() : 0f, gapBelow);
         }
 
-        // Where the bottom of the "Below" rect is, measured down from the holder's top edge.
         private float BelowEdge()
         {
             below.GetWorldCorners(corners); // 0 is the bottom left corner
@@ -110,7 +101,7 @@ namespace MathQuest.Battle.Answers
             float top;
             if (below != null)
             {
-                top = BelowEdge() - gapBelow; // right under the question box
+                top = BelowEdge() - gapBelow;
             }
             else
             {
@@ -126,7 +117,6 @@ namespace MathQuest.Battle.Answers
             }
         }
 
-        // Anchors the rect to the top centre of the holder and sets its top edge and size.
         private static void PlaceFromTop(RectTransform rect, float topEdge, float width, float height)
         {
             rect.anchorMin = new Vector2(0.5f, 1f);

@@ -7,11 +7,7 @@ namespace MathQuest.Battle.Tutorials
 {
     /// <summary>
     /// The root of one tutorial demo prefab (for example MultipleChoiceTutorial). It plays a hand that shows how an
-    /// answer method works, over and over. The hand is spawned from the TutorialHand prefab and lives inside the demo,
-    /// so it is removed with it.
-    ///
-    /// A demo reports its progress to the TutorialController: it goes from 0 to 1 during the first run, reaching 1 at
-    /// the moment the hand presses Submit. After that it keeps looping for as long as the tutorial stays open.
+    /// answer method works, over and over.
     /// </summary>
     public abstract class TutorialDemo : MonoBehaviour
     {
@@ -32,7 +28,7 @@ namespace MathQuest.Battle.Tutorials
         [SerializeField] private Vector2 fingerOffset = new Vector2(0f, -10f);
 
         [Header("Submit button look")]
-        [Tooltip("The color the demo's Submit button turns while it is pressed. The button itself does nothing.")]
+        [Tooltip("The color the demo's Submit button turns while it is pressed.")]
         [SerializeField] private Color pressedColor = new Color(0.7f, 0.7f, 0.7f, 1f);
         [SerializeField, Range(0.5f, 1f)] private float pressedButtonScale = 0.94f;
 
@@ -41,7 +37,7 @@ namespace MathQuest.Battle.Tutorials
         private Image rippleImage;
         private Action<float> progress;
         private Coroutine routine;
-        private bool contacted; // the hand has pressed Submit in the first run
+        private bool contacted;
 
         /// <summary>Starts the demo. The progress callback gets 0 to 1 during the first run.</summary>
         public void Play(RectTransform handPrefab, Transform handParent, Action<float> onProgress)
@@ -59,7 +55,7 @@ namespace MathQuest.Battle.Tutorials
                 if (handRipple != null)
                 {
                     rippleImage = handRipple.GetComponent<Image>();
-                    handRipple.anchoredPosition = Vector2.zero; // the ripple sits on the fingertip
+                    handRipple.anchoredPosition = Vector2.zero;
                     handRipple.gameObject.SetActive(false);
                 }
 
@@ -76,7 +72,7 @@ namespace MathQuest.Battle.Tutorials
             StartCoroutine(RunCountdown());
         }
 
-        /// <summary>Seconds a run takes from its start until the hand presses Submit. The countdown drains evenly over this time.</summary>
+        /// <summary>Seconds a run takes from its start until the hand presses Submit.</summary>
         protected abstract float PlannedSeconds { get; }
 
         /// <summary>Seconds one glide (or drag) takes.</summary>
@@ -135,7 +131,7 @@ namespace MathQuest.Battle.Tutorials
                 {
                     if (counted == 0 && t >= 1f)
                     {
-                        contacted = true; // the countdown itself runs on time, see RunCountdown
+                        contacted = true;
                     }
                 });
 
@@ -153,8 +149,6 @@ namespace MathQuest.Battle.Tutorials
         /// </summary>
         protected abstract IEnumerator PlayLoop(int index, Action<float> report);
 
-        // ---------------------------------------------------------------- helpers for the demos
-
         /// <summary>The middle of a piece of the demo, where the fingertip is aimed.</summary>
         protected Vector3 FingerSpot(RectTransform target)
         {
@@ -162,7 +156,7 @@ namespace MathQuest.Battle.Tutorials
             return centre + transform.TransformVector(new Vector3(fingerOffset.x, fingerOffset.y, 0f));
         }
 
-        /// <summary>Glides the hand to a world position. The step callback gets 0 to 1 while it moves.</summary>
+        /// <summary>Glides the hand to a world position.</summary>
         protected IEnumerator MoveHand(Vector3 worldTarget, Action<float> step = null)
         {
             if (hand == null)
@@ -183,10 +177,7 @@ namespace MathQuest.Battle.Tutorials
             step?.Invoke(1f);
         }
 
-        /// <summary>
-        /// A tap: the hand dips, the ripple shows, and onContact is called at the lowest point. The step callback
-        /// gets 0 to 1 while it plays.
-        /// </summary>
+        /// <summary>A tap: the hand dips, the ripple shows, and onContact is called at the lowest point.</summary>
         protected IEnumerator PressHand(Action onContact, Action<float> step = null)
         {
             bool touched = false;
@@ -194,7 +185,6 @@ namespace MathQuest.Battle.Tutorials
             {
                 float t = time / pressTime;
 
-                // Down for the first half, back up for the second.
                 float dip = t < 0.5f ? t * 2f : (1f - t) * 2f;
                 if (hand != null)
                 {
@@ -228,7 +218,6 @@ namespace MathQuest.Battle.Tutorials
 
         /// <summary>
         /// A drag: the hand grabs (dips and stays down), carries a piece of the demo to a world position, then lets go.
-        /// The carried piece moves by exactly what the hand moves. The step callback gets 0 to 1 while it moves.
         /// </summary>
         protected IEnumerator DragHand(Vector3 worldTarget, Transform carried, Action<float> step = null)
         {
@@ -262,14 +251,12 @@ namespace MathQuest.Battle.Tutorials
                 carried.position = carriedFrom + (worldTarget - from);
             }
 
-            // Let go.
             hand.localScale = Vector3.one;
             StartCoroutine(Ripple());
             step?.Invoke(1f);
         }
 
-        /// <summary>Makes the demo's Submit button look pressed for a moment. The button does nothing.</summary>
-        /// <summary>The button looks pressed for a moment: tinted (Submit Button Look's colour unless one is given) and shrunk.</summary>
+        /// <summary>Makes the demo's Submit button look pressed for a moment.</summary>
         protected IEnumerator PressedLook(Graphic image, float seconds = 0.3f, Color? tint = null)
         {
             if (image == null)

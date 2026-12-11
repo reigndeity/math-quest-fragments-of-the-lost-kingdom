@@ -6,11 +6,8 @@ using UnityEngine.UI;
 namespace MathQuest.UI.LevelMap
 {
     /// <summary>
-    /// The act's banner on the level map (LevelEnvironmentHolder): the banner picture, the title and the decoration over
-    /// it. The level map calls Show with the act it is showing, so every act can have its own; whatever an act leaves
-    /// empty keeps what the scene has. The title is the act's Banner Title, or its Area Name when that is empty. Edit
-    /// them in Math Quest > Act Level Designer.
-    /// Empty fields below are found by name among the children: Banner, Title and Overlay.
+    /// The act's banner on the level map (LevelEnvironmentHolder): the banner picture, the title and the decoration
+    /// over it.
     /// </summary>
     public sealed class ActBannerView : MonoBehaviour
     {

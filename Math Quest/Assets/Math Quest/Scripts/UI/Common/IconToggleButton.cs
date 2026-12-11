@@ -4,12 +4,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.UI.Common
 {
-    /// <summary>
-    /// Put on a Button: shows an "on" or "off" icon. Used for the sound and music mute buttons.
-    /// When a slider is assigned the two stay in sync:
-    /// slider above 0 = on, slider at 0 = off. Clicking the button mutes (slider to 0)
-    /// or restores the last non-zero volume. Audio hooks into <see cref="OnToggled"/> later.
-    /// </summary>
+    /// <summary>Put on a Button: shows an "on" or "off" icon. Used for the sound and music mute buttons.</summary>
     [RequireComponent(typeof(Button))]
     public class IconToggleButton : MonoBehaviour
     {
@@ -70,7 +65,6 @@ namespace MathQuest.UI.Common
                 {
                     lastVolume = slider.value;
                 }
-                // The slider's change callback updates the icon and raises OnToggled.
                 slider.value = value ? (lastVolume > 0f ? lastVolume : slider.maxValue) : slider.minValue;
                 return;
             }

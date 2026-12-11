@@ -12,13 +12,13 @@ namespace MathQuest.Battle.Answers
     {
         [SerializeField] private Button button;
         [SerializeField] private TMP_Text label;
-        [Tooltip("Used for options written with $...$ (fractions, exponents). Leave empty and one is created next to the label, with the label's position and color.")]
+        [Tooltip("Used for options written with $...$ (fractions, exponents).")]
         [SerializeField] private TEXDraw mathLabel;
-        [Tooltip("Size of the math text when the math label is created automatically. It shrinks if the option is too wide.")]
+        [Tooltip("Size of the math text when the math label is created automatically.")]
         [SerializeField, Min(1f)] private float mathSize = 50f;
-        [Tooltip("Material for the automatically created math label. The default TEXDraw material is black; use TEXDraw-Colored to let the label's color show (white).")]
+        [Tooltip("Material for the automatically created math label.")]
         [SerializeField] private Material mathMaterial;
-        [Tooltip("Shown while this option is the selected one. If left empty, the child called Selected is used.")]
+        [Tooltip("Shown while this option is the selected one.")]
         [SerializeField] private GameObject selectedMarker;
 
         private CanvasGroup group;
@@ -40,8 +40,8 @@ namespace MathQuest.Battle.Answers
 
             if (selectedMarker != null)
             {
-                // The marker is only a picture. If it caught clicks, it would sit on top of this
-                // option and keep it from being tapped.
+                // The marker is only a picture. If it caught clicks, it would sit on top of this option and keep it
+                // from being tapped.
                 foreach (Graphic graphic in selectedMarker.GetComponentsInChildren<Graphic>(true))
                 {
                     graphic.raycastTarget = false;
@@ -107,12 +107,12 @@ namespace MathQuest.Battle.Answers
                 mathLabel.material = mathMaterial;
             }
 
-            mathLabel.raycastTarget = false; // clicks must reach the button
+            mathLabel.raycastTarget = false;
         }
 
         /// <summary>
-        /// Hides the option without taking it out of the layout: scale 0 (what its pop animation
-        /// starts from), animator off, not clickable. Reveal() plays the pop.
+        /// Hides the option without taking it out of the layout: scale 0 (what its pop animation starts from), animator
+        /// off, not clickable.
         /// </summary>
         public void Conceal()
         {
@@ -141,7 +141,7 @@ namespace MathQuest.Battle.Answers
 
             if (animator != null)
             {
-                animator.enabled = true; // starts its state from the beginning, scale 0 up to 1
+                animator.enabled = true;
             }
             else
             {

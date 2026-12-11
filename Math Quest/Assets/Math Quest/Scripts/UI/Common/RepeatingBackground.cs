@@ -4,16 +4,15 @@ using UnityEngine.UI;
 namespace MathQuest.UI.Common
 {
     /// <summary>
-    /// Put it on a Raw Image showing a seamless pattern: the pattern repeats across the whole image and scrolls forever.
-    /// The direction is relative to the image itself, so rotating the image (for example 45 degrees) rotates the scroll
-    /// with it, and Scroll Angle turns it further. The texture's Wrap Mode must be Repeat.
+    /// Put it on a Raw Image showing a seamless pattern: the pattern repeats across the whole image and scrolls
+    /// forever.
     /// </summary>
     [ExecuteAlways]
     [RequireComponent(typeof(RawImage))]
     [AddComponentMenu("Math Quest/UI/Repeating Background")]
     public sealed class RepeatingBackground : MonoBehaviour
     {
-        [Tooltip("Which way the pattern moves, in degrees: 0 is right, 90 up, 180 left, 270 down. Measured on the image, so the image's own rotation adds to it.")]
+        [Tooltip("Which way the pattern moves, in degrees: 0 is right, 90 up, 180 left, 270 down.")]
         [SerializeField] private float scrollAngle = 90f;
 
         [Tooltip("How fast the pattern moves, in UI units per second. 0 stands still.")]

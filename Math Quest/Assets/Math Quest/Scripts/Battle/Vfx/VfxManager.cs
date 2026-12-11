@@ -9,8 +9,7 @@ using UnityEngine;
 namespace MathQuest.Battle.Vfx
 {
     /// <summary>
-    /// One skill being played. The battle starts it, then asks it for the Impact and End steps
-    /// at the right moments.
+    /// One skill being played. The battle starts it, then asks it for the Impact and End steps at the right moments.
     /// </summary>
     public sealed class VfxRun
     {
@@ -22,12 +21,12 @@ namespace MathQuest.Battle.Vfx
         /// <summary>Seconds from the start until the hit should land (a heart is lost).</summary>
         public float ImpactDelay { get; }
 
-        /// <summary>Seconds after the hit before the reply. Negative: not set, use the battle's own Hit Duration.</summary>
+        /// <summary>Seconds after the hit before the reply.</summary>
         public float ReplyDelay { get; }
 
         /// <summary>
         /// True when one of the effects brings its own sound (an Audio Source with a clip), so no extra attack sound is
-        /// needed. An Audio Source left without a clip does not count: it plays nothing.
+        /// needed.
         /// </summary>
         public bool HasOwnSound
         {
@@ -71,9 +70,8 @@ namespace MathQuest.Battle.Vfx
     }
 
     /// <summary>
-    /// Plays skills. A skill points at a VFX by id (a VfxResource in a Resources/VfxResource folder), and
-    /// the VFX lists what to spawn where and when. The battle only says "begin this skill from
-    /// caster to target", then "impact" and "end".
+    /// Plays skills. A skill points at a VFX by id (a VfxResource in a Resources/VfxResource folder), and the VFX lists
+    /// what to spawn where and when.
     /// </summary>
     public sealed class VfxManager : MonoBehaviour
     {
@@ -82,7 +80,7 @@ namespace MathQuest.Battle.Vfx
         [Tooltip("Knows where each character is, so anchors can be found on whoever is currently shown.")]
         [SerializeField] private CharacterAssetConfig characters;
 
-        [Tooltip("What a Camera Shake step moves: the BattleArea. The characters are UI, so moving the real camera would not shake them.")]
+        [Tooltip("What a Camera Shake step moves: the BattleArea.")]
         [SerializeField] private RectTransform shakeTarget;
 
         private Dictionary<string, VfxResource> library;
@@ -101,10 +99,7 @@ namespace MathQuest.Battle.Vfx
         private Vector2 shakeRestPosition;
         private bool shaking;
 
-        /// <summary>
-        /// Starts a skill: plays its Start steps and returns a run that knows when the hit
-        /// should land. Never returns null; a skill with no effect gives a run that does nothing.
-        /// </summary>
+        /// <summary>Starts a skill: plays its Start steps and returns a run that knows when the hit should land.</summary>
         public VfxRun Begin(SkillResource skill, CharacterRole caster, CharacterRole target)
         {
             VfxRun run = CreateRun(skill, caster, target);
@@ -119,7 +114,6 @@ namespace MathQuest.Battle.Vfx
                 return new VfxRun(this, new List<VfxStep>(), caster, target, 0f);
             }
 
-            // A skill with a VFX id uses that VFX.
             if (!string.IsNullOrWhiteSpace(skill.vfxId))
             {
                 if (TryGetVfx(skill.vfxId, out VfxResource vfx))
@@ -132,7 +126,6 @@ namespace MathQuest.Battle.Vfx
                 return new VfxRun(this, new List<VfxStep>(), caster, target, 0f);
             }
 
-            // Otherwise the simple single-prefab effect on the skill itself.
             var steps = new List<VfxStep>();
             if (skill.vfxPrefab != null)
             {
@@ -198,7 +191,7 @@ namespace MathQuest.Battle.Vfx
             {
                 if (shaking)
                 {
-                    shakeTarget.anchoredPosition = shakeRestPosition; // back to where it was
+                    shakeTarget.anchoredPosition = shakeRestPosition;
                     shaking = false;
                 }
 
@@ -217,7 +210,6 @@ namespace MathQuest.Battle.Vfx
                     continue;
                 }
 
-                // Jump to a new random spot a set number of times a second.
                 if (shake.Elapsed >= shake.NextJump)
                 {
                     shake.NextJump = shake.Elapsed + 1f / Mathf.Max(1f, shake.Step.shakeFrequency);
@@ -242,13 +234,12 @@ namespace MathQuest.Battle.Vfx
 
             if (!shaking)
             {
-                shakeRestPosition = shakeTarget.anchoredPosition; // remembered so it can be put back
+                shakeRestPosition = shakeTarget.anchoredPosition;
                 shaking = true;
             }
 
             shakes.Add(new ActiveShake { Step = step });
 
-            // The phone buzzes along with the screen: same length, same strength curve.
             if (step.vibrate)
             {
                 Haptics.PlayCurve(step.shakeDuration, step.shakeCurve, step.vibrationStrength);
@@ -289,8 +280,8 @@ namespace MathQuest.Battle.Vfx
 
             GameObject instance = Instantiate(step.prefab, position, rotation);
 
-            // Effects that carry their own sound play it themselves, not through the AudioManager, so give them
-            // the Sound slider here (same frame as Instantiate, before the audio is heard).
+            // Effects that carry their own sound play it themselves, not through the AudioManager, so give them the
+            // Sound slider here (same frame as Instantiate, before the audio is heard).
             foreach (AudioSource source in instance.GetComponentsInChildren<AudioSource>(true))
             {
                 source.volume *= GameSettings.SoundVolume;

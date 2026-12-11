@@ -10,16 +10,7 @@ using Random = UnityEngine.Random;
 
 namespace MathQuest.Battle.Answers
 {
-    /// <summary>
-    /// The ExpressionBuilderHolder prefab: questions answered by dragging tiles into slots.
-    /// Drag a tile from the pool onto a slot; drag a tile from one slot to another to move or
-    /// swap; drag a tile from a slot back onto the pool to remove it. Dropping anywhere else
-    /// cancels. There is no submit button of its own: the battle's one SubmitButton hands the
-    /// answer in. It does not decide whether the answer is correct.
-    ///
-    /// A tile placed in a slot is hidden in the pool, not switched off, so the pool never
-    /// reflows and the answer area never changes height while the player drags.
-    /// </summary>
+    /// <summary>The ExpressionBuilderHolder prefab: questions answered by dragging tiles into slots.</summary>
     [DisallowMultipleComponent]
     public sealed class ExpressionBuilderPanel : MonoBehaviour, IExpressionDragHost
     {
@@ -29,28 +20,27 @@ namespace MathQuest.Battle.Answers
         [SerializeField] private ExpressionTileView tilePrefab;
 
         [Header("Dragging")]
-        [Tooltip("The tile follows the finger while it is dragged. Off: nothing follows the finger, only the slot under it lights up. Either way the tile's place in the pool is hidden while it is held.")]
+        [Tooltip("The tile follows the finger while it is dragged.")]
         [SerializeField] private bool showDraggedTile = true;
-        [Tooltip("Covers the whole panel and is ignored by the layout. The dragged tile lives here.")]
+        [Tooltip("Covers the whole panel and is ignored by the layout.")]
         [SerializeField] private RectTransform dragLayer;
-        [Tooltip("Offset of the dragged tile from the finger, so a thumb does not hide it. Only used when Show Dragged Tile is on.")]
+        [Tooltip("Offset of the dragged tile from the finger, so a thumb does not hide it.")]
         [SerializeField] private Vector2 ghostOffset = new(0f, 90f);
 
         [Header("Slot sprites (an empty slot keeps the ExpressionSlot prefab's own sprite)")]
-        [Tooltip("A slot with a tile in it (also a slot whose tile is placed from the start). Empty: the prefab's sprite.")]
+        [Tooltip("A slot with a tile in it (also a slot whose tile is placed from the start).")]
         [SerializeField] private Sprite filledSlotSprite;
-        [Tooltip("The slot under the dragged tile. Empty: the prefab's sprite.")]
+        [Tooltip("The slot under the dragged tile.")]
         [SerializeField] private Sprite hoverSlotSprite;
 
         [Header("Word tiles (answers with Word Tiles on)")]
-        [Tooltip("Rough width of one letter on a tile. Tiles are as wide as their words; raise this if words get squeezed.")]
+        [Tooltip("Rough width of one letter on a tile.")]
         [SerializeField] private float wordLetterWidth = 26f;
         [Tooltip("Space added around a tile's words.")]
         [SerializeField] private float wordTilePadding = 56f;
         [Tooltip("The narrowest a word tile gets, so short words like a are still easy to grab.")]
         [SerializeField] private float wordTileMinWidth = 130f;
-        [Tooltip("The widest a word tile gets. Keep it a little under half the answer area's width (860) so at least two tiles "
-                 + "fit on a line; a longer phrase shrinks its text to fit instead of taking a line of its own.")]
+        [Tooltip("The widest a word tile gets. Keep it a little under half the answer area's width (860) so at least two tiles fit on a line; a longer phrase shrinks its text to fit instead of taking a line of its own.")]
         [SerializeField] private float wordTileMaxWidth = 420f;
         [Tooltip("How wide an empty slot is in a word answer.")]
         [SerializeField] private float wordEmptySlotWidth = 200f;
@@ -67,12 +57,12 @@ namespace MathQuest.Battle.Answers
         private string[] placed = Array.Empty<string>();
         private bool[] locked = Array.Empty<bool>();
         private bool interactable;
-        private bool words; // the current answer uses word tiles
+        private bool words;
         private float tileHeight, slotHeight;
 
         // Drag state. dragFromSlot is -1 when the tile came from the pool.
         private bool dragging;
-        private GameObject ghost; // the tile that follows the finger; only exists while dragging with Show Dragged Tile on
+        private GameObject ghost;
         private string dragTileId;
         private int dragFromSlot = -1;
         private int hoverSlot = -1;
@@ -96,12 +86,12 @@ namespace MathQuest.Battle.Answers
             }
         }
 
-        /// <summary>The tile id in every slot, in slot order. Null entries are empty slots.</summary>
+        /// <summary>The tile id in every slot, in slot order.</summary>
         public IReadOnlyList<string> PlacedTileIds => (string[])placed.Clone();
 
         /// <summary>
-        /// The built expression as the player's answer line: every placed tile's math, in slot
-        /// order, for example "$\frac{x^2-4}{3y+2}$ $+$ $[2(x-y)]^3$".
+        /// The built expression as the player's answer line: every placed tile's math, in slot order, for example
+        /// "$\frac{x^2-4}{3y+2}$ $+$ $[2(x-y)]^3$".
         /// </summary>
         public string AnswerText
         {
@@ -136,10 +126,7 @@ namespace MathQuest.Battle.Answers
             ResetDrag();
         }
 
-        /// <summary>
-        /// Builds the slots and the tile pool. <paramref name="onChanged"/> fires whenever the
-        /// placement changes.
-        /// </summary>
+        /// <summary>Builds the slots and the tile pool. onChanged fires whenever the placement changes.</summary>
         public void Show(ExpressionBuilderAnswerResource answerResource, Action onChanged)
         {
             answer = answerResource;
@@ -154,7 +141,6 @@ namespace MathQuest.Battle.Answers
             Refresh();
         }
 
-        /// <summary>Word answers flow like a sentence; math answers keep the prefab's own layout.</summary>
         private void ApplyLayoutMode()
         {
             words = answer.WordTiles;
@@ -192,14 +178,12 @@ namespace MathQuest.Battle.Answers
             LayoutRebuilder.MarkLayoutForRebuild(container);
         }
 
-        /// <summary>How wide a word tile showing <paramref name="text"/> is.</summary>
         private float WordWidth(string text)
         {
             int letters = string.IsNullOrEmpty(text) ? 0 : text.Length;
             return Mathf.Clamp(letters * wordLetterWidth + wordTilePadding, wordTileMinWidth, Mathf.Max(wordTileMinWidth, wordTileMaxWidth));
         }
 
-        /// <summary>In a word answer, sizes a tile or slot through its Layout Element. Does nothing for math answers.</summary>
         private void SizeForWords(Component view, float width, float height)
         {
             if (!words)
@@ -216,10 +200,7 @@ namespace MathQuest.Battle.Answers
             element.preferredHeight = height;
         }
 
-        /// <summary>
-        /// Hides the panel without taking it out of the layout, and stops it taking input. If the
-        /// prefab has an Animator its intro animation is held back until Reveal().
-        /// </summary>
+        /// <summary>Hides the panel without taking it out of the layout, and stops it taking input.</summary>
         public void Conceal()
         {
             if (animator != null)
@@ -233,8 +214,8 @@ namespace MathQuest.Battle.Answers
         }
 
         /// <summary>
-        /// Lets the panel take input and shows it: by playing its Animator's intro animation if it
-        /// has one, otherwise by fading in over <paramref name="fadeDuration"/>.
+        /// Lets the panel take input and shows it: by playing its Animator's intro animation if it has one, otherwise
+        /// by fading in over fadeDuration.
         /// </summary>
         public void Reveal(float fadeDuration)
         {
@@ -243,7 +224,7 @@ namespace MathQuest.Battle.Answers
 
             if (animator != null)
             {
-                animator.enabled = true; // starts its state from the beginning
+                animator.enabled = true;
             }
             else
             {
@@ -312,7 +293,6 @@ namespace MathQuest.Battle.Answers
 
         private void BuildTiles()
         {
-            // Tiles locked into prefilled slots are not offered in the pool.
             var pool = new List<ExpressionTile>();
             foreach (ExpressionTile tile in answer.Tiles)
             {
@@ -338,8 +318,6 @@ namespace MathQuest.Battle.Answers
                 tileViews[tile.id] = view;
             }
         }
-
-        // ---------------------------------------------------------------- dragging
 
         public bool BeginTileDrag(string tileId, Vector2 screenPoint, Camera eventCamera)
         {
@@ -388,7 +366,7 @@ namespace MathQuest.Battle.Answers
             {
                 if (overSlot)
                 {
-                    placed[target] = dragTileId; // A tile already there returns to the pool.
+                    placed[target] = dragTileId;
                 }
             }
             else if (overSlot)
@@ -400,9 +378,8 @@ namespace MathQuest.Battle.Answers
             }
             else if (RectangleContains(tileContainer, screenPoint, eventCamera))
             {
-                placed[dragFromSlot] = null; // Dropped back on the pool.
+                placed[dragFromSlot] = null;
             }
-            // Anywhere else cancels: nothing changes.
 
             ResetDrag();
             Refresh();
@@ -485,13 +462,11 @@ namespace MathQuest.Battle.Answers
             return RectTransformUtility.RectangleContainsScreenPoint(rect, screenPoint, eventCamera);
         }
 
-        // ---------------------------------------------------------------- shared
-
         private void Refresh()
         {
             for (int i = 0; i < slotViews.Count; i++)
             {
-                bool dragSource = dragFromSlot == i; // Looks empty while its tile is being dragged.
+                bool dragSource = dragFromSlot == i;
 
                 string math = string.Empty;
                 if (!dragSource && placed[i] != null && answer.TryGetTile(placed[i], out ExpressionTile tile))
@@ -503,7 +478,7 @@ namespace MathQuest.Battle.Answers
                     : dragSource ? null
                     : hoverSlot == i ? hoverSlotSprite
                     : placed[i] != null ? filledSlotSprite
-                    : null; // null: the slot's own (empty) sprite
+                    : null;
 
                 slotViews[i].Show(math, look);
 
@@ -512,9 +487,9 @@ namespace MathQuest.Battle.Answers
                 SizeForWords(slotViews[i], sized != null ? WordWidth(sized) : wordEmptySlotWidth, slotHeight);
             }
 
-            // Placed tiles are hidden, not removed, so the pool keeps its shape.
-            // A tile that is in a slot, or is being dragged from the pool, leaves an empty spot in the
-            // pool instead of a visible copy. It is hidden, not removed, so the pool keeps its shape.
+            // Placed tiles are hidden, not removed, so the pool keeps its shape. A tile that is in a slot, or is being
+            // dragged from the pool, leaves an empty spot in the pool instead of a visible copy. It is hidden, not
+            // removed, so the pool keeps its shape.
             foreach (KeyValuePair<string, ExpressionTileView> pair in tileViews)
             {
                 bool placedInSlot = Array.IndexOf(placed, pair.Key) >= 0;

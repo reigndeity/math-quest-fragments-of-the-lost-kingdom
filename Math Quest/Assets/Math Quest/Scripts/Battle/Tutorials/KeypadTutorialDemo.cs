@@ -7,24 +7,19 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Tutorials
 {
-    /// <summary>
-    /// On the root of KeypadHolderTutorial. Each loop the hand taps a few keys one after the other (each tapped key
-    /// looks pressed and its number appears in the display), then taps Submit. The keypad of this demo is only a
-    /// picture: it cannot be tapped.
-    /// </summary>
+    /// <summary>On the root of KeypadHolderTutorial.</summary>
     public sealed class KeypadTutorialDemo : TutorialDemo
     {
         [Header("Pieces")]
-        [Tooltip("The keys the hand taps, in order. Each key's label is typed into the display.")]
+        [Tooltip("The keys the hand taps, in order.")]
         [SerializeField] private List<RectTransform> keysToTap = new();
-        [Tooltip("The Value text inside the Display. It shows the typed number, and the empty text again at the start of every loop.")]
+        [Tooltip("The Value text inside the Display.")]
         [SerializeField] private TMP_Text display;
-        [Tooltip("The Submit button of this demo. Only its look is used; it never does anything.")]
+        [Tooltip("The Submit button of this demo.")]
         [SerializeField] private RectTransform submit;
-        [Tooltip("The CanvasGroup on the KeypadHolder. It stops blocking raycasts so the player cannot tap the keys.")]
+        [Tooltip("The CanvasGroup on the KeypadHolder.")]
         [SerializeField] private CanvasGroup keypadGroup;
-        [Tooltip("The colour a key turns while the hand presses it, like a real key's Button > Pressed Color "
-                 + "(KeypadHolder). Submit keeps the Submit Button Look colour below.")]
+        [Tooltip("The colour a key turns while the hand presses it, like a real key's Button > Pressed Color (KeypadHolder).")]
         [SerializeField] private Color keyPressedColor = new(0.94117653f, 0.7568628f, 0.2f, 1f);
 
         private string emptyText = "?";
@@ -81,7 +76,6 @@ namespace MathQuest.Battle.Tutorials
             }
         }
 
-        // A glide and a press for every key, then a glide to Submit and its press up to the touch-down.
         protected override float PlannedSeconds => keysToTap.Count * (MoveSeconds + PressSeconds) + MoveSeconds + 0.5f * PressSeconds;
 
         protected override void ResetPieces()

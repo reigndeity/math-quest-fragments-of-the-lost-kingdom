@@ -4,19 +4,13 @@ using UnityEngine;
 namespace MathQuest.Core
 {
     /// <summary>
-    /// Phone vibration. On Android it talks to the system vibrator directly, so it can follow a strength curve
-    /// (a hit that fades out) instead of the fixed one-second buzz that Handheld.Vibrate gives. In the editor and
-    /// on other platforms it does nothing.
-    ///
-    ///   Haptics.PlayCurve(0.3f, curve, 0.8f);   // vibrate for 0.3s, following the curve, at 80% strength
-    ///   Haptics.Cancel();                        // stop at once
-    ///   Haptics.Enabled = false;                 // the player's on/off switch (remembered between sessions)
+    /// Phone vibration. On Android it talks to the system vibrator directly, so it can follow a strength curve (a hit
+    /// that fades out) instead of the fixed one-second buzz that Handheld.Vibrate gives.
     /// </summary>
     public static class Haptics
     {
         private const string PrefKey = "MathQuest.Haptics";
 
-        // How long each step of a vibration lasts. A curve is played as a staircase of steps this long.
         private const float StepSeconds = 0.04f;
 
         /// <summary>The player's on/off switch. On unless they turned it off.</summary>
@@ -34,7 +28,9 @@ namespace MathQuest.Core
             }
         }
 
-        /// <summary>Vibrates for the given time, following the curve (left is the start, right the end, height is strength).</summary>
+        /// <summary>
+        /// Vibrates for the given time, following the curve (left is the start, right the end, height is strength).
+        /// </summary>
         public static void PlayCurve(float duration, AnimationCurve curve, float strength)
         {
             if (!Enabled || duration <= 0f || strength <= 0f)
@@ -57,7 +53,9 @@ namespace MathQuest.Core
             PlayWaveform(new[] { (long)Mathf.RoundToInt(duration * 1000f) }, new[] { ToAmplitude(strength) });
         }
 
-        /// <summary>Turns a duration, a curve and a strength into steps: how long each lasts and how strong it is (0 to 255).</summary>
+        /// <summary>
+        /// Turns a duration, a curve and a strength into steps: how long each lasts and how strong it is (0 to 255).
+        /// </summary>
         public static void BuildWaveform(float duration, AnimationCurve curve, float strength, out long[] timings, out int[] amplitudes)
         {
             int steps = Mathf.Clamp(Mathf.CeilToInt(duration / StepSeconds), 1, 100);
@@ -74,8 +72,8 @@ namespace MathQuest.Core
             }
         }
 
-        // Most phone motors give nothing you can feel below about a third of their range, so a fading hit would
-        // vanish half way. Anything that should vibrate is lifted into the range that can be felt (80 to 255).
+        // Most phone motors give nothing you can feel below about a third of their range, so a fading hit would vanish
+        // half way. Anything that should vibrate is lifted into the range that can be felt (80 to 255).
         private const int FeelableFloor = 80;
 
         private static int ToAmplitude(float strength)
@@ -94,8 +92,8 @@ namespace MathQuest.Core
         private static bool hasAmplitudeControl;
 
         // The game's vibrations are sent as the "alarm" type. On many phones (Tecno, itel and others) the haptic
-        // setting is off out of the box and silently drops every other type, so a camera shake would never be felt.
-        // The player's own switch is Haptics.Enabled.
+        // setting is off out of the box and silently drops every other type, so a camera shake would never be felt. The
+        // player's own switch is Haptics.Enabled.
         private const int UsageAlarm = 4;
 
         private static bool Init()
@@ -135,7 +133,7 @@ namespace MathQuest.Core
                     alarmAttributes = MakeAttributes(UsageAlarm);
 
                 if (!hasVibrator)
-                    vibrator = null; // a phone or tablet with no motor: nothing to do
+                    vibrator = null;
             }
             catch (Exception e)
             {
@@ -168,7 +166,6 @@ namespace MathQuest.Core
         {
             if (!Init())
             {
-                // Only when reaching the vibrator went wrong (not when the phone simply has none).
                 if (initFailed)
                     Handheld.Vibrate();
                 return;
@@ -205,7 +202,6 @@ namespace MathQuest.Core
             }
             else if (sdk >= 26)
             {
-                // No strength control on this phone: one buzz for the whole length.
                 using (var effect = effectClass.CallStatic<AndroidJavaObject>("createOneShot", total, -1))
                     Vibrate(effect, attributes);
             }

@@ -43,7 +43,7 @@ namespace MathQuest.UI.Common
             {
                 if (animator.GetBool(parameter) != value)
                 {
-                    AudioManager.Play(value ? Sfx.SlideIn : Sfx.SlideOut); // opening slides in, closing slides out
+                    AudioManager.Play(value ? Sfx.SlideIn : Sfx.SlideOut);
                 }
 
                 animator.SetBool(parameter, value);

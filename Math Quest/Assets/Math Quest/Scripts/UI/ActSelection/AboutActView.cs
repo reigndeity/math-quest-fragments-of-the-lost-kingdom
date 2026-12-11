@@ -7,7 +7,7 @@ namespace MathQuest.UI.ActSelection
     /// <summary>
     /// On the AboutActPanel. Fills the panel from the shown act's ActResource (the act selection decides which act is
     /// shown): the area's name on the ribbon, the act's story at the top, and below it what the act teaches, one card
-    /// per lesson. All the text is written on the ActResource, so a new act only needs its asset filled in.
+    /// per lesson.
     /// </summary>
     public sealed class AboutActView : MonoBehaviour
     {
@@ -23,7 +23,7 @@ namespace MathQuest.UI.ActSelection
         [Header("Lessons")]
         [Tooltip("The container the lesson cards are spawned in (it lays them out).")]
         [SerializeField] private RectTransform lessonList;
-        [Tooltip("A card to copy for every lesson: something called Number and something called Text, anywhere inside it. It is switched off while the panel runs.")]
+        [Tooltip("A card to copy for every lesson: something called Number and something called Text, anywhere inside it.")]
         [SerializeField] private GameObject lessonCard;
 
         [Header("Wording")]
@@ -77,7 +77,6 @@ namespace MathQuest.UI.ActSelection
                 return;
             }
 
-            // Throw away the cards of the act shown before (the template stays).
             for (int i = lessonList.childCount - 1; i >= 0; i--)
             {
                 GameObject child = lessonList.GetChild(i).gameObject;
@@ -112,7 +111,8 @@ namespace MathQuest.UI.ActSelection
             }
         }
 
-        // The card's pieces can sit anywhere inside it (for example the number inside a badge), so look through all of it.
+        // The card's pieces can sit anywhere inside it (for example the number inside a badge), so look through all of
+        // it.
         private static void SetText(Transform card, string childName, string value)
         {
             Transform child = FindDeep(card, childName);

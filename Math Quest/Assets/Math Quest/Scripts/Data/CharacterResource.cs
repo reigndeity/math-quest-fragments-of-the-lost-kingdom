@@ -13,11 +13,6 @@ namespace MathQuest.Data
         public SkillResource skill;
     }
 
-    /// <summary>
-    /// One fighter: who they are, how many hearts they start with, and how they look in battle.
-    /// The player is a special case: its name will later come from what the player types, and
-    /// Display Name is only the default.
-    /// </summary>
     [CreateAssetMenu(
         fileName = "CharacterResource_Enemy",
         menuName = "Math Quest/Resources/Character Resource")]
@@ -26,35 +21,36 @@ namespace MathQuest.Data
         [Tooltip("Player or Enemy. Decides which side of the battle scene this character is shown on.")]
         public CharacterRole role = CharacterRole.Enemy;
 
-        [Tooltip("Shown in the character's stats box. For the player this is only the default name.")]
+        [Tooltip("Shown in the character's stats box.")]
         public string displayName = "NAME";
 
         [Tooltip("How many hearts this character starts the battle with.")]
         [Min(1)] public int maxHearts = 3;
 
-        [Tooltip("The character prefab (for example Player_Boy). It is spawned into the PlayerModel or EnemyModel holder when the battle starts. If empty, whatever is already in the holder is kept.")]
+        [Tooltip("The character prefab (for example Player_Boy).")]
         public GameObject characterPrefab;
 
-        [Tooltip("Player only: the prefab used when the player picked the girl (Player_Girl). Character Prefab is then the boy's. Empty: the girl uses Character Prefab too.")]
+        [Tooltip("Player only: the prefab used when the player picked the girl (Player_Girl).")]
         public GameObject girlPrefab;
 
-        [Tooltip("How big the character is drawn in battle (1 = the prefab's own size). It grows from its feet, so it stays standing in the same spot; its speech bubble and its name and hearts move up with its head and middle. Attack effects keep their size, and still land on its body and head. The shadow is not changed.")]
+        [Tooltip("How big the character is drawn in battle (1 = the prefab's own size).")]
         [Min(0.1f)] public float modelScale = 1f;
 
-        [Tooltip("Moves the character from its usual spot in battle, in UI units (10 = one art pixel; +Y up, +X right). "
-                 + "Its speech bubble, name and hearts, and the spots its attacks land on move with it. The shadow stays.")]
+        [Tooltip("Moves the character from its usual spot in battle, in UI units (10 = one art pixel; +Y up, +X right).")]
         public Vector2 modelOffset;
 
-        [Tooltip("The dissolve used when this character is defeated: one of the PixelDissolve materials (Fire, Nature, Shadow, Frost...). It decides the colour of the burning edge. Empty: no dissolve.")]
+        [Tooltip("The dissolve used when this character is defeated: one of the PixelDissolve materials (Fire, Nature, Shadow, Frost...).")]
         public Material defeatDissolve;
 
-        [Tooltip("The picture shown on the question when this character is the one asking. Empty: no asker picture is shown.")]
+        [Tooltip("The picture shown on the question when this character is the one asking.")]
         public Sprite askerSprite;
 
-        [Tooltip("The skills for each question difficulty: the player uses one when answering right, the enemy when the player answers wrong. Give a difficulty several entries and one is picked at random each time. A difficulty with no entry plays no effect.")]
+        [Tooltip("The skills for each question difficulty: the player uses one when answering right, the enemy when the player answers wrong.")]
         public List<DifficultySkill> skills = new();
 
-        /// <summary>The prefab to show: the girl's when the player picked her (and one is set), otherwise Character Prefab.</summary>
+        /// <summary>
+        /// The prefab to show: the girl's when the player picked her (and one is set), otherwise Character Prefab.
+        /// </summary>
         public GameObject GetPrefab(PlayerCharacter chosen)
         {
             if (role == CharacterRole.Player && chosen == PlayerCharacter.Girl && girlPrefab != null)

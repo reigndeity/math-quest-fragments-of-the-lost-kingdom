@@ -10,41 +10,28 @@ using UnityEngine.UI;
 
 namespace MathQuest.UI.Menu
 {
-    /// <summary>
-    /// On the CharacterCreationPanel. It has two steps that slide into each other:
-    ///
-    /// 1. Choose your Character: the banner drops in, then the boy and the girl, then Proceed and Return.
-    ///    Proceed works once a character is picked and moves on to step 2. Return plays the entry backwards and
-    ///    opens the main menu (no loading transition), whose own intro then plays.
-    /// 2. What is your Name: the boy and the girl slide away, the banner drops lower and the name field comes up.
-    ///    Proceed works once a name is typed; it saves the new game and opens the next panel. Return goes back to step 1.
-    ///
-    /// Proceed's Panel Toggle Buttons open the next panel; this script turns them on only in step 2. Return's Panel
-    /// Toggle Buttons stay off: they only say which panel to open (the Show one) and which to close (the Hide one).
-    /// Positions are anchored positions, the numbers shown in the Rect Transform.
-    /// </summary>
+    /// <summary>On the CharacterCreationPanel. It has two steps that slide into each other: 1.</summary>
     public sealed class CharacterCreationView : MonoBehaviour
     {
         [Header("Boy")]
         [SerializeField] private Button boyButton;
         [SerializeField] private GameObject boySelected;
-        [Tooltip("The boy's picture (BoyButton > Icon), which idles and hops when picked. Empty: found inside the Boy Button.")]
+        [Tooltip("The boy's picture (BoyButton > Icon), which idles and hops when picked.")]
         [SerializeField] private MathQuest.Battle.Characters.IdleMotion boyFigure;
 
         [Header("Girl")]
         [SerializeField] private Button girlButton;
         [SerializeField] private GameObject girlSelected;
-        [Tooltip("The girl's picture (GirlButton > Icon), which idles and hops when picked. Empty: found inside the Girl Button.")]
+        [Tooltip("The girl's picture (GirlButton > Icon), which idles and hops when picked.")]
         [SerializeField] private MathQuest.Battle.Characters.IdleMotion girlFigure;
 
         [Header("Name")]
         [SerializeField] private TMP_InputField nameInput;
 
         [Header("Proceed and Return")]
-        [Tooltip("Step 1: works once a character is picked. Step 2: works once a name is typed too.")]
+        [Tooltip("Step 1: works once a character is picked.")]
         [SerializeField] private Button proceedButton;
-        [Tooltip("Optional. Plays after the name is confirmed, before the pixel transition opens the next panel. Empty: "
-                 + "Proceed opens the next panel straight away, as before.")]
+        [Tooltip("Optional. Plays after the name is confirmed, before the pixel transition opens the next panel.")]
         [SerializeField] private IntroCutscene introCutscene;
         [SerializeField] private Button returnButton;
 
@@ -203,7 +190,6 @@ namespace MathQuest.UI.Menu
             PlayerProfile.Character = character;
             Refresh();
 
-            // The picked one hops for joy.
             MathQuest.Battle.Characters.IdleMotion figure = character == PlayerCharacter.Boy
                 ? FindFigure(ref boyFigure, boyButton)
                 : FindFigure(ref girlFigure, girlButton);
@@ -238,8 +224,8 @@ namespace MathQuest.UI.Menu
                 return;
             }
 
-            // A character and a name are both chosen now, so this is where the game is first saved.
-            // Proceed's Panel Toggle Buttons open the next panel on the same click.
+            // A character and a name are both chosen now, so this is where the game is first saved. Proceed's Panel
+            // Toggle Buttons open the next panel on the same click.
             PlayerProfile.Character = picked;
             PlayerProfile.PlayerName = EnteredName;
             SaveSystem.StartNewGame(picked, EnteredName);
@@ -274,8 +260,6 @@ namespace MathQuest.UI.Menu
             Play(onNameStep ? GoToCharacterStep() : ExitToMenu());
         }
 
-        // ------------------------------------------------------------ steps
-
         private void ResetToStart()
         {
             if (routine != null)
@@ -308,7 +292,7 @@ namespace MathQuest.UI.Menu
 
             SetToggles(proceedToggles, false);
             SetToggles(returnToggles, false); // Return is handled here: it slides out instead of using the transition
-            busy = true; // until the entry has played
+            busy = true;
             Refresh();
         }
 
@@ -387,8 +371,8 @@ namespace MathQuest.UI.Menu
             yield return Both(SlideFade(boyRect, boyGroup, BoyShown, 1f), SlideFade(girlRect, girlGroup, GirlShown, 1f));
         }
 
-        // Step 1's Return: the entry backwards (buttons, then the boy and the girl, then the banner rises away), then the
-        // main menu opens straight away and plays its own intro.
+        // Step 1's Return: the entry backwards (buttons, then the boy and the girl, then the banner rises away), then
+        // the main menu opens straight away and plays its own intro.
         private IEnumerator ExitToMenu()
         {
             SetToggles(proceedToggles, false);
@@ -447,12 +431,6 @@ namespace MathQuest.UI.Menu
             Refresh();
         }
 
-        // ------------------------------------------------------------ motion
-
-        /// <summary>
-        /// Moves the banner to <paramref name="targetY"/>: optionally a small move the other way first, then
-        /// past the target by the overshoot, then back to the target.
-        /// </summary>
         private IEnumerator MoveBanner(float targetY, bool anticipate)
         {
             if (bannerHolder == null)
@@ -476,12 +454,12 @@ namespace MathQuest.UI.Menu
 
             float pastY = targetY + direction * bannerOvershoot;
             float fromY = startY;
-            bool leaving = Mathf.Approximately(targetY, bannerScenePosition.y); // rising back off screen
+            bool leaving = Mathf.Approximately(targetY, bannerScenePosition.y);
             AudioManager.Play(leaving ? Sfx.SlideOut : Sfx.SlideIn);
             yield return Tween(bannerMoveDuration, t => SetBannerY(Mathf.Lerp(fromY, pastY, EaseOutCubic(t))));
             if (!leaving)
             {
-                AudioManager.Play(Sfx.BannerLand); // it settles into place
+                AudioManager.Play(Sfx.BannerLand);
             }
 
             yield return Tween(bannerSettleDuration, t => SetBannerY(Mathf.Lerp(pastY, targetY, EaseInOutSine(t))));
@@ -490,7 +468,6 @@ namespace MathQuest.UI.Menu
 
         private void SetBannerY(float y) => bannerHolder.anchoredPosition = new Vector2(bannerHolder.anchoredPosition.x, y);
 
-        /// <summary>Slides from where it is to <paramref name="to"/> while fading to <paramref name="alpha"/>.</summary>
         private IEnumerator SlideFade(RectTransform rect, CanvasGroup group, Vector2 to, float alpha)
         {
             if (rect == null)
@@ -530,7 +507,6 @@ namespace MathQuest.UI.Menu
             step(1f);
         }
 
-        // Runs two motions at the same time and waits for both.
         private IEnumerator Both(IEnumerator a, IEnumerator b)
         {
             Coroutine first = StartCoroutine(a);
@@ -543,8 +519,6 @@ namespace MathQuest.UI.Menu
         private static float EaseOutCubic(float t) => 1f - (1f - t) * (1f - t) * (1f - t);
         private static float EaseOutSine(float t) => Mathf.Sin(t * Mathf.PI * 0.5f);
         private static float EaseInOutSine(float t) => -(Mathf.Cos(Mathf.PI * t) - 1f) * 0.5f;
-
-        // ------------------------------------------------------------ positions
 
         private Vector2 BoyShown => WithX(boyRect, boyShownX);
         private Vector2 GirlShown => WithX(girlRect, girlShownX);
@@ -572,10 +546,8 @@ namespace MathQuest.UI.Menu
             }
 
             group.alpha = alpha;
-            group.blocksRaycasts = alpha > 0f; // nothing faded out can be clicked
+            group.blocksRaycasts = alpha > 0f;
         }
-
-        // ------------------------------------------------------------ helpers
 
         private static void Prepare(Component component, out RectTransform rect, out CanvasGroup group)
         {
@@ -589,7 +561,7 @@ namespace MathQuest.UI.Menu
             rect = component.transform as RectTransform;
             if (!component.TryGetComponent(out group))
             {
-                group = component.gameObject.AddComponent<CanvasGroup>(); // Proceed and Return need one to fade
+                group = component.gameObject.AddComponent<CanvasGroup>();
             }
         }
 
@@ -621,7 +593,6 @@ namespace MathQuest.UI.Menu
                 proceedButton.interactable = CanProceed;
             }
 
-            // Nothing can be pressed while the panel is moving.
             bool still = !busy;
             if (proceedGroup != null)
             {

@@ -6,19 +6,7 @@ namespace MathQuest.Battle.Vfx
 {
     /// <summary>
     /// Put on Environement. Tilting the phone slides each background layer by its own amount, far layers a little and
-    /// near layers more, so the scene gets depth. It runs the whole battle (dialogue, questions, everything).
-    ///
-    /// Left/right tilt slides sideways. Tilting the top of the phone toward or away from you slides up and down; how
-    /// the player normally holds the phone is learned when the battle starts and slowly follows them after that.
-    ///
-    /// Which sensor is read, best first: Gravity Sensor (gravity only, smooth), then Accelerometer (also feels hand
-    /// shake; Smooth Time hides it). Neither can be switched off by the player the way haptics can.
-    ///
-    /// The Editor has no tilt sensor, so the layers only move on a phone.
-    ///
-    /// A sliding layer would show its edges, so with Grow To Hide Edges on, each layer is scaled up evenly until it
-    /// reaches past the screen by its largest slide on every side. Tilt never goes past full, so no edge can show.
-    /// This assumes each layer's Image fills its rect (Simple, Preserve Aspect off) with a centred pivot.
+    /// near layers more, so the scene gets depth.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class TiltParallax : MonoBehaviour
@@ -28,7 +16,7 @@ namespace MathQuest.Battle.Vfx
         {
             public RectTransform target;
 
-            [Tooltip("How far this layer slides sideways at full tilt, in UI units. Far layers small, near layers big. Negative slides the other way.")]
+            [Tooltip("How far this layer slides sideways at full tilt, in UI units.")]
             public float strength = 20f;
 
             [NonSerialized] public Vector2 home;
@@ -36,7 +24,7 @@ namespace MathQuest.Battle.Vfx
             [NonSerialized] public Vector2 baseSize;
         }
 
-        [Tooltip("The layers that move, any order (in Battle: Background-2 16, Foreground 60). A layer left out stays completely still and keeps its size.")]
+        [Tooltip("The layers that move, any order (in Battle: Background-2 16, Foreground 60).")]
         [SerializeField] private Layer[] layers = Array.Empty<Layer>();
 
         [Header("Tilt")]
@@ -44,10 +32,9 @@ namespace MathQuest.Battle.Vfx
         [SerializeField, Range(5f, 60f)] private float fullTiltAngle = 20f;
         [Tooltip("Up and down slide as a share of each layer's Strength. 0 turns top/bottom tilt off.")]
         [SerializeField, Range(0f, 1f)] private float verticalAmount = 0.5f;
-        [Tooltip("How fast the 'normal' forward/back angle follows the way the player holds the phone, in degrees per second. "
-                 + "Keeps the scene centred when they slouch or lie down.")]
+        [Tooltip("How fast the 'normal' forward/back angle follows the way the player holds the phone, in degrees per second.")]
         [SerializeField, Min(0f)] private float recentreSpeed = 3f;
-        [Tooltip("Seconds the layers take to catch up with the tilt. Higher is floatier and hides hand shake.")]
+        [Tooltip("Seconds the layers take to catch up with the tilt.")]
         [SerializeField, Min(0f)] private float smoothTime = 0.15f;
         [SerializeField] private bool invertSideways;
         [SerializeField] private bool invertUpDown;
@@ -143,13 +130,11 @@ namespace MathQuest.Battle.Vfx
             }
         }
 
-        /// <summary>X: -1 full left to 1 full right. Y: -1 top tilted away to 1 top tilted toward you.</summary>
         private Vector2 Read()
         {
             return TryReadGravity(out Vector3 gravity) ? FromGravity(gravity) : Vector2.zero;
         }
 
-        // Gravity Sensor first (smooth), then the Accelerometer. False when the phone has neither.
         private static bool TryReadGravity(out Vector3 gravity)
         {
             GravitySensor gravitySensor = GravitySensor.current;
@@ -176,12 +161,10 @@ namespace MathQuest.Battle.Vfx
             return false;
         }
 
-        // Turns the pull of gravity (in the phone's own axes) into left/right and forward/back tilt for the screen.
         private Vector2 FromGravity(Vector3 g)
         {
             g.Normalize(); // sensors report in different units; only the direction matters
 
-            // Gravity along the screen's own right and up, whichever way the phone is turned.
             Vector2 screen = Screen.orientation switch
             {
                 ScreenOrientation.PortraitUpsideDown => new Vector2(-g.x, -g.y),

@@ -17,25 +17,20 @@ namespace MathQuest.Battle.Characters
         [Tooltip("PlayerModel or EnemyModel. The character prefab is spawned inside it.")]
         public RectTransform modelHolder;
 
-        // The character spawned last, so it can be replaced.
         [NonSerialized] public GameObject spawned;
 
-        [Tooltip("The PlayerDialogueHolder or EnemyDialogueHolder. Moved up with a character drawn bigger (Model Scale) so the bubble stays above its head. Empty: the DialogueHolder next to the Model Holder is used.")]
+        [Tooltip("The PlayerDialogueHolder or EnemyDialogueHolder.")]
         public RectTransform dialogueHolder;
 
-        // Where the bubble holder and the stats box sit in the scene, before a Model Scale moves them.
         [NonSerialized] public Vector3 dialogueRest;
         [NonSerialized] public Vector3 statsRest;
         [NonSerialized] public bool restKnown;
 
-        // Hearts left, and the most there can be. Set when the character is shown.
         [NonSerialized] public int health;
         [NonSerialized] public int maxHealth;
 
-        // The health bar shown instead of the hearts, when Gameplay Config says Bar.
         [NonSerialized] public HealthBarView bar;
 
-        // Who is shown here right now.
         [NonSerialized] public CharacterResource character;
 
         [Tooltip("The NameText in the CharacterStatsHolder.")]
@@ -44,16 +39,16 @@ namespace MathQuest.Battle.Characters
         [Tooltip("The HeartHolder. Hearts are added or removed here to match the character's max hearts.")]
         public RectTransform heartHolder;
 
-        [Tooltip("The HealthbarSlot. The health bar is spawned here (and the slot sized to fit it) when Gameplay Config says Bar.")]
+        [Tooltip("The HealthbarSlot. The health bar is spawned here (and the slot sized to fit it) when Game Config says Bar.")]
         public RectTransform healthBarHolder;
 
-        [Tooltip("The CanvasGroup on the CharacterStatsHolder (name and hearts). Faded in when the battle starts and out when it ends.")]
+        [Tooltip("The CanvasGroup on the CharacterStatsHolder (name and hearts).")]
         public CanvasGroup statsGroup;
     }
 
     /// <summary>
-    /// Connects the Battle scene to CharacterResources. The scene stays the same for every
-    /// level; the player comes from this component, and the enemy from the level.
+    /// Connects the Battle scene to CharacterResources. The scene stays the same for every level; the player comes from
+    /// this component, and the enemy from the level.
     /// </summary>
     public sealed class CharacterAssetConfig : MonoBehaviour
     {
@@ -68,7 +63,7 @@ namespace MathQuest.Battle.Characters
         [SerializeField] private CharacterSlot enemySlot = new();
 
         [Header("Character prefab")]
-        [Tooltip("On: the spawned prefab's root is stretched to fill the holder. Off: it keeps the size it has in its prefab.")]
+        [Tooltip("On: the spawned prefab's root is stretched to fill the holder.")]
         [SerializeField] private bool fitToHolder = true;
 
         [Header("Hearts")]
@@ -76,8 +71,7 @@ namespace MathQuest.Battle.Characters
         [SerializeField] private GameObject heartPrefab;
 
         [Header("Health bar")]
-        [Tooltip("The Healthbar prefab. Shown instead of the hearts when Resources/Config/GameConfig's Health Display is Bar. "
-                 + "It goes in the stats box right where the HeartHolder is.")]
+        [Tooltip("The Healthbar prefab. Shown instead of the hearts when Resources/Config/GameConfig's Health Display is Bar.")]
         [SerializeField] private HealthBarView healthBarPrefab;
 
         private string playerNameOverride;
@@ -130,9 +124,11 @@ namespace MathQuest.Battle.Characters
 
         public enum StatsTransition
         {
-            /// <summary>Flattens shut and opens like an old TV. Everything stays solid, so overlapping layers never show through.</summary>
+            /// <summary>Flattens shut and opens like an old TV.</summary>
             Squash,
-            /// <summary>Fades the alpha. Overlapping layers (an outline behind a background) show through each other halfway.</summary>
+            /// <summary>
+            /// Fades the alpha. Overlapping layers (an outline behind a background) show through each other halfway.
+            /// </summary>
             Fade
         }
 
@@ -167,8 +163,6 @@ namespace MathQuest.Battle.Characters
             group.alpha = to;
         }
 
-        // Opening: a thin line stretches open to full height with a little overshoot. Closing: a quick swell, then it
-        // flattens to a line (and a touch wider) and is gone. The box is never see-through in between.
         private static IEnumerator Squash(CanvasGroup group, bool open, float seconds)
         {
             Transform box = group.transform;
@@ -186,7 +180,6 @@ namespace MathQuest.Battle.Characters
                 }
                 else
                 {
-                    // Swell for the first fifth, then flatten.
                     y = k < 0.2f ? Mathf.Lerp(1f, 1.08f, k / 0.2f) : Mathf.Lerp(1.08f, 0f, Mathf.SmoothStep(0f, 1f, (k - 0.2f) / 0.8f));
                     x = Mathf.Lerp(1f, 1.08f, k);
                 }
@@ -207,9 +200,8 @@ namespace MathQuest.Battle.Characters
         }
 
         /// <summary>
-        /// Dissolves the character on this side with its Defeat Dissolve material, from whole to gone over
-        /// the given seconds. Does nothing if the character has no Defeat Dissolve. Each call gets its own
-        /// copy of the material, so the shared material asset is never changed.
+        /// Dissolves the character on this side with its Defeat Dissolve material, from whole to gone over the given
+        /// seconds.
         /// </summary>
         public IEnumerator Dissolve(CharacterRole role, float seconds)
         {
@@ -244,8 +236,8 @@ namespace MathQuest.Battle.Characters
         public bool IsDefeated(CharacterRole role) => SlotFor(role).health <= 0;
 
         /// <summary>
-        /// Takes hearts from one side: the last full heart loses its fill, and the hurt
-        /// animation plays if the character prefab has an Animator with a "hurt" trigger.
+        /// Takes hearts from one side: the last full heart loses its fill, and the hurt animation plays if the
+        /// character prefab has an Animator with a "hurt" trigger.
         /// </summary>
         public void Damage(CharacterRole role, int amount = 1)
         {
@@ -258,7 +250,6 @@ namespace MathQuest.Battle.Characters
             UpdateHeartbeat(slot);
         }
 
-        // The player's last heart gets a soft heartbeat; any other count (more hearts, or none) stops it. Not the enemy.
         private void UpdateHeartbeat(CharacterSlot slot)
         {
             if (slot == playerSlot)
@@ -276,7 +267,7 @@ namespace MathQuest.Battle.Characters
         [Tooltip("Seconds the flinch takes to travel from a lost heart to each next one.")]
         [SerializeField, Min(0f)] private float heartBumpStagger = 0.04f;
 
-        /// <summary>Pops this side's hearts in one after another. Call as the name and hearts fade in.</summary>
+        /// <summary>Pops this side's hearts in one after another.</summary>
         public void PlayHeartsAppear(CharacterRole role)
         {
             CharacterSlot slot = SlotFor(role);
@@ -296,7 +287,6 @@ namespace MathQuest.Battle.Characters
         private static HeartView[] Hearts(CharacterSlot slot) =>
             slot.heartHolder != null ? slot.heartHolder.GetComponentsInChildren<HeartView>(false) : new HeartView[0];
 
-        // The hearts past the health left break; the ones still standing flinch, the nearest first.
         private void LoseHearts(CharacterSlot slot)
         {
             if (slot.bar != null)
@@ -328,7 +318,6 @@ namespace MathQuest.Battle.Characters
             UpdateCritical(slot, hearts);
         }
 
-        // One heart left (of more than one): it beats and trembles.
         private static bool IsLastHit(CharacterSlot slot) => slot.health == 1 && slot.maxHealth > 1;
 
         // Only the player's beating heart plays the heartbeat sound.
@@ -385,10 +374,6 @@ namespace MathQuest.Battle.Characters
             TrySetTrigger(slot, "hurt");
         }
 
-        /// <summary>
-        /// Sets a trigger on the first Animator that has it: the one on the holder (PlayerModel or
-        /// EnemyModel), or one inside the spawned character prefab. False if none has it.
-        /// </summary>
         private static bool TrySetTrigger(CharacterSlot slot, string trigger)
         {
             var animators = new System.Collections.Generic.List<Animator>();
@@ -433,25 +418,19 @@ namespace MathQuest.Battle.Characters
             };
         }
 
-        /// <summary>
-        /// Starts this side's attack animation for the difficulty. False if there is no such
-        /// animation (no Animator, or no matching trigger), so the caller can skip waiting for it.
-        /// </summary>
+        /// <summary>Starts this side's attack animation for the difficulty.</summary>
         public bool TryPlayAttack(CharacterRole role, QuestionDifficulty difficulty)
         {
             return TrySetTrigger(SlotFor(role), AttackTrigger(difficulty));
         }
 
-        /// <summary>Starts an attack animation by its Animator trigger name. False if no Animator has that trigger.</summary>
+        /// <summary>Starts an attack animation by its Animator trigger name.</summary>
         public bool TryPlayAttackTrigger(CharacterRole role, string trigger)
         {
             return !string.IsNullOrEmpty(trigger) && TrySetTrigger(SlotFor(role), trigger);
         }
 
-        /// <summary>
-        /// The receiver of this side's animation events (on PlayerModel or EnemyModel, next to the
-        /// Animator). Added automatically if the holder has an Animator but no receiver yet.
-        /// </summary>
+        /// <summary>The receiver of this side's animation events (on PlayerModel or EnemyModel, next to the Animator).</summary>
         public CharacterAnimationEvents GetAnimationEvents(CharacterRole role)
         {
             RectTransform holder = SlotFor(role).modelHolder;
@@ -468,7 +447,7 @@ namespace MathQuest.Battle.Characters
             return events;
         }
 
-        /// <summary>Shows one character on the side its role says. Hearts above 0 replace the character's own Max Hearts.</summary>
+        /// <summary>Shows one character on the side its role says.</summary>
         public void Apply(CharacterResource character, int hearts = 0)
         {
             bool isPlayer = character.role == CharacterRole.Player;
@@ -476,8 +455,8 @@ namespace MathQuest.Battle.Characters
 
             slot.character = character;
 
-            // The player is the boy or the girl the player chose, under the name they typed. Both come from
-            // the save (loaded now if it has not been yet); the Display Name is only the fallback.
+            // The player is the boy or the girl the player chose, under the name they typed. Both come from the save
+            // (loaded now if it has not been yet); the Display Name is only the fallback.
             if (isPlayer)
             {
                 _ = SaveSystem.Data;
@@ -513,10 +492,9 @@ namespace MathQuest.Battle.Characters
             }
         }
 
-        // Model Scale grows the model from its feet (the bottom of its rect, where the Root anchor is) so it keeps standing
-        // on the same spot; Model Offset then moves it. Effects are not children of the model, so their size is not
-        // touched; the anchors they spawn on are inside the model, so they move with it. The bubble moves as far as the
-        // head (Top anchor) did, and the name and hearts as far as the middle (Center anchor) did. The shadow is left alone.
+        // Model Scale grows the model from its feet (the bottom of its rect, where the Root anchor is) so it keeps
+        // standing on the same spot; Model Offset then moves it. Effects are not children of the model, so their size
+        // is not touched; the anchors they spawn on are inside the model, so they move with it.
         private static void ApplyModelLayout(CharacterSlot slot, float modelScale, Vector2 modelOffset)
         {
             float scale = modelScale > 0f ? modelScale : 1f;
@@ -584,10 +562,9 @@ namespace MathQuest.Battle.Characters
 
             if (moved)
             {
-                model.anchoredPosition += modelOffset; // in the holder's own UI units
+                model.anchoredPosition += modelOffset;
             }
 
-            // The bubble follows the head and the name and hearts follow the middle, however far they went.
             if (dialogue != null && top != null)
             {
                 dialogue.position += Flat(top.position - topBefore);
@@ -633,8 +610,6 @@ namespace MathQuest.Battle.Characters
                 return;
             }
 
-            // Bar or hearts, as Gameplay Config says: each spawns into its own holder, and the other holder is hidden.
-            // Either way the health is the same whole number.
             bool useBar = GameConfig.CurrentHealthDisplay == HealthDisplay.Bar
                           && slot.healthBarHolder != null && healthBarPrefab != null;
             slot.heartHolder.gameObject.SetActive(!useBar);
@@ -660,7 +635,6 @@ namespace MathQuest.Battle.Characters
                 }
             }
 
-            // Remove extras from the end.
             for (int i = slot.heartHolder.childCount - 1; i >= 0 && shown > count; i--)
             {
                 Transform child = slot.heartHolder.GetChild(i);
@@ -685,7 +659,6 @@ namespace MathQuest.Battle.Characters
                 shown++;
             }
 
-            // Every heart starts full.
             slot.health = count;
             ShowFilledHearts(slot);
 
@@ -695,9 +668,10 @@ namespace MathQuest.Battle.Characters
             }
         }
 
-        // The bar spawns into the HealthbarSlot, like hearts into the HeartHolder. The stats box's layout would resize the
-        // prefab itself (and stretch the bar to the heart's height), so the slot is what the layout sizes: it takes the
-        // space everything the bar draws needs, heart included, and the bar keeps exactly the size it has in its prefab.
+        // The bar spawns into the HealthbarSlot, like hearts into the HeartHolder. The stats box's layout would resize
+        // the prefab itself (and stretch the bar to the heart's height), so the slot is what the layout sizes: it takes
+        // the space everything the bar draws needs, heart included, and the bar keeps exactly the size it has in its
+        // prefab.
         private void ShowBar(CharacterSlot slot, int count)
         {
             RectTransform holder = slot.healthBarHolder;

@@ -11,25 +11,15 @@ namespace MathQuest.UI.LevelMap
 {
     public enum LevelNodeState
     {
-        /// <summary>Not reached yet (or no level made for this spot). Shows Locked; cannot be selected.</summary>
+        /// <summary>Not reached yet (or no level made for this spot).</summary>
         Locked,
-        /// <summary>Reached but not finished: the current level. Stars show empty.</summary>
+        /// <summary>Reached but not finished: the current level.</summary>
         Unlocked,
         /// <summary>Finished at least once. Stars show the best result; selecting it shows its stats.</summary>
         Completed
     }
 
-    /// <summary>
-    /// One level on the level map (the Level prefab). Turns its children on and off for its state:
-    ///
-    ///                          Locked   Unlocked            Completed
-    ///   Locked                 on       off                 off
-    ///   LevelStarLayoutHolder  off      on (empty stars)    on (best stars filled)
-    ///   LevelStatsHolder       off      off                 on when selected
-    ///
-    /// Tapping an unlocked or completed level selects it (LevelMapView keeps one selected at a time).
-    /// It never opens the level; a Proceed button will do that.
-    /// </summary>
+    /// <summary>One level on the level map (the Level prefab).</summary>
     [DisallowMultipleComponent]
     public sealed class LevelNode : MonoBehaviour, IPointerClickHandler
     {
@@ -44,7 +34,7 @@ namespace MathQuest.UI.LevelMap
         [SerializeField] private GameObject starHolder;
 
         [Header("Stars")]
-        [Tooltip("The star holders from left to right. Star 1 fills first.")]
+        [Tooltip("The star holders from left to right.")]
         [SerializeField] private RectTransform[] stars = Array.Empty<RectTransform>();
         [Tooltip("The child of each star holder turned on when that star is earned.")]
         [SerializeField] private string starFillName = "StarFill";
@@ -96,8 +86,7 @@ namespace MathQuest.UI.LevelMap
             Refresh();
         }
 
-        /// <param name="stars">Best stars earned (Completed only).</param>
-        /// <param name="bestTime">Best answering time in seconds (Completed only).</param>
+        /// <summary>Best stars earned (Completed only).</summary>
         public void SetProgress(LevelNodeState state, int stars = 0, float bestTime = 0f)
         {
             State = state;
@@ -162,7 +151,7 @@ namespace MathQuest.UI.LevelMap
             }
         }
 
-        /// <summary>Hides the earned stars until <see cref="PopInStars"/> shows them.</summary>
+        /// <summary>Hides the earned stars until PopInStars shows them.</summary>
         public void HideStarsForPopIn()
         {
             revealedStars = 0;
@@ -170,8 +159,8 @@ namespace MathQuest.UI.LevelMap
         }
 
         /// <summary>
-        /// The earned stars pop in one after another, like on the results panel: each appears bigger and eases down
-        /// to its normal size, the next one starting <paramref name="interval"/> seconds later.
+        /// The earned stars pop in one after another, like on the results panel: each appears bigger and eases down to
+        /// its normal size, the next one starting interval seconds later.
         /// </summary>
         public IEnumerator PopInStars(float interval, float duration, float startScale)
         {
@@ -184,7 +173,7 @@ namespace MathQuest.UI.LevelMap
                 if (fill != null)
                 {
                     StartCoroutine(PopIn(fill, duration, startScale));
-                    AudioManager.Play(Sfx.MapStar); // a soft twinkle; the results screen has the big dings
+                    AudioManager.Play(Sfx.MapStar);
                 }
 
                 if (i < Stars - 1)
@@ -204,7 +193,7 @@ namespace MathQuest.UI.LevelMap
             for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
             {
                 float t = time / duration;
-                float eased = 1f - (1f - t) * (1f - t) * (1f - t); // eases out: quick at first, then settles
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
                 star.localScale = Vector3.LerpUnclamped(normal * startScale, normal, eased);
                 yield return null;
             }

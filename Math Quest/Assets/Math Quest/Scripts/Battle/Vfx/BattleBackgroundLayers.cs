@@ -5,11 +5,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Vfx
 {
-    /// <summary>
-    /// The battle's background Images, back to front, under BattleCanvas > Environement. Each layer has its own Canvas
-    /// (Override Sorting) so ambience can be drawn between them:
-    /// Background-3 -40, Background-2 -30, FillerGround -20, Background-1 -10, Foreground 200.
-    /// </summary>
+    /// <summary>The battle's background Images, back to front, under BattleCanvas > Environement.</summary>
     [Serializable]
     public sealed class BattleBackgroundLayers
     {

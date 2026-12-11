@@ -8,13 +8,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Answers
 {
-    /// <summary>
-    /// The KeypadHolder prefab: a calculator-style number keypad. The display shows ? until
-    /// something is typed; digits replace a lone 0, the sign key flips the sign at any time,
-    /// C clears and DEL removes the last character. There is no submit key of its own: the
-    /// battle's one SubmitButton hands the answer in. It does not decide whether the answer
-    /// is correct. Key labels live in the prefab, so restyle them there.
-    /// </summary>
+    /// <summary>The KeypadHolder prefab: a calculator-style number keypad.</summary>
     [DisallowMultipleComponent]
     public sealed class NumberKeypadPanel : MonoBehaviour
     {
@@ -89,7 +83,7 @@ namespace MathQuest.Battle.Answers
             deleteButton.onClick.AddListener(Delete);
         }
 
-        /// <summary>Resets the keypad. <paramref name="onChanged"/> fires after every key press.</summary>
+        /// <summary>Resets the keypad. onChanged fires after every key press.</summary>
         public void Show(Action onChanged)
         {
             changed = onChanged;
@@ -98,10 +92,7 @@ namespace MathQuest.Battle.Answers
             Refresh();
         }
 
-        /// <summary>
-        /// Hides the keypad without taking it out of the layout, and stops it taking input. If
-        /// the prefab has an Animator its intro animation is held back until Reveal().
-        /// </summary>
+        /// <summary>Hides the keypad without taking it out of the layout, and stops it taking input.</summary>
         public void Conceal()
         {
             if (animator != null)
@@ -115,8 +106,8 @@ namespace MathQuest.Battle.Answers
         }
 
         /// <summary>
-        /// Lets the keypad take input and shows it: by playing its Animator's intro animation if
-        /// it has one, otherwise by fading in over <paramref name="fadeDuration"/>.
+        /// Lets the keypad take input and shows it: by playing its Animator's intro animation if it has one, otherwise
+        /// by fading in over fadeDuration.
         /// </summary>
         public void Reveal(float fadeDuration)
         {
@@ -125,7 +116,7 @@ namespace MathQuest.Battle.Answers
 
             if (animator != null)
             {
-                animator.enabled = true; // starts its state from the beginning
+                animator.enabled = true;
             }
             else
             {
@@ -233,7 +224,7 @@ namespace MathQuest.Battle.Answers
                 return;
             }
 
-            ResetInput(); // Nothing left to delete, so back to the empty ? display.
+            ResetInput();
             Changed();
         }
 

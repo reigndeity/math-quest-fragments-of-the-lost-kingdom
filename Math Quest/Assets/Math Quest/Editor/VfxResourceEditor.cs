@@ -5,9 +5,7 @@ using UnityEngine;
 namespace MathQuest.Editor
 {
     /// <summary>
-    /// The inspector of a VFX asset. Steps are grouped under Start, Impact and End, in the order
-    /// the skill plays them. Each step is a small card with what you change most (prefab, where,
-    /// delay, travel); the rest is behind a "More" foldout.
+    /// The inspector of a VFX asset. Steps are grouped under Start, Impact and End, in the order the skill plays them.
     /// </summary>
     [CustomEditor(typeof(VfxResource))]
     public sealed class VfxResourceEditor : UnityEditor.Editor
@@ -67,7 +65,7 @@ namespace MathQuest.Editor
             EditorGUILayout.Space(8f);
 
             Rect bar = EditorGUILayout.GetControlRect(false, 22f);
-            EditorGUI.DrawRect(new Rect(bar.x, bar.y, 4f, bar.height), color); // just the coloured edge, no filled bar
+            EditorGUI.DrawRect(new Rect(bar.x, bar.y, 4f, bar.height), color);
             GUI.Label(new Rect(bar.x + 10f, bar.y + 2f, bar.width - 80f, 18f), title, EditorStyles.boldLabel);
 
             if (GUI.Button(new Rect(bar.xMax - 64f, bar.y + 1f, 62f, 20f), "+ Step"))
@@ -113,14 +111,12 @@ namespace MathQuest.Editor
             step.FindPropertyRelative("trigger").enumValueIndex = (int)trigger;
             step.FindPropertyRelative("delay").floatValue = 0f;
             step.FindPropertyRelative("prefab").objectReferenceValue = null;
-            // Start effects usually begin on the caster, impact effects land on the target.
             step.FindPropertyRelative("position").enumValueIndex =
                 (int)(trigger == VfxTrigger.Start ? VfxPosition.Caster : VfxPosition.Target);
             step.FindPropertyRelative("anchor").enumValueIndex = (int)VfxAnchorPoint.Center;
             step.FindPropertyRelative("travel").boolValue = false;
             if (shake)
             {
-                // Sensible starting values: a short, hard hit that fades out.
                 step.FindPropertyRelative("shakeDuration").floatValue = 0.3f;
                 step.FindPropertyRelative("shakeStrength").floatValue = 20f;
                 step.FindPropertyRelative("shakeFrequency").floatValue = 30f;
@@ -132,14 +128,12 @@ namespace MathQuest.Editor
             step.isExpanded = true;
         }
 
-        // Draws one card. Returns true if its remove button was pressed.
         private static bool DrawStep(SerializedProperty step)
         {
             bool remove = false;
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
 
-            // Title row: foldout with the prefab's name, and the remove button.
             bool isShake = step.FindPropertyRelative("kind").enumValueIndex == (int)VfxStepKind.CameraShake;
             Object prefab = step.FindPropertyRelative("prefab").objectReferenceValue;
             EditorGUILayout.BeginHorizontal();
@@ -160,7 +154,6 @@ namespace MathQuest.Editor
             }
             else if (step.isExpanded)
             {
-                // The things you change most.
                 EditorGUILayout.PropertyField(step.FindPropertyRelative("prefab"), GUIContent.none);
 
                 EditorGUILayout.BeginHorizontal();
@@ -275,7 +268,6 @@ namespace MathQuest.Editor
             EditorGUI.indentLevel--;
         }
 
-        // A property with a small label in a fixed-width box, for packing several into one row.
         private static void Labeled(string label, SerializedProperty property, float labelWidth, float fieldWidth)
         {
             float oldWidth = EditorGUIUtility.labelWidth;

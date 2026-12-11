@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace MathQuest.Battle.Answers
 {
     /// <summary>
-    /// A tile in the pool. Lives on the tile prefab. Tapping is handled by the button;
-    /// dragging is forwarded to the owner (an <see cref="IExpressionDragHost"/>).
+    /// A tile in the pool. Lives on the tile prefab. Tapping is handled by the button; dragging is forwarded to the
+    /// owner (an IExpressionDragHost).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ExpressionTileView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
@@ -27,7 +27,7 @@ namespace MathQuest.Battle.Answers
             label.text = math;
         }
 
-        /// <summary>Connects this view to its input so drags can be reported. Not called on drag ghosts.</summary>
+        /// <summary>Connects this view to its input so drags can be reported.</summary>
         public void Bind(IExpressionDragHost builder, string id)
         {
             owner = builder;
@@ -35,8 +35,8 @@ namespace MathQuest.Battle.Answers
         }
 
         /// <summary>
-        /// Shows or hides the tile while keeping its place in the pool, so the pool does not
-        /// reflow when a tile is placed in a slot.
+        /// Shows or hides the tile while keeping its place in the pool, so the pool does not reflow when a tile is
+        /// placed in a slot.
         /// </summary>
         public void SetAvailable(bool available)
         {

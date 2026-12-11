@@ -5,8 +5,8 @@ using UnityEngine.UI;
 namespace MathQuest.UI.Common
 {
     /// <summary>
-    /// Put on a Button: clicking it shows, hides or toggles the target object.
-    /// Used to open and close panels without any menu logic.
+    /// Put on a Button: clicking it shows, hides or toggles the target object. Used to open and close panels without
+    /// any menu logic.
     /// </summary>
     [RequireComponent(typeof(Button))]
     public class PanelToggleButton : MonoBehaviour
@@ -16,7 +16,7 @@ namespace MathQuest.UI.Common
         [SerializeField] private GameObject target;
         [SerializeField] private PanelAction action = PanelAction.Show;
 
-        [Tooltip("On: the loading transition (the circle) plays while the panel changes. If a button has several of these, tick it on all of them so they share one transition.")]
+        [Tooltip("On: the loading transition (the circle) plays while the panel changes.")]
         [SerializeField] private bool useTransition;
 
         private Button button;

@@ -5,16 +5,15 @@ using UnityEngine;
 namespace MathQuest.Testing
 {
     /// <summary>
-    /// The battle's dev tools in one place. Put it on a GameObject called DebugController and assign it
-    /// on the BattleController. While that object is active the tools work; deactivate it (or remove it)
-    /// and the battle plays normally.
+    /// The battle's dev tools in one place. Put it on a GameObject called DebugController and assign it on the
+    /// BattleController.
     /// </summary>
     public sealed class BattleDebugController : MonoBehaviour
     {
         [Header("Answer hint")]
         [Tooltip("Shows the correct answer of the current question on screen (and in the Console), so you do not have to remember them.")]
         [SerializeField] private bool showAnswerHint = true;
-        [Tooltip("The AnswerHint prefab. Its color, size, position and font are set on the prefab. Empty: a plain one is created in code.")]
+        [Tooltip("The AnswerHint prefab. Its color, size, position and font are set on the prefab.")]
         [SerializeField] private TEXDraw answerHintPrefab;
 
         [Header("Force a skill")]
@@ -24,11 +23,9 @@ namespace MathQuest.Testing
         [SerializeField] private SkillResource playerSkill;
 
         [Header("Test level")]
-        [Tooltip("On: the battle plays the Test Level below instead of the level picked on the map (or the BattleController's), "
-                 + "and every answer method's tutorial shows each time. Off: normal gameplay.")]
+        [Tooltip("On: the battle plays the Test Level below instead of the level picked on the map (or the BattleController's), and every answer method's tutorial shows each time.")]
         [SerializeField] private bool playTestLevel;
-        [Tooltip("The level played while Play Test Level is on. LevelResource_TutorialDemo asks one question of each answer "
-                 + "method: multiple choice, keypad, then expression builder.")]
+        [Tooltip("The level played while Play Test Level is on.")]
         [SerializeField] private LevelResource testLevel;
 
         /// <summary>True while this object is active and Show Answer Hint is on.</summary>

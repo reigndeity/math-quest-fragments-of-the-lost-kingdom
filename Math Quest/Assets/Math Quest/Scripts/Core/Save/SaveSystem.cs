@@ -6,8 +6,8 @@ using UnityEngine;
 namespace MathQuest.Core.Save
 {
     /// <summary>
-    /// Everything the game remembers between sessions. Saved as one JSON file, so new things
-    /// (level progress, stars, best times) are just new fields here.
+    /// Everything the game remembers between sessions. Saved as one JSON file, so new things (level progress, stars,
+    /// best times) are just new fields here.
     /// </summary>
     [Serializable]
     public sealed class SaveData
@@ -51,10 +51,7 @@ namespace MathQuest.Core.Save
         }
     }
 
-    /// <summary>
-    /// Loads, saves and resets the save file. The file lives in Application.persistentDataPath, which works on
-    /// Android without any permission and is kept when the game updates.
-    /// </summary>
+    /// <summary>Loads, saves and resets the save file.</summary>
     public static class SaveSystem
     {
         private const string FileName = "savegame.json";
@@ -177,8 +174,8 @@ namespace MathQuest.Core.Save
         }
 
         /// <summary>
-        /// Saves a win. A better result replaces the old one, and a worse one never does: stars only go up and the
-        /// best time only goes down. Winning a level is what opens the next one.
+        /// Saves a win. A better result replaces the old one, and a worse one never does: stars only go up and the best
+        /// time only goes down.
         /// </summary>
         public static void RecordWin(LevelResource level, int stars, float answeringTime)
         {
@@ -227,7 +224,7 @@ namespace MathQuest.Core.Save
             }
         }
 
-        /// <summary>Erases the save and everything remembered from it. Level progress will be cleared here later too.</summary>
+        /// <summary>Erases the save and everything remembered from it.</summary>
         public static void Reset()
         {
             data = new SaveData();

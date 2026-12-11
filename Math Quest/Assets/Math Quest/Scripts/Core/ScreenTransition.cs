@@ -6,19 +6,8 @@ using UnityEngine;
 namespace MathQuest.Core
 {
     /// <summary>
-    /// The game's loading transition: pixel squares cover the screen (Pixel Ripple unless another style is asked
-    /// for), whatever has to change is changed while the screen is covered, then the squares uncover it again.
-    ///
-    /// Use it from anywhere:
-    ///   ScreenTransition.Run(() => panel.SetActive(true));                  // change something while covered
-    ///   ScreenTransition.Run(() => LoadSomething());                        // or a coroutine to wait for
-    ///   ScreenTransition.Run(() => LoadSomething(), WipeStyle.PixelWave);   // with another look
-    ///   SceneLoader.Replace("Battle", scene, true);                         // swap scenes behind it
-    ///
-    /// The transition lives in a prefab at Resources/ScreenTransition. It is created the first time it is needed and
-    /// stays for the whole game, so it works from every scene, including when a scene is played on its own. The
-    /// squares are drawn by a <see cref="ScreenWipe"/>; put one on the prefab to tune its colors and timing, or leave
-    /// it out and a default one is added.
+    /// The game's loading transition: pixel squares cover the screen (Pixel Ripple unless another style is asked for),
+    /// whatever has to change is changed while the screen is covered, then the squares uncover it again.
     /// </summary>
     public sealed class ScreenTransition : MonoBehaviour
     {
@@ -28,7 +17,7 @@ namespace MathQuest.Core
 
         [Tooltip("The look used by every Run that does not ask for one.")]
         [SerializeField] private WipeStyle defaultStyle = WipeStyle.PixelRipple;
-        [Tooltip("The ScreenWipe that draws the squares. Empty: the one on this object, or a new one.")]
+        [Tooltip("The ScreenWipe that draws the squares.")]
         [SerializeField] private ScreenWipe wipe;
 
         private readonly List<Func<IEnumerator>> pending = new List<Func<IEnumerator>>();
@@ -127,7 +116,6 @@ namespace MathQuest.Core
                 wipe = gameObject.AddComponent<ScreenWipe>();
             }
 
-            // The circle this transition used to have (and its logo) are no longer part of it.
             foreach (string old in new[] { "Circle", "Logo" })
             {
                 Transform leftover = transform.Find(old);
@@ -165,14 +153,12 @@ namespace MathQuest.Core
             running = true;
             covered = false;
 
-            // The wipe covers the screen, calls RunPending, holds a moment, then uncovers.
             yield return wipe.Play(style, RunPending);
 
             covered = false;
             running = false;
         }
 
-        // Everything that was asked for runs while nothing can be seen.
         private IEnumerator RunPending()
         {
             covered = true;

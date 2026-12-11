@@ -3,8 +3,8 @@ using UnityEngine;
 namespace MathQuest.UI.Menu
 {
     /// <summary>
-    /// On the Menu scene's Canvas. When the scene starts after a battle, it opens the level selection panel
-    /// instead of the main menu. Otherwise nothing changes.
+    /// On the Menu scene's Canvas. When the scene starts after a battle, it opens the level selection panel instead of
+    /// the main menu. Otherwise nothing changes.
     /// </summary>
     public sealed class MenuStartRouter : MonoBehaviour
     {

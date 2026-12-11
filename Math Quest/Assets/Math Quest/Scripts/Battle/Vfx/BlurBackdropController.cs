@@ -4,27 +4,15 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Vfx
 {
-    /// <summary>
-    /// The live blur behind the answer panel, made with Unified Universal Blur (a package).
-    ///
-    /// How it fits together:
-    /// - The Universal Blur Feature on Renderer2D blurs the whole camera image every frame (the battle
-    ///   Canvas: background, ambience, characters), so nothing behind the panel pauses.
-    /// - AnswerPanel is on its own Screen Space - Overlay Canvas. The camera never draws it, so the blur
-    ///   cannot see (and re-blur) itself.
-    /// - BlurBackDrop is a full-screen Image with the UniversalBlurUI material. It shows that blur; its
-    ///   Color tints it (grey darkens it). This component fades it in and out.
-    ///
-    /// How blurry it is lives on the Universal Blur Feature (Iterations, Downsample, Scale, Offset).
-    /// </summary>
+    /// <summary>The live blur behind the answer panel, made with Unified Universal Blur (a package).</summary>
     [DisallowMultipleComponent]
     public sealed class BlurBackdropController : MonoBehaviour
     {
-        [Tooltip("The full-screen Image with the UniversalBlurUI material (BlurBackDrop), the first child of AnswerPanel so it sits behind the question and answers. Its Color tints the blur.")]
+        [Tooltip("The full-screen Image with the UniversalBlurUI material (BlurBackDrop), the first child of AnswerPanel so it sits behind the question and answers.")]
         [SerializeField] private Graphic image;
         [Tooltip("How long the blur takes to fade in.")]
         [SerializeField, Min(0.01f)] private float fadeInDuration = 0.5f;
-        [Tooltip("How long the blur takes to fade out when no duration is given. During a battle, BattleController passes its own Blur Fade Out Duration instead.")]
+        [Tooltip("How long the blur takes to fade out when no duration is given.")]
         [SerializeField, Min(0.01f)] private float fadeOutDuration = 0.8f;
 
         public float FadeInDuration => fadeInDuration;
@@ -34,7 +22,10 @@ namespace MathQuest.Battle.Vfx
         private Coroutine fade;
         private float targetAlpha;
 
-        /// <summary>True while the blur is showing or fading in (so pausing does not blur twice or fade out another panel's blur).</summary>
+        /// <summary>
+        /// True while the blur is showing or fading in (so pausing does not blur twice or fade out another panel's
+        /// blur).
+        /// </summary>
         public bool IsBlurred => targetAlpha > 0.5f;
 
         private void Awake()
@@ -67,11 +58,7 @@ namespace MathQuest.Battle.Vfx
             image.enabled = false;
         }
 
-        /// <summary>
-        /// Gets the blur ready before it fades in. The blur is live, so nothing is captured any more:
-        /// this switches the backdrop on (still invisible) and waits a frame. Kept so the battle's call
-        /// order stays the same.
-        /// </summary>
+        /// <summary>Gets the blur ready before it fades in.</summary>
         public IEnumerator Capture()
         {
             EnsureInitialized();

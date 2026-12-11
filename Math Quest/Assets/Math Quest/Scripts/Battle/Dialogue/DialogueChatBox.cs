@@ -17,9 +17,8 @@ namespace MathQuest.Battle.Dialogue
     public enum ChatBoxTextAlign { Left, Center, Justified }
 
     /// <summary>
-    /// How a speech bubble types and sizes itself to its line. Lives on the
-    /// BattleDialogueController so it can be tuned live while a bubble is on screen.
-    /// Sizes are in canvas units.
+    /// How a speech bubble types and sizes itself to its line. Lives on the BattleDialogueController so it can be tuned
+    /// live while a bubble is on screen.
     /// </summary>
     [Serializable]
     public sealed class ChatBoxSettings
@@ -27,16 +26,16 @@ namespace MathQuest.Battle.Dialogue
         [Header("Typing")]
         [Tooltip("Seconds per letter. Higher is slower.")]
         [Min(0.001f)] public float secondsPerLetter = 0.035f;
-        [Tooltip("Pause after . ! ? (half of this after , ; :). Plain lines only.")]
+        [Tooltip("Pause after . ! ? (half of this after , ; :).")]
         [Min(0f)] public float pauseAfterPunctuation = 0.3f;
 
-        [Tooltip("On: equations type glyph by glyph like the rest of the line. Off: each equation appears whole as a block.")]
+        [Tooltip("On: equations type glyph by glyph like the rest of the line.")]
         public bool typeEquations = true;
 
-        [Tooltip("Math cannot wrap inside $...$, so a very long equation would just shrink until it fits. An equation longer than this many characters is cut into pieces at its = signs (the pieces can then wrap onto the next line). Shorter equations are left alone. 0 turns this off.")]
+        [Tooltip("Math cannot wrap inside $...$, so a very long equation would just shrink until it fits.")]
         [Min(0)] public int breakEquationsLongerThan = 28;
 
-        [Tooltip("Left or Center for every line. Plain lines can also be Justified, which stretches the spaces on every line but the last and can look uneven; math lines treat Justified as Left, since stretching the gaps around an equation looks wrong.")]
+        [Tooltip("Left or Center for every line.")]
         public ChatBoxTextAlign plainTextAlign = ChatBoxTextAlign.Left;
 
         [Header("Font size")]
@@ -48,17 +47,17 @@ namespace MathQuest.Battle.Dialogue
         [Header("Bubble height")]
         [Tooltip("The bubble never gets shorter than this, however short the line is.")]
         [Min(0f)] public float minBubbleHeight = 140f;
-        [Tooltip("The tallest the bubble may get. Long lines shrink the font before they grow past this.")]
+        [Tooltip("The tallest the bubble may get.")]
         [Min(0f)] public float maxBubbleHeight = 300f;
-        [Tooltip("Which edge stays put while the height changes. Bottom keeps the bubble's tail where it is.")]
+        [Tooltip("Which edge stays put while the height changes.")]
         public ChatBoxGrow growFrom = ChatBoxGrow.Bottom;
 
         [Header("Bubble width")]
-        [Tooltip("Off: the bubble is always Max Bubble Width wide and only its height adapts. On: a short line also narrows the bubble to fit the text, down to Min Bubble Width.")]
+        [Tooltip("Off: the bubble is always Max Bubble Width wide and only its height adapts.")]
         public bool fitWidth = false;
         [Min(0f)] public float minBubbleWidth = 160f;
         [Min(0f)] public float maxBubbleWidth = 600f;
-        [Tooltip("Which side stays put while the width changes. Right keeps the tail in place on the enemy bubble (the player bubble is mirrored automatically).")]
+        [Tooltip("Which side stays put while the width changes.")]
         public ChatBoxSide growWidthFrom = ChatBoxSide.Right;
 
         // Changes whenever any value changes, so a bubble on screen can be refitted live.
@@ -87,14 +86,7 @@ namespace MathQuest.Battle.Dialogue
         }
     }
 
-    /// <summary>
-    /// The speech bubble prefab. Plain lines type with the Text Animator typewriter. Lines
-    /// containing math ($...$) show in the TEXDraw label instead: words come out letter by
-    /// letter and each equation appears at once as a block. The whole line is laid out once,
-    /// up front, so every letter appears exactly where it will stay. The bubble sizes itself
-    /// to the whole line before typing starts, and can mirror itself for the player, whose
-    /// bubble points the other way.
-    /// </summary>
+    /// <summary>The speech bubble prefab. Plain lines type with the Text Animator typewriter.</summary>
     [DisallowMultipleComponent]
     public sealed class DialogueChatBox : MonoBehaviour
     {
@@ -104,19 +96,19 @@ namespace MathQuest.Battle.Dialogue
         [SerializeField] private TMP_Text label;
 
         [Header("Math text")]
-        [Tooltip("TEXDraw label, laid out like the text label. Used for any line containing $...$. Leave empty to type everything with the plain label.")]
+        [Tooltip("TEXDraw label, laid out like the text label.")]
         [SerializeField] private TEXDraw mathLabel;
-        [Tooltip("Seconds per letter while a math line types. Only used when no chat box settings are given; normally the BattleDialogueController sets the speed.")]
+        [Tooltip("Seconds per letter while a math line types.")]
         [SerializeField, Min(0.001f)] private float mathCharDelay = 0.02f;
         [Tooltip("Pause after each equation block appears.")]
         [SerializeField, Min(0f)] private float mathBlockPause = 0.15f;
 
         [Header("Guide style")]
-        [Tooltip("The bubble picture used when a guide speaks. The prefab's own picture is used for everyone else.")]
+        [Tooltip("The bubble picture used when a guide speaks.")]
         [SerializeField] private Sprite guideSprite;
-        [Tooltip("The tail that is shown only in the guide style (it hangs below the bubble). Leave it switched off in the prefab.")]
+        [Tooltip("The tail that is shown only in the guide style (it hangs below the bubble).")]
         [SerializeField] private GameObject guideTail;
-        [Tooltip("Where the text sits inside the bubble in the guide style. Offset from the middle.")]
+        [Tooltip("Where the text sits inside the bubble in the guide style.")]
         [SerializeField] private Vector2 guideTextOffset = Vector2.zero;
         [Tooltip("How much smaller the text area is than the bubble in the guide style (negative = padding on both sides).")]
         [SerializeField] private Vector2 guideTextSizeDelta = new Vector2(-50f, -50f);
@@ -125,30 +117,30 @@ namespace MathQuest.Battle.Dialogue
 
         private Coroutine mathRoutine;
 
-        // Math-line reveal. The line is parsed by TEXDraw once; letters are then made visible by
-        // changing their alpha, so the layout never changes while typing.
-        private int mathCut;                  // characters of the line revealed so far
-        private int[] plainBefore;            // plainBefore[i] = pixel-text letters before index i
-        private int plainTotal;               // pixel-text letters in the whole line
+        // Math-line reveal. The line is parsed by TEXDraw once; letters are then made visible by changing their alpha,
+        // so the layout never changes while typing.
+        private int mathCut;
+        private int[] plainBefore;
+        private int plainTotal;
         private readonly List<CharAtom> plainAtoms = new List<CharAtom>();
         private bool warnedNoLetters;
         private bool warnedNoGlyphs;
 
-        // Glyph-by-glyph equations. The line is split into plain and equation segments in the
-        // source text, and the same segments are found in TEXDraw's layout; glyphs of a segment
-        // are then faded in as that segment's characters are typed.
+        // Glyph-by-glyph equations. The line is split into plain and equation segments in the source text, and the same
+        // segments are found in TEXDraw's layout; glyphs of a segment are then faded in as that segment's characters
+        // are typed.
         private struct SourceSegment { public int start, end, units; public bool isEquation; }
         private struct Fade { public CharAtom letter; public FractionAtom bar; }
 
         private static readonly FieldInfo FractionColor =
             typeof(FractionAtom).GetField("color", BindingFlags.Instance | BindingFlags.NonPublic);
 
-        private bool? glyphMode;              // null until decided for the current line
-        private bool[] typeable;              // characters that cost typing time
-        private int[] unitBefore;             // typeable characters before index i, within its segment
+        private bool? glyphMode;
+        private bool[] typeable;
+        private int[] unitBefore;
         private readonly List<SourceSegment> sourceSegments = new List<SourceSegment>();
         private readonly List<List<Fade>> treeSegments = new List<List<Fade>>();
-        private CanvasGroup mathGroup;        // hides the whole math label while TEXDraw settles
+        private CanvasGroup mathGroup; // hides the whole math label while TEXDraw settles
 
         private string currentText;
         private bool usingMath;
@@ -158,7 +150,7 @@ namespace MathQuest.Battle.Dialogue
         private bool designRead;
         private float designBottom, designMiddle, designTop;
         private float designLeft, designCenter, designRight;
-        private bool isGuide; // set by SetGuideStyle
+        private bool isGuide;
 
         /// <summary>True from Show until the line has finished typing or was skipped.</summary>
         public bool IsTyping { get; private set; }
@@ -166,7 +158,7 @@ namespace MathQuest.Battle.Dialogue
         /// <summary>Fires once when the current line finishes typing, or is skipped.</summary>
         public event Action Typed;
 
-        /// <summary>Fires for every letter (or equation piece) that appears while typing. Used for the typing sound.</summary>
+        /// <summary>Fires for every letter (or equation piece) that appears while typing.</summary>
         public event Action<char> LetterTyped;
 
         // Set while a skip is jumping to the end, so the letters that appear all at once make no sound.
@@ -190,8 +182,8 @@ namespace MathQuest.Battle.Dialogue
             }
         }
 
-        // TEXDraw sometimes parses the line again by itself (for example when the font texture is
-        // rebuilt), which replaces its letter objects. Look them up again every frame while typing.
+        // TEXDraw sometimes parses the line again by itself (for example when the font texture is rebuilt), which
+        // replaces its letter objects. Look them up again every frame while typing.
         private void LateUpdate()
         {
             if (usingMath && mathRoutine != null)
@@ -217,14 +209,14 @@ namespace MathQuest.Battle.Dialogue
         }
 
         /// <summary>
-        /// Switches between the normal bubble (player and enemy) and the guide's: its own picture, the
-        /// tail, and its own text padding. Call it right after the bubble is created, before Show.
+        /// Switches between the normal bubble (player and enemy) and the guide's: its own picture, the tail, and its
+        /// own text padding.
         /// </summary>
         public void SetGuideStyle(bool guide)
         {
             if (!guide)
             {
-                return; // a new bubble already is the normal style
+                return;
             }
 
             isGuide = true;
@@ -298,7 +290,7 @@ namespace MathQuest.Battle.Dialogue
 
             ApplySpeed();
             ApplyTextStyle();
-            Refit(); // size the bubble to the whole line before typing starts
+            Refit();
 
             IsTyping = true;
             if (hasMath)
@@ -326,7 +318,7 @@ namespace MathQuest.Battle.Dialogue
             ReadDesign(root);
 
             RectTransform textRect = usingMath ? mathLabel.rectTransform : label.rectTransform;
-            Vector2 inset = -textRect.sizeDelta; // the text is stretched inside the bubble
+            Vector2 inset = -textRect.sizeDelta;
 
             // Always find the font size and height at the widest the bubble may be.
             float maxWidth = Mathf.Max(fit.minBubbleWidth, fit.maxBubbleWidth);
@@ -406,11 +398,10 @@ namespace MathQuest.Battle.Dialogue
             }
 
             muteLetters = true;
-            typewriter.SkipTypewriter(); // fires onTextShowed, which finishes the line
+            typewriter.SkipTypewriter();
             muteLetters = false;
         }
 
-        // Height the whole line needs at this font size, at the given text width.
         private float Measure(float size, float width)
         {
             if (usingMath)
@@ -430,7 +421,6 @@ namespace MathQuest.Battle.Dialogue
             return label.GetPreferredValues(currentText, width, float.PositiveInfinity).y;
         }
 
-        // Width of the whole line on a single row at this font size.
         private float NaturalWidth(float size)
         {
             if (usingMath)
@@ -459,8 +449,8 @@ namespace MathQuest.Battle.Dialogue
                        : side == ChatBoxSide.Middle ? designCenter
                        : designRight;
 
-            // The edge is measured in the bubble's own space. A mirrored bubble (scale x = -1)
-            // has that space flipped relative to its parent, so the position flips with it.
+            // The edge is measured in the bubble's own space. A mirrored bubble (scale x = -1) has that space flipped
+            // relative to its parent, so the position flips with it.
             float mirror = root.localScale.x < 0f ? -1f : 1f;
 
             root.pivot = new Vector2(pivotX, root.pivot.y);
@@ -484,8 +474,8 @@ namespace MathQuest.Battle.Dialogue
                 }
             }
 
-            // TEXDraw lines (math): its horizontal alignment is a number, 0 left, 0.5 centre, 1 right.
-            // Justified is treated as Left here: stretching the gaps around an equation looks wrong.
+            // TEXDraw lines (math): its horizontal alignment is a number, 0 left, 0.5 centre, 1 right. Justified is
+            // treated as Left here: stretching the gaps around an equation looks wrong.
             if (mathLabel != null && fit != null)
             {
                 float x = fit.plainTextAlign == ChatBoxTextAlign.Center ? 0.5f : 0f;
@@ -599,10 +589,10 @@ namespace MathQuest.Battle.Dialogue
             plainTotal = count;
         }
 
-        // Shows the first `cut` characters of the line. Equations that are not revealed yet are
-        // hidden by one transparent-colour command placed right before the first of them (always
-        // between a space and a '$', so it never splits a word). Pixel-text letters are hidden
-        // one by one by their alpha, which does not touch the layout.
+        // Shows the first `cut` characters of the line. Equations that are not revealed yet are hidden by one
+        // transparent-colour command placed right before the first of them (always between a space and a '$', so it
+        // never splits a word). Pixel-text letters are hidden one by one by their alpha, which does not touch the
+        // layout.
         private void SetMathReveal(int cut)
         {
             if (mathLabel == null || currentText == null)
@@ -640,7 +630,7 @@ namespace MathQuest.Battle.Dialogue
                 mathLabel.text = composed;
             }
 
-            mathLabel.CalculateLayoutInputHorizontal(); // parses and boxes now if the text changed
+            mathLabel.CalculateLayoutInputHorizontal();
 
             CollectPlainAtoms();
             ApplyLetters();
@@ -659,8 +649,8 @@ namespace MathQuest.Battle.Dialogue
             }
         }
 
-        // The pixel-text letters are the characters of the words that sit directly in the paragraph.
-        // Anything inside an equation is deeper and is left alone.
+        // The pixel-text letters are the characters of the words that sit directly in the paragraph. Anything inside an
+        // equation is deeper and is left alone.
         private void VisitForLetters(Atom atom)
         {
             if (atom == null)
@@ -710,7 +700,6 @@ namespace MathQuest.Battle.Dialogue
             int shown = plainBefore[Mathf.Clamp(mathCut, 0, plainBefore.Length - 1)];
             int visible = plainTotal <= 0 ? n : Mathf.RoundToInt(shown * (float)n / plainTotal);
 
-            // A letter is fully visible at the text's own alpha, or fully transparent.
             byte fullAlpha = (byte)Mathf.RoundToInt(mathLabel.color.a * 255f);
 
             bool changed = false;
@@ -736,12 +725,11 @@ namespace MathQuest.Battle.Dialogue
             }
         }
 
-        // ---- breaking long equations ---------------------------------------------------------
+        // breaking long equations
 
-        // Cuts every $...$ longer than maxLength into pieces at its top-level = signs:
-        //   $3(b-a)^2=3(5)^2=75$   becomes   $3(b-a)^2$ $=3(5)^2$ $=75$
-        // A space sits between the pieces, so the line can wrap there. Short equations such as
-        // $m=-2$ are left alone.
+        // Cuts every $...$ longer than maxLength into pieces at its top-level = signs: $3(b-a)^2=3(5)^2=75$ becomes
+        // $3(b-a)^2$ $=3(5)^2$ $=75$ A space sits between the pieces, so the line can wrap there. Short equations such
+        // as $m=-2$ are left alone.
         private static string BreakLongEquations(string text, int maxLength)
         {
             if (maxLength <= 0 || text.IndexOf('$') < 0)
@@ -800,12 +788,12 @@ namespace MathQuest.Battle.Dialogue
             return result.ToString();
         }
 
-        // ---- glyph-by-glyph equations -------------------------------------------------------
+        // glyph-by-glyph equations
 
         private void BuildSegments(string text)
         {
-            // Which characters cost typing time. Inside an equation, commands (\frac), braces and
-            // the ^ and _ markers produce no glyph of their own.
+            // Which characters cost typing time. Inside an equation, commands (\frac), braces and the ^ and _ markers
+            // produce no glyph of their own.
             typeable = new bool[text.Length];
             bool inMath = false;
             for (int i = 0; i < text.Length; i++)
@@ -888,8 +876,8 @@ namespace MathQuest.Battle.Dialogue
                 return;
             }
 
-            // Look at TEXDraw's layout of the whole line and check it matches the source: plain,
-            // equation, plain, equation, ... If it does not, equations simply appear as blocks.
+            // Look at TEXDraw's layout of the whole line and check it matches the source: plain, equation, plain,
+            // equation, ... If it does not, equations simply appear as blocks.
             mathLabel.text = currentText;
             mathLabel.CalculateLayoutInputHorizontal();
             CollectSegments();
@@ -934,7 +922,7 @@ namespace MathQuest.Battle.Dialogue
                 CollectFades(child, equation);
                 if (equation.Count == 0)
                 {
-                    continue; // a space or other atom that draws nothing
+                    continue;
                 }
 
                 treeSegments.Add(plain);
@@ -967,8 +955,8 @@ namespace MathQuest.Battle.Dialogue
             return null;
         }
 
-        // Everything an equation draws, in reading order: numerator, then the bar, then the
-        // denominator; a base before its scripts.
+        // Everything an equation draws, in reading order: numerator, then the bar, then the denominator; a base before
+        // its scripts.
         private static void CollectFades(Atom atom, List<Fade> into)
         {
             if (atom == null)
@@ -1114,8 +1102,8 @@ namespace MathQuest.Battle.Dialogue
             var blockWait = new WaitForSeconds(mathBlockPause);
             int i = 0;
 
-            // TEXDraw re-parses a new line once or twice on its own while it settles. Keep the
-            // label invisible for a few frames so none of that shows, then start typing.
+            // TEXDraw re-parses a new line once or twice on its own while it settles. Keep the label invisible for a
+            // few frames so none of that shows, then start typing.
             mathGroup.alpha = 0f;
             SetMathReveal(0);
             for (int frame = 0; frame < 3; frame++)
@@ -1140,7 +1128,7 @@ namespace MathQuest.Battle.Dialogue
                         break;
                     }
 
-                    i++; // one glyph
+                    i++;
                     while (i < text.Length && !typeable[i])
                     {
                         i++; // spaces, commands and the $ signs ride along with the glyph before them
@@ -1173,7 +1161,6 @@ namespace MathQuest.Battle.Dialogue
                 char shown = text[i];
                 i++;
 
-                // Spaces appear together with the letter before them.
                 while (i < text.Length && char.IsWhiteSpace(text[i]))
                 {
                     i++;

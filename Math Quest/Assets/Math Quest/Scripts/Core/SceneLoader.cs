@@ -8,7 +8,7 @@ namespace MathQuest.Core
 {
     /// <summary>
     /// Swaps one scene for another (for example Menu for Battle): the new one is loaded alongside, made active, then
-    /// the old one is unloaded. The new scene must be in Build Settings.
+    /// the old one is unloaded.
     /// </summary>
     public static class SceneLoader
     {
@@ -32,7 +32,7 @@ namespace MathQuest.Core
             }
         }
 
-        /// <summary>Loads <paramref name="targetSceneName"/> additively, makes it active, then unloads <paramref name="sceneToUnload"/>.</summary>
+        /// <summary>Loads targetSceneName additively, makes it active, then unloads sceneToUnload.</summary>
         public static void Replace(string targetSceneName, Scene sceneToUnload)
         {
             if (isLoading)
@@ -73,18 +73,15 @@ namespace MathQuest.Core
         }
 
         /// <summary>
-        /// Same as the two-argument Replace, but with the loading transition on top: the screen is covered, the
-        /// scenes are swapped, then the screen is uncovered. Pass false for an instant swap.
+        /// Same as the two-argument Replace, but with the loading transition on top: the screen is covered, the scenes
+        /// are swapped, then the screen is uncovered.
         /// </summary>
         public static void Replace(string targetSceneName, Scene sceneToUnload, bool withTransition)
         {
             Replace(targetSceneName, sceneToUnload, withTransition, null);
         }
 
-        /// <summary>
-        /// Same, but with a transition style of your choosing for this one scene change (for example
-        /// <see cref="WipeStyle.PixelWave"/>). Pass null for the game's usual transition.
-        /// </summary>
+        /// <summary>Same, but with a transition style of your choosing for this one scene change (for example PixelWave).</summary>
         public static void Replace(string targetSceneName, Scene sceneToUnload, bool withTransition, WipeStyle? style)
         {
             if (!withTransition)
@@ -148,7 +145,7 @@ namespace MathQuest.Core
             }
         }
 
-        /// <summary>Reload with the loading transition on top. Pass false for an instant reload.</summary>
+        /// <summary>Reload with the loading transition on top.</summary>
         public static void Reload(Scene sceneToReload, bool withTransition)
         {
             if (!withTransition)
@@ -212,7 +209,7 @@ namespace MathQuest.Core
             }
         }
 
-        /// <summary>Starts <paramref name="sceneToReload"/> over: loads a fresh copy next to it, then unloads the old one.</summary>
+        /// <summary>Starts sceneToReload over: loads a fresh copy next to it, then unloads the old one.</summary>
         public static void Reload(Scene sceneToReload)
         {
             if (isLoading || !sceneToReload.IsValid() || !sceneToReload.isLoaded)

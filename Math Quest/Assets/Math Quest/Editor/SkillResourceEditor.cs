@@ -5,9 +5,7 @@ using UnityEngine;
 namespace MathQuest.Editor
 {
     /// <summary>
-    /// Shows only what matters for a skill. With a VFX chosen, everything else is hidden because
-    /// the VFX decides it. Without one, the simple single-prefab fields appear, and the
-    /// rotation/scale fields only show when they are switched on.
+    /// Shows only what matters for a skill. With a VFX chosen, everything else is hidden because the VFX decides it.
     /// </summary>
     [CustomEditor(typeof(SkillResource))]
     public sealed class SkillResourceEditor : UnityEditor.Editor

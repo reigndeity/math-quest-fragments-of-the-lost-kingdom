@@ -11,7 +11,7 @@ namespace MathQuest.Data
         [Tooltip("Stable identifier used by slots and arrangements, for example frac or plus.")]
         public string id;
 
-        [Tooltip("What the tile shows, in TEXDraw syntax, for example $+$ or $\\frac{a}{b}$. With Word Tiles on, plain words such as more than.")]
+        [Tooltip("What the tile shows, in TEXDraw syntax, for example $+$ or $\\frac{a}{b}$.")]
         public string math;
     }
 
@@ -19,7 +19,7 @@ namespace MathQuest.Data
     [Serializable]
     public sealed class ExpressionSlot
     {
-        [Tooltip("Leave empty for the player to fill. Otherwise the id of the tile locked into this slot.")]
+        [Tooltip("Leave empty for the player to fill.")]
         public string prefilledTileId;
     }
 
@@ -31,10 +31,6 @@ namespace MathQuest.Data
         public List<string> tileIds = new();
     }
 
-    /// <summary>
-    /// Answer data for a question answered by placing tiles into slots. Tiles can be
-    /// operators or whole expression chunks; decoys are tiles no arrangement uses.
-    /// </summary>
     [CreateAssetMenu(
         fileName = "AnswerResource_Act1_3",
         menuName = "Math Quest/Resources/Expression Builder Answer Resource")]
@@ -46,8 +42,7 @@ namespace MathQuest.Data
         [Tooltip("Every arrangement that counts as correct, for example both orders of an addition.")]
         [SerializeField] private List<ExpressionArrangement> acceptedArrangements = new();
 
-        [Tooltip("On: the tiles are words or short phrases (for example \"more than\") written as plain text without $. "
-                 + "Each tile is as wide as its words, and the slots wrap onto new lines like a sentence.")]
+        [Tooltip("On: the tiles are words or short phrases (for example \"more than\") written as plain text without $.")]
         [SerializeField] private bool wordTiles;
 
         /// <summary>More slots than this crowd the phone screen; join two tiles into one instead.</summary>

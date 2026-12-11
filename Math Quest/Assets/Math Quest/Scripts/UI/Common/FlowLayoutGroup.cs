@@ -6,12 +6,8 @@ using UnityEngine.UI;
 namespace MathQuest.UI.Common
 {
     /// <summary>
-    /// Lays its children out left to right like words in a sentence, starting a new line when the next one
-    /// does not fit. Each child keeps its own preferred size (a Layout Element, or its own size). Lines are
-    /// centred. It asks for exactly the height its lines need, so a parent layout can grow it.
-    ///
-    /// It is not a LayoutGroup on purpose: Unity allows only one LayoutGroup per object, and this one sits
-    /// next to an existing Grid or Horizontal Layout Group that is switched off while it is in use.
+    /// Lays its children out left to right like words in a sentence, starting a new line when the next one does not
+    /// fit.
     /// </summary>
     [AddComponentMenu("Layout/Flow Layout")]
     [RequireComponent(typeof(RectTransform))]
@@ -32,8 +28,6 @@ namespace MathQuest.UI.Common
         }
 
         private RectTransform Rect => (RectTransform)transform;
-
-        // ------------------------------------------------------------ ILayoutElement
 
         public float minWidth => 0f;
         public float preferredWidth => preferredWidthValue;
@@ -59,8 +53,6 @@ namespace MathQuest.UI.Common
         {
             preferredHeightValue = Arrange(false) + padding.vertical;
         }
-
-        // ------------------------------------------------------------ ILayoutController
 
         public void SetLayoutHorizontal()
         {
@@ -119,7 +111,6 @@ namespace MathQuest.UI.Common
             }
         }
 
-        /// <summary>Works out the lines; places the children when <paramref name="place"/> is set. Returns the lines' height.</summary>
         private float Arrange(bool place)
         {
             float available = Rect.rect.width - padding.horizontal;
@@ -172,7 +163,6 @@ namespace MathQuest.UI.Common
                 tracker.Add(this, child, DrivenTransformProperties.Anchors | DrivenTransformProperties.AnchoredPosition
                                          | DrivenTransformProperties.SizeDelta);
 
-                // Anchored to the top-left corner, positioned by the child's pivot.
                 child.anchorMin = child.anchorMax = new Vector2(0f, 1f);
                 child.sizeDelta = size;
                 float top = y + (lineHeight - size.y) * 0.5f;

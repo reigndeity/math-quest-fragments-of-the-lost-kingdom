@@ -3,8 +3,8 @@ using UnityEngine;
 namespace MathQuest.UI.Menu
 {
     /// <summary>
-    /// On the SettingPanel root. Each scene's instance ticks <see cref="showResetButton"/>:
-    /// on in the Menu scene, off everywhere else (e.g. Battle).
+    /// On the SettingPanel root. Each scene's instance ticks showResetButton: on in the Menu scene, off everywhere else
+    /// (e.g. Battle).
     /// </summary>
     public class SettingPanelView : MonoBehaviour
     {

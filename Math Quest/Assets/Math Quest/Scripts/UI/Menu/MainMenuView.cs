@@ -8,9 +8,7 @@ using UnityEngine.UI;
 namespace MathQuest.UI.Menu
 {
     /// <summary>
-    /// On the MainMenuPanel. The start button says New Game until a character and name have been saved, then
-    /// Continue. New Game sends the menu away with its exit animation and opens the character creation; Continue plays
-    /// the loading transition and goes straight on to the act selection.
+    /// On the MainMenuPanel. The start button says New Game until a character and name have been saved, then Continue.
     /// </summary>
     public sealed class MainMenuView : MonoBehaviour
     {
@@ -22,8 +20,7 @@ namespace MathQuest.UI.Menu
         [Tooltip("On: Continue plays the loading transition (the circle) while the next panel opens.")]
         [SerializeField] private bool useTransition = true;
 
-        [Tooltip("The MainMenuIntro on this panel. New Game plays its exit (the menu leaves the screen) instead of the "
-                 + "loading transition. Empty: New Game uses the loading transition too.")]
+        [Tooltip("The MainMenuIntro on this panel.")]
         [SerializeField] private MainMenuIntro intro;
 
         [Header("Where the button goes")]
@@ -76,7 +73,6 @@ namespace MathQuest.UI.Menu
                 return;
             }
 
-            // New Game: the menu animates itself away, then the character creation opens and plays its own entry.
             if (!SaveSystem.HasSave && intro != null)
             {
                 intro.PlayExit(() => Switch(next));

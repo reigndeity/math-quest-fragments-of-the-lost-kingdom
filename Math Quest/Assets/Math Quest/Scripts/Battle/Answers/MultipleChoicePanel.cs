@@ -7,10 +7,8 @@ using UnityEngine;
 namespace MathQuest.Battle.Answers
 {
     /// <summary>
-    /// The MultipleChoiceHolder prefab. Spawns one OptionChoice per option of the answer
-    /// (the grid layout on this object arranges them). Tapping an option selects it and
-    /// shows its Selected marker; the answer is only handed in when the dedicated submit
-    /// button is pressed. It does not decide whether the answer is correct.
+    /// The MultipleChoiceHolder prefab. Spawns one OptionChoice per option of the answer (the grid layout on this
+    /// object arranges them).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MultipleChoicePanel : MonoBehaviour
@@ -28,19 +26,15 @@ namespace MathQuest.Battle.Answers
 
         public int OptionCount => options.Count;
 
-        /// <summary>
-        /// Spawns the options. <paramref name="changed"/> fires whenever the selection changes.
-        /// With <paramref name="concealed"/> they all exist (so the layout is final) but stay
-        /// hidden until <see cref="RevealOption"/> is called for each.
-        /// </summary>
+        /// <summary>Spawns the options. changed fires whenever the selection changes.</summary>
         public void Show(MultipleChoiceAnswerResource answer, Action changed, bool concealed = false)
         {
             selectionChanged = changed;
             SelectedIndex = -1;
             locked = false;
 
-            // Destroy only takes effect at the end of the frame, so also hide old children now:
-            // layout groups ignore inactive children, which keeps the measured height correct.
+            // Destroy only takes effect at the end of the frame, so also hide old children now: layout groups ignore
+            // inactive children, which keeps the measured height correct.
             for (int i = transform.childCount - 1; i >= 0; i--)
             {
                 GameObject child = transform.GetChild(i).gameObject;

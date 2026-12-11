@@ -6,8 +6,8 @@ using UnityEngine;
 namespace MathQuest.Editor
 {
     /// <summary>
-    /// Shows a string field marked [VfxId] as a dropdown of every VfxResource in the project,
-    /// so ids never have to be typed (or mistyped).
+    /// Shows a string field marked [VfxId] as a dropdown of every VfxResource in the project, so ids never have to be
+    /// typed (or mistyped).
     /// </summary>
     [CustomPropertyDrawer(typeof(VfxIdAttribute))]
     public sealed class VfxIdDrawer : PropertyDrawer

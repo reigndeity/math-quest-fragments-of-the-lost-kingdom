@@ -12,21 +12,18 @@ using UnityEngine.UI;
 namespace MathQuest.UI.ActSelection
 {
     /// <summary>
-    /// On the ActSelectionPanel. Shows one act at a time (ActId order) and lets the player move between them
-    /// with the previous / next buttons or by swiping the island (it follows the finger, then carries on to the next act or
-    /// springs back when let go). Updates the act label, the locked tint,
-    /// the button interactability and the indicator dots.
+    /// On the ActSelectionPanel. Shows one act at a time (ActId order) and lets the player move between them with the
+    /// previous / next buttons or by swiping the island (it follows the finger, then carries on to the next act or
+    /// springs back when let go).
     /// </summary>
     public sealed class ActSelectionView : MonoBehaviour
     {
         [Header("Display")]
         [SerializeField] private TMP_Text actLabel;
         [SerializeField] private string labelFormat = "ACT {0}";
-        [Tooltip("Shown while the current act is locked. If it has an Image, it gets the act's island too, so with a black "
-                 + "colour it shows the island blacked out.")]
+        [Tooltip("Shown while the current act is locked.")]
         [SerializeField] private GameObject lockedTint;
-        [Tooltip("The Island Image. It shows the island sprite from the act's ActResource. Acts without one keep the "
-                 + "sprite this Image starts with.")]
+        [Tooltip("The Island Image. It shows the island sprite from the act's ActResource.")]
         [SerializeField] private Image islandImage;
 
         [Header("Navigation")]
@@ -44,17 +41,15 @@ namespace MathQuest.UI.ActSelection
         [SerializeField] private Color inactiveColor = Color.black;
 
         [Header("Stars collected in the shown act")]
-        [Tooltip("One ActResource per act, Act 1 first. Leave an act empty if it has not been made yet; it then shows no stars collected out of the default count below.")]
+        [Tooltip("One ActResource per act, Act 1 first.")]
         [SerializeField] private ActResource[] acts = System.Array.Empty<ActResource>();
         [Tooltip("CurrentStars: how many stars the player has in this act.")]
         [SerializeField] private TMP_Text currentStars;
         [Tooltip("MaxStars: how many stars the act has in total.")]
         [SerializeField] private TMP_Text maxStars;
-        [Tooltip("ProgressSlider: its fill (ProgressFill) shows stars collected out of the total. A Slider resizes the fill, "
-                 + "so a Sliced image keeps its edges.")]
+        [Tooltip("ProgressSlider: its fill (ProgressFill) shows stars collected out of the total.")]
         [SerializeField] private Slider progressSlider;
-        [Tooltip("ProgressDelaySlider, behind the Progress Slider: when the stars count up it jumps straight to the result, "
-                 + "and the fill catches up to it.")]
+        [Tooltip("ProgressDelaySlider, behind the Progress Slider: when the stars count up it jumps straight to the result, and the fill catches up to it.")]
         [SerializeField] private Slider progressDelaySlider;
         [SerializeField, Min(1)] private int starsPerLevel = 3;
         [Tooltip("Levels an act is assumed to have when its ActResource is not set.")]
@@ -63,7 +58,7 @@ namespace MathQuest.UI.ActSelection
         [Header("Count up (stars and fill rise together)")]
         [Tooltip("When the panel opens (for example from Continue), the stars count up from 0 and the fill rises with them.")]
         [SerializeField] private bool countUpOnOpen = true;
-        [Tooltip("Also count up when moving to another act. Off: the other act's stars just appear.")]
+        [Tooltip("Also count up when moving to another act.")]
         [SerializeField] private bool countUpOnActChange = true;
         [Tooltip("Seconds after the loading circle has gone before anything moves.")]
         [SerializeField, Min(0f)] private float countStartDelay = 0.15f;
@@ -75,7 +70,7 @@ namespace MathQuest.UI.ActSelection
         [SerializeField, Min(0.01f)] private float countDuration = 0.8f;
 
         [Header("Island slide (when the act changes)")]
-        [Tooltip("What slides: CurrentIslandActDisplay (the island and its locked tint). Empty uses the Island Image's parent.")]
+        [Tooltip("What slides: CurrentIslandActDisplay (the island and its locked tint).")]
         [SerializeField] private RectTransform islandSlider;
         [Tooltip("How far, in UI units, the island travels out to the side and comes back in from the other side.")]
         [SerializeField, Min(0f)] private float slideDistance = 520f;
@@ -89,8 +84,7 @@ namespace MathQuest.UI.ActSelection
         [SerializeField] private bool fadeWhileSliding = true;
 
         [Header("Island drag (swiping)")]
-        [Tooltip("Dragging past the first or last act: how much the island still moves with the finger (0 = not at all, "
-                 + "1 = fully), so it feels like a rubber band.")]
+        [Tooltip("Dragging past the first or last act: how much the island still moves with the finger (0 = not at all, 1 = fully), so it feels like a rubber band.")]
         [SerializeField, Range(0f, 1f)] private float edgeResistance = 0.3f;
         [Tooltip("Seconds the island takes to spring back when a drag is let go without changing act.")]
         [SerializeField, Min(0.01f)] private float springBackDuration = 0.2f;
@@ -109,15 +103,14 @@ namespace MathQuest.UI.ActSelection
         private CanvasGroup sliderGroup;
         private Vector2 sliderHome;
         private bool slideShownAct; // the running slide has already swapped in the new act
-        private float dragStartX; // where the island was (from home) when the drag started
-        private float canvasScale = 1f; // screen pixels per UI unit
+        private float dragStartX;
+        private float canvasScale = 1f;
 
         /// <summary>The act currently shown.</summary>
         public ActId CurrentAct => Acts[index];
 
         public bool IsCurrentActLocked => index >= unlockedActCount;
 
-        // An act that is not set up yet (no ActResource, or nothing written on it) has nothing to show on the About panel.
         private static bool HasAboutInfo(ActResource act)
         {
             if (act == null)
@@ -244,7 +237,6 @@ namespace MathQuest.UI.ActSelection
 
         public void Previous() => Move(-1);
 
-        // The finger takes hold of the island, from wherever it is (even halfway through a slide).
         private void OnDragStarted()
         {
             if (islandSlider == null)
@@ -269,7 +261,6 @@ namespace MathQuest.UI.ActSelection
             dragStartX = islandSlider.anchoredPosition.x - sliderHome.x;
         }
 
-        // The island follows the finger. Past the first or last act it only gives a little, like a rubber band.
         private void OnDragging(float pixels)
         {
             if (islandSlider == null || slideRoutine != null)
@@ -287,8 +278,6 @@ namespace MathQuest.UI.ActSelection
             ShowIslandAt(x);
         }
 
-        // Let go: carry on to the next act from where the island is, or spring back if it was not a swipe (or there is
-        // no act that way).
         private void OnReleased(int direction)
         {
             if (islandSlider == null)
@@ -324,7 +313,7 @@ namespace MathQuest.UI.ActSelection
         private IEnumerator SpringBack()
         {
             float from = islandSlider.anchoredPosition.x - sliderHome.x;
-            slideShownAct = true; // nothing new to show
+            slideShownAct = true;
             for (float time = 0f; time < springBackDuration; time += Time.unscaledDeltaTime)
             {
                 ShowIslandAt(Mathf.Lerp(from, 0f, EaseOut(time / springBackDuration)));
@@ -376,9 +365,6 @@ namespace MathQuest.UI.ActSelection
             ActChanged?.Invoke(CurrentAct);
         }
 
-        // The island slides out the way the player swiped (next: to the left), the newest act is shown, and its island
-        // slides in from the other side, overshooting a little before it settles. It starts from wherever the island is,
-        // so a tap during another slide carries on smoothly instead of jumping.
         private IEnumerator SlideTo(int direction)
         {
             Vector2 outSpot = sliderHome + new Vector2(-direction * slideDistance, 0f);
@@ -438,7 +424,6 @@ namespace MathQuest.UI.ActSelection
             slideRoutine = null;
         }
 
-        // Stops a running slide with the island home and the current act shown.
         private void FinishSlide()
         {
             if (slideRoutine != null)
@@ -465,7 +450,6 @@ namespace MathQuest.UI.ActSelection
             slideShownAct = false;
         }
 
-        // 0 to 1, arriving fast, going past 1 by about overshoot, then settling back.
         private static float EaseOutBack(float t, float overshoot)
         {
             t = Mathf.Clamp01(t);
@@ -474,7 +458,7 @@ namespace MathQuest.UI.ActSelection
                 return EaseOut(t);
             }
 
-            float c = overshoot * 25f; // overshoot 0.04 gives about 4% past the end
+            float c = overshoot * 25f;
             float u = t - 1f;
             return 1f + (c + 1f) * u * u * u + c * u * u;
         }
@@ -513,9 +497,9 @@ namespace MathQuest.UI.ActSelection
             return (collected, levelCount * starsPerLevel);
         }
 
-        // The act's own island, or the starting one for acts that have none yet. While locked, LockedTint shows the act's
-        // locked island if it has one (and the island under it is hidden so its shape cannot peek out), otherwise the
-        // same island in LockedTint's colour.
+        // The act's own island, or the starting one for acts that have none yet. While locked, LockedTint shows the
+        // act's locked island if it has one (and the island under it is hidden so its shape cannot peek out), otherwise
+        // the same island in LockedTint's colour.
         private void RefreshIsland()
         {
             ActResource act = CurrentActResource;
@@ -536,7 +520,6 @@ namespace MathQuest.UI.ActSelection
             }
         }
 
-        // Shows the shown act's stars straight away, stopping any count in progress.
         private void RefreshStars()
         {
             if (countRoutine != null)
@@ -566,7 +549,6 @@ namespace MathQuest.UI.ActSelection
             countRoutine = StartCoroutine(CountUp());
         }
 
-        // The delay bar rises to the result first; a moment later the number and the fill follow it together.
         private IEnumerator CountUp()
         {
             (int collected, int total) = GetStars(CurrentAct);
@@ -603,7 +585,6 @@ namespace MathQuest.UI.ActSelection
             countRoutine = null;
         }
 
-        // 0 to 1, slowing down as it arrives. Below 0 stays 0, above 1 stays 1.
         private static float EaseOut(float t)
         {
             t = Mathf.Clamp01(t);

@@ -11,46 +11,32 @@ namespace MathQuest.Battle.Characters
 {
     /// <summary>
     /// A gentle idle so a character is never fully still, with no new art: it can float up and down, breathe (stretch a
-    /// little taller and thinner, then back), and sway side to side. Mix them as you like; each one at 0 is off.
-    ///
-    /// Breathing and swaying happen around the character's feet (its Root effect anchor, or the bottom of this object
-    /// when it has none), so it stays standing in its spot. Sizes are a fraction of this object's height, so they look
-    /// the same whatever size the character is drawn.
-    ///
-    /// Put it on the object that draws the character (a character prefab's Model, the guide book's Sprite). It only adds
-    /// its own movement on top of the object's position, rotation and scale, so anything else moving the same object
-    /// still works.
-    ///
-    /// Preview In Editor plays it outside Play mode too, to tune the numbers. It is taken off again before the scene or
-    /// prefab is saved, so the movement is never saved into it, but while it plays the scene shows as having changes.
+    /// little taller and thinner, then back), and sway side to side.
     /// </summary>
     [ExecuteAlways]
     [DisallowMultipleComponent]
     public sealed class IdleMotion : MonoBehaviour
     {
         [Header("Float (up and down)")]
-        [Tooltip("How far it floats up and down, as a fraction of its height. 0 = off. About 0.02 to 0.05 for something "
-                 + "that hovers; add a little Drift and Sway for a floatier feel.")]
+        [Tooltip("How far it floats up and down, as a fraction of its height. 0 = off.")]
         [SerializeField, Range(0f, 0.15f)] private float floatHeight;
         [Tooltip("Seconds for one float up and back down.")]
         [SerializeField, Min(0.1f)] private float floatPeriod = 2.4f;
 
         [Header("Drift (side to side)")]
-        [Tooltip("How far it drifts left and right, as a fraction of its height. 0 = off. With Float on and a different "
-                 + "period, the two together trace a soft looping path, which feels floatier than straight up and down.")]
+        [Tooltip("How far it drifts left and right, as a fraction of its height. 0 = off.")]
         [SerializeField, Range(0f, 0.15f)] private float driftWidth;
-        [Tooltip("Seconds for one drift there and back. Pick something unlike Float Period (for example 1.5 times it).")]
+        [Tooltip("Seconds for one drift there and back.")]
         [SerializeField, Min(0.1f)] private float driftPeriod = 3.6f;
 
         [Header("Breathe (taller and thinner, then back)")]
-        [Tooltip("How much taller it gets at the top of a breath, as a fraction of its height. 0 = off. About 0.015 to "
-                 + "0.04; it also gets half as much thinner, so it squashes and stretches.")]
+        [Tooltip("How much taller it gets at the top of a breath, as a fraction of its height. 0 = off.")]
         [SerializeField, Range(0f, 0.1f)] private float breatheAmount;
         [Tooltip("Seconds for one breath in and out.")]
         [SerializeField, Min(0.1f)] private float breathePeriod = 2.2f;
 
         [Header("Sway (side to side, from the feet)")]
-        [Tooltip("How far it leans each way, in degrees. 0 = off. About 1 to 4.")]
+        [Tooltip("How far it leans each way, in degrees. 0 = off.")]
         [SerializeField, Range(0f, 15f)] private float swayAngle;
         [Tooltip("Seconds for one sway there and back.")]
         [SerializeField, Min(0.1f)] private float swayPeriod = 3.2f;
@@ -68,16 +54,14 @@ namespace MathQuest.Battle.Characters
         [SerializeField] private bool randomStart = true;
 
         [Header("Editor")]
-        [Tooltip("On: plays outside Play mode too, so you can tune the numbers and watch. The movement is taken off before "
-                 + "saving, so it is never saved, but the scene shows as having changes while it plays. Not on prefab "
-                 + "copies placed in a scene (open the prefab instead), so it never adds overrides to them.")]
+        [Tooltip("On: plays outside Play mode too, so you can tune the numbers and watch.")]
         [SerializeField] private bool previewInEditor;
 
         private RectTransform rect;
         private Transform feet;
         private float startTime;
         private float floatPhase, breathePhase, swayPhase, driftPhase;
-        private float hopStart = -1f; // when the running hop started; below 0 = no hop
+        private float hopStart = -1f;
 
         // What this added last frame, taken off again before adding this frame's.
         private Vector3 addedPosition;
@@ -128,7 +112,6 @@ namespace MathQuest.Battle.Characters
             }
         }
 
-        // How high the hop is right now (fraction of the height) and how much taller it is drawn (negative = squashed).
         private void HopNow(out float rise, out float stretch)
         {
             rise = 0f;
@@ -146,17 +129,17 @@ namespace MathQuest.Battle.Characters
             }
 
             const float crouchEnd = 0.15f, landAt = 0.65f;
-            if (t < crouchEnd) // crouch
+            if (t < crouchEnd)
             {
                 stretch = -hopSquash * Mathf.Sin(t / crouchEnd * Mathf.PI * 0.5f);
             }
-            else if (t < landAt) // in the air: up and down, stretched on the way up
+            else if (t < landAt)
             {
                 float air = (t - crouchEnd) / (landAt - crouchEnd);
                 rise = hopHeight * 4f * air * (1f - air);
-                stretch = Mathf.Lerp(-hopSquash, hopSquash * 0.6f * (1f - air), Mathf.Clamp01(air / 0.15f)); // springs out of the crouch
+                stretch = Mathf.Lerp(-hopSquash, hopSquash * 0.6f * (1f - air), Mathf.Clamp01(air / 0.15f));
             }
-            else // land: squash, then back to normal
+            else
             {
                 float land = (t - landAt) / (1f - landAt);
                 stretch = -hopSquash * Mathf.Sin(land * Mathf.PI) * (1f - 0.5f * land);
@@ -213,7 +196,8 @@ namespace MathQuest.Battle.Characters
             float tall = breath + hopStretch;
             Vector2 scale = new(1f - tall * 0.5f, 1f + tall);
 
-            // Keep the feet where they are: where they sit from this object's pivot, before and after the breath and sway.
+            // Keep the feet where they are: where they sit from this object's pivot, before and after the breath and
+            // sway.
             Vector2 foot = FootFromPivot(height);
             Vector2 moved = Rotate(Vector2.Scale(foot, scale), angle);
             Vector3 baseScale = transform.localScale;
@@ -264,7 +248,6 @@ namespace MathQuest.Battle.Characters
         }
 #endif
 
-        // Takes off what was added last frame, leaving the object as everything else left it.
         private void Remove()
         {
             if (addedPosition == Vector3.zero && addedAngle == 0f && addedScale == Vector2.one)
@@ -286,7 +269,6 @@ namespace MathQuest.Battle.Characters
             addedScale = Vector2.one;
         }
 
-        // The feet, in this object's own units, measured from its pivot.
         private Vector2 FootFromPivot(float height)
         {
             if (feet != null && feet != transform)

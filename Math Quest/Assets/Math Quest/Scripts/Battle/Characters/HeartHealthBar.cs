@@ -3,9 +3,8 @@ using UnityEngine;
 namespace MathQuest.Battle.Characters
 {
     /// <summary>
-    /// Drives hearts you placed in the scene yourself. Put it on the parent of the
-    /// HealthHearts instances; every <see cref="HeartView"/> below it counts as 1 HP, in
-    /// hierarchy order. Damage turns off the last filled heart's Heart Fill.
+    /// Drives hearts you placed in the scene yourself. Put it on the parent of the HealthHearts instances; every
+    /// HeartView below it counts as 1 HP, in hierarchy order.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class HeartHealthBar : MonoBehaviour

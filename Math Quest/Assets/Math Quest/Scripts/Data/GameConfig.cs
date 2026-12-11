@@ -10,23 +10,18 @@ namespace MathQuest.Data
         Bar
     }
 
-    /// <summary>
-    /// Game-wide settings that are not tied to one level, act or scene. Lives at Resources/Config/GameConfig so any
-    /// script can read it through <see cref="Current"/>, even before the first scene loads.
-    /// </summary>
+    /// <summary>Game-wide settings that are not tied to one level, act or scene.</summary>
     [CreateAssetMenu(fileName = "GameConfig", menuName = "Math Quest/Game Config")]
     public sealed class GameConfig : ScriptableObject
     {
         private const string ResourceName = "Config/GameConfig";
 
         [Header("Performance")]
-        [Tooltip("How many frames a second the game aims for. Only a target: a phone that cannot keep up runs slower. "
-                 + "Android would otherwise default to 30.")]
+        [Tooltip("How many frames a second the game aims for.")]
         [SerializeField, Min(15)] private int targetFrameRate = 60;
 
         [Header("Battle")]
-        [Tooltip("How each fighter's health is drawn in battle. Health works the same either way (whole hit points, 1 "
-                 + "per wrong answer); this only changes how it is shown.")]
+        [Tooltip("How each fighter's health is drawn in battle.")]
         [SerializeField] private HealthDisplay healthDisplay = HealthDisplay.Bar;
 
         public int TargetFrameRate => targetFrameRate;

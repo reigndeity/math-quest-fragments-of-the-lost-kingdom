@@ -4,10 +4,9 @@ using UnityEditor;
 namespace MathQuest.Editor
 {
     /// <summary>
-    /// The inspector of a character. Draws the usual fields, but only the ones the character's role uses:
-    /// the player has no defeat dissolve or asker picture (only enemies are dissolved and ask questions),
-    /// and an enemy has no girl prefab or max hearts (each level sets its enemy's hearts).
-    /// Selecting characters of both roles at once shows everything.
+    /// The inspector of a character. Draws the usual fields, but only the ones the character's role uses: the player
+    /// has no defeat dissolve or asker picture (only enemies are dissolved and ask questions), and an enemy has no girl
+    /// prefab or max hearts (each level sets its enemy's hearts).
     /// </summary>
     [CanEditMultipleObjects]
     [CustomEditor(typeof(CharacterResource))]

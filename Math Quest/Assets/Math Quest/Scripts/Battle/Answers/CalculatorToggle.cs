@@ -7,14 +7,6 @@ namespace MathQuest.Battle.Answers
     /// <summary>
     /// Swaps the answer panel for a calculator and back during a question. Put it on any object in the Battle scene
     /// (BattleController uses it).
-    ///
-    /// The Calculator Button only shows while a question can be answered. Tapping it tucks the answers away (they
-    /// shrink and fade, nothing is cleared) and the calculator rises in under the question, its rows popping in one
-    /// after another. Tapping the button again, or the calculator's own Back button, swaps back. The answer and the
-    /// calculator both stay as they were until the next question, so the player can go back and forth to check.
-    ///
-    /// The calculator is spawned once from the prefab, as a sibling of AnswerAndSubmitHolder, and sits right under
-    /// the question box like the answers do.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CalculatorToggle : MonoBehaviour
@@ -22,16 +14,16 @@ namespace MathQuest.Battle.Answers
         [Header("Scene")]
         [Tooltip("AnswerCanvas > CalculatorButton.")]
         [SerializeField] private Button calculatorButton;
-        [Tooltip("QuestionAndAnswerHolder > AnswerAndSubmitHolder. Hidden (not cleared) while the calculator is open.")]
+        [Tooltip("QuestionAndAnswerHolder > AnswerAndSubmitHolder.")]
         [SerializeField] private RectTransform answerAndSubmitHolder;
-        [Tooltip("The question box. The calculator's top sits just under it. Empty: the calculator lines up with the top of AnswerAndSubmitHolder.")]
+        [Tooltip("The question box. The calculator's top sits just under it.")]
         [SerializeField] private RectTransform below;
         [SerializeField] private float gapBelow = 40f;
 
         [Header("Calculator")]
         [Tooltip("The CalculatorHolder prefab.")]
         [SerializeField] private CalculatorPanel calculatorPrefab;
-        [Tooltip("Width and height of the calculator, in canvas units. Its rows shrink to fit a shorter height.")]
+        [Tooltip("Width and height of the calculator, in canvas units.")]
         [SerializeField] private Vector2 calculatorSize = new(900f, 950f);
 
         [Header("Button icon (optional)")]
@@ -75,7 +67,7 @@ namespace MathQuest.Battle.Answers
                 answerFitter = answerAndSubmitHolder.GetComponent<AnswerAreaFitter>();
                 followedGroup = answerAndSubmitHolder.parent != null
                     ? answerAndSubmitHolder.parent.GetComponentInParent<CanvasGroup>(true)
-                    : null; // QuestionAndAnswerHolder
+                    : null;
             }
 
             if (calculatorButton != null)
@@ -114,11 +106,7 @@ namespace MathQuest.Battle.Answers
         private static T GetOrAdd<T>(GameObject go) where T : Component =>
             go.TryGetComponent(out T found) ? found : go.AddComponent<T>();
 
-        // ---- Called by the battle ----------------------------------------------------------
-
-        /// <summary>
-        /// A new question (or none): back to the answers at once, the calculator cleared and the button hidden.
-        /// </summary>
+        /// <summary>A new question (or none): back to the answers at once, the calculator cleared and the button hidden.</summary>
         public void ResetForQuestion()
         {
             StopSwap();
@@ -158,8 +146,6 @@ namespace MathQuest.Battle.Answers
                 SetButton(true, false);
             }
         }
-
-        // ---- Swapping ----------------------------------------------------------------------
 
         public void Toggle()
         {
@@ -218,7 +204,6 @@ namespace MathQuest.Battle.Answers
 
             answerGroup.alpha = 0f;
 
-            // The calculator rises in from below, its rows popping in one after another.
             calculator.gameObject.SetActive(true);
             calculatorGroup.alpha = 0f;
             calculatorGroup.interactable = false;
@@ -280,7 +265,6 @@ namespace MathQuest.Battle.Answers
             swap = null;
         }
 
-        // Each part of the calculator (the display, then each row of keys) pops in a moment after the last.
         private IEnumerator PopRows()
         {
             Transform root = calculator.transform;
@@ -344,8 +328,6 @@ namespace MathQuest.Battle.Answers
             }
         }
 
-        // ---- Placement ---------------------------------------------------------------------
-
         private void LateUpdate()
         {
             if (calculator != null && calculator.gameObject.activeSelf)
@@ -359,7 +341,6 @@ namespace MathQuest.Battle.Answers
             }
         }
 
-        // Top edge just under the question box (or level with the answers' holder), plus the rise animation.
         private void Place()
         {
             var parent = (RectTransform)calculatorRect.parent;
@@ -380,8 +361,6 @@ namespace MathQuest.Battle.Answers
             calculatorRect.sizeDelta = calculatorSize;
         }
 
-        // ---- The button --------------------------------------------------------------------
-
         private void SetIcon()
         {
             if (buttonIcon == null)
@@ -396,8 +375,8 @@ namespace MathQuest.Battle.Answers
             }
         }
 
-        // The button has no animation of its own: while shown it is exactly as visible as QuestionAndAnswerHolder,
-        // so it fades in and out with the question (and hides with it while paused).
+        // The button has no animation of its own: while shown it is exactly as visible as QuestionAndAnswerHolder, so
+        // it fades in and out with the question (and hides with it while paused).
         private void SetButton(bool shown, bool takesInput)
         {
             buttonShown = shown;

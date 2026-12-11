@@ -15,69 +15,48 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Flow
 {
-    /// <summary>
-    /// Drives a battle from a LevelResource: start dialogue, then each question. The enemy
-    /// says the question; once it has typed, the screen blurs and the question and answers
-    /// fade and pop in, one step after the other. Submitting closes it again; the player then
-    /// says their answer and the enemy reacts (praise, or taunt and solution). Hearts and the
-    /// hurt animation come next.
-    ///
-    /// Opening, in order (all times are the Timing fields below):
-    ///   1. Everything is prepared invisibly: the question box is fitted, the options are
-    ///      spawned hidden and the answer area is sized for all of them, so nothing re-lays out.
-    ///   2. The blur fades in.
-    ///   3. After Holder Fade Delay, QuestionAndAnswerHolder fades from 0 to 1.
-    ///   4. After Question Box Delay, QuestionBoxHolder is activated and plays its animation.
-    ///   5. The answer input reveals itself. For multiple choice (see its own timing group): after
-    ///      Options Delay the options pop in one by one, Option Interval apart.
-    ///   6. When the input has finished revealing, Submit Delay later the SubmitButton is
-    ///      activated, which plays its own animation.
-    ///
-    /// The steps up to 4 are common to every question type. Step 5 and the Submit Delay belong to
-    /// the answer input, so each type (multiple choice, keypad and expression builder) has its own
-    /// timing group.
-    /// </summary>
+    /// <summary>Drives a battle from a LevelResource: start dialogue, then each question.</summary>
     [DisallowMultipleComponent]
     public sealed class BattleController : MonoBehaviour
     {
         [SerializeField] private LevelResource level;
         [Tooltip("The act the level belongs to. Its background layers and ambience are shown in the battle.")]
         [SerializeField] private ActResource act;
-        [Tooltip("The Images under BattleCanvas > Environement. Each gets the act's sprite for that layer (an empty one on the act keeps the scene's).")]
+        [Tooltip("The Images under BattleCanvas > Environement.")]
         [SerializeField] private BattleBackgroundLayers backgroundLayers = new();
-        [Tooltip("Environement > AmbienceHolder. The act's ambience effects are spawned inside it.")]
+        [Tooltip("Environement > AmbienceHolder.")]
         [SerializeField] private RectTransform ambienceHolder;
-        [Tooltip("Shows the player and the level's enemy (names, hearts, pictures). Optional while setting up.")]
+        [Tooltip("Shows the player and the level's enemy (names, hearts, pictures).")]
         [SerializeField] private CharacterAssetConfig characters;
         [Tooltip("Spawns the skill effects. Optional: without it the hit still lands, just without an effect.")]
         [SerializeField] private VfxManager vfx;
         [SerializeField] private BattleDialogueController dialogue;
-        [Tooltip("The guide book's part of the screen (GuideBookHolder). It fades in only while the guide speaks.")]
+        [Tooltip("The guide book's part of the screen (GuideBookHolder).")]
         [SerializeField] private GuideStage guideStage;
         [SerializeField] private BlurBackdropController blur;
         [Tooltip("Optional. Lets the player swap the answers for a calculator during a question.")]
         [SerializeField] private CalculatorToggle calculator;
 
         [Header("Answer panel (AnswerPanel itself stays active; only its contents come and go)")]
-        [Tooltip("The CanvasGroup on QuestionAndAnswerHolder. Faded in and out as a whole.")]
+        [Tooltip("The CanvasGroup on QuestionAndAnswerHolder.")]
         [SerializeField] private CanvasGroup questionAndAnswer;
-        [Tooltip("The QuestionBoxFitter on QuestionBoxHolder. Repeats the question and sizes the box to fit it.")]
+        [Tooltip("The QuestionBoxFitter on QuestionBoxHolder.")]
         [SerializeField] private QuestionBoxFitter questionBox;
-        [Tooltip("The AnswerArea inside the panel. Answer inputs are spawned here.")]
+        [Tooltip("The AnswerArea inside the panel.")]
         [SerializeField] private RectTransform answerArea;
-        [Tooltip("The AnswerAreaFitter on AnswerAndSubmitHolder. Sizes the answer area to its options and moves the submit area to match. Optional.")]
+        [Tooltip("The AnswerAreaFitter on AnswerAndSubmitHolder.")]
         [SerializeField] private AnswerAreaFitter answerFitter;
-        [Tooltip("The QuestionIndicator inside QuestionBox. Shows who is asking and slides in once the question box has appeared. Optional.")]
+        [Tooltip("The QuestionIndicator inside QuestionBox.")]
         [SerializeField] private QuestionIndicator questionIndicator;
 
         [Header("Tutorial")]
-        [Tooltip("The TutorialController on TutorialPanel. The first time the player meets an answer method it shows how that method works, right before the answer panel opens. Optional.")]
+        [Tooltip("The TutorialController on TutorialPanel.")]
         [SerializeField] private TutorialController tutorial;
 
         [Header("Submit")]
-        [Tooltip("The one submit button used by every answer input. Only interactable while the player has an answer to submit.")]
+        [Tooltip("The one submit button used by every answer input.")]
         [SerializeField] private Button submitButton;
-        [Tooltip("The SubmitArea that holds the button. Shown only while a question waits for an answer.")]
+        [Tooltip("The SubmitArea that holds the button.")]
         [SerializeField] private GameObject submitArea;
 
         [Header("Timing: before the question (seconds)")]
@@ -93,11 +72,9 @@ namespace MathQuest.Battle.Flow
         [SerializeField, Min(0.01f)] private float holderFadeDuration = 0.3f;
         [Tooltip("After the holder starts fading in, wait this long before QuestionBoxHolder is activated (its own animation plays then).")]
         [SerializeField, Min(0f)] private float questionBoxDelay = 0.15f;
-        [Tooltip("How long QuestionBoxHolder's own animation takes. The answer area stays put during it instead of sliding along with the question box.")]
+        [Tooltip("How long QuestionBoxHolder's own animation takes.")]
         [SerializeField, Min(0f)] private float questionBoxAnimationTime = 0.4f;
 
-        // Timing of the multiple choice input. The keypad and the expression builder each have a
-        // group like this of their own, since their entrances differ.
         [Serializable]
         private sealed class MultipleChoiceTiming
         {
@@ -112,13 +89,12 @@ namespace MathQuest.Battle.Flow
         [Header("Timing: multiple choice (seconds)")]
         [SerializeField] private MultipleChoiceTiming multipleChoice = new();
 
-        // Timing of the number keypad: its intro plays as a whole, then the submit button follows.
         [Serializable]
         private sealed class KeypadTiming
         {
             [Tooltip("After QuestionBoxHolder is activated, wait this long before the keypad starts fading in.")]
             [Min(0f)] public float keypadDelay = 0.3f;
-            [Tooltip("How long the keypad's intro takes. Set it to the length of the KeypadHolder animation. If the prefab has no Animator, the keypad fades in over this time instead.")]
+            [Tooltip("How long the keypad's intro takes.")]
             [Min(0.01f)] public float keypadAnimationTime = 0.35f;
             [Tooltip("After the keypad's intro has finished, wait this long before the SubmitButton is activated.")]
             [Min(0f)] public float submitDelay = 0.15f;
@@ -127,13 +103,12 @@ namespace MathQuest.Battle.Flow
         [Header("Timing: number keypad (seconds)")]
         [SerializeField] private KeypadTiming keypad = new();
 
-        // Timing of the expression builder: its intro plays as a whole, then the submit button follows.
         [Serializable]
         private sealed class BuilderTiming
         {
             [Tooltip("After QuestionBoxHolder is activated, wait this long before the builder's intro plays.")]
             [Min(0f)] public float builderDelay = 0.3f;
-            [Tooltip("How long the builder's intro takes. Set it to the length of the ExpressionBuilderHolder animation. If the prefab has no Animator, the builder fades in over this time instead.")]
+            [Tooltip("How long the builder's intro takes.")]
             [Min(0.01f)] public float builderAnimationTime = 0.35f;
             [Tooltip("After the builder's intro has finished, wait this long before the SubmitButton is activated.")]
             [Min(0f)] public float submitDelay = 0.15f;
@@ -145,9 +120,9 @@ namespace MathQuest.Battle.Flow
         [Header("Timing: closing and after (seconds)")]
         [Tooltip("When Submit is pressed, how long QuestionAndAnswerHolder takes to fade back to 0.")]
         [SerializeField, Min(0.01f)] private float closeFadeDuration = 0.5f;
-        [Tooltip("How long the blur takes to fade out when Submit is pressed. Set it equal to Close Fade Duration to make them match. (Blurring in uses Fade In Duration on the BlurBackdropController.)")]
+        [Tooltip("How long the blur takes to fade out when Submit is pressed.")]
         [SerializeField, Min(0.01f)] private float blurFadeOutDuration = 0.8f;
-        [Tooltip("On: the player's answer line waits until BOTH the panel and the blur have finished fading, so nothing is still fading when the bubble appears. Off: it starts as soon as the panel has faded, while the blur may still be fading out behind it.")]
+        [Tooltip("On: the player's answer line waits until BOTH the panel and the blur have finished fading, so nothing is still fading when the bubble appears.")]
         [SerializeField] private bool waitForBothFades = true;
         [Tooltip("After the fade-out, extra pause before the player says their answer.")]
         [SerializeField, Min(0f)] private float afterAnswerDelay = 0f;
@@ -157,7 +132,7 @@ namespace MathQuest.Battle.Flow
         [Header("Health")]
         [Tooltip("Hearts lost per hit. A right answer hurts the enemy; a wrong answer hurts the player.")]
         [SerializeField, Min(1)] private int damagePerHit = 1;
-        [Tooltip("After the hit lands (heart lost, hurt animation), how long to wait before the enemy replies. Only used when the skill has no VFX; a VFX has its own Reply Delay.")]
+        [Tooltip("After the hit lands (heart lost, hurt animation), how long to wait before the enemy replies.")]
         [SerializeField, Min(0f)] private float hitDuration = 0.6f;
         [Tooltip("If an attack animation never fires its PlaySkill animation event, the effect is played anyway after this many seconds.")]
         [SerializeField, Min(0.1f)] private float attackEventTimeout = 2f;
@@ -167,21 +142,21 @@ namespace MathQuest.Battle.Flow
         [SerializeField, Min(0f)] private float statsFadeInDuration = 0.4f;
         [Tooltip("How long the CharacterStatsHolder takes to fade out on the last heart, before the victory or defeat dialogue.")]
         [SerializeField, Min(0f)] private float statsFadeOutDuration = 0.3f;
-        [Tooltip("On: only the defeated side's name and hearts fade out. Off: both fade out.")]
+        [Tooltip("On: only the defeated side's name and hearts fade out.")]
         [SerializeField] private bool fadeOnlyDefeatedStats;
 
         [Header("Ending")]
         [Tooltip("How long the defeated enemy takes to dissolve, using its Defeat Dissolve material.")]
         [SerializeField, Min(0.05f)] private float defeatDissolveDuration = 1.2f;
-        [Tooltip("On: the enemy says its Victory Dialogue lines first, then dissolves. Off: it dissolves first, then the dialogue plays.")]
+        [Tooltip("On: the enemy says its Victory Dialogue lines first, then dissolves.")]
         [SerializeField] private bool dissolveAfterVictoryDialogue = true;
 
         [Header("Player's answer line")]
-        [Tooltip("What the player says before the answer. The answer follows it, for example: My answer is: -15")]
+        [Tooltip("What the player says before the answer.")]
         [SerializeField] private string answerPrefix = "My answer is: ";
 
         [Header("Debug")]
-        [Tooltip("Optional. The DebugController object: while it is active, the answer hint and forced skills work. Deactivate it to turn all of that off.")]
+        [Tooltip("Optional. The DebugController object: while it is active, the answer hint and forced skills work.")]
         [SerializeField] private BattleDebugController debug;
 
         [Header("Answer inputs")]
@@ -204,10 +179,10 @@ namespace MathQuest.Battle.Flow
         }
 
         private int questionIndex;
-        private List<QuestionResource> questions = new(); // built from the level's pools when the battle starts
+        private List<QuestionResource> questions = new();
         private GameObject answerUi;
         private QuestionResource activeQuestion;
-        private Func<Submission?> readAnswer; // the open input's current answer, or null if none yet
+        private Func<Submission?> readAnswer;
         private Coroutine openRoutine;
         private Coroutine fadeRoutine;
 
@@ -271,7 +246,6 @@ namespace MathQuest.Battle.Flow
             HidePanelContents();
             ShowActBackground();
 
-            // Names and hearts start hidden; they fade in once everything is ready.
             if (characters != null)
             {
                 characters.SetStatsAlpha(CharacterRole.Player, 0f);
@@ -319,8 +293,8 @@ namespace MathQuest.Battle.Flow
                 return; // a UI prefab: it lays itself out inside the holder
             }
 
-            // A particle effect: the Canvas is tiny in the world, so keep the prefab's own size,
-            // and draw it at the entry's depth.
+            // A particle effect: the Canvas is tiny in the world, so keep the prefab's own size, and draw it at the
+            // entry's depth.
             Vector3 parentScale = ambienceHolder.lossyScale;
             Vector3 size = entry.prefab.transform.localScale;
             ambience.transform.localScale = new Vector3(
@@ -348,7 +322,6 @@ namespace MathQuest.Battle.Flow
 
             yield return new WaitForSeconds(startDelay);
 
-            // Both sides' names and hearts appear together, then the battle's dialogue starts.
             if (characters != null)
             {
                 characters.PlayHeartsAppear(CharacterRole.Player);
@@ -359,8 +332,8 @@ namespace MathQuest.Battle.Flow
 
             // Questions the player has already seen in any level this session are left out until their pool is used up.
             // Enough for the longest battle there can be: every enemy heart, plus every wrong answer the player can
-            // survive (one less than their hearts). Wrong answers use up questions too, so without spares a battle
-            // with misses would come back round to questions it already asked.
+            // survive (one less than their hearts). Wrong answers use up questions too, so without spares a battle with
+            // misses would come back round to questions it already asked.
             int playerHearts = characters != null ? Mathf.Max(1, characters.Health(CharacterRole.Player)) : 1;
             int longestBattle = level.EnemyHearts + playerHearts - 1;
             questions = level.BuildQuestionList(LevelSession.SeenQuestions, longestBattle);
@@ -390,13 +363,11 @@ namespace MathQuest.Battle.Flow
             bool blurShown = false;
             if (!practiceMode)
             {
-                // The question has finished typing; give the player a moment to read it.
                 yield return new WaitForSeconds(readDelay);
 
                 // The snapshot must be taken while the panel's contents are still hidden.
                 yield return blur.Capture();
 
-                // The first time the player meets this kind of answer, a tutorial shows over the blur first.
                 if (tutorial != null && question.answer != null && tutorial.NeedsTutorial(question.answer.Method, debug != null && debug.ShowEveryTutorial))
                 {
                     blur.FadeIn();
@@ -410,7 +381,7 @@ namespace MathQuest.Battle.Flow
             SetGroup(0f, false);
             if (calculator != null)
             {
-                calculator.ResetForQuestion(); // a new question: back to answering, calculator cleared
+                calculator.ResetForQuestion();
             }
 
             questionAndAnswer.gameObject.SetActive(true); // may be inactive in the scene; its children need it on
@@ -420,15 +391,15 @@ namespace MathQuest.Battle.Flow
                 submitArea.SetActive(true);
             }
 
-            submitButton.gameObject.SetActive(false); // appears after the input, with its own animation
+            submitButton.gameObject.SetActive(false);
 
-            questionBox.Prepare(question.question); // fitted now; its own animation waits for Reveal
+            questionBox.Prepare(question.question);
             if (questionIndicator != null)
             {
                 questionIndicator.Prepare(AskerSprite(question));
             }
 
-            SpawnAnswerInput(question);             // options spawned hidden, answer area sized for all of them
+            SpawnAnswerInput(question);
             questionBox.Conceal();
 
             // 2. The blur, then the holder, then the question box, then the options.
@@ -442,7 +413,7 @@ namespace MathQuest.Battle.Flow
             FadeGroup(1f, holderFadeDuration, true);
             if (calculator != null)
             {
-                calculator.ShowButton(); // fades in with the holder
+                calculator.ShowButton();
             }
 
             answerStartedAt = practiceMode ? -1f : Time.time; // the player can start answering now (practice time is not counted)
@@ -450,7 +421,7 @@ namespace MathQuest.Battle.Flow
 
             if (answerFitter != null)
             {
-                answerFitter.SetFollowPaused(true); // the question box slides in; the answers stay put
+                answerFitter.SetFollowPaused(true);
             }
 
             questionBox.Reveal();
@@ -462,7 +433,6 @@ namespace MathQuest.Battle.Flow
             openRoutine = null;
         }
 
-        // Who asks: the guide the question names, otherwise the level's enemy.
         private Sprite AskerSprite(QuestionResource question)
         {
             if (practiceMode && practiceGuide != null)
@@ -478,7 +448,6 @@ namespace MathQuest.Battle.Flow
             return level != null && level.enemy != null ? level.enemy.askerSprite : null;
         }
 
-        // The asker slides in once the question box has finished its own animation.
         private IEnumerator PlayIndicatorAfter(float seconds)
         {
             yield return new WaitForSeconds(seconds);
@@ -497,7 +466,6 @@ namespace MathQuest.Battle.Flow
             }
         }
 
-        // The answer input's entrance, then the submit button. Each question type has its own timing.
         private IEnumerator RevealInput()
         {
             float submitDelay = 0f;
@@ -523,7 +491,7 @@ namespace MathQuest.Battle.Flow
             }
 
             yield return new WaitForSeconds(submitDelay);
-            submitButton.gameObject.SetActive(true); // plays the SubmitButton's animation
+            submitButton.gameObject.SetActive(true);
         }
 
         // Pops the options in one after another. They already exist, so the layout is final.
@@ -557,7 +525,6 @@ namespace MathQuest.Battle.Flow
                     answerUi = panel.gameObject;
                     activeQuestion = question;
 
-                    // Tapping an option only selects it; Submit unlocks once something is selected.
                     panel.Show(choice, () => submitButton.interactable = panel.HasSelection, concealed: true);
                     submitButton.interactable = false;
                     readAnswer = () => panel.HasSelection
@@ -584,7 +551,6 @@ namespace MathQuest.Battle.Flow
                     answerUi = pad.gameObject;
                     activeQuestion = question;
 
-                    // Any key press can change what is typed; Submit unlocks once something is.
                     pad.Show(() => submitButton.interactable = pad.HasValue);
                     pad.Conceal();
                     submitButton.interactable = false;
@@ -640,7 +606,6 @@ namespace MathQuest.Battle.Flow
             }
         }
 
-        // Height the spawned input's layout needs, for example the rows of a grid of options.
         private static float PreferredHeight(Component input)
         {
             var rect = (RectTransform)input.transform;
@@ -650,7 +615,7 @@ namespace MathQuest.Battle.Flow
             return group != null ? group.preferredHeight : rect.rect.height;
         }
 
-        // ---- Debug: answer hint -------------------------------------------------------------
+        // Debug: answer hint
 
         private string hintText;
 
@@ -675,7 +640,6 @@ namespace MathQuest.Battle.Flow
             return text.Replace("\\cdot", "*").Replace("\\times", "*").Replace("\\", string.Empty);
         }
 
-        // Parentheses only when the part is more than a plain number or letter.
         private static string Wrap(string part)
         {
             return System.Text.RegularExpressions.Regex.IsMatch(part, @"^[\w.]+$") ? part : "(" + part + ")";
@@ -695,7 +659,6 @@ namespace MathQuest.Battle.Flow
                         return "(no accepted arrangement)";
                     }
 
-                    // One line per accepted arrangement, the tiles in slot order.
                     var lines = new List<string>();
                     foreach (ExpressionArrangement arrangement in expression.AcceptedArrangements)
                     {
@@ -714,10 +677,8 @@ namespace MathQuest.Battle.Flow
             }
         }
 
-        // Above the answer panel (Sort Order 200).
         private const int HintSortingOrder = 300;
 
-        // The hint is drawn with TEXDraw, like the question, so fractions and exponents look right.
         private TEXDraw hintLabel;
 
         private void RefreshHintLabel()
@@ -753,7 +714,7 @@ namespace MathQuest.Battle.Flow
             {
                 // Two backslashes are TEXDraw's line break.
                 hintLabel.text = "Answer:\\\\ " + hintText.Replace("\n", "\\\\ ");
-                hintLabel.transform.SetAsLastSibling(); // on top of the panel
+                hintLabel.transform.SetAsLastSibling();
             }
         }
 
@@ -794,7 +755,7 @@ namespace MathQuest.Battle.Flow
             Submission? submission = readAnswer?.Invoke();
             if (submission == null)
             {
-                return; // nothing selected yet
+                return;
             }
 
             if (answerStartedAt >= 0f)
@@ -839,7 +800,8 @@ namespace MathQuest.Battle.Flow
             RefreshHintLabel();
             Debug.Log(correct ? "Correct answer." : "Wrong answer.");
 
-            // Only practice (with the guide) chimes or buzzes: there the quick feedback helps. In battle the attack says it.
+            // Only practice (with the guide) chimes or buzzes: there the quick feedback helps. In battle the attack
+            // says it.
             if (practiceMode)
             {
                 AudioManager.Play(correct ? Sfx.Correct : Sfx.Wrong);
@@ -854,8 +816,6 @@ namespace MathQuest.Battle.Flow
             StartCoroutine(CloseAnswerPanel(BuildReaction(question, answerText, correct), correct, question));
         }
 
-        // The player says their answer, then the enemy answers back: praise if it was right,
-        // otherwise the taunt (optional) and the solution.
         private List<DialogueLine> BuildReaction(QuestionResource question, string answerText, bool correct)
         {
             var lines = new List<DialogueLine>
@@ -906,7 +866,6 @@ namespace MathQuest.Battle.Flow
 
         private IEnumerator CloseAnswerPanel(List<DialogueLine> reaction, bool correct, QuestionResource question)
         {
-            // The enemy's bubble goes at once; the panel fades out and the blur fades with it.
             dialogue.ClearBubble();
             FadeGroup(0f, closeFadeDuration, false);
             blur.FadeOut(blurFadeOutDuration);
@@ -918,13 +877,11 @@ namespace MathQuest.Battle.Flow
 
             HidePanelContents();
 
-            // The player says their answer first, then the hit lands, then the enemy replies.
             List<DialogueLine> answerLine = reaction.GetRange(0, 1);
             List<DialogueLine> reply = reaction.GetRange(1, reaction.Count - 1);
             dialogue.PlayLines(answerLine, () => StartCoroutine(HitThenReply(reply, correct, question)));
         }
 
-        // A right answer hurts the enemy, a wrong one hurts the player.
         private IEnumerator HitThenReply(List<DialogueLine> reply, bool correct, QuestionResource question)
         {
             dialogue.ClearBubble();
@@ -933,13 +890,11 @@ namespace MathQuest.Battle.Flow
             CharacterRole loser = correct ? CharacterRole.Enemy : CharacterRole.Player;
             if (characters != null)
             {
-                // The attacker's attack animation starts (if it has one for this difficulty). Its
-                // PlaySkill animation event says when the effect appears.
-                // One skill is picked for this attack (a character can have several per difficulty); it names
-                // its own animation trigger, or the difficulty's trigger is used.
+                // The attacker's attack animation starts (if it has one for this difficulty). Its PlaySkill animation
+                // event says when the effect appears. One skill is picked for this attack (a character can have several
+                // per difficulty); it names its own animation trigger, or the difficulty's trigger is used.
                 SkillResource skill = characters.GetSkill(attacker, question.difficulty);
 
-                // Dev: a skill picked on the DebugController replaces the random pick.
                 SkillResource forced = debug != null ? debug.ForcedSkill(attacker) : null;
                 if (forced != null)
                 {
@@ -971,13 +926,10 @@ namespace MathQuest.Battle.Flow
                     }
                 }
 
-                // The attacker's skill for this question's difficulty: Start steps play, the hit
-                // lands after the VFX's Impact Delay (Impact steps play with it), then End steps.
                 VfxRun run = vfx != null
                     ? vfx.Begin(skill, attacker, loser)
                     : null;
 
-                // The attack's own sound if it has one; else the effect's own sound; else the shared slash or lunge.
                 if (skill != null && skill.attackSound != null)
                 {
                     AudioManager.PlayClip(skill.attackSound, skill.attackSoundVolume);
@@ -994,7 +946,6 @@ namespace MathQuest.Battle.Flow
 
                 characters.Damage(loser, damagePerHit);
                 run?.Impact();
-                // A VFX decides how long the hit lingers; without one the battle's Hit Duration is used.
                 yield return new WaitForSeconds(run != null && run.ReplyDelay >= 0f ? run.ReplyDelay : hitDuration);
                 run?.End();
                 events?.ResetSortingOrder(); // in case the animation moved the character in front of others
@@ -1027,7 +978,6 @@ namespace MathQuest.Battle.Flow
             }
         }
 
-        // The enemy's lines first, then, if the guide has lines, it fades in and says them.
         private IEnumerator PlayReply(List<DialogueLine> reply, QuestionResource failed)
         {
             int split = reply.FindIndex(line => line.speaker == DialogueSpeaker.Guide);
@@ -1044,21 +994,19 @@ namespace MathQuest.Battle.Flow
             AfterReply();
         }
 
-        // The wrong answer took the last heart: the guide still explains and practises, then encourages a retry,
-        // and only then does the level's defeat ending play.
+        // The wrong answer took the last heart: the guide still explains and practises, then encourages a retry, and
+        // only then does the level's defeat ending play.
         private IEnumerator GuideThenEnding(List<DialogueLine> guideLines, QuestionResource failed)
         {
             yield return RunGuide(guideLines, failed, finalLoss: true);
             StartCoroutine(PlayEnding(playerWon: false));
         }
 
-        // The whole guide scene: blur in, the book pops in and explains, practice questions, then the book leaves
-        // the way it came and the blur fades away. With finalLoss the guide ends with a word of encouragement.
         private IEnumerator RunGuide(List<DialogueLine> explanation, QuestionResource failed, bool finalLoss)
         {
             // The blur comes back behind the guide (the guide sits above it, so it stays sharp).
             blur.FadeIn();
-            yield return new WaitForSeconds(blur.FadeInDuration); // the blur finishes first, then the book appears
+            yield return new WaitForSeconds(blur.FadeInDuration);
             if (guideStage != null)
             {
                 yield return guideStage.Show(failed.explainedByGuide);
@@ -1078,7 +1026,6 @@ namespace MathQuest.Battle.Flow
                 yield return PlayAndWait(GuideLine(practiceSolved ? guide.tryAgainPraiseLines : guide.tryAgainLines));
             }
 
-            // Leaves the way it came: the book pops out first, then the blur fades away.
             if (guideStage != null)
             {
                 yield return guideStage.Hide();
@@ -1088,12 +1035,12 @@ namespace MathQuest.Battle.Flow
             yield return new WaitForSeconds(blurFadeOutDuration);
         }
 
-        // ---- Practice: the guide asks similar questions after a wrong answer -------------------
+        // Practice: the guide asks similar questions after a wrong answer
 
-        private bool practiceMode;            // the panel is being used for a guide's practice question
-        private GuideResource practiceGuide;  // who is asking
-        private bool? practiceResult;         // set when a practice answer has been given and the panel has closed
-        private bool practiceSolved;          // the player got one of the practice questions right
+        private bool practiceMode;
+        private GuideResource practiceGuide;
+        private bool? practiceResult;
+        private bool practiceSolved;
 
         // Practice does not end until the player answers one right. The guide picks up to Max Practice Questions
         // similar ones and cycles through them, so after the last it starts again with the first. A wrong answer costs
@@ -1123,15 +1070,13 @@ namespace MathQuest.Battle.Flow
 
                 if (cycle.Count == 0)
                 {
-                    break; // nothing similar to practise with
+                    break;
                 }
 
-                // A new question while the cycle is still filling, otherwise the next one round again.
                 QuestionResource practice = attempt < cycle.Count ? cycle[attempt] : cycle[attempt % cycle.Count];
 
                 yield return PlayAndWait(GuideLine(attempt == 0 ? guide.practiceIntroLines : guide.retryIntroLines));
 
-                // The question takes the screen: the book steps aside (the asker picture still shows it).
                 if (guideStage != null)
                 {
                     yield return guideStage.ShrinkBook();
@@ -1150,7 +1095,6 @@ namespace MathQuest.Battle.Flow
                 bool correct = practiceResult.Value;
                 practiceResult = null;
 
-                // Then it pops back in to react.
                 if (guideStage != null)
                 {
                     yield return guideStage.PopBook();
@@ -1167,7 +1111,6 @@ namespace MathQuest.Battle.Flow
                     break;
                 }
 
-                // Wrong: show how it is done, then loop to the next question.
                 var explanation = new List<DialogueLine>();
                 AddLines(explanation, practice.solutionDialogue, DialogueSpeaker.Guide);
                 yield return PlayAndWait(explanation);
@@ -1185,7 +1128,6 @@ namespace MathQuest.Battle.Flow
             practiceResult = correct;
         }
 
-        // One random line of the guide as dialogue (empty when the list has none).
         private static List<DialogueLine> GuideLine(List<string> texts)
         {
             var lines = new List<DialogueLine>();
@@ -1212,9 +1154,7 @@ namespace MathQuest.Battle.Flow
         }
 
         // Another question like the failed one, from the level's pools and the guide's own. It must share the failed
-        // question's topic and kind of answer; the same difficulty is preferred. Among those, the closest in structure
-        // wins (QuestionSimilarity: the same kind of phrase and the same shape of math, whatever the numbers): one of
-        // the few closest is picked at random, so practice is not always the same question.
+        // question's topic and kind of answer; the same difficulty is preferred.
         private const float CloseEnough = 0.03f; // how far below the best score a question can be and still be picked
 
         private QuestionResource FindSimilar(QuestionResource failed, List<QuestionResource> used, GuideResource guide, bool avoidBattleQuestions)
@@ -1252,7 +1192,7 @@ namespace MathQuest.Battle.Flow
 
                 if (!seenTexts.Add(candidate.question))
                 {
-                    continue; // the same question listed in two pools
+                    continue;
                 }
 
                 if (avoidBattleQuestions && questions.Exists(asked => asked != null && asked.question == candidate.question))
@@ -1269,8 +1209,8 @@ namespace MathQuest.Battle.Flow
             return Closest(failed, sameDifficulty.Count > 0 ? sameDifficulty : otherDifficulty);
         }
 
-        // A practice question can be one the enemy has yet to ask (when nothing else was similar enough). The enemy then
-        // asks a fresh question of the same difficulty from the level's pools in its place; if there is none left,
+        // A practice question can be one the enemy has yet to ask (when nothing else was similar enough). The enemy
+        // then asks a fresh question of the same difficulty from the level's pools in its place; if there is none left,
         // the question is just dropped from what is still to come.
         private void TakeOutOfBattle(QuestionResource practised)
         {
@@ -1298,8 +1238,6 @@ namespace MathQuest.Battle.Flow
             }
         }
 
-        // A random question like the one being replaced (same difficulty, same topic when possible) from the level's
-        // pools that this battle has not used and the player has not seen, or null.
         private QuestionResource FreshQuestion(QuestionResource replaced, QuestionResource practised)
         {
             var all = new List<QuestionResource>();
@@ -1336,7 +1274,6 @@ namespace MathQuest.Battle.Flow
             return pick.Count > 0 ? pick[UnityEngine.Random.Range(0, pick.Count)] : null;
         }
 
-        // One of the candidates closest in structure to the failed question, or null if there are none.
         private static QuestionResource Closest(QuestionResource failed, List<QuestionResource> candidates)
         {
             if (candidates.Count == 0)
@@ -1399,13 +1336,10 @@ namespace MathQuest.Battle.Flow
             StartCoroutine(NextQuestion());
         }
 
-        // Victory: the enemy's last words, then it dissolves (or the other way round).
-        // Defeat: the level's defeat dialogue. Then the battle is over.
         private IEnumerator PlayEnding(bool playerWon)
         {
             List<DialogueLine> lines = playerWon ? level.victoryDialogue : level.defeatDialogue;
 
-            // The names and hearts go first: only the loser's, or both.
             CharacterRole loser = playerWon ? CharacterRole.Enemy : CharacterRole.Player;
             CharacterRole winner = playerWon ? CharacterRole.Player : CharacterRole.Enemy;
             if (!fadeOnlyDefeatedStats)
@@ -1436,15 +1370,14 @@ namespace MathQuest.Battle.Flow
             EndBattle(playerWon);
         }
 
-        // Both endings land here: the enemy has dissolved (win) or the player's last words are done (loss).
         private void EndBattle(bool playerWon)
         {
             Debug.Log(playerWon ? "Battle over: the enemy has no hearts left." : "Battle over: the player has no hearts left.");
             BattleEnded?.Invoke(playerWon, answeringTime);
         }
 
-        // Right or wrong, move on. The list holds enough questions for the longest battle (see BuildQuestionList), so it
-        // only wraps around if the level's pools ran out of different questions.
+        // Right or wrong, move on. The list holds enough questions for the longest battle (see BuildQuestionList), so
+        // it only wraps around if the level's pools ran out of different questions.
         private IEnumerator NextQuestion()
         {
             yield return new WaitForSeconds(nextQuestionDelay);
@@ -1452,7 +1385,7 @@ namespace MathQuest.Battle.Flow
             AskQuestion();
         }
 
-        // ---- QuestionAndAnswerHolder fade --------------------------------------------------
+        // QuestionAndAnswerHolder fade
 
         private void SetGroup(float alpha, bool takesInput)
         {
@@ -1472,8 +1405,8 @@ namespace MathQuest.Battle.Flow
             questionAndAnswer.blocksRaycasts = takesInput;
         }
 
-        // The holder's alpha is the battle's fade (baseAlpha) times the pause fade (pauseVisibility), so
-        // hiding the question while paused never fights with a fade that is still running.
+        // The holder's alpha is the battle's fade (baseAlpha) times the pause fade (pauseVisibility), so hiding the
+        // question while paused never fights with a fade that is still running.
         private void SetBaseAlpha(float alpha)
         {
             baseAlpha = alpha;
@@ -1484,8 +1417,8 @@ namespace MathQuest.Battle.Flow
         }
 
         /// <summary>
-        /// Fades the question and answers out while the game is paused (so the question cannot be studied
-        /// for free while the clock is stopped), and back in on resume. Runs on unscaled time.
+        /// Fades the question and answers out while the game is paused (so the question cannot be studied for free
+        /// while the clock is stopped), and back in on resume.
         /// </summary>
         public void SetQuestionHiddenByPause(bool hidden, float duration)
         {

@@ -4,11 +4,6 @@ using UnityEngine.Serialization;
 
 namespace MathQuest.Data
 {
-    /// <summary>
-    /// Answer data for a multiple-choice question. Any number of options works (4 by
-    /// default); the game may shuffle the display order at runtime, so always compare by
-    /// index into <see cref="Options"/>.
-    /// </summary>
     [CreateAssetMenu(
         fileName = "AnswerResource_Act1_1",
         menuName = "Math Quest/Resources/Multiple Choice Answer Resource")]
@@ -16,7 +11,7 @@ namespace MathQuest.Data
     {
         public const int DefaultOptionCount = 4;
 
-        [Tooltip("The choices, in authored order. Add or remove entries to change how many are shown.")]
+        [Tooltip("The choices, in authored order.")]
         [SerializeField] private List<string> options = new() { "", "", "", "" };
 
         [Tooltip("Position of the right answer in Options, starting at 0 (0 = first option).")]

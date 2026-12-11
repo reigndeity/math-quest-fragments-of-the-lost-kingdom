@@ -11,31 +11,20 @@ using UnityEngine.UI;
 
 namespace MathQuest.UI.LevelMap
 {
-    /// <summary>
-    /// Shows an act's level map inside a scroll area. Put it on the area the levels scroll in (for example
-    /// LevelScrollArea): it adds a Scroll Rect and a Rect Mask 2D there if they are missing, and makes a
-    /// "LevelMapContent" child that holds the levels. The area itself keeps its size; only the content
-    /// inside it grows with the act.
-    ///
-    /// The act's Map Picture (the whole map, path included) is drawn once across the area's width, and the
-    /// content is exactly as tall as it, so the scroll stops at its top edge. One Level prefab is spawned per
-    /// level at the spot saved on the ActResource (laid out in Math Quest > Act Level Designer).
-    ///
-    /// Which levels are open, and their stars and best times, come from the save (SaveSystem).
-    /// </summary>
+    /// <summary>Shows an act's level map inside a scroll area.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]
     public sealed class LevelMapView : MonoBehaviour
     {
         private const string ContentName = "LevelMapContent";
 
-        [Tooltip("The act shown when the scene starts. Later the act selection screen will choose it with Show().")]
+        [Tooltip("The act shown when the scene starts.")]
         [SerializeField] private ActResource act;
         [Tooltip("Spawned once per level.")]
         [SerializeField] private GameObject levelPrefab;
         [Tooltip("The TextMeshPro child of the Level prefab that shows the level number.")]
         [SerializeField] private string numberTextName = "CurrentLevelText";
-        [Tooltip("Whenever the map is shown (also when coming back from a battle), scroll so the current level, the newest open one, is in the middle. Levels near the start or the end of the map stop at the edge.")]
+        [Tooltip("Whenever the map is shown (also when coming back from a battle), scroll so the current level, the newest open one, is in the middle.")]
         [FormerlySerializedAs("startAtBottom")]
         [SerializeField] private bool centerOnCurrentLevel = true;
         [SerializeField] private float scrollSensitivity = 30f;
@@ -45,8 +34,7 @@ namespace MathQuest.UI.LevelMap
         [SerializeField] private ActBannerView banner;
         [Tooltip("Optional. Shows the act's Level Map Ambience (for example fireflies) over the map.")]
         [SerializeField] private LevelMapAmbience ambience;
-        [Tooltip("Optional, only for the Act Level Designer: UI drawn over the scroll area, like the act banner "
-                 + "(LevelEnvironmentHolder). The designer shades where each one covers the map, so levels can be placed clear of it.")]
+        [Tooltip("Optional, only for the Act Level Designer: UI drawn over the scroll area, like the act banner (LevelEnvironmentHolder).")]
         [SerializeField] private RectTransform[] coveredBy = new RectTransform[0];
 
         [Header("Back from a won battle: that level's stars pop in, like on the results panel")]
@@ -56,7 +44,7 @@ namespace MathQuest.UI.LevelMap
         [SerializeField, Min(0f)] private float starInterval = 0.3f;
         [Tooltip("How long one star takes to settle.")]
         [SerializeField, Min(0.01f)] private float starPopDuration = 0.25f;
-        [Tooltip("The scale a star starts at when it pops in. It then eases down to its normal size.")]
+        [Tooltip("The scale a star starts at when it pops in.")]
         [SerializeField, Min(1f)] private float starPopStartScale = 1.5f;
 
         private readonly List<GameObject> spawned = new();
@@ -66,7 +54,7 @@ namespace MathQuest.UI.LevelMap
 
         public ActResource Act => act;
 
-        /// <summary>The scroll area: the visible window the map scrolls in. Its size is never changed.</summary>
+        /// <summary>The scroll area: the visible window the map scrolls in.</summary>
         public RectTransform Area => rectTransform != null ? rectTransform : rectTransform = (RectTransform)transform;
 
         public IReadOnlyList<GameObject> SpawnedLevels => spawned;
@@ -81,7 +69,7 @@ namespace MathQuest.UI.LevelMap
         /// <summary>The selection changed. The Proceed button will listen to this.</summary>
         public event System.Action<LevelNode> SelectionChanged;
 
-        /// <summary>An unlocked or finished level was tapped (even if it was already selected). Opens its info panel.</summary>
+        /// <summary>An unlocked or finished level was tapped (even if it was already selected).</summary>
         public event System.Action<LevelNode> LevelClicked;
 
         /// <summary>A locked level was tapped. Nothing listens yet: a hook for a later shake or sound.</summary>
@@ -107,17 +95,17 @@ namespace MathQuest.UI.LevelMap
 
             if (banner != null)
             {
-                banner.Show(act); // this act's title, banner and decoration
+                banner.Show(act);
             }
 
             if (!editorPreview && isActiveAndEnabled)
             {
-                AudioManager.PlayMusic(act.levelMapMusic); // this act's level map music
+                AudioManager.PlayMusic(act.levelMapMusic);
             }
 
             if (!editorPreview && Application.isPlaying && ambience != null)
             {
-                ambience.Show(act); // this act's fireflies and the like
+                ambience.Show(act);
             }
 
             if (levelPrefab == null)
@@ -128,7 +116,7 @@ namespace MathQuest.UI.LevelMap
             RectTransform map = EnsureContent(editorPreview);
             if (!editorPreview && Application.isPlaying && ambience != null)
             {
-                ambience.Follow(map); // the fireflies scroll with the map
+                ambience.Follow(map);
             }
 
             EnsureScrolling(map);
@@ -153,7 +141,7 @@ namespace MathQuest.UI.LevelMap
                 }
 
                 var rect = (RectTransform)level.transform;
-                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f); // bottom middle of the map
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
                 rect.anchoredPosition = slot.mapPosition * scale; // evenly, so it stays on its spot of the map art
 
                 if (level.TryGetComponent(out LevelNode node))
@@ -184,7 +172,7 @@ namespace MathQuest.UI.LevelMap
 
             if (editorPreview)
             {
-                ScrollToBottom(); // the Act Level Designer preview always starts at level 1
+                ScrollToBottom();
             }
             else if (centerOnCurrentLevel)
             {
@@ -198,7 +186,7 @@ namespace MathQuest.UI.LevelMap
             }
         }
 
-        /// <summary>Selects this level (and unselects the last one). Locked levels and null are ignored.</summary>
+        /// <summary>Selects this level (and unselects the last one).</summary>
         public void Select(LevelNode node)
         {
             if (node == null || !node.CanSelect || node == Selected)
@@ -221,7 +209,7 @@ namespace MathQuest.UI.LevelMap
         // level made yet is always locked.
         private void ApplyProgress()
         {
-            bool previousFinished = true; // the first level is always open
+            bool previousFinished = true;
             for (int i = 0; i < nodes.Count; i++)
             {
                 LevelNode node = nodes[i];
@@ -271,13 +259,12 @@ namespace MathQuest.UI.LevelMap
         private void OnEnable()
         {
             SaveSystem.Changed += RefreshProgress;
-            RefreshProgress(); // coming back to the map after a battle
+            RefreshProgress();
             if (nodes.Count > 0)
             {
                 CelebrateJustWon();
             }
 
-            // The map is on screen again (for example after a battle): scroll to where the player is up to.
             if (centerOnCurrentLevel && nodes.Count > 0)
             {
                 StartCoroutine(CenterNextFrame());
@@ -325,7 +312,6 @@ namespace MathQuest.UI.LevelMap
             }
         }
 
-        // The level to preselect: the newest unlocked one, or the last finished one if every level is done.
         private LevelNode CurrentLevel()
         {
             LevelNode lastCompleted = null;
@@ -382,7 +368,7 @@ namespace MathQuest.UI.LevelMap
 
         private IEnumerator CenterNextFrame()
         {
-            yield return null; // after the canvas has laid the map out
+            yield return null;
             CenterOnCurrentLevel();
         }
 
@@ -396,7 +382,9 @@ namespace MathQuest.UI.LevelMap
             }
         }
 
-        /// <summary>Scrolls so this level is in the middle of the scroll area (it stops at the edge near the ends of the map).</summary>
+        /// <summary>
+        /// Scrolls so this level is in the middle of the scroll area (it stops at the edge near the ends of the map).
+        /// </summary>
         public void CenterOn(LevelNode node)
         {
             if (node == null || content == null || !TryGetComponent(out ScrollRect scroll))
@@ -407,20 +395,18 @@ namespace MathQuest.UI.LevelMap
             Canvas.ForceUpdateCanvases();
 
             float areaHeight = Area.rect.height;
-            float scrollable = content.rect.height - areaHeight; // how far the map can move
+            float scrollable = content.rect.height - areaHeight;
             scroll.StopMovement();
 
             if (scrollable <= 0.01f)
             {
-                scroll.verticalNormalizedPosition = 0f; // the whole map fits: nothing to scroll
+                scroll.verticalNormalizedPosition = 0f;
                 return;
             }
 
-            // The level's middle, measured up from the bottom of the map.
             RectTransform rect = (RectTransform)node.transform;
             float fromBottom = content.InverseTransformPoint(rect.TransformPoint(rect.rect.center)).y - content.rect.yMin;
 
-            // 0 is the bottom of the map, 1 the top. The visible window is areaHeight tall.
             scroll.verticalNormalizedPosition = Mathf.Clamp01((fromBottom - areaHeight * 0.5f) / scrollable);
         }
 
@@ -480,11 +466,10 @@ namespace MathQuest.UI.LevelMap
                 mask = gameObject.AddComponent<RectMask2D>();
             }
 
-            mask.softness = new Vector2Int(0, edgeFade); // fade the top and bottom, keep the sides sharp
+            mask.softness = new Vector2Int(0, edgeFade);
         }
 
 #if UNITY_EDITOR
-        // Change Edge Fade in the Inspector and see it at once.
         private void OnValidate()
         {
             if (TryGetComponent(out RectMask2D mask))
@@ -494,14 +479,8 @@ namespace MathQuest.UI.LevelMap
         }
 #endif
 
-        /// <summary>
-        /// How much the map is scaled on this screen: the area's width over the 1080 the map is laid out for. It scales
-        /// evenly (up and down as well as sideways), so painted map art and the level circles stay together on every
-        /// device; a wider screen just shows less of the map at once.
-        /// </summary>
+        /// <summary>How much the map is scaled on this screen: the area's width over the 1080 the map is laid out for.</summary>
         public float MapScale => Area.rect.width > 0f ? Area.rect.width / ActResource.MapReferenceWidth : 1f;
-
-        // ---- Map art: the act's Map Picture, drawn once across the area's width ------------------------------------------
 
         private const string ArtName = "MapArt";
         private const string OldPathName = "Path"; // maps made before the path was part of the picture
@@ -515,7 +494,7 @@ namespace MathQuest.UI.LevelMap
             }
 
             RectTransform holder = Holder(map, ArtName, editorPreview);
-            holder.SetSiblingIndex(0); // behind the levels
+            holder.SetSiblingIndex(0);
             for (int i = holder.childCount - 1; i >= 0; i--)
             {
                 DestroyObject(holder.GetChild(i).gameObject);
@@ -569,12 +548,10 @@ namespace MathQuest.UI.LevelMap
             go.transform.SetParent(parent, false);
             var image = go.GetComponent<Image>();
             image.sprite = sprite;
-            image.raycastTarget = false; // taps go to the levels and the scroll
+            image.raycastTarget = false;
             return image;
         }
 
-        // Full width of the area, anchored to its bottom, as tall as the Map Picture on this screen (or, without one, as the
-        // levels need), never shorter than the area. Returns the height.
         private float SizeContent(RectTransform map)
         {
             float height = Mathf.Max(act.MapHeight * MapScale, Area.rect.height);

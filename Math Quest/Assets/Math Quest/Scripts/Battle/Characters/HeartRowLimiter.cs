@@ -4,9 +4,8 @@ using UnityEngine.UI;
 namespace MathQuest.Battle.Characters
 {
     /// <summary>
-    /// Put on HeartHolder next to a Grid Layout Group. Hearts fill one row until Max Per Row,
-    /// then wrap to the next row. With fewer hearts than that the row is only as wide as the
-    /// hearts, so the stats box around it can stay as small as possible.
+    /// Put on HeartHolder next to a Grid Layout Group. Hearts fill one row until Max Per Row, then wrap to the next
+    /// row.
     /// </summary>
     [ExecuteAlways]
     [DisallowMultipleComponent]

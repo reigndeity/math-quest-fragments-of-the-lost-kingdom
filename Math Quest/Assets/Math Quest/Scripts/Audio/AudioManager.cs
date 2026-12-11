@@ -9,21 +9,14 @@ using UnityEngine.UI;
 namespace MathQuest.Audio
 {
     /// <summary>
-    /// Plays the game's sound effects and music. It starts by itself when the game starts and lasts across scenes, so no
-    /// scene needs to hold it. Clips and their volumes come from Resources/Config/AudioLibrary (the title music too); each act's
-    /// level map and battle music come from its ActResource. The player's Sound and Music volumes (Settings) apply on top.
-    ///
-    /// It also holds the game's one Audio Listener, so something is always listening, even while scenes swap; the
-    /// listeners on the scenes' cameras are switched off as each scene loads.
-    ///
-    /// Every Button in a scene that loads plays the click when pressed, unless it has a No Click Sound component.
-    /// Buttons made from code later (answer options, keypad keys, level icons) play their own sounds instead.
+    /// Plays the game's sound effects and music. It starts by itself when the game starts and lasts across scenes, so
+    /// no scene needs to hold it.
     /// </summary>
     public sealed class AudioManager : MonoBehaviour
     {
         private const string LibraryName = "Config/AudioLibrary";
-        private const int SfxVoices = 8; // enough sources for overlapping sounds, each with its own pitch
-        private const float OpenCutoff = 22000f;  // the filter wide open: the music sounds as it is
+        private const int SfxVoices = 8;
+        private const float OpenCutoff = 22000f; // the filter wide open: the music sounds as it is
         private const float MuffledCutoff = 450f; // the filter closed: the music sounds far away, as if behind a wall
 
         private static AudioManager instance;
@@ -34,16 +27,15 @@ namespace MathQuest.Audio
         private readonly Dictionary<Sfx, float> lastPlayed = new();
         // Two music players, so the next track can start on the beat while the last one fades under it.
         private readonly AudioSource[] music = new AudioSource[2];
-        private readonly float[] musicLevels = new float[2]; // each player's own fade, 0 to 1
-        private readonly AudioLowPassFilter[] musicFilters = new AudioLowPassFilter[2]; // muffles a track as it leaves or arrives
+        private readonly float[] musicLevels = new float[2];
+        private readonly AudioLowPassFilter[] musicFilters = new AudioLowPassFilter[2];
         private int currentMusic;
         private Coroutine musicRoutine;
-        private AudioClip pendingClip; // the track a change is on its way to
-        private int waitingForBeat = -1; // the player scheduled to start on the next beat, until it starts
+        private AudioClip pendingClip;
+        private int waitingForBeat = -1;
         private bool ducked;
-        // The player's last-heart heartbeat: its own player, faded in and out; the beats are played one by one.
         private AudioSource heartbeat;
-        private float heartbeatLevel; // 0 silent, 1 full
+        private float heartbeatLevel;
         private bool heartbeatOn;
         private Coroutine heartbeatRoutine;
 
@@ -95,7 +87,7 @@ namespace MathQuest.Audio
             beat.transform.SetParent(transform, false);
             heartbeat = beat.AddComponent<AudioSource>();
             heartbeat.playOnAwake = false;
-            heartbeat.loop = false; // one beat at a time, played by the beating heart
+            heartbeat.loop = false;
             heartbeat.spatialBlend = 0f;
 
             ApplyVolumes();
@@ -122,8 +114,6 @@ namespace MathQuest.Audio
             }
         }
 
-        // ---- Sound effects --------------------------------------------------------------------------------------------
-
         /// <summary>Plays one sound effect (a random variant and pitch, if its library entry has them).</summary>
         public static void Play(Sfx sound)
         {
@@ -147,7 +137,7 @@ namespace MathQuest.Audio
 
             if (entry.vibrate)
             {
-                Haptics.Tap(entry.vibrationDuration, entry.vibrationStrength); // follows the player's vibration switch
+                Haptics.Tap(entry.vibrationDuration, entry.vibrationStrength);
             }
         }
 
@@ -168,7 +158,9 @@ namespace MathQuest.Audio
             voice.PlayOneShot(clip, volume);
         }
 
-        /// <summary>Plays one sound effect at a given pitch (1 normal, 2 an octave up), for example rising notes in a row.</summary>
+        /// <summary>
+        /// Plays one sound effect at a given pitch (1 normal, 2 an octave up), for example rising notes in a row.
+        /// </summary>
         public static void PlayPitched(Sfx sound, float pitch)
         {
             if (instance == null || instance.library == null || !instance.library.TryGet(sound, out AudioLibrary.SfxEntry entry))
@@ -213,18 +205,11 @@ namespace MathQuest.Audio
             Play(sound);
         }
 
-        // ---- Music ----------------------------------------------------------------------------------------------------
-
         /// <summary>The main menu's music (main menu, character creation, act selection).</summary>
         public static void PlayTitleMusic(float fadeIn = 0.8f) =>
             PlayMusic(instance != null && instance.library != null ? instance.library.titleMusic : null, fadeIn);
 
-        /// <summary>
-        /// Plays a music clip in a loop. The same clip already playing carries on. With nothing playing it starts at once,
-        /// fading in. Over other music it changes on the beat: the new track starts exactly on the playing track's next
-        /// half bar, then the old one grows muffled and fades away while the new one opens up from muffled to clear.
-        /// Null fades the music out.
-        /// </summary>
+        /// <summary>Plays a music clip in a loop. The same clip already playing carries on.</summary>
         public static void PlayMusic(AudioClip clip, float fadeIn = 0.8f)
         {
             if (instance == null)
@@ -240,7 +225,7 @@ namespace MathQuest.Audio
 
             if (instance.musicRoutine != null && instance.pendingClip == clip)
             {
-                return; // already on its way to this track
+                return;
             }
 
             AudioSource current = instance.music[instance.currentMusic];
@@ -284,13 +269,7 @@ namespace MathQuest.Audio
             instance.musicRoutine = instance.StartCoroutine(instance.FadeAllOut(fadeOut));
         }
 
-        /// <summary>Quieter music while the game is paused.</summary>
-        // ---- Heartbeat -------------------------------------------------------------------------------------------------
-
-        /// <summary>
-        /// Allows the player's last-heart heartbeat (true) or fades it away (false). Asking for what is already the case
-        /// does nothing, so it can be called after every hit. The beats themselves come from <see cref="HeartbeatPulse"/>.
-        /// </summary>
+        /// <summary>Allows the player's last-heart heartbeat (true) or fades it away (false).</summary>
         public static void SetHeartbeat(bool on)
         {
             if (instance == null || instance.heartbeat == null || instance.heartbeatOn == on)
@@ -309,7 +288,7 @@ namespace MathQuest.Audio
 
         /// <summary>
         /// Plays one heartbeat. The beating heart calls it at the start of each beat, so the sound always follows the
-        /// animation. Silent unless <see cref="SetHeartbeat"/> allowed it. Quieter while paused, like the music.
+        /// animation.
         /// </summary>
         public static void HeartbeatPulse()
         {
@@ -337,7 +316,7 @@ namespace MathQuest.Audio
             ApplyVolumes();
             if (target <= 0f)
             {
-                heartbeat.Stop(); // cut a beat still ringing
+                heartbeat.Stop();
             }
 
             heartbeatRoutine = null;
@@ -422,7 +401,7 @@ namespace MathQuest.Audio
             for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
             {
                 float t = time / duration;
-                musicLevels[to] = Mathf.Clamp01(t / 0.45f); // in quickly, so the new beat is felt
+                musicLevels[to] = Mathf.Clamp01(t / 0.45f);
                 musicFilters[to].cutoffFrequency = Sweep(MuffledCutoff, OpenCutoff, t * t);
                 musicLevels[from] = oldStart * Mathf.Cos(t * Mathf.PI * 0.5f); // equal power: no dip in loudness
                 musicFilters[from].cutoffFrequency = Sweep(oldCutoff, MuffledCutoff, Mathf.Sqrt(t));
@@ -510,8 +489,6 @@ namespace MathQuest.Audio
                 }
             }
         }
-
-        // ---- Button clicks --------------------------------------------------------------------------------------------
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {

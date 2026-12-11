@@ -5,33 +5,17 @@ using UnityEngine.UI;
 
 namespace MathQuest.UI.LevelMap
 {
-    /// <summary>
-    /// Shows an act's level map ambience (for example fireflies) over the level map.
-    ///
-    /// The Menu's Canvas draws on top of everything in the world, which would hide particle effects. So this spawns the
-    /// act's effects far away in the world, films them with a camera of its own, and shows that picture in its RawImage.
-    /// The RawImage uses the MathQuest/UI/Additive material, so only the glow shows and the black background adds
-    /// nothing. Where the RawImage sits among its siblings decides what the ambience is in front of.
-    ///
-    /// The effects scroll with the map (see Follow): the camera and the effects' emitters move together as the map
-    /// scrolls, while the particles already out stay where they are in the world, so they move with the map like
-    /// something that lives on it. This needs the effects' Simulation Space to be World.
-    ///
-    /// Put this on a full-screen RawImage (Raycast Target off, so taps reach the level buttons underneath).
-    /// The camera only runs while this is on screen.
-    /// </summary>
+    /// <summary>Shows an act's level map ambience (for example fireflies) over the level map.</summary>
     [RequireComponent(typeof(RawImage))]
     public sealed class LevelMapAmbience : MonoBehaviour
     {
-        [Tooltip("How tall the camera's view is, matching the Battle camera's Orthographic Size on the design screen, so "
-                 + "the effects look the same size as in battle.")]
+        [Tooltip("How tall the camera's view is, matching the Battle camera's Orthographic Size on the design screen, so the effects look the same size as in battle.")]
         [SerializeField, Min(0.01f)] private float designSize = 5f;
 
         [Tooltip("The canvas height the Design Size is for (the Canvas Scaler's reference height).")]
         [SerializeField, Min(1f)] private float designHeight = 2119.6313f;
 
-        [Tooltip("Where in the world the effects are spawned and filmed: far from anything else, so nothing else gets in "
-                 + "the picture.")]
+        [Tooltip("Where in the world the effects are spawned and filmed: far from anything else, so nothing else gets in the picture.")]
         [SerializeField] private Vector3 stagePosition = new(0f, -5000f, 0f);
 
         private RawImage image;
@@ -46,7 +30,7 @@ namespace MathQuest.UI.LevelMap
         {
             image = GetComponent<RawImage>();
             image.raycastTarget = false;
-            image.enabled = false; // nothing to show until an act's ambience is spawned
+            image.enabled = false;
         }
 
         /// <summary>Replaces the ambience with this act's Level Map Ambience.</summary>
@@ -70,7 +54,7 @@ namespace MathQuest.UI.LevelMap
                 effect.name = entry.prefab.name;
                 foreach (Renderer renderer in effect.GetComponentsInChildren<Renderer>(true))
                 {
-                    renderer.sortingOrder = entry.sortingOrder; // the order between this act's effects
+                    renderer.sortingOrder = entry.sortingOrder;
                 }
 
                 foreach (ParticleSystem particles in effect.GetComponentsInChildren<ParticleSystem>(true))
@@ -94,7 +78,6 @@ namespace MathQuest.UI.LevelMap
             }
         }
 
-        /// <summary>Where the followed content is, in this image's own UI units.</summary>
         private Vector2 FollowedPosition() => transform.InverseTransformPoint(followed.position);
 
         private void Clear()
@@ -141,7 +124,6 @@ namespace MathQuest.UI.LevelMap
                 return;
             }
 
-            // Follow the screen size: a new picture when it changes, and the same view height rule as the battle camera.
             int width = Mathf.Max(1, Screen.width);
             int height = Mathf.Max(1, Screen.height);
             if (picture == null || picture.width != width || picture.height != height)
@@ -191,7 +173,6 @@ namespace MathQuest.UI.LevelMap
             picture = null;
         }
 
-        /// <summary>The camera only films while this is on screen and there is ambience to show.</summary>
         private void RefreshCamera()
         {
             bool showing = isActiveAndEnabled && spawned.Count > 0;

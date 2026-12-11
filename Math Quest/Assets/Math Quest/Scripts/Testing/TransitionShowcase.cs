@@ -6,11 +6,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.Testing
 {
-    /// <summary>
-    /// On the TransitionShowcase scene. Every button plays one loading transition over a fake "scene change": while
-    /// the screen is covered the page behind swaps between Scene A and Scene B, which is exactly what a real load
-    /// hides. There is also a speed control and a color switch to try the transitions in other shades.
-    /// </summary>
+    /// <summary>On the TransitionShowcase scene.</summary>
     public sealed class TransitionShowcase : MonoBehaviour
     {
         [SerializeField] private ScreenWipe wipe;
@@ -54,7 +50,7 @@ namespace MathQuest.Testing
             SetStatus("Pick a transition");
         }
 
-        /// <summary>A button for one <see cref="WipeStyle"/> (the style number is set on the button).</summary>
+        /// <summary>A button for one WipeStyle (the style number is set on the button).</summary>
         public void PlayStyle(int style)
         {
             if (Busy)

@@ -72,7 +72,7 @@ namespace MathQuest.Battle.Vfx
                     continue;
                 }
 
-                system.Stop(false, ParticleSystemStopBehavior.StopEmitting); // existing particles fade, no new ones
+                system.Stop(false, ParticleSystemStopBehavior.StopEmitting);
                 system.transform.SetParent(null, true);
                 Destroy(system.gameObject, 2f);
             }

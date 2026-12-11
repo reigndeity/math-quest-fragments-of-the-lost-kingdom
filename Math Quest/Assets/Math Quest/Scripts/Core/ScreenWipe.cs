@@ -6,41 +6,25 @@ using UnityEngine.UI;
 
 namespace MathQuest.Core
 {
-    /// <summary>The looks a <see cref="ScreenWipe"/> can have.</summary>
+    /// <summary>The looks a ScreenWipe can have.</summary>
     public enum WipeStyle
     {
-        /// <summary>Pixel squares pop in at random.</summary>
         PixelScatter = 0,
-        /// <summary>Pixel squares sweep in diagonally from the top left.</summary>
         PixelWave = 1,
-        /// <summary>Pixel squares wind inward in a spiral.</summary>
         PixelSpiral = 2,
-        /// <summary>Pixel squares spread out in a circle from the middle.</summary>
         PixelRipple = 3,
-        /// <summary>Pixel squares spread out in a diamond from the middle.</summary>
         PixelDiamond = 4,
-        /// <summary>Pixel squares fill row by row, back and forth.</summary>
         PixelSnake = 5,
-        /// <summary>Half of the squares pop in like a checkerboard, then the other half.</summary>
         PixelChecker = 6,
-        /// <summary>Pixel squares drop down column by column.</summary>
         PixelRain = 7,
-        /// <summary>Horizontal bars slide in from alternating sides.</summary>
         Shutters = 8,
-        /// <summary>Vertical bars grow from alternating ends, like window blinds.</summary>
         Blinds = 9,
-        /// <summary>Two halves close from the top and the bottom.</summary>
         Curtain = 10
     }
 
     /// <summary>
-    /// A loading transition made of pieces (pixel squares or bars) that appear in some order until they cover the
-    /// whole screen, then disappear in the same order. The pieces are built when a style is played, so the same
-    /// component can show any of the <see cref="WipeStyle"/> looks.
-    ///
-    ///   StartCoroutine(wipe.Play(WipeStyle.PixelWave, () => SwapScreens()));
-    ///
-    /// Everything runs on real time, so it also works while the game is paused.
+    /// A loading transition made of pieces (pixel squares or bars) that appear in some order until they cover the whole
+    /// screen, then disappear in the same order.
     /// </summary>
     public sealed class ScreenWipe : MonoBehaviour
     {
@@ -48,15 +32,15 @@ namespace MathQuest.Core
         {
             public RectTransform rect;
             public Image image;
-            public float delay;  // 0 to 1: when, within the whole wipe, this piece starts
-            public float tone;   // 0 to 1: how far toward the accent color this piece is
-            public int kind;     // 0 grows in both directions, 1 grows sideways, 2 grows up or down
+            public float delay; // 0 to 1: when, within the whole wipe, this piece starts
+            public float tone; // 0 to 1: how far toward the accent color this piece is
+            public int kind; // 0 grows in both directions, 1 grows sideways, 2 grows up or down
         }
 
         [Header("Pieces")]
-        [Tooltip("An empty RectTransform that stretches over the whole screen. The pieces are created inside it.")]
+        [Tooltip("An empty RectTransform that stretches over the whole screen.")]
         [SerializeField] private RectTransform cellRoot;
-        [Tooltip("A transparent full-screen Image that catches taps while a wipe runs. Leave it switched off.")]
+        [Tooltip("A transparent full-screen Image that catches taps while a wipe runs.")]
         [SerializeField] private Graphic blocker;
 
         [Header("Look")]
@@ -64,7 +48,7 @@ namespace MathQuest.Core
         [Tooltip("Some pieces lean toward this color, so the squares are not one flat block.")]
         [SerializeField] private Color accent = new Color(0.17f, 0.14f, 0.26f, 1f);
         [SerializeField, Range(0f, 1f)] private float colorVariation = 0.7f;
-        [Tooltip("How many pixel squares fit across the screen. The rows follow from the screen's shape.")]
+        [Tooltip("How many pixel squares fit across the screen.")]
         [SerializeField, Min(4)] private int pixelColumns = 12;
 
         [Header("Timing (seconds, at speed 1)")]
@@ -86,8 +70,8 @@ namespace MathQuest.Core
             EnsureParts();
         }
 
-        // The parts are wired in the scene (the showcase does this), or built here when the component is simply
-        // added to a canvas (the game's ScreenTransition does this).
+        // The parts are wired in the scene (the showcase does this), or built here when the component is simply added
+        // to a canvas (the game's ScreenTransition does this).
         private void EnsureParts()
         {
             if (cellRoot == null)
@@ -177,7 +161,6 @@ namespace MathQuest.Core
                 yield return StartCoroutine(work);
             }
 
-            // A couple of frames for the new screen to start, then a moment of being covered.
             yield return null;
             yield return null;
             if (holdDuration > 0f)
@@ -231,8 +214,6 @@ namespace MathQuest.Core
             }
         }
 
-        // ---------------------------------------------------------------- building the pieces
-
         private void Clear()
         {
             foreach (Cell cell in cells)
@@ -279,7 +260,6 @@ namespace MathQuest.Core
                     return;
             }
 
-            // Pixel styles: a grid of squares.
             int cols = pixelColumns;
             float size = screen.x / cols;
             int rows = Mathf.CeilToInt(screen.y / size);
@@ -299,7 +279,6 @@ namespace MathQuest.Core
                      : 0.35f;
         }
 
-        // Bars: rows x columns pieces that each fill their share of the screen. They grow from alternating sides.
         private void BuildBars(Vector2 screen, int rows, int columns, int kind)
         {
             float w = screen.x / columns;
@@ -318,11 +297,11 @@ namespace MathQuest.Core
                     Vector2 pivot;
                     if (kind == 1)
                     {
-                        pivot = new Vector2(flip ? 1f : 0f, 0.5f);                  // sideways: from the left or the right
+                        pivot = new Vector2(flip ? 1f : 0f, 0.5f);
                     }
                     else
                     {
-                        pivot = new Vector2(0.5f, (rows == 2 ? r == 0 : !flip) ? 1f : 0f); // up/down: from the top or the bottom
+                        pivot = new Vector2(0.5f, (rows == 2 ? r == 0 : !flip) ? 1f : 0f);
                     }
 
                     Vector2 size = new Vector2(w + 2f, h + 2f);
@@ -368,7 +347,6 @@ namespace MathQuest.Core
             return Color.Lerp(color, accent, tone);
         }
 
-        // When, from 0 to 1, each square of the grid starts to grow.
         private static float[,] PixelDelays(WipeStyle style, int cols, int rows)
         {
             float[,] result = new float[cols, rows];
@@ -411,7 +389,7 @@ namespace MathQuest.Core
                         case WipeStyle.PixelRain:
                             value = columnOffset[c] * 0.55f + (r / (float)rows) * 0.45f;
                             break;
-                        default: // PixelScatter
+                        default:
                             value = UnityEngine.Random.value;
                             break;
                     }

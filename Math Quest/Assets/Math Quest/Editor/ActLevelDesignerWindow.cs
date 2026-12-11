@@ -9,22 +9,16 @@ using UnityEngine;
 namespace MathQuest.Editor
 {
     /// <summary>
-    /// The Act Level Designer: every act on the left, its level map in the middle, the selected level
-    /// on the right. The layout is saved on the ActResource, so the scene only needs a LevelMapView
-    /// that is told which act to show. Open it from Math Quest > Act Level Designer, or by
-    /// double-clicking an Act asset.
-    ///
-    /// On the map: drag a level to move it, double-click empty space to add one, Delete removes the
-    /// selected one. The red line is where the scroll stops.
+    /// The Act Level Designer: every act on the left, its level map in the middle, the selected level on the right.
     /// </summary>
     public sealed class ActLevelDesignerWindow : EditorWindow
     {
         private const float ListWidth = 180f;
         private const float PanelWidth = 270f;
-        private const float Pad = 40f;            // space around the map inside the canvas
-        private const float NodeRadius = 80f;     // the Level prefab is 160 wide
-        private static readonly Vector2 FallbackArea = new(1080f, 1220f); // used when no Level Map View is in the open scene
-        private const float Headroom = 1000f;     // empty canvas above the scroll limit, room to add levels
+        private const float Pad = 40f;
+        private const float NodeRadius = 80f;
+        private static readonly Vector2 FallbackArea = new(1080f, 1220f);
+        private const float Headroom = 1000f;
         private const string ZoomKey = "MathQuest.ActLevelDesigner.Zoom";
         private const string SnapKey = "MathQuest.ActLevelDesigner.Snap";
         private const string LiveKey = "MathQuest.ActLevelDesigner.Live";
@@ -42,14 +36,14 @@ namespace MathQuest.Editor
         private bool scrollToBottomNextPaint = true;
 
         private bool dragging;
-        private Vector2 dragOffset;    // map units between the mouse and the node's centre
-        private float frozenHeight;    // canvas height held still during a drag, so the map does not jump
+        private Vector2 dragOffset;
+        private float frozenHeight; // canvas height held still during a drag, so the map does not jump
 
         private static float HalfWidth => ActResource.MapReferenceWidth / 2f;
 
-        // The scroll area the map is shown in, at its size in the open scene (the Game view's size),
-        // so the canvas here is exactly what the game shows. x positions are stored for a 1080-wide
-        // map and stretched to the area's width, as LevelMapView does.
+        // The scroll area the map is shown in, at its size in the open scene (the Game view's size), so the canvas here
+        // is exactly what the game shows. x positions are stored for a 1080-wide map and stretched to the area's width,
+        // as LevelMapView does.
         private Vector2 area = FallbackArea;
         private bool areaFromScene;
         private float AreaScale => area.x / ActResource.MapReferenceWidth;
@@ -130,8 +124,6 @@ namespace MathQuest.Editor
             scrollToBottomNextPaint = true;
             Repaint();
         }
-
-        // ---------------------------------------------------------------- layout
 
         private void OnGUI()
         {
@@ -237,23 +229,18 @@ namespace MathQuest.Editor
             EditorGUILayout.EndHorizontal();
         }
 
-        // ---------------------------------------------------------------- the map
-
-        // The canvas is drawn in the scroll area's own units, exactly as this screen shows it. Level spots are stored for a
-        // 1080-wide map and scale evenly to the area's width (AreaScale), as LevelMapView does, so they stay on the art.
-        // A sprite stretched evenly to the area's width: its height on this screen.
+        // The canvas is drawn in the scroll area's own units, exactly as this screen shows it. Level spots are stored
+        // for a 1080-wide map and scale evenly to the area's width (AreaScale), as LevelMapView does, so they stay on
+        // the art. A sprite stretched evenly to the area's width: its height on this screen.
         private float WidthFitHeight(Sprite sprite) =>
             sprite != null && sprite.rect.width > 0f ? area.x * sprite.rect.height / sprite.rect.width : 0f;
 
-        // How tall the map is on this screen, as LevelMapView sizes it.
         private float ContentHeight => Mathf.Max(act.MapHeight * AreaScale, area.y);
 
         private float CanvasHeight => dragging ? frozenHeight : ContentHeight + Headroom;
 
-        // A level spot (map units) to the canvas.
         private Vector2 MapToGui(Vector2 map, float height) => AreaToGui(map.x, map.y * AreaScale, height);
 
-        // x in map units, y in the area's units up from the bottom of the map.
         private Vector2 AreaToGui(float mapX, float areaY, float height) =>
             new(Pad + (mapX * AreaScale + area.x / 2f) * zoom, Pad + (height - areaY) * zoom);
 
@@ -408,7 +395,7 @@ namespace MathQuest.Editor
                         selectedSlot = -1;
                     }
 
-                    GUI.FocusControl(null); // leave any text field in the side panel
+                    GUI.FocusControl(null);
                     GUIUtility.keyboardControl = control; // so Delete reaches the map
                     e.Use();
                     break;
@@ -444,7 +431,7 @@ namespace MathQuest.Editor
         private int HitTest(Vector2 mouse, float height)
         {
             float radius = NodeRadius * zoom + 3f;
-            for (int i = act.levels.Count - 1; i >= 0; i--) // topmost drawn first
+            for (int i = act.levels.Count - 1; i >= 0; i--)
             {
                 if (act.levels[i] != null && Vector2.Distance(mouse, MapToGui(act.levels[i].mapPosition, height)) <= radius)
                 {
@@ -458,7 +445,6 @@ namespace MathQuest.Editor
         private Vector2 Snap(Vector2 position) =>
             snap ? new Vector2(Mathf.Round(position.x / snapSize) * snapSize, Mathf.Round(position.y / snapSize) * snapSize) : position;
 
-        // One step up from the last level, on the other side of the middle.
         private Vector2 NextPosition()
         {
             if (act.levels.Count == 0)
@@ -470,8 +456,6 @@ namespace MathQuest.Editor
             float x = Mathf.Abs(last.x) < 1f ? 220f : -last.x;
             return new Vector2(x, last.y + 300f);
         }
-
-        // ---------------------------------------------------------------- the side panel
 
         private void DrawPanel()
         {
@@ -532,7 +516,7 @@ namespace MathQuest.Editor
             if (GUILayout.Button("Delete Level"))
             {
                 RemoveSlot(selectedSlot);
-                GUIUtility.ExitGUI(); // the list changed: start a fresh layout pass
+                GUIUtility.ExitGUI();
             }
         }
 
@@ -597,8 +581,6 @@ namespace MathQuest.Editor
             EditorGUILayout.HelpBox("The scroll area keeps its size. The levels go in a LevelMapContent child it makes, which grows with the act. A Scroll Rect and a Rect Mask 2D are added to the area if missing.", MessageType.None);
         }
 
-        // ---------------------------------------------------------------- edits
-
         private void AddSlot(Vector2 position)
         {
             Undo.RecordObject(act, "Add Level");
@@ -630,8 +612,6 @@ namespace MathQuest.Editor
             UpdateLivePreview();
             Repaint();
         }
-
-        // ---------------------------------------------------------------- scene
 
         private static LevelMapView FindView() =>
             FindFirstObjectByType<LevelMapView>(FindObjectsInactive.Include);
@@ -666,8 +646,6 @@ namespace MathQuest.Editor
             ReadCovers(areaFromScene ? view : null);
         }
 
-        // Where UI over the scroll area (the act banner) sits, measured in the area: x in map units from the middle,
-        // y down from the area's top edge. Only the part inside the area counts.
         private readonly struct Cover
         {
             public readonly string name;
@@ -712,7 +690,7 @@ namespace MathQuest.Editor
                 float bottom = Mathf.Min(inArea.height, inArea.yMax - min.y);
                 if (bottom <= top)
                 {
-                    continue; // does not reach into the area
+                    continue;
                 }
 
                 float xMin = Mathf.Max(min.x, inArea.xMin) - inArea.center.x;
@@ -721,7 +699,6 @@ namespace MathQuest.Editor
             }
         }
 
-        // Shades what the covering UI hides when the map is scrolled all the way up, and all the way down.
         private void PaintCovers(Rect mapRect, float height)
         {
             if (covers.Count == 0)
@@ -729,7 +706,7 @@ namespace MathQuest.Editor
                 return;
             }
 
-            float mapTop = ContentHeight; // the content's height, as LevelMapView sizes it
+            float mapTop = ContentHeight;
             bool sameWindow = mapTop - area.y < 1f;
 
             foreach (Cover cover in covers)
@@ -742,7 +719,6 @@ namespace MathQuest.Editor
             }
         }
 
-        // windowTop: the map height at the top edge of the visible window.
         private void PaintCover(Cover cover, float windowTop, float height, string where)
         {
             Vector2 a = AreaToGui(cover.xMin, windowTop - cover.top, height);
@@ -752,13 +728,12 @@ namespace MathQuest.Editor
             var fill = new Color(1f, 0.6f, 0.15f, 0.18f);
             var edge = new Color(1f, 0.6f, 0.15f, 0.85f);
             EditorGUI.DrawRect(rect, fill);
-            EditorGUI.DrawRect(new Rect(rect.x, rect.yMax - 2f, rect.width, 2f), edge); // its bottom edge matters most
+            EditorGUI.DrawRect(new Rect(rect.x, rect.yMax - 2f, rect.width, 2f), edge);
             EditorGUI.DrawRect(new Rect(rect.x, rect.y, rect.width, 1f), edge * new Color(1f, 1f, 1f, 0.5f));
             GUI.Label(new Rect(rect.x + 4f, rect.yMax - 18f, Mathf.Max(rect.width - 8f, 200f), 16f),
                 $"{cover.name} {where}", MiniLabel(edge));
         }
 
-        // The act's Map Picture across the area's width, from the bottom of the map, exactly as LevelMapView draws it.
         private void PaintMapArt(float height)
         {
             if (act.mapPicture != null)
@@ -767,7 +742,6 @@ namespace MathQuest.Editor
             }
         }
 
-        // A sprite across the area's width from areaBottom to areaTop; fraction crops it from the top (a tile cut at the map's top).
         private void DrawSprite(Sprite sprite, float areaBottom, float areaTop, float height, float fraction)
         {
             Vector2 topLeft = AreaToGui(-HalfWidth, areaTop, height);

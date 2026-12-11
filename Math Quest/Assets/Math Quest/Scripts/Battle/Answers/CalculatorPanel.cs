@@ -12,15 +12,6 @@ namespace MathQuest.Battle.Answers
 {
     /// <summary>
     /// The CalculatorHolder prefab: a basic calculator the player can open during a question to check their work.
-    /// It never answers for them; the answer is still given in the answer panel.
-    ///
-    /// Handles + - × ÷, brackets and order of operations, a minus sign in front of a number, and multiplying by just
-    /// writing a bracket next to a number, as in 2(3+4). What is typed shows on the big line; = works it out, moving
-    /// the calculation up to the small line and putting the result on the big one. After =, a digit starts over and
-    /// an operator carries on from the result. (Preview While Typing shows the result live instead.)
-    ///
-    /// Every key is listed in Keys with the text it types, so keys can be restyled, moved or relabelled in the prefab
-    /// freely. Special inputs: C clears, DEL removes the last character, = works it out.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CalculatorPanel : MonoBehaviour
@@ -33,7 +24,7 @@ namespace MathQuest.Battle.Answers
         public sealed class Key
         {
             public Button button;
-            [Tooltip("What the key types: a digit, ., +, -, ×, ÷, ( or ). Or C (clear), DEL (delete) or = (equals).")]
+            [Tooltip("What the key types: a digit, ., +, -, ×, ÷, ( or ).")]
             public string input;
         }
 
@@ -46,8 +37,7 @@ namespace MathQuest.Battle.Answers
         [SerializeField] private TMP_Text resultText;
         [Tooltip("Longest expression that can be typed.")]
         [SerializeField, Min(4)] private int maxLength = 28;
-        [Tooltip("Off (like a basic calculator): what is typed shows on the big line, and the result only appears when = "
-                 + "is pressed. On: the typing goes on the small line and the big line previews the result while typing.")]
+        [Tooltip("Off (like a basic calculator): what is typed shows on the big line, and the result only appears when = is pressed.")]
         [SerializeField] private bool previewWhileTyping;
 
         [Header("Errors")]
@@ -55,7 +45,7 @@ namespace MathQuest.Battle.Answers
         [SerializeField] private string syntaxErrorText = "Syntax Error";
         [Tooltip("Shown for a division by zero, or a result too big to show.")]
         [SerializeField] private string mathErrorText = "Math Error";
-        [Tooltip("The result line turns this colour while an error shows. The next key takes it away.")]
+        [Tooltip("The result line turns this colour while an error shows.")]
         [SerializeField] private Color errorColor = new(1f, 0.35f, 0.35f, 1f);
         [Tooltip("Results this big or bigger are a Math Error.")]
         [SerializeField, Min(1f)] private double largestResult = 1e12;
@@ -147,8 +137,6 @@ namespace MathQuest.Battle.Answers
             Refresh();
         }
 
-        // ---- Typing ----------------------------------------------------------------------
-
         private char Last => expression.Length > 0 ? expression[^1] : '\0';
         private bool Full => expression.Length >= maxLength;
 
@@ -217,7 +205,7 @@ namespace MathQuest.Battle.Answers
             {
                 if (op == '-')
                 {
-                    expression.Append('-'); // a negative number to start with
+                    expression.Append('-');
                 }
 
                 return;
@@ -272,7 +260,6 @@ namespace MathQuest.Battle.Answers
 
         private void CloseBracket()
         {
-            // Nothing to close right after a result.
             if (justEvaluated || Full || OpenBrackets() <= 0)
             {
                 return;
@@ -329,8 +316,6 @@ namespace MathQuest.Battle.Answers
             return open;
         }
 
-        // ---- Working it out --------------------------------------------------------------
-
         private void Evaluate()
         {
             if (expression.Length == 0 || justEvaluated)
@@ -338,8 +323,8 @@ namespace MathQuest.Battle.Answers
                 return;
             }
 
-            // Missing closing brackets are added, like real calculators do; anything else unfinished
-            // (5+, 3×, an empty bracket) is a Syntax Error.
+            // Missing closing brackets are added, like real calculators do; anything else unfinished (5+, 3×, an empty
+            // bracket) is a Syntax Error.
             string typed = expression.ToString();
             for (int i = OpenBrackets(); i > 0; i--)
             {
@@ -375,7 +360,6 @@ namespace MathQuest.Battle.Answers
             Punch(shake: false);
         }
 
-        // The error replaces the result in red with a shake. The typing stays on the small line, to fix with DEL.
         private void ShowError(string message)
         {
             showingError = true;
@@ -448,12 +432,11 @@ namespace MathQuest.Battle.Answers
         {
             if (justEvaluated)
             {
-                return; // the result stays up until the next key
+                return;
             }
 
             if (!previewWhileTyping)
             {
-                // Basic calculator: the typing is the big line; the small line stays empty until =.
                 if (expressionText != null)
                 {
                     expressionText.text = string.Empty;
@@ -487,7 +470,7 @@ namespace MathQuest.Battle.Answers
             }
             else
             {
-                resultText.text = string.Empty; // not a full calculation yet (= says what is wrong)
+                resultText.text = string.Empty;
             }
         }
 
@@ -506,7 +489,7 @@ namespace MathQuest.Battle.Answers
             return Math.Round(value, 8).ToString("0.########", CultureInfo.InvariantCulture);
         }
 
-        // ---- A small parser: + - first, then × ÷, then signs, then numbers and brackets ---------
+        // A small parser: + - first, then × ÷, then signs, then numbers and brackets
 
         private static bool TryCalculate(string text, out double value, out bool divideByZero)
         {
@@ -623,8 +606,6 @@ namespace MathQuest.Battle.Answers
             }
         }
 
-        // ---- Feedback --------------------------------------------------------------------
-
         // The result is right-aligned, so it pops and shakes around its right edge and never grows out of the display.
         // Moving the pivot alone would move the text, so its edges are put back after.
         private static void PivotOnRightEdge(RectTransform rect)
@@ -635,7 +616,6 @@ namespace MathQuest.Battle.Answers
             rect.offsetMax = max;
         }
 
-        // = pops the result; a calculation that cannot be worked out gives the result a little shake.
         private void Punch(bool shake)
         {
             if (resultText == null || !isActiveAndEnabled)

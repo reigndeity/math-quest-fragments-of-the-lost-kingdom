@@ -12,9 +12,8 @@ using UnityEngine.UI;
 namespace MathQuest.Battle.Flow
 {
     /// <summary>
-    /// On UiCanvas. Opens the MatchEndPanel when the battle is over (after the enemy dissolves, or after the
-    /// player's last words) and fills it: Victory or Defeat, this run's answering time, the best time, and the
-    /// stars earned. Restart plays the same level again; Return goes back to the level selection.
+    /// On UiCanvas. Opens the MatchEndPanel when the battle is over (after the enemy dissolves, or after the player's
+    /// last words) and fills it: Victory or Defeat, this run's answering time, the best time, and the stars earned.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MatchEndController : MonoBehaviour
@@ -30,11 +29,11 @@ namespace MathQuest.Battle.Flow
         [SerializeField] private TMP_Text title;
         [SerializeField] private string victoryText = "VICTORY!";
         [SerializeField] private string defeatText = "DEFEAT...";
-        [Tooltip("The MatchEndDisplay banner behind the title. It shows the Victory Banner or the Defeat Banner.")]
+        [Tooltip("The MatchEndDisplay banner behind the title.")]
         [SerializeField] private Image banner;
-        [Tooltip("The banner shown on a win (red). Empty keeps the banner's own sprite.")]
+        [Tooltip("The banner shown on a win (red).")]
         [SerializeField] private Sprite victoryBanner;
-        [Tooltip("The banner shown on a loss (blue). Empty keeps the banner's own sprite.")]
+        [Tooltip("The banner shown on a loss (blue).")]
         [SerializeField] private Sprite defeatBanner;
 
         [Header("Times")]
@@ -65,7 +64,7 @@ namespace MathQuest.Battle.Flow
         [SerializeField, Min(0f)] private float starInterval = 0.3f;
         [Tooltip("How long one star takes to settle.")]
         [SerializeField, Min(0.01f)] private float starPopDuration = 0.25f;
-        [Tooltip("The scale an earned star starts at when it pops in. It then eases down to its normal size.")]
+        [Tooltip("The scale an earned star starts at when it pops in.")]
         [SerializeField, Min(1f)] private float starPopStartScale = 1.5f;
 
         [Header("Buttons")]
@@ -121,7 +120,6 @@ namespace MathQuest.Battle.Flow
 
         private void OnBattleEnded(bool playerWon, float answeringTime)
         {
-            // The battle music gives way to the fanfare or the game-over tune as the results open.
             AudioManager.StopMusic(0.4f);
             AudioManager.SetHeartbeat(false); // won on the last heart: no heartbeat under the fanfare
             AudioManager.Play(playerWon ? Sfx.Victory : Sfx.Defeat, 0.2f);
@@ -143,13 +141,11 @@ namespace MathQuest.Battle.Flow
 
             int stars = playerWon && level != null ? level.StarsForTime(answeringTime) : 0;
 
-            // The best time as it was before this run, to tell whether this run beats it.
             LevelRecord before = SaveSystem.GetLevel(level);
             bool hadBest = before != null && before.bestTime > 0f;
             float previousBest = hadBest ? before.bestTime : 0f;
             bool newBest = playerWon && level != null && (!hadBest || answeringTime < previousBest);
 
-            // A win is saved (a better result replaces the old one), and it opens the next level on the map.
             if (playerWon && level != null)
             {
                 SaveSystem.RecordWin(level, stars, answeringTime);
@@ -166,8 +162,6 @@ namespace MathQuest.Battle.Flow
                 banner.sprite = bannerSprite;
             }
 
-            // The current time starts at zero and counts up. The best time stands still: the old best, or the empty
-            // text when there is none yet. If this run beats it, the sequence below counts it down.
             if (currentTimeValue != null)
             {
                 currentTimeValue.text = Format(0f);
@@ -178,7 +172,6 @@ namespace MathQuest.Battle.Flow
                 bestTimeValue.text = hadBest ? Format(previousBest) : "--:--";
             }
 
-            // The earned stars and the new best marker are not shown yet.
             foreach (GameObject fill in starFills)
             {
                 if (fill != null)
@@ -205,8 +198,6 @@ namespace MathQuest.Battle.Flow
             StartCoroutine(ResultSequence(answeringTime, stars, hadBest, previousBest, newBest));
         }
 
-        // The panel is up: the current time counts up, then the stars pop in, and a new best time counts the old one
-        // down to it and announces itself.
         private IEnumerator ResultSequence(float answeringTime, int stars, bool hadBest, float previousBest, bool newBest)
         {
             yield return new WaitForSecondsRealtime(countStartDelay);
@@ -223,12 +214,9 @@ namespace MathQuest.Battle.Flow
                 yield break;
             }
 
-            // A beat after the current time lands, the best time counts to this run's time: down from the old best,
-            // or up from 00:00 when this is the first win.
             yield return new WaitForSecondsRealtime(bestCountDelay);
             yield return CountTime(bestTimeValue, hadBest ? previousBest : 0f, answeringTime, bestCountDuration);
 
-            // Then "Best Time:" moves aside while the NewHighscoreText slides in (both play from their Animators).
             if (bestTimeTextAnimator != null)
             {
                 bestTimeTextAnimator.SetBool(shiftParameter, true);
@@ -242,7 +230,6 @@ namespace MathQuest.Battle.Flow
             AudioManager.Play(Sfx.NewBest);
         }
 
-        // A time that counts from one value to another and slows down as it arrives.
         private static IEnumerator CountTime(TMP_Text text, float from, float to, float duration)
         {
             if (text == null)
@@ -260,7 +247,7 @@ namespace MathQuest.Battle.Flow
                 text.text = FormatWhole(shown);
                 if (shown != lastShown && lastShown != int.MinValue)
                 {
-                    AudioManager.Play(Sfx.TimeTick); // a tick each time the shown second changes
+                    AudioManager.Play(Sfx.TimeTick);
                 }
 
                 lastShown = shown;
@@ -270,8 +257,6 @@ namespace MathQuest.Battle.Flow
             text.text = Format(to);
         }
 
-        // Cascade: each earned star switches on at a bigger size and eases down to its normal one; the next star
-        // starts a moment later, so they overlap a little.
         private IEnumerator PopInStars(int stars)
         {
             yield return new WaitForSecondsRealtime(starsStartDelay);
@@ -300,7 +285,7 @@ namespace MathQuest.Battle.Flow
             for (float time = 0f; time < starPopDuration; time += Time.unscaledDeltaTime)
             {
                 float t = time / starPopDuration;
-                float eased = 1f - (1f - t) * (1f - t) * (1f - t); // eases out: quick at first, then settles
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
                 star.localScale = Vector3.LerpUnclamped(normal * starPopStartScale, normal, eased);
                 yield return null;
             }
@@ -308,7 +293,7 @@ namespace MathQuest.Battle.Flow
             star.localScale = normal;
         }
 
-        private LevelResource wonLevel; // set when this battle was won
+        private LevelResource wonLevel;
 
         private void Restart()
         {
@@ -332,15 +317,15 @@ namespace MathQuest.Battle.Flow
             LevelSession.Clear();
             if (wonLevel != null)
             {
-                LevelSession.MarkJustWon(wonLevel); // its stars pop in on the map
+                LevelSession.MarkJustWon(wonLevel);
             }
 
             MenuNavigation.OpenLevelSelection = true;
             SceneLoader.Replace(menuSceneName, gameObject.scene, useTransition);
         }
 
-        // While counting, a time never shows its final number early (counting up rounds down, counting down rounds
-        // up); the final number is rounded normally once the count lands.
+        // While counting, a time never shows its final number early (counting up rounds down, counting down rounds up);
+        // the final number is rounded normally once the count lands.
         private static string Format(float seconds) => FormatWhole(Mathf.RoundToInt(seconds));
 
         private static string FormatWhole(int seconds)

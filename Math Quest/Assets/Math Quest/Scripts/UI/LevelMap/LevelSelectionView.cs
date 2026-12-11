@@ -4,8 +4,8 @@ using UnityEngine;
 namespace MathQuest.UI.LevelMap
 {
     /// <summary>
-    /// On the LevelSelectionPanel. Opens the level info panel when a level is tapped, and resets the
-    /// panel's pop-ups every time the screen is opened.
+    /// On the LevelSelectionPanel. Opens the level info panel when a level is tapped, and resets the panel's pop-ups
+    /// every time the screen is opened.
     /// </summary>
     public sealed class LevelSelectionView : MonoBehaviour
     {
@@ -34,7 +34,7 @@ namespace MathQuest.UI.LevelMap
         {
             if (map != null && map.Act != null)
             {
-                AudioManager.PlayMusic(map.Act.levelMapMusic); // this act's map music
+                AudioManager.PlayMusic(map.Act.levelMapMusic);
             }
 
             if (infoPanel != null)

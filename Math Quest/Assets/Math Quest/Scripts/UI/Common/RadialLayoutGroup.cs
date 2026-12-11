@@ -5,15 +5,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.UI.Common
 {
-    /// <summary>
-    /// Lays its children out on a circle (or an ellipse) instead of a row or grid. Works in Edit mode
-    /// too, like Unity's own layout groups: add children, change the settings, and they move at once.
-    ///
-    /// The circle fits the RectTransform (an ellipse if it is not square), or uses a fixed radius.
-    /// Children are spread over an arc that starts at the Origin; a full 360 arc spaces them evenly
-    /// around the whole circle. Inactive children and children with a Layout Element set to Ignore
-    /// Layout are skipped.
-    /// </summary>
+    /// <summary>Lays its children out on a circle (or an ellipse) instead of a row or grid.</summary>
     [AddComponentMenu("Layout/Radial Layout Group")]
     [DisallowMultipleComponent]
     [ExecuteAlways]
@@ -39,13 +31,13 @@ namespace MathQuest.UI.Common
         }
 
         [Header("Circle")]
-        [Tooltip("Off: the circle fits this RectTransform (an ellipse if it is not square). On: Radius is used.")]
+        [Tooltip("Off: the circle fits this RectTransform (an ellipse if it is not square).")]
         [SerializeField] private bool useFixedRadius;
-        [Tooltip("Distance from the centre to the children's pivots, in UI units. Only used when Use Fixed Radius is on.")]
+        [Tooltip("Distance from the centre to the children's pivots, in UI units.")]
         [SerializeField, Min(0f)] private float radius = 200f;
         [Tooltip("Moves the children in (negative) or out (positive) from the circle, in UI units.")]
         [SerializeField] private float radiusOffset;
-        [Tooltip("On: each child's middle sits on the circle, whatever its pivot. Off: its pivot does (like Unity's other layout groups).")]
+        [Tooltip("On: each child's middle sits on the circle, whatever its pivot.")]
         [SerializeField] private bool centerOnCircle = true;
 
         [Header("Where they go")]
@@ -66,7 +58,7 @@ namespace MathQuest.UI.Common
         [Header("Rotation")]
         [Tooltip("On: each child turns to face outwards from the centre (its top points away from the middle).")]
         [SerializeField] private bool rotateChildren;
-        [Tooltip("Extra rotation for every child, in degrees. Only used when Rotate Children is on.")]
+        [Tooltip("Extra rotation for every child, in degrees.")]
         [SerializeField] private float rotationOffset;
 
         private readonly List<RectTransform> children = new();
@@ -76,14 +68,10 @@ namespace MathQuest.UI.Common
 
         private RectTransform Rect => rectTransform != null ? rectTransform : rectTransform = (RectTransform)transform;
 
-        // ---- settings from code ----
-
         public float Radius { get => radius; set { radius = Mathf.Max(0f, value); SetDirty(); } }
         public float Arc { get => arc; set { arc = Mathf.Clamp(value, 0f, 360f); SetDirty(); } }
         public float Spacing { get => spacing; set { spacing = Mathf.Clamp(value, 0f, 360f); SetDirty(); } }
         public float OriginOffset { get => originOffset; set { originOffset = value; SetDirty(); } }
-
-        // ---- Unity callbacks ----
 
         protected override void OnEnable()
         {
@@ -116,8 +104,6 @@ namespace MathQuest.UI.Common
         }
 #endif
 
-        // ---- ILayoutGroup: the layout system calls these when something changed ----
-
         public void SetLayoutHorizontal() => Arrange();
 
         public void SetLayoutVertical() { } // everything is placed in one go in SetLayoutHorizontal
@@ -132,7 +118,7 @@ namespace MathQuest.UI.Common
             }
 
             float step = StepDegrees(count);
-            float sign = direction == Direction.Clockwise ? -1f : 1f; // angles grow counter-clockwise
+            float sign = direction == Direction.Clockwise ? -1f : 1f;
             float start = OriginDegrees() + originOffset;
             if (alignment == Alignment.Center)
             {
@@ -147,12 +133,11 @@ namespace MathQuest.UI.Common
                 float angle = (start + sign * step * i) * Mathf.Deg2Rad;
                 var direction2D = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
-                // Anchored to the middle of this rect, so the position below is from the centre.
                 child.anchorMin = child.anchorMax = new Vector2(0.5f, 0.5f);
                 Vector2 point = new Vector2(direction2D.x * radii.x, direction2D.y * radii.y);
 
-                // The anchored position is where the pivot goes. Shift it so the child's middle lands on the
-                // circle instead, so a child with an off-centre pivot is not pushed off the circle.
+                // The anchored position is where the pivot goes. Shift it so the child's middle lands on the circle
+                // instead, so a child with an off-centre pivot is not pushed off the circle.
                 if (centerOnCircle)
                 {
                     point += Vector2.Scale(child.pivot - new Vector2(0.5f, 0.5f), child.rect.size);
@@ -167,7 +152,6 @@ namespace MathQuest.UI.Common
             }
         }
 
-        // Degrees between neighbours.
         private float StepDegrees(int count)
         {
             if (count <= 1)
@@ -214,7 +198,7 @@ namespace MathQuest.UI.Common
                 }
 
                 children.Add(child);
-                tracker.Add(this, child, driven); // greys these fields out in the child's Inspector
+                tracker.Add(this, child, driven);
             }
         }
 
@@ -243,7 +227,6 @@ namespace MathQuest.UI.Common
         }
 
 #if UNITY_EDITOR
-        // Shows the circle and the arc in the Scene view while selected.
         private void OnDrawGizmosSelected()
         {
             Vector2 radii = Radii();
@@ -251,7 +234,7 @@ namespace MathQuest.UI.Common
             float sign = direction == Direction.Clockwise ? -1f : 1f;
             if (alignment == Alignment.Center && arc < 359.99f)
             {
-                start -= sign * arc / 2f; // a centred group uses the arc on both sides of the origin
+                start -= sign * arc / 2f;
             }
 
             const int segments = 64;
@@ -266,7 +249,7 @@ namespace MathQuest.UI.Common
             }
 
             Gizmos.color = new Color(0.3f, 1f, 0.4f, 0.9f);
-            Gizmos.DrawLine(Rect.TransformPoint(Rect.rect.center), PointOnCircle(start, radii)); // where the first child goes
+            Gizmos.DrawLine(Rect.TransformPoint(Rect.rect.center), PointOnCircle(start, radii));
         }
 
         private Vector3 PointOnCircle(float degrees, Vector2 radii)

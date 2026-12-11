@@ -5,10 +5,8 @@ using UnityEngine.UI;
 namespace MathQuest.Battle.Answers
 {
     /// <summary>
-    /// Shows who is asking the question (a picture on top of the Question Box), so the player knows
-    /// whether a wrong answer hurts. Put this on QuestionIndicator, next to its CanvasGroup.
-    /// It is invisible after <see cref="Prepare"/>; <see cref="Play"/> then fades it in while it slides
-    /// down from above into the position it has in the scene.
+    /// Shows who is asking the question (a picture on top of the Question Box), so the player knows whether a wrong
+    /// answer hurts.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasGroup))]
@@ -37,13 +35,10 @@ namespace MathQuest.Battle.Answers
 
             group = GetComponent<CanvasGroup>();
             rect = (RectTransform)transform;
-            restingPosition = rect.anchoredPosition; // the position set in the scene
+            restingPosition = rect.anchoredPosition;
         }
 
-        /// <summary>
-        /// Gets the indicator ready for a question, invisible and sitting above its resting position.
-        /// An empty <paramref name="asker"/> means nothing is shown for this question.
-        /// </summary>
+        /// <summary>Gets the indicator ready for a question, invisible and sitting above its resting position.</summary>
         public void Prepare(Sprite asker)
         {
             EnsureReferences();
@@ -65,7 +60,7 @@ namespace MathQuest.Battle.Answers
             rect.anchoredPosition = restingPosition + Vector2.up * slideDistance;
         }
 
-        /// <summary>Fades in and slides down to the resting position. Does nothing when there is no picture.</summary>
+        /// <summary>Fades in and slides down to the resting position.</summary>
         public void Play()
         {
             EnsureReferences();
@@ -93,7 +88,7 @@ namespace MathQuest.Battle.Answers
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                float eased = 1f - (1f - t) * (1f - t) * (1f - t); // fast at first, settles softly
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
 
                 group.alpha = t;
                 rect.anchoredPosition = Vector2.LerpUnclamped(from, restingPosition, eased);

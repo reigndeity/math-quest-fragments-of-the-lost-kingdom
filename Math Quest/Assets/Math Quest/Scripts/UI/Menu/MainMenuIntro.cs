@@ -8,21 +8,15 @@ using UnityEngine;
 namespace MathQuest.UI.Menu
 {
     /// <summary>
-    /// On the MainMenuPanel. Each time the panel opens (once the loading circle has gone):
-    /// 1. the title pops in, from nothing past full size and back (0 → 1.25 → 1);
-    /// 2. the floaters fade in, and from then on bob up and down by themselves;
-    /// 3. the Play button fades in while sliding up into place;
-    /// 4. only then do the Setting and About buttons fade in.
-    /// Nothing can be pressed until it has appeared.
-    ///
-    /// <see cref="PlayExit"/> sends it all away again (used by New Game): the corner buttons fade out, then the Play
-    /// button dips and drops out of the bottom while the title dips and flies out of the top.
+    /// On the MainMenuPanel. Each time the panel opens (once the loading circle has gone): 1. the title pops in, from
+    /// nothing past full size and back (0 → 1.25 → 1); 2. the floaters fade in, and from then on bob up and down by
+    /// themselves; 3. the Play button fades in while sliding up into place; 4. only then do the Setting and About
+    /// buttons fade in.
     /// </summary>
     public sealed class MainMenuIntro : MonoBehaviour
     {
         [Header("Initial fade (only when the game starts)")]
-        [Tooltip("A black cover over the main menu (InitialFade) that fades from 1 to 0 before the intro, right after the splash "
-                 + "screen. Empty: the child called InitialFade.")]
+        [Tooltip("A black cover over the main menu (InitialFade) that fades from 1 to 0 before the intro, right after the splash screen.")]
         [SerializeField] private CanvasGroup initialFade;
         [SerializeField, Min(0.01f)] private float initialFadeDuration = 0.6f;
 
@@ -34,14 +28,14 @@ namespace MathQuest.UI.Menu
         [SerializeField, Min(0.01f)] private float titleSettleDuration = 0.15f;
 
         [Header("Floaters")]
-        [Tooltip("The floating pieces around the title, each with a Canvas Group. Empty: every child of the title whose name starts with Floater_.")]
+        [Tooltip("The floating pieces around the title, each with a Canvas Group.")]
         [SerializeField] private List<CanvasGroup> floaters = new();
         [SerializeField, Min(0.01f)] private float floaterFadeDuration = 0.4f;
         [Tooltip("Seconds between one floater starting to fade in and the next.")]
         [SerializeField, Min(0f)] private float floaterFadeStagger = 0.04f;
         [Tooltip("How far each floater drifts up and down, in UI units.")]
         [SerializeField, Min(0f)] private float bobHeight = 8f;
-        [Tooltip("Seconds for one full up-and-down. Each floater gets a slightly different speed and starting point so they never move together.")]
+        [Tooltip("Seconds for one full up-and-down.")]
         [SerializeField, Min(0.1f)] private float bobPeriod = 2.4f;
 
         [Header("Play button")]
@@ -60,7 +54,7 @@ namespace MathQuest.UI.Menu
         [Tooltip("How far the Play button and the title first move the wrong way before they go (the pull before the throw).")]
         [SerializeField, Min(0f)] private float exitAnticipation = 10f;
         [SerializeField, Min(0.01f)] private float exitAnticipationDuration = 0.12f;
-        [Tooltip("How far down the Play button drops. Enough to leave the screen.")]
+        [Tooltip("How far down the Play button drops.")]
         [SerializeField] private float playExitDistance = 700f;
         [SerializeField, Min(0.01f)] private float playExitDuration = 0.35f;
         [Tooltip("How far up the title flies. Enough to leave the screen.")]
@@ -118,8 +112,8 @@ namespace MathQuest.UI.Menu
                 var rect = floater != null ? floater.transform as RectTransform : null;
                 floaterRects.Add(rect);
                 floaterRest.Add(rect != null ? rect.anchoredPosition : Vector2.zero);
-                bobSpeed.Add(Random.Range(0.85f, 1.15f)); // not all at the same pace
-                bobPhase.Add(Random.Range(0f, Mathf.PI * 2f)); // nor in step
+                bobSpeed.Add(Random.Range(0.85f, 1.15f));
+                bobPhase.Add(Random.Range(0f, Mathf.PI * 2f));
             }
 
             if (playButton != null)
@@ -139,7 +133,7 @@ namespace MathQuest.UI.Menu
 
         /// <summary>
         /// Sends the menu away: the corner buttons fade out, then the Play button drops out of the bottom and the title
-        /// flies out of the top, each after a small pull the other way. <paramref name="done"/> runs once all have gone.
+        /// flies out of the top, each after a small pull the other way. done runs once all have gone.
         /// </summary>
         public void PlayExit(System.Action done)
         {
@@ -154,7 +148,7 @@ namespace MathQuest.UI.Menu
                 return;
             }
 
-            StopAllCoroutines(); // an unfinished intro stops where it is
+            StopAllCoroutines();
             AudioManager.PlayTitleMusic(0.25f); // in case the intro was cut short before its music cue
             AudioManager.Play(Sfx.Whoosh);
             StartCoroutine(Exit(done));
@@ -164,7 +158,6 @@ namespace MathQuest.UI.Menu
         {
             exiting = true;
 
-            // Nothing can be pressed on the way out.
             foreach (CanvasGroup group in new[] { playButton, settingButton, aboutButton })
             {
                 if (group == null)
@@ -210,7 +203,6 @@ namespace MathQuest.UI.Menu
             done?.Invoke();
         }
 
-        // A small pull the opposite way, then away in that direction (up is 1, down is -1), speeding up as it goes.
         private IEnumerator Throw(RectTransform rect, CanvasGroup fade, float direction, float distance, float duration)
         {
             Vector2 start = rect.anchoredPosition;
@@ -321,7 +313,7 @@ namespace MathQuest.UI.Menu
                 if (floaters[i] != null)
                 {
                     StartCoroutine(Fade(floaters[i], 1f, floaterFadeDuration));
-                    AudioManager.PlayPitched(Sfx.FloaterSparkle, FloaterPitch(i)); // each one a step higher
+                    AudioManager.PlayPitched(Sfx.FloaterSparkle, FloaterPitch(i));
                 }
                 if (floaterFadeStagger > 0f)
                 {
@@ -365,8 +357,6 @@ namespace MathQuest.UI.Menu
                 StartCoroutine(Fade(aboutButton, 1f, cornerFadeDuration));
             }
         }
-
-        // ------------------------------------------------------------ helpers
 
         // Up a major pentatonic scale, one step per floater (and on into the next octave), so they sparkle upward.
         private static readonly int[] PentatonicSteps = { 0, 2, 4, 7, 9 };
@@ -442,7 +432,6 @@ namespace MathQuest.UI.Menu
             SetGroup(group, to);
         }
 
-        // The black cover never catches taps, whatever its alpha.
         private void SetCover(float alpha)
         {
             if (initialFade == null)
@@ -455,7 +444,6 @@ namespace MathQuest.UI.Menu
             initialFade.blocksRaycasts = false;
         }
 
-        // Faded out means it cannot be pressed either.
         private static void SetGroup(CanvasGroup group, float alpha)
         {
             if (group == null)

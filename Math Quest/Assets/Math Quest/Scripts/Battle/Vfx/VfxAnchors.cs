@@ -4,8 +4,8 @@ using UnityEngine;
 namespace MathQuest.Battle.Vfx
 {
     /// <summary>
-    /// On the AnchorVFX prefab inside every character. Skills ask it for a point on the
-    /// character (Root, Center or Top) to spawn their effect at.
+    /// On the AnchorVFX prefab inside every character. Skills ask it for a point on the character (Root, Center or Top)
+    /// to spawn their effect at.
     /// </summary>
     public sealed class VfxAnchors : MonoBehaviour
     {

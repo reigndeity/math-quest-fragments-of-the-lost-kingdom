@@ -3,10 +3,7 @@ using MathQuest.Data;
 
 namespace MathQuest.Core.Save
 {
-    /// <summary>
-    /// The level the player picked on the level map, carried over into the Battle scene.
-    /// Empty when the Battle scene is opened directly, so it falls back to its own Inspector values.
-    /// </summary>
+    /// <summary>The level the player picked on the level map, carried over into the Battle scene.</summary>
     public static class LevelSession
     {
         public static ActResource Act { get; private set; }
@@ -40,12 +37,12 @@ namespace MathQuest.Core.Save
             return level;
         }
 
-        // Every question shown so far (battle and practice), by text, across all levels. A level draws around these,
-        // so the player does not meet a question again until its pool has been used up and refills.
-        // Kept for as long as the game runs; it does not need to survive closing the game.
+        // Every question shown so far (battle and practice), by text, across all levels. A level draws around these, so
+        // the player does not meet a question again until its pool has been used up and refills. Kept for as long as
+        // the game runs; it does not need to survive closing the game.
         private static readonly HashSet<string> Seen = new();
 
-        /// <summary>The texts of every question shown this session. Levels draw around them, and refill a pool by removing its texts.</summary>
+        /// <summary>The texts of every question shown this session.</summary>
         public static ISet<string> SeenQuestions => Seen;
 
         /// <summary>Remembers that the player has now seen this question.</summary>

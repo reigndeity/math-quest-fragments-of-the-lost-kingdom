@@ -8,12 +8,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Tutorials
 {
-    /// <summary>
-    /// On the root of ExpressionBuilderTutorial. Each loop the hand drags a tile from the pool into the first slot,
-    /// then the next tile into the next slot, and so on, and finally taps Submit. A dragged tile really moves (it
-    /// follows the hand; when it lands, the tile leaves the pool and its text appears in the slot, exactly like in the
-    /// real builder). Everything resets at the start of the next loop.
-    /// </summary>
+    /// <summary>On the root of ExpressionBuilderTutorial.</summary>
     public sealed class ExpressionBuilderTutorialDemo : TutorialDemo
     {
         [Header("Pieces")]
@@ -21,13 +16,13 @@ namespace MathQuest.Battle.Tutorials
         [SerializeField] private List<RectTransform> tiles = new();
         [Tooltip("The slots, in the order they are filled.")]
         [SerializeField] private List<RectTransform> slots = new();
-        [Tooltip("The Submit button of this demo. Only its look is used; it never does anything.")]
+        [Tooltip("The Submit button of this demo.")]
         [SerializeField] private RectTransform submit;
 
         [Header("Slot sprites (same as the real builder; an empty slot keeps its own sprite)")]
-        [Tooltip("The slot while the dragged tile is over it. Empty: the slot's own sprite.")]
+        [Tooltip("The slot while the dragged tile is over it.")]
         [SerializeField] private Sprite hoverSlotSprite;
-        [Tooltip("The slot once the tile has landed in it. Empty: the slot's own sprite.")]
+        [Tooltip("The slot once the tile has landed in it.")]
         [SerializeField] private Sprite filledSlotSprite;
 
         private Vector2[] tileHome;
@@ -80,7 +75,6 @@ namespace MathQuest.Battle.Tutorials
                 submitGroup.alpha = 1f;
             }
 
-            // Remember where every tile starts, to put it back each loop.
             tileHome = new Vector2[tiles.Count];
             tileSibling = new int[tiles.Count];
             tileGroup = new CanvasGroup[tiles.Count];
@@ -94,10 +88,9 @@ namespace MathQuest.Battle.Tutorials
                 }
             }
 
-            ResetPieces(); // the slots start out looking empty
+            ResetPieces();
         }
 
-        // A glide to the tile and a drag to the slot for every tile, then a glide to Submit and its press up to the touch-down.
         protected override float PlannedSeconds => Mathf.Min(tiles.Count, slots.Count) * 2f * MoveSeconds + MoveSeconds + 0.5f * PressSeconds;
 
         protected override void ResetPieces()
@@ -147,7 +140,6 @@ namespace MathQuest.Battle.Tutorials
                 RectTransform slot = slots[i];
                 float start = i * span;
 
-                // Go to the tile, then carry it into its slot.
                 yield return MoveHand(FingerSpot(tile), t => report(start + t * span * 0.4f));
 
                 tile.SetAsLastSibling(); // above the other tiles and the slots while it travels
@@ -156,7 +148,6 @@ namespace MathQuest.Battle.Tutorials
                 {
                     report(start + span * 0.4f + t * span * 0.6f);
 
-                    // Close to the slot, it lights up (the tile is "over" it).
                     if (!over && t > 0.8f)
                     {
                         over = true;
@@ -164,7 +155,6 @@ namespace MathQuest.Battle.Tutorials
                     }
                 });
 
-                // Let go: the tile leaves the pool (its place stays empty) and its text appears in the slot.
                 ShowSlot(slot, TextOf(tile), filledSlotSprite);
                 tileGroup[i].alpha = 0f;
                 tile.anchoredPosition = tileHome[i];

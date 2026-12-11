@@ -12,10 +12,8 @@ namespace MathQuest.Testing
 {
     /// <summary>
     /// A test tool for the EnemyAttackTest scene: on-screen buttons that make the enemy use any skill on the player, or
-    /// the player use theirs on the enemy, exactly as in a battle (attack animation, the PlaySkill moment, the VFX, the hit
-    /// with its hurt animation, hearts, shake and sounds). Switch side flips between the two sets of attacks; pick another
-    /// enemy to see the attacks with its sprite. Not used by the game itself.
-    /// The buttons are regular UI made when the scene starts, so they work in the Device Simulator and on a phone.
+    /// the player use theirs on the enemy, exactly as in a battle (attack animation, the PlaySkill moment, the VFX, the
+    /// hit with its hurt animation, hearts, shake and sounds).
     /// </summary>
     public sealed class EnemyAttackPreview : MonoBehaviour
     {
@@ -23,13 +21,13 @@ namespace MathQuest.Testing
         [SerializeField] private VfxManager vfx;
         [Tooltip("The player character that gets hit.")]
         [SerializeField] private CharacterResource player;
-        [Tooltip("The enemies whose sprite can be shown. Next Enemy steps through them; every attack stays available.")]
+        [Tooltip("The enemies whose sprite can be shown.")]
         [SerializeField] private List<CharacterResource> enemies = new();
-        [Tooltip("Every enemy attack, shown by Show All. By default only the shown enemy's own attacks get buttons.")]
+        [Tooltip("Every enemy attack, shown by Show All.")]
         [SerializeField] private List<SkillResource> skills = new();
-        [Tooltip("Every player attack, shown by Show All after Switch Side. By default only the player's own attacks get buttons.")]
+        [Tooltip("Every player attack, shown by Show All after Switch Side.")]
         [SerializeField] private List<SkillResource> playerSkills = new();
-        [Tooltip("Both sides' hearts in the preview. They refill when nearly gone.")]
+        [Tooltip("Both sides' hearts in the preview.")]
         [SerializeField, Min(2)] private int previewHearts = 10;
         [Tooltip("Seconds between attacks when Play All runs through every skill.")]
         [SerializeField, Min(0f)] private float playAllGap = 0.6f;
@@ -46,7 +44,7 @@ namespace MathQuest.Testing
         private bool busy;
         private string status = "Pick an attack";
         private bool playerAttacks;
-        private bool showAll; // off: only the attacking character's own attacks
+        private bool showAll;
         private Text showAllLabel;
 
         private void Start()
@@ -70,7 +68,6 @@ namespace MathQuest.Testing
             }
         }
 
-        // The character's attacks, each once (a skill set for several difficulties is one button).
         private static List<SkillResource> Equipped(CharacterResource character)
         {
             var list = new List<SkillResource>();
@@ -118,7 +115,6 @@ namespace MathQuest.Testing
             status = skill.name.Replace("SkillResource_", "");
             CharacterRole attacker = Attacker, defender = Defender;
 
-            // keep whoever gets hit standing
             if (characters.Health(defender) <= 1)
             {
                 CharacterResource target = defender == CharacterRole.Player ? player : Enemy;
@@ -128,7 +124,8 @@ namespace MathQuest.Testing
                 }
             }
 
-            // The same steps as BattleController.HitThenReply: a wrong answer (the enemy attacks) or a right one (the player).
+            // The same steps as BattleController.HitThenReply: a wrong answer (the enemy attacks) or a right one (the
+            // player).
             string trigger = string.IsNullOrEmpty(skill.attackTrigger) ? "Attack_Basic" : skill.attackTrigger;
             CharacterAnimationEvents events = characters.GetAnimationEvents(attacker);
             if (events != null && characters.TryPlayAttackTrigger(attacker, trigger))
@@ -177,7 +174,6 @@ namespace MathQuest.Testing
             busy = false;
         }
 
-        // The enemy's defeat dissolve, as when the player wins, then the enemy comes back for the next try.
         private IEnumerator DissolveEnemy()
         {
             CharacterResource enemy = Enemy;
@@ -191,7 +187,7 @@ namespace MathQuest.Testing
             yield return characters.FadeStats(CharacterRole.Enemy, 0f, 0.25f);
             yield return characters.Dissolve(CharacterRole.Enemy, dissolveDuration);
             yield return new WaitForSeconds(dissolveHold);
-            ShowCharacters(); // a fresh copy of the enemy, its name and hearts
+            ShowCharacters();
             busy = false;
         }
 
@@ -210,7 +206,7 @@ namespace MathQuest.Testing
             status = "Played them all";
         }
 
-        // ---- On-screen buttons: regular UI, so taps work in the Device Simulator and on a phone ----------------------------
+        // On-screen buttons: regular UI, so taps work in the Device Simulator and on a phone
 
         private readonly List<Button> buttons = new();
         private Text statusText;
@@ -221,7 +217,7 @@ namespace MathQuest.Testing
             canvasGo.transform.SetParent(transform, false);
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 1000; // above the battle
+            canvas.sortingOrder = 1000;
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080f, 1920f);
@@ -255,7 +251,7 @@ namespace MathQuest.Testing
 
                 enemyIndex = (enemyIndex + 1) % enemies.Count;
                 ShowCharacters();
-                BuildSkillButtons(); // this enemy's own attacks
+                BuildSkillButtons();
                 status = "Pick an attack";
             });
             MakeButton(row, "Play all", () => StartCoroutine(PlayAll()));
@@ -290,7 +286,6 @@ namespace MathQuest.Testing
         private RectTransform skillArea;
         private readonly List<Button> skillButtons = new();
 
-        // The attacks, Buttons Per Row to a row.
         private void BuildSkillButtons()
         {
             if (skillArea == null)

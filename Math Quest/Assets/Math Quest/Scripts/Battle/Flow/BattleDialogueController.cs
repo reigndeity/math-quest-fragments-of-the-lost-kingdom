@@ -19,16 +19,16 @@ namespace MathQuest.Battle.Flow
 
         [Range(0f, 1f)] public float volume = 0.5f;
 
-        [Tooltip("A beep plays on every Nth letter. 1 is every letter, 2 is every other letter. Higher is calmer.")]
+        [Tooltip("A beep plays on every Nth letter. 1 is every letter, 2 is every other letter.")]
         [Min(1)] public int everyNthLetter = 2;
 
         [Tooltip("Each beep's pitch is random between these two, so repeated beeps vary a little.")]
         [Min(0.1f)] public float pitchMin = 0.95f;
         [Min(0.1f)] public float pitchMax = 1.05f;
 
-        [Tooltip("Multiplies the pitch for the player's bubbles. Above 1 is higher.")]
+        [Tooltip("Multiplies the pitch for the player's bubbles.")]
         [Min(0.1f)] public float playerPitch = 1.2f;
-        [Tooltip("Multiplies the pitch for the enemy's bubbles. Below 1 is deeper.")]
+        [Tooltip("Multiplies the pitch for the enemy's bubbles.")]
         [Min(0.1f)] public float enemyPitch = 0.85f;
         [Tooltip("Multiplies the pitch for the guide's bubbles.")]
         [Min(0.1f)] public float guidePitch = 1f;
@@ -38,10 +38,8 @@ namespace MathQuest.Battle.Flow
     }
 
     /// <summary>
-    /// Runs dialogue in the battle. One chat box exists at a time: it is spawned under the
-    /// holder of whoever is speaking and destroyed when the next line starts. Tapping the
-    /// tap area finishes the line that is typing, or moves on to the next one.
-    /// It only shows dialogue; BattleController decides what happens before and after.
+    /// Runs dialogue in the battle. One chat box exists at a time: it is spawned under the holder of whoever is
+    /// speaking and destroyed when the next line starts.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class BattleDialogueController : MonoBehaviour
@@ -63,7 +61,7 @@ namespace MathQuest.Battle.Flow
         [SerializeField] private DialogueSoundSettings sound = new();
 
         [Header("Input")]
-        [Tooltip("Button covering the screen. Tapping it advances the dialogue. It is never deactivated, only made non-interactable while idle. Keep it above AnswerPanel in the hierarchy so the answer options are drawn, and clickable, on top of it.")]
+        [Tooltip("Button covering the screen. Tapping it advances the dialogue.")]
         [SerializeField] private Button tapArea;
 
         private enum Mode { Idle, Lines, Hold }
@@ -87,7 +85,6 @@ namespace MathQuest.Battle.Flow
             }
         }
 
-        // Refits the bubble on screen as soon as a fit setting changes in the Inspector.
         private void Update()
         {
             if (current == null || chatBox.Hash == fitHash)
@@ -99,10 +96,7 @@ namespace MathQuest.Battle.Flow
             current.Refit();
         }
 
-        /// <summary>
-        /// Plays the lines in order, one bubble at a time, then calls <paramref name="finished"/>.
-        /// The last bubble is removed when the player taps past it.
-        /// </summary>
+        /// <summary>Plays the lines in order, one bubble at a time, then calls finished.</summary>
         public void PlayLines(IReadOnlyList<DialogueLine> dialogue, Action finished)
         {
             if (dialogue == null || dialogue.Count == 0)
@@ -120,9 +114,8 @@ namespace MathQuest.Battle.Flow
         }
 
         /// <summary>
-        /// One speaker says one line and the bubble stays up. <paramref name="typed"/> fires
-        /// as soon as the line has finished typing (or a tap finished it). Remove the bubble
-        /// later with <see cref="ClearBubble"/>.
+        /// One speaker says one line and the bubble stays up. typed fires as soon as the line has finished typing (or a
+        /// tap finished it).
         /// </summary>
         public void SayAndHold(DialogueSpeaker speaker, string text, Action typed)
         {
@@ -175,7 +168,6 @@ namespace MathQuest.Battle.Flow
             current.SetGuideStyle(speaker == DialogueSpeaker.Guide);
             fitHash = chatBox.Hash;
 
-            // The voice: set up before the first letter appears.
             letterCount = 0;
             voicePitch = speaker == DialogueSpeaker.Guide ? sound.guidePitch
                        : isPlayer ? sound.playerPitch : sound.enemyPitch;
@@ -213,11 +205,11 @@ namespace MathQuest.Battle.Flow
             {
                 beepSource = gameObject.AddComponent<AudioSource>();
                 beepSource.playOnAwake = false;
-                beepSource.spatialBlend = 0f; // plain 2D sound
+                beepSource.spatialBlend = 0f;
             }
 
             beepSource.pitch = UnityEngine.Random.Range(sound.pitchMin, sound.pitchMax) * voicePitch;
-            beepSource.PlayOneShot(clip, sound.volume * AudioManager.DialogueBeepVolume * GameSettings.SoundVolume); // Sound slider, and the library's beep loudness
+            beepSource.PlayOneShot(clip, sound.volume * AudioManager.DialogueBeepVolume * GameSettings.SoundVolume);
         }
 
         private void OnHeldTyped()

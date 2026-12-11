@@ -7,8 +7,8 @@ namespace MathQuest.Core.Save
     }
 
     /// <summary>
-    /// What the player picked on the character and name screens. Lives only in memory for now; it will be
-    /// saved once saving exists.
+    /// What the player picked on the character and name screens. Lives only in memory for now; it will be saved once
+    /// saving exists.
     /// </summary>
     public static class PlayerProfile
     {

@@ -5,11 +5,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Answers
 {
-    /// <summary>
-    /// A slot in the expression being built. Lives on the slot prefab. Tapping is handled
-    /// by the button; dragging the tile out of the slot is forwarded to the owner
-    /// (an <see cref="IExpressionDragHost"/>).
-    /// </summary>
+    /// <summary>A slot in the expression being built. Lives on the slot prefab.</summary>
     [DisallowMultipleComponent]
     public sealed class ExpressionSlotView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {

@@ -3,10 +3,6 @@ using UnityEngine;
 
 namespace MathQuest.Data
 {
-    /// <summary>
-    /// One question: what is asked, how it is answered, and what the enemy says about it.
-    /// Start and end dialogue are not here; they belong to the fight, not the question.
-    /// </summary>
     [CreateAssetMenu(
         fileName = "QuestionResource_Act1_1",
         menuName = "Math Quest/Resources/Question Resource")]
@@ -24,23 +20,23 @@ namespace MathQuest.Data
         [Header("Question")]
         [TextArea(2, 5)] public string question;
 
-        [Tooltip("How this question is answered. The answer asset's type decides which input is shown.")]
+        [Tooltip("How this question is answered.")]
         public AnswerResource answer;
 
-        [Tooltip("Who asks this question. Empty: the level's enemy. A guide asking means a wrong answer is not the enemy's doing.")]
+        [Tooltip("Who asks this question. Empty: the level's enemy.")]
         public GuideResource askedByGuide;
 
-        [Tooltip("Who explains the solution after a wrong answer. Empty: the enemy does. A guide steps in on screen, with the screen dimmed, and says the solution lines.")]
+        [Tooltip("Who explains the solution after a wrong answer.")]
         public GuideResource explainedByGuide;
 
         [Header("Dialogue (optional lines are simply skipped when empty)")]
         [Tooltip("Plays after a correct answer. Optional.")]
         [TextArea(1, 3)] public List<string> encourageDialogue = new();
 
-        [Tooltip("Plays after a wrong answer, before the solution. Optional.")]
+        [Tooltip("Plays after a wrong answer, before the solution.")]
         [TextArea(1, 3)] public List<string> tauntDialogue = new();
 
-        [Tooltip("Plays after a wrong answer (after the taunt, if any). Always expected.")]
+        [Tooltip("Plays after a wrong answer (after the taunt, if any).")]
         [TextArea(1, 5)] public List<string> solutionDialogue = new();
     }
 }

@@ -15,10 +15,6 @@ namespace MathQuest.Data
         [Min(0f)] public float weight = 1f;
     }
 
-    /// <summary>
-    /// Draws a number of questions at random, favouring higher weights. Each question can
-    /// be drawn once per level unless Allow Repeats is on.
-    /// </summary>
     [CreateAssetMenu(
         fileName = "QuestionPool_Weighted",
         menuName = "Math Quest/Resources/Question Pool (Weighted)")]
@@ -29,7 +25,7 @@ namespace MathQuest.Data
         [Tooltip("How many questions this pool contributes to the level.")]
         [SerializeField, Min(1)] private int drawCount = 3;
 
-        [Tooltip("Off: a question can only appear once. On: the same question can be drawn again.")]
+        [Tooltip("Off: a question can only appear once.")]
         [SerializeField] private bool allowRepeats;
 
         public override int DefaultCount => drawCount;
@@ -75,7 +71,6 @@ namespace MathQuest.Data
             }
         }
 
-        // Draws up to 'count' questions from the candidates, favouring higher weights. Returns how many it drew.
         private int Draw(List<WeightedQuestion> candidates, List<QuestionResource> into, int count)
         {
             int drawn = 0;

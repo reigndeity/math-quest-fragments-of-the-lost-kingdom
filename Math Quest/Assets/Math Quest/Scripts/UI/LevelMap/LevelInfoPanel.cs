@@ -9,13 +9,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.UI.LevelMap
 {
-    /// <summary>
-    /// On the AboutCurrentLevelPanel. One panel is reused for every level: <see cref="Show"/> fills it for the
-    /// tapped level and opens it, and the Play button starts that level in the Battle scene.
-    /// It shows the stars and best time saved for the level, and what each star asks for: the requirement bubble of
-    /// one star at a time slides and fades in. When the panel opens it is the top star's; tapping another star shows
-    /// that star's instead (earned or not, so the best time can be compared with it).
-    /// </summary>
+    /// <summary>On the AboutCurrentLevelPanel.</summary>
     public sealed class LevelInfoPanel : MonoBehaviour
     {
         [Tooltip("The star holders in order: star 1 first (the one that fills first).")]
@@ -30,7 +24,7 @@ namespace MathQuest.UI.LevelMap
         [SerializeField] private string requirementValueName = "LevelTimerRequiredValue";
         [Tooltip("Shown on the first star's requirement: it only asks for the level to be won.")]
         [SerializeField] private string winText = "Win";
-        [Tooltip("Where the requirement starts, relative to where it rests. It slides from there to its place while it fades in.")]
+        [Tooltip("Where the requirement starts, relative to where it rests.")]
         [SerializeField] private Vector2 requirementSlideOffset = new Vector2(0f, 40f);
         [SerializeField, Min(0.01f)] private float requirementSlideDuration = 0.3f;
         [Tooltip("Seconds after the panel opens before the first requirement slides in.")]
@@ -49,7 +43,7 @@ namespace MathQuest.UI.LevelMap
         [SerializeField] private string battleSceneName = "Battle";
         [Tooltip("On: a loading transition plays while the Battle scene loads.")]
         [SerializeField] private bool useTransition = true;
-        [Tooltip("Which transition plays when a level starts. The rest of the game uses the default one.")]
+        [Tooltip("Which transition plays when a level starts.")]
         [SerializeField] private WipeStyle transitionStyle = WipeStyle.PixelWave;
 
         /// <summary>The level the panel is showing.</summary>
@@ -68,7 +62,6 @@ namespace MathQuest.UI.LevelMap
                 playButton.onClick.AddListener(Play);
             }
 
-            // Tapping a star shows what that star asks for.
             for (int i = 0; i < stars.Length; i++)
             {
                 if (stars[i] == null)
@@ -119,7 +112,6 @@ namespace MathQuest.UI.LevelMap
                 bestTimeValue.text = won ? TimeFormat.Minutes(node.BestTime) : noTimeText;
             }
 
-            // By default the top star's requirement shows.
             FindRequirements();
             HideAllRequirements();
             shownRequirement = -1;
@@ -141,7 +133,7 @@ namespace MathQuest.UI.LevelMap
         {
             if (gameObject.activeSelf && gameObject.activeInHierarchy)
             {
-                AudioManager.Play(Sfx.SlideOut); // only when it was open
+                AudioManager.Play(Sfx.SlideOut);
             }
 
             gameObject.SetActive(false);
@@ -199,10 +191,7 @@ namespace MathQuest.UI.LevelMap
             }
         }
 
-        /// <summary>
-        /// Shows what the star at this position (0 is the first) asks for, in place of the one shown before. It shows
-        /// for earned stars too, so the player can compare their time with what each star needs.
-        /// </summary>
+        /// <summary>Shows what the star at this position (0 is the first) asks for, in place of the one shown before.</summary>
         public void ShowRequirement(int index)
         {
             ShowRequirement(index, 0f);
@@ -218,7 +207,7 @@ namespace MathQuest.UI.LevelMap
 
             if (index == shownRequirement)
             {
-                return; // already showing
+                return;
             }
 
             if (slideRoutine != null)
@@ -256,7 +245,6 @@ namespace MathQuest.UI.LevelMap
             }
         }
 
-        // Fades in while sliding from the offset to its place, both at once.
         private IEnumerator SlideIn(int index, float delay)
         {
             RectTransform bubble = requirements[index];
@@ -275,7 +263,7 @@ namespace MathQuest.UI.LevelMap
             for (float time = 0f; time < requirementSlideDuration; time += Time.unscaledDeltaTime)
             {
                 float t = time / requirementSlideDuration;
-                float eased = 1f - (1f - t) * (1f - t) * (1f - t); // slows down as it arrives
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
                 group.alpha = t;
                 bubble.anchoredPosition = Vector2.LerpUnclamped(rest + requirementSlideOffset, rest, eased);
                 yield return null;
@@ -286,7 +274,6 @@ namespace MathQuest.UI.LevelMap
             slideRoutine = null;
         }
 
-        // The time this star needs: the top star's time, the middle star's time, and just winning for the first.
         private void SetRequirementText(int index)
         {
             Transform label = FindDeep(requirements[index], requirementValueName);

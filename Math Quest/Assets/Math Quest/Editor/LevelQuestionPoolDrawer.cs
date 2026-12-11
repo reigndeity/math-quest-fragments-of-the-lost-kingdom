@@ -5,8 +5,8 @@ using UnityEngine;
 namespace MathQuest.Editor
 {
     /// <summary>
-    /// A level's pool entry: the pool, a toggle, and the question count only when the toggle is on.
-    /// The row is titled with the pool's name instead of "Element 0".
+    /// A level's pool entry: the pool, a toggle, and the question count only when the toggle is on. The row is titled
+    /// with the pool's name instead of "Element 0".
     /// </summary>
     [CustomPropertyDrawer(typeof(LevelQuestionPool))]
     public sealed class LevelQuestionPoolDrawer : PropertyDrawer

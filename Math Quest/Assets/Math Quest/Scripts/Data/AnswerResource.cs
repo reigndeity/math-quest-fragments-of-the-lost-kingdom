@@ -10,8 +10,7 @@ namespace MathQuest.Data
     }
 
     /// <summary>
-    /// Base for every kind of answer. A question references one; the battle reads
-    /// <see cref="Method"/> to decide which input to show.
+    /// Base for every kind of answer. A question references one; the battle reads Method to decide which input to show.
     /// </summary>
     public abstract class AnswerResource : ScriptableObject
     {

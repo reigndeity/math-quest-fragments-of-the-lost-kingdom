@@ -12,25 +12,24 @@ using UnityEngine.UI;
 namespace MathQuest.Battle.Flow
 {
     /// <summary>
-    /// On the PauseButton in the Battle scene. Pressing it opens the pause canvas and freezes the battle;
-    /// Resume closes it and carries on. Settings and Menu open their own panels inside the pause canvas, and
-    /// confirming Menu leaves the battle for the menu scene.
+    /// On the PauseButton in the Battle scene. Pressing it opens the pause canvas and freezes the battle; Resume closes
+    /// it and carries on.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Button))]
     public sealed class PauseController : MonoBehaviour
     {
         [Header("Pause panel")]
-        [Tooltip("The PausePanel inside UiCanvas. UiCanvas stays on because the match end panel lives in it too.")]
+        [Tooltip("The PausePanel inside UiCanvas.")]
         [FormerlySerializedAs("pauseCanvas")]
         [SerializeField] private GameObject pausePanel;
         [SerializeField] private Button resumeButton;
 
         [Header("Open and close animation (optional)")]
-        [Tooltip("The Animator on PauseHolder. It plays its Active state when the panel opens (the Paused bool is on) and its Inactive state when Paused turns off. It should use Unscaled Time, because the game is frozen while paused.")]
+        [Tooltip("The Animator on PauseHolder. It plays its Active state when the panel opens (the Paused bool is on) and its Inactive state when Paused turns off.")]
         [SerializeField] private Animator pauseAnimator;
         [SerializeField] private string pausedParameter = "Paused";
-        [Tooltip("The state that plays while closing. The panel is switched off once it has finished.")]
+        [Tooltip("The state that plays while closing.")]
         [SerializeField] private string inactiveStateName = "Inactive";
 
         [Header("Background blur (optional)")]
@@ -38,7 +37,7 @@ namespace MathQuest.Battle.Flow
         [SerializeField] private BlurBackdropController blur;
 
         [Header("Level requirements (optional)")]
-        [Tooltip("Gives the level, whose star times are shown below. Also hides the question while paused.")]
+        [Tooltip("Gives the level, whose star times are shown below.")]
         [SerializeField] private BattleController battle;
         [Tooltip("The question and answers fade out while paused, so the question cannot be studied while the clock is stopped.")]
         [SerializeField] private bool hideQuestionWhilePaused = true;
@@ -47,7 +46,7 @@ namespace MathQuest.Battle.Flow
         [SerializeField] private TMP_Text threeStarTimeText;
 
         [Header("Tutorial (optional)")]
-        [Tooltip("The TutorialController on TutorialPanel. The tutorial is hidden while paused and comes back on resume. It uses the same fade time as the question.")]
+        [Tooltip("The TutorialController on TutorialPanel.")]
         [SerializeField] private TutorialController tutorial;
 
         [Header("Settings")]
@@ -262,7 +261,6 @@ namespace MathQuest.Battle.Flow
                 tutorial.SetHiddenByPause(false, questionHideDuration);
             }
 
-            // The panel plays its closing animation (the game is already running again), then switches off.
             if (pauseAnimator != null && pausePanel != null && pausePanel.activeInHierarchy)
             {
                 pauseAnimator.SetBool(pausedParameter, false);

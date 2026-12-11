@@ -4,15 +4,7 @@ using UnityEngine;
 
 namespace MathQuest.Battle.Answers
 {
-    /// <summary>
-    /// Sizes the Question Box and its text to fit a question. Put this on QuestionBoxHolder:
-    /// the holder's height is the tallest the box may become, and the box shrinks to the
-    /// text when the question is short.
-    ///
-    /// The text starts at Max Font Size and steps down until it fits inside the holder.
-    /// If it still does not fit at Min Font Size, TEXDraw shrinks it further as a last
-    /// resort so nothing is cut off.
-    /// </summary>
+    /// <summary>Sizes the Question Box and its text to fit a question.</summary>
     [DisallowMultipleComponent]
     public sealed class QuestionBoxFitter : MonoBehaviour
     {
@@ -27,7 +19,7 @@ namespace MathQuest.Battle.Answers
         [Header("Font size (canvas units)")]
         [SerializeField, Min(1f)] private float maxFontSize = 90f;
         [SerializeField, Min(1f)] private float minFontSize = 40f;
-        [Tooltip("How much smaller each attempt is. Smaller steps fit more tightly but cost a little more.")]
+        [Tooltip("How much smaller each attempt is.")]
         [SerializeField, Min(0.5f)] private float fontStep = 2f;
 
         [Header("Box")]
@@ -38,16 +30,12 @@ namespace MathQuest.Battle.Answers
 
         private RectTransform Holder => (RectTransform)transform;
 
-        // The question currently shown, and the settings it was fitted with. While the box is
-        // visible, changing any value (or resizing the holder) refits it, so the Inspector
-        // can be used to tune it live in Play mode.
+        // The question currently shown, and the settings it was fitted with. While the box is visible, changing any
+        // value (or resizing the holder) refits it, so the Inspector can be used to tune it live in Play mode.
         private string shownQuestion;
         private (float max, float min, float step, float minBox, VerticalAlign align, float holderHeight) fittedWith;
 
-        /// <summary>
-        /// Activates the holder and box and sizes them to the question. Follow with Conceal() to
-        /// keep it invisible until its turn, then Reveal() to play its own activation animation.
-        /// </summary>
+        /// <summary>Activates the holder and box and sizes them to the question.</summary>
         public void Prepare(string question)
         {
             gameObject.SetActive(true);
@@ -108,7 +96,6 @@ namespace MathQuest.Battle.Answers
             // Measure at the full holder height so the text width is known.
             box.sizeDelta = new Vector2(0f, maxHeight);
 
-            // The text is stretched inside the box; its offsets are the padding.
             Vector2 inset = -text.rectTransform.sizeDelta;
 
             text.text = question;
@@ -133,7 +120,6 @@ namespace MathQuest.Battle.Answers
             text.overflow = Overflow.BestFit; // safety net if even the minimum size does not fit
         }
 
-        // Height TEXDraw needs for the current text at this size, at the text's current width.
         private float Measure(float size)
         {
             text.size = size;

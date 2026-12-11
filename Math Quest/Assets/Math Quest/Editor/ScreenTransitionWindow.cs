@@ -7,10 +7,7 @@ using UnityEngine;
 
 namespace MathQuest.Editor
 {
-    /// <summary>
-    /// Math Quest > Screen Transition. One place to choose the game's loading transition and its colors and timing, to
-    /// play it, and to switch it on or off for every place that can use it in the open scenes.
-    /// </summary>
+    /// <summary>Math Quest > Screen Transition.</summary>
     public sealed class ScreenTransitionWindow : EditorWindow
     {
         private const string PrefabPath = "Assets/Math Quest/Resources/ScreenTransition.prefab";
@@ -57,7 +54,6 @@ namespace MathQuest.Editor
             EditorGUILayout.EndScrollView();
         }
 
-        // ------------------------------------------------------------------ style
         private void DrawStyle()
         {
             EditorGUILayout.LabelField("Look", EditorStyles.boldLabel);
@@ -79,7 +75,6 @@ namespace MathQuest.Editor
                 "The Transition Showcase scene lets you try every style.", MessageType.None);
         }
 
-        // --------------------------------------------------------------- preview
         private void DrawPreview()
         {
             EditorGUILayout.LabelField("Preview", EditorStyles.boldLabel);
@@ -98,7 +93,6 @@ namespace MathQuest.Editor
             }
         }
 
-        // ----------------------------------------------------------------- places
         private void DrawPlaces()
         {
             showPlaces = EditorGUILayout.Foldout(showPlaces, "Where it plays (open scenes)", true, EditorStyles.foldoutHeader);
@@ -112,7 +106,6 @@ namespace MathQuest.Editor
                 MessageType.None);
             filter = EditorGUILayout.TextField("Search", filter);
 
-            // Group the places by the kind of component they are.
             var groups = new SortedDictionary<string, List<SerializedObject>>();
             foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -201,7 +194,6 @@ namespace MathQuest.Editor
             }
         }
 
-        // Panel Toggle Buttons: say whether the button shows or hides which panel.
         private static string DescribeAction(SerializedObject so)
         {
             SerializedProperty target = so.FindProperty("target");

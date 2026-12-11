@@ -6,18 +6,12 @@ namespace MathQuest.Battle.Answers
 {
     /// <summary>
     /// How alike two questions are in structure, from 0 (nothing alike) to 1 (the same shape), ignoring the actual
-    /// numbers and letters. Used by the guide to pick practice questions close to the one the player got wrong.
-    ///
-    /// Two parts are compared:
-    /// - the words, with every number (digits and words like "fifteen" or "twice"), every single-letter variable and
-    ///   every bit of $math$ blanked out. A quoted phrase (as in "Translate the phrase "The sum of r and 15"") is what
-    ///   the player actually practises, so it counts more than the sentence around it.
-    /// - the math's own shape: "6z-10" and "3k-4" match, "\frac{1}{2}p+7" does not.
+    /// numbers and letters.
     /// </summary>
     public static class QuestionSimilarity
     {
-        private const float WordsWeight = 0.6f;     // the rest goes to the math's shape
-        private const float QuotedWeight = 0.65f;   // inside the words: the quoted phrase versus the sentence around it
+        private const float WordsWeight = 0.6f;
+        private const float QuotedWeight = 0.65f;
 
         private static readonly Regex MathPart = new(@"\$([^$]*)\$");
         private static readonly Regex Quoted = new("[\"\u201C\u201D]([^\"\u201C\u201D]+)[\"\u201C\u201D]");
@@ -32,10 +26,10 @@ namespace MathQuest.Battle.Answers
         /// <summary>A question broken into the pieces that are compared, made once per question.</summary>
         public sealed class Shape
         {
-            internal string[] Words;    // the whole sentence, blanked
-            internal string[] Phrase;   // the quoted phrase, blanked (null when there is none)
-            internal string[] Frame;    // the sentence without the quoted phrase, blanked
-            internal string[] Math;     // the math's shape (null when there is no math)
+            internal string[] Words;
+            internal string[] Phrase;
+            internal string[] Frame;
+            internal string[] Math;
         }
 
         public static Shape Of(string question)
@@ -69,8 +63,8 @@ namespace MathQuest.Battle.Answers
                 ? QuotedWeight * Ratio(a.Phrase, b.Phrase) + (1f - QuotedWeight) * Ratio(a.Frame, b.Frame)
                 : Ratio(a.Words, b.Words);
 
-            // When neither question has real math (none, or just a variable like $n$), the math says nothing about
-            // how alike they are: only the words count.
+            // When neither question has real math (none, or just a variable like $n$), the math says nothing about how
+            // alike they are: only the words count.
             int mathA = a.Math != null ? a.Math.Length : 0;
             int mathB = b.Math != null ? b.Math.Length : 0;
             if (mathA <= 1 && mathB <= 1)

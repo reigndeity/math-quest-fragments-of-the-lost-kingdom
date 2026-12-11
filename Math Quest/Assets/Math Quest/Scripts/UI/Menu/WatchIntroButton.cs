@@ -16,8 +16,7 @@ namespace MathQuest.UI.Menu
         [Tooltip("The menu's IntroCutscene.")]
         [SerializeField] private IntroCutscene cutscene;
 
-        [Tooltip("Closed while the transition back covers the screen, so the player lands on the main menu (the About "
-                 + "panel). Empty: nothing is closed.")]
+        [Tooltip("Closed while the transition back covers the screen, so the player lands on the main menu (the About panel).")]
         [SerializeField] private GameObject closeOnReturn;
 
         private Button button;

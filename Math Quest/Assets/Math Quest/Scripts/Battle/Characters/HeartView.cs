@@ -8,15 +8,6 @@ namespace MathQuest.Battle.Characters
     /// <summary>
     /// One heart on the HealthHearts prefab. "Filled" shows the Heart Fill child; the dark Heart BG behind it always
     /// stays, so a lost heart reads as an empty slot.
-    ///
-    /// The polish, all driven by CharacterAssetConfig:
-    /// - Appear: pops in with a little overshoot (the row pops in one heart after another).
-    /// - Lose: the fill flashes white and swells, then spins away to nothing while the heart shakes.
-    ///   The last heart of a fight breaks harder.
-    /// - Bump: the hearts still standing flinch when a neighbour is lost.
-    /// - Critical: the last heart left beats (lub-dub), glows on each beat and trembles.
-    ///
-    /// Only scale, rotation and the children's offsets are animated, so the Grid Layout keeps placing the hearts.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class HeartView : MonoBehaviour
@@ -119,7 +110,7 @@ namespace MathQuest.Battle.Characters
             }
         }
 
-        /// <summary>Loses the heart with the flash, swell and spin-away. Final: the fight's last heart, a harder break.</summary>
+        /// <summary>Loses the heart with the flash, swell and spin-away.</summary>
         public void Lose(bool final)
         {
             Initialize();
@@ -133,7 +124,7 @@ namespace MathQuest.Battle.Characters
             Play(LoseRoutine(final ? finalHeartMultiplier : 1f));
         }
 
-        /// <summary>Pops the heart in after the delay. It stays hidden until then.</summary>
+        /// <summary>Pops the heart in after the delay.</summary>
         public void Appear(float delay)
         {
             Initialize();
@@ -156,7 +147,7 @@ namespace MathQuest.Battle.Characters
             }
         }
 
-        /// <summary>On: beats and trembles (the last heart left). With Sound, each beat also plays the heartbeat sound.</summary>
+        /// <summary>On: beats and trembles (the last heart left).</summary>
         public void SetCritical(bool on, bool withSound = false)
         {
             beatSound = withSound;
@@ -203,7 +194,6 @@ namespace MathQuest.Battle.Characters
             ApplyPose(scale, shotAngle, shotOffset + jitter);
         }
 
-        // A "lub-dub": a strong beat, then a softer one right after, then rest. 0..1.
         private static float Heartbeat(float t)
         {
             float lub = Pulse(t, 0f, 0.14f);
@@ -259,7 +249,6 @@ namespace MathQuest.Battle.Characters
         {
             Transform fillTransform = fill.transform;
 
-            // 1. Flash white and swell.
             const float flash = 0.09f;
             for (float t = 0f; t < flash; t += Time.deltaTime)
             {
@@ -274,7 +263,6 @@ namespace MathQuest.Battle.Characters
                 yield return null;
             }
 
-            // 2. Spin away to nothing while the heart shakes and settles back.
             float rest = Mathf.Max(0.01f, loseDuration - flash);
             for (float t = 0f; t < rest; t += Time.deltaTime)
             {

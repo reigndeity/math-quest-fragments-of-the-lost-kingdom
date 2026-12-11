@@ -5,8 +5,8 @@ using UnityEngine.UI;
 namespace MathQuest.UI.Menu
 {
     /// <summary>
-    /// Put on the Yes button of a confirmation: pressing it erases the saved game. Closing the confirmation is
-    /// done by the Panel Toggle Button next to it.
+    /// Put on the Yes button of a confirmation: pressing it erases the saved game. Closing the confirmation is done by
+    /// the Panel Toggle Button next to it.
     /// </summary>
     [RequireComponent(typeof(Button))]
     public sealed class ResetSaveButton : MonoBehaviour

@@ -5,9 +5,8 @@ using UnityEngine.UI;
 namespace MathQuest.UI.Menu
 {
     /// <summary>
-    /// On the SettingHolder (the panel with the sound and music sliders). Shows the saved volumes when the panel
-    /// opens, and saves them when a slider moves. The mute icons follow the sliders by themselves, so they come
-    /// back as they were left.
+    /// On the SettingHolder (the panel with the sound and music sliders). Shows the saved volumes when the panel opens,
+    /// and saves them when a slider moves.
     /// </summary>
     public sealed class VolumeSettingsView : MonoBehaviour
     {

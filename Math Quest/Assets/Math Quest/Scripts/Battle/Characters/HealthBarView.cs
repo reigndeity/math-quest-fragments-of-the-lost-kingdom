@@ -5,19 +5,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Characters
 {
-    /// <summary>
-    /// The Healthbar prefab: health as one strip, the heart icon first and the bar after it. Health is still a whole
-    /// number (3 HP, 5 HP...), exactly like the hearts; this only draws it differently.
-    ///
-    /// The heart and the bar fill as one seamless strip from the left: losing health empties the bar first and the
-    /// heart last, so the heart is the final sliver of life. Each has a Fill (red, snaps to the new health) and a
-    /// Delay Fill (orange, holds a moment, then drains after it), so the chunk just lost stays visible briefly.
-    ///
-    /// The polish matches the hearts: it pops in at the start of the battle, shakes and its heart punches on a hit
-    /// (harder on the last one), and with one hit left the heart beats lub-dub, glows and the bar trembles.
-    ///
-    /// Only scale and the children's offsets are animated, so the stats box's layout keeps placing it.
-    /// </summary>
+    /// <summary>The Healthbar prefab: health as one strip, the heart icon first and the bar after it.</summary>
     [DisallowMultipleComponent]
     public sealed class HealthBarView : MonoBehaviour
     {
@@ -32,7 +20,7 @@ namespace MathQuest.Battle.Characters
         [SerializeField] private Image iconDelayFill;
 
         [Header("Strip")]
-        [Tooltip("How much of the health the heart holds, 0 to 1. Below 0: worked out from the heart's and the bar's widths, so the strip drains at one even speed.")]
+        [Tooltip("How much of the health the heart holds, 0 to 1.")]
         [SerializeField, Range(-1f, 1f)] private float heartShare = -1f;
 
         [Header("Delay fill")]
@@ -61,8 +49,8 @@ namespace MathQuest.Battle.Characters
         [Header("Appear")]
         [SerializeField, Min(0.01f)] private float appearDuration = 0.45f;
 
-        private float shown = 1f;    // red fill, 0..1 of max health
-        private float delayed = 1f;  // orange fill
+        private float shown = 1f;
+        private float delayed = 1f;
         private float target = 1f;
         private float delayWait;
         private float fillVelocity;
@@ -122,8 +110,6 @@ namespace MathQuest.Battle.Characters
             ApplyPose(Vector2.zero, 1f);
         }
 
-        // ---- Called by CharacterAssetConfig -------------------------------------------------
-
         /// <summary>Shows this health at once (a new fight, or a refill), with no animation.</summary>
         public void SetHealth(int health, int max)
         {
@@ -146,7 +132,7 @@ namespace MathQuest.Battle.Characters
             punch = 1f;
         }
 
-        /// <summary>On: the heart beats and glows and the bar trembles (one hit left). With Sound, each beat also plays the heartbeat sound.</summary>
+        /// <summary>On: the heart beats and glows and the bar trembles (one hit left).</summary>
         public void SetCritical(bool on, bool withSound = false)
         {
             beatSound = withSound;
@@ -159,7 +145,7 @@ namespace MathQuest.Battle.Characters
             beatClock = beatInterval * 0.5f; // the first beat comes quickly, so the change is noticed
         }
 
-        /// <summary>Pops the bar in and sweeps its fill up to the current health. Call as the stats box fades in.</summary>
+        /// <summary>Pops the bar in and sweeps its fill up to the current health.</summary>
         public void Appear()
         {
             Initialize();
@@ -175,8 +161,6 @@ namespace MathQuest.Battle.Characters
 
             appear = StartCoroutine(AppearRoutine());
         }
-
-        // ---- Every frame -------------------------------------------------------------------
 
         private void Update()
         {
@@ -208,7 +192,6 @@ namespace MathQuest.Battle.Characters
             SetStrip(iconDelayFill, barDelayFill, Mathf.Max(delayed, shown), share);
         }
 
-        // The heart holds the first part of the strip, the bar the rest.
         private static void SetStrip(Image icon, Image bar, float amount, float share)
         {
             if (icon != null)
@@ -239,7 +222,6 @@ namespace MathQuest.Battle.Characters
             Vector2 offset = Vector2.zero;
             float beat = 0f;
 
-            // The hit: a shake that dies away, and a punch on the heart.
             if (shakeTime > 0f)
             {
                 shakeTime -= dt;
@@ -249,7 +231,6 @@ namespace MathQuest.Battle.Characters
 
             punch = Mathf.MoveTowards(punch, 0f, dt / 0.25f);
 
-            // One hit left: lub-dub, a glow on each beat, and a constant tremble.
             if (critical && target > 0f)
             {
                 beatClock += dt;
@@ -300,7 +281,6 @@ namespace MathQuest.Battle.Characters
             transform.localScale = new Vector3(appearScale, appearScale, 1f);
         }
 
-        // A strong beat, a softer one right after, then rest. 0..1.
         private static float Heartbeat(float t)
         {
             float lub = Pulse(t, 0f, 0.14f);
@@ -323,7 +303,7 @@ namespace MathQuest.Battle.Characters
             {
                 float k = t / appearDuration;
                 appearScale = EaseOutBack(Mathf.Clamp01(k * 1.6f));
-                target = Mathf.Lerp(0f, full, Mathf.SmoothStep(0f, 1f, k)); // the fill sweeps up
+                target = Mathf.Lerp(0f, full, Mathf.SmoothStep(0f, 1f, k));
                 yield return null;
             }
 

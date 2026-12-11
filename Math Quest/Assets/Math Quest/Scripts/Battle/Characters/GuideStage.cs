@@ -7,11 +7,8 @@ using UnityEngine.UI;
 namespace MathQuest.Battle.Characters
 {
     /// <summary>
-    /// The guide book's part of the screen (GuideBookHolder): the book and its speech bubble.
-    /// It stays switched off until the guide has something to say. Show switches it on and the
-    /// book pops in (scale 0, up past full size, then settles at 1); once the pop is done the
-    /// bubble's holder fades in. Hide fades everything out and switches it off.
-    /// Put this on GuideBookHolder.
+    /// The guide book's part of the screen (GuideBookHolder): the book and its speech bubble. It stays switched off
+    /// until the guide has something to say.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class GuideStage : MonoBehaviour
@@ -19,9 +16,9 @@ namespace MathQuest.Battle.Characters
         [Header("Parts")]
         [Tooltip("The book (BookModel). It pops in.")]
         [SerializeField] private RectTransform book;
-        [Tooltip("The Image that shows the guide (BookModel > Sprite). It gets the guide's Default Sprite when the guide appears. Empty: the first Image inside the book.")]
+        [Tooltip("The Image that shows the guide (BookModel > Sprite).")]
         [SerializeField] private Image guideImage;
-        [Tooltip("Where the guide's bubbles spawn (GuideBookDialogueHolder). It fades in after the pop.")]
+        [Tooltip("Where the guide's bubbles spawn (GuideBookDialogueHolder).")]
         [SerializeField] private RectTransform dialogueHolder;
 
         [Header("Pop (seconds)")]
@@ -39,8 +36,8 @@ namespace MathQuest.Battle.Characters
         [Tooltip("The bubble's holder fading in after the pop (and out again before the book leaves).")]
         [SerializeField, Min(0.01f)] private float bubbleFadeInDuration = 0.25f;
 
-        private CanvasGroup group;       // the whole guide, used to fade out
-        private CanvasGroup bubbleGroup; // the bubble holder, used to fade in
+        private CanvasGroup group;
+        private CanvasGroup bubbleGroup;
 
         private void Awake()
         {
@@ -81,10 +78,7 @@ namespace MathQuest.Battle.Characters
             return found;
         }
 
-        /// <summary>
-        /// Switches the guide on, pops the book in, then fades the bubble's holder in. With a guide, its Default Sprite
-        /// is shown (so each guide looks like itself).
-        /// </summary>
+        /// <summary>Switches the guide on, pops the book in, then fades the bubble's holder in.</summary>
         public IEnumerator Show(GuideResource guide = null)
         {
             EnsureReferences();
@@ -144,8 +138,8 @@ namespace MathQuest.Battle.Characters
         }
 
         /// <summary>
-        /// Leaves the way it came in, backwards: the bubble's holder fades out, then the book swells a
-        /// little and shrinks to nothing. Then the guide is switched off.
+        /// Leaves the way it came in, backwards: the bubble's holder fades out, then the book swells a little and
+        /// shrinks to nothing.
         /// </summary>
         public IEnumerator Hide()
         {

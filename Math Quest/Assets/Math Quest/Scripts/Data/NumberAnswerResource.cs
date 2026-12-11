@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace MathQuest.Data
 {
-    /// <summary>Answer data for a question answered on the number keypad.</summary>
     [CreateAssetMenu(
         fileName = "AnswerResource_Act1_2",
         menuName = "Math Quest/Resources/Number Answer Resource")]

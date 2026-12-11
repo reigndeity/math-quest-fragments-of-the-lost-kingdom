@@ -6,7 +6,7 @@ namespace MathQuest.UI.LevelMap
 {
     /// <summary>
     /// Makes a star holder tappable. A tap on any picture inside the holder (the star, its background) reaches it, so
-    /// the holder itself needs no button. The LevelInfoPanel adds this to its star holders by itself.
+    /// the holder itself needs no button.
     /// </summary>
     public sealed class LevelStarTap : MonoBehaviour, IPointerClickHandler
     {
