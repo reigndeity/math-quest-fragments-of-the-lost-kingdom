@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: 3fb71ff0711c1cc469cd6e557209b86a, type: 2}
   enemyHearts: 10
+  playerHearts: 5
   startDialogue:
   - speaker: 1
     text: "Parts, phrases and numbers, all at once. The Bramble ahead is waiting. Are you ready?"

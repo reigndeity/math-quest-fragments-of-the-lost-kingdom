@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: 8fd11ade22d59be4b96ea7bc2aeb34b6, type: 2}
   enemyHearts: 7
+  playerHearts: 3
   startDialogue:
   - speaker: 1
     text: "My words grow long and shadowy. The longer they get, the less anyone tries to read them."

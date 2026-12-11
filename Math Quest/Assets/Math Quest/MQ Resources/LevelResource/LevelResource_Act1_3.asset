@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: f291c0957596406fbae517d4e122ecbd, type: 2}
   enemyHearts: 5
+  playerHearts: 3
   startDialogue:
   - speaker: 1
     text: "The Sages wanted me straight. I grew crooked: powers, brackets, fractions. Still want to name me?"

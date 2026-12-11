@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: 03c43203372143f9bda2bf1fe2d414a1, type: 2}
   enemyHearts: 5
+  playerHearts: 3
   startDialogue:
   - speaker: 1
     text: "I'm just a pile of leaves. Why count what can't be told apart?"

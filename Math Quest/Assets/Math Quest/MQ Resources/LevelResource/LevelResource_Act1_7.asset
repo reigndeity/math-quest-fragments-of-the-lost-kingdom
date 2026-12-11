@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: c3faedde08496644d9a5f39aa89e3b96, type: 2}
   enemyHearts: 7
+  playerHearts: 5
   startDialogue:
   - speaker: 1
     text: "Letters everywhere. Numbers would only pin me down... wouldn't they?"

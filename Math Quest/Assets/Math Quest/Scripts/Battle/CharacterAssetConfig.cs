@@ -79,20 +79,22 @@ namespace MathQuest.Battle
         [SerializeField] private HealthBarView healthBarPrefab;
 
         private string playerNameOverride;
+        private int levelPlayerHearts; // the level's Player Hearts (0: the player's own Max Hearts)
 
         /// <summary>Sets what the player typed. Empty goes back to the asset's Display Name.</summary>
         public void SetPlayerName(string typedName)
         {
             playerNameOverride = typedName;
             if (player != null)
-                Apply(player);
+                Apply(player, levelPlayerHearts);
         }
 
         /// <summary>Shows the player and the level's enemy.</summary>
         public void Apply(LevelResource level)
         {
+            levelPlayerHearts = level != null ? level.playerHearts : 0;
             if (player != null)
-                Apply(player);
+                Apply(player, levelPlayerHearts);
             else
                 Debug.LogWarning("CharacterAssetConfig has no Player character assigned.", this);
 

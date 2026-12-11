@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: 633a690660594247b6db51b831f2b902, type: 2}
   enemyHearts: 5
+  playerHearts: 3
   startDialogue:
   - speaker: 1
     text: "Stay back! Out here nothing has a name... and nothing can be wrong."

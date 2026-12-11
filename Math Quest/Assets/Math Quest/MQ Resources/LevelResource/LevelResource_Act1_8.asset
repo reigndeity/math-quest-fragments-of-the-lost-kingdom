@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: 27fd39340f12e6b408ff256e7110ca6c, type: 2}
   enemyHearts: 10
+  playerHearts: 5
   startDialogue:
   - speaker: 1
     text: "I'm ash and splinters: negatives, brackets, powers. The Sages gave up on trees like me."

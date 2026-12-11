@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: 5606433027a85429b4975dc9d938bf15, type: 2}
   enemyHearts: 5
+  playerHearts: 3
   startDialogue:
   - speaker: 1
     text: "Go no further! Names are chains! Labels are cages! If nothing is clear, nothing can be wrong!"

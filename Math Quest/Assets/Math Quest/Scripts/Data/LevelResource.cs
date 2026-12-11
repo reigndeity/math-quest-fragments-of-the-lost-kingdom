@@ -39,6 +39,10 @@ namespace MathQuest.Data
         /// <summary>The enemy's hearts in this level: Enemy Hearts, or the enemy's own Max Hearts when that is 0.</summary>
         public int EnemyHearts => enemyHearts > 0 ? enemyHearts : enemy != null ? enemy.maxHearts : 0;
 
+        [Tooltip("How many hearts the player has in this level, which is how many wrong answers they can survive minus one. "
+                 + "0 uses the player's own Max Hearts (from the player's Character Resource).")]
+        [Min(0)] public int playerHearts;
+
         [Tooltip("Plays before the battle. Each line says who speaks, so either side can go first.")]
         public List<DialogueLine> startDialogue = new();
 

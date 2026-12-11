@@ -15,6 +15,7 @@ MonoBehaviour:
   act: 1
   enemy: {fileID: 11400000, guid: 5ce61ff462062c3458ec69e1aaccd224, type: 2}
   enemyHearts: 7
+  playerHearts: 5
   startDialogue:
   - speaker: 1
     text: "I burn bright so no one gets close. My phrases hide brackets, fractions and powers."
