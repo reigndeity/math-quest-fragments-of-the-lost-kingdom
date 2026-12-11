@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a3eef32a7b4ccb95ee3633f7d7f0a9, type: 3}
+  m_Name: CharacterResource_Enemy_Act1_Scorchmoss
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CharacterResource
+  role: 1
+  displayName: Scorchmoss
+  maxHearts: 3
+  characterPrefab: {fileID: 3509842088010357834, guid: fecb64333afcfa34ba2ad974d2f5fb9e, type: 3}
+  girlPrefab: {fileID: 0}
+  modelScale: 1
+  defeatDissolve: {fileID: 2100000, guid: f2e81de1539854068571f981f954ec1b, type: 2}
+  askerSprite: {fileID: 2513623093937997274, guid: 14a0a6a8beae404ab72fd82d0ca50de5, type: 3}
+  skills:
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: 99de55fb910840d5a228217fd2ff5e4e, type: 2}
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: d8b82d99412a4a039a082abb416ae1b7, type: 2}
+  - difficulty: 0
+    skill: {fileID: 11400000, guid: a59bb3cc8a4a45b2bfb17e4d697c8361, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: 99de55fb910840d5a228217fd2ff5e4e, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: d8b82d99412a4a039a082abb416ae1b7, type: 2}
+  - difficulty: 1
+    skill: {fileID: 11400000, guid: a59bb3cc8a4a45b2bfb17e4d697c8361, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: 99de55fb910840d5a228217fd2ff5e4e, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: d8b82d99412a4a039a082abb416ae1b7, type: 2}
+  - difficulty: 2
+    skill: {fileID: 11400000, guid: a59bb3cc8a4a45b2bfb17e4d697c8361, type: 2}

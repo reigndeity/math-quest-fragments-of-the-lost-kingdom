@@ -1,0 +1,457 @@
+fileFormatVersion: 2
+guid: 14a0a6a8beae404ab72fd82d0ca50de5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2355203349169849708
+    second: ASKER_ACT1_FRACTAL_BRAMBLE
+  - first:
+      213: 3499399525922527662
+    second: ASKER_ACT1_SHRUB
+  - first:
+      213: 7777920795803556255
+    second: ASKER_ACT1_BUSHWICK
+  - first:
+      213: 8462449920607542354
+    second: ASKER_ACT1_SPROUT
+  - first:
+      213: 8764088897531444401
+    second: ASKER_ACT1_GLOOMFERN
+  - first:
+      213: 2513623093937997274
+    second: ASKER_ACT1_SCORCHMOSS
+  - first:
+      213: 8724582913530089702
+    second: ASKER_ACT1_GNARL
+  - first:
+      213: 7732424999569269214
+    second: ASKER_ACT1_ASHPEN
+  - first:
+      213: 2384857776884089359
+    second: ASKER_ACT1_VERDANT_WISP
+  - first:
+      213: 2349811349440373067
+    second: ASKER_ACT1_PYRE_WISP
+  - first:
+      213: 8850118230260189995
+    second: ASKER_FRAME_BACK
+  - first:
+      213: 8732989122455862562
+    second: ASKER_FRAME_OUTLINE
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ASKER_ACT1_FRACTAL_BRAMBLE
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 414
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 428d1c646e1045fa8af100207780449b
+      internalID: 2355203349169849708
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_SHRUB
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 414
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14fb8696b9314f23b4f2efc8b84b826f
+      internalID: 3499399525922527662
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_BUSHWICK
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 414
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9de115f15b144e6eab6809adae06788c
+      internalID: 7777920795803556255
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_SPROUT
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 414
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a675d0b03f4aceb2a8a0abde2d7ad5
+      internalID: 8462449920607542354
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_GLOOMFERN
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 414
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 202db7f411d94993b59fe7d9c477802b
+      internalID: 8764088897531444401
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_SCORCHMOSS
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 316
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22cdcf72575e4cfe8fb5de5cbf3f018d
+      internalID: 2513623093937997274
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_GNARL
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 316
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 212f428cf1e648558cf5629d511fcc13
+      internalID: 8724582913530089702
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_ASHPEN
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 316
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3965c4cdde3d4fd4bdd13c8f5d5f2004
+      internalID: 7732424999569269214
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_VERDANT_WISP
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 316
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 857dd7634c124ac29306a75e7ede7e6e
+      internalID: 2384857776884089359
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_ACT1_PYRE_WISP
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 316
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5af01ea23b54b5981d70fa556254158
+      internalID: 2349811349440373067
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_FRAME_BACK
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 218
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b01f37d2d834322a74f8a656791ef57
+      internalID: 8850118230260189995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ASKER_FRAME_OUTLINE
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 218
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d40770a2c8848fd9de221422941ff41
+      internalID: 8732989122455862562
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2d4e6bb9fa0be514cb7deb58a439df96
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ASKER_ACT1_FRACTAL_BRAMBLE: 2355203349169849708
+      ASKER_ACT1_SHRUB: 3499399525922527662
+      ASKER_ACT1_BUSHWICK: 7777920795803556255
+      ASKER_ACT1_SPROUT: 8462449920607542354
+      ASKER_ACT1_GLOOMFERN: 8764088897531444401
+      ASKER_ACT1_SCORCHMOSS: 2513623093937997274
+      ASKER_ACT1_GNARL: 8724582913530089702
+      ASKER_ACT1_ASHPEN: 7732424999569269214
+      ASKER_ACT1_VERDANT_WISP: 2384857776884089359
+      ASKER_ACT1_PYRE_WISP: 2349811349440373067
+      ASKER_FRAME_BACK: 8850118230260189995
+      ASKER_FRAME_OUTLINE: 8732989122455862562
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

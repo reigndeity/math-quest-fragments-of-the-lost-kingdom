@@ -22,7 +22,7 @@ MonoBehaviour:
   - Understanding the Components of Algebraic Expressions
   - Translating Verbal Phrases into Algebraic Expressions
   - Evaluating Algebraic Expressions
-  islandSprite: {fileID: -2106714624813125941, guid: 566c69fd761e460439d0d1a461dde3b6, type: 3}
+  islandSprite: {fileID: 8155061348758223260, guid: 8345b1b9770b48e5ad2bee3af08ee2f9, type: 3}
   lockedIslandSprite: {fileID: 0}
   levels:
   - level: {fileID: 11400000, guid: cb5716dfddd64895a4b8f2c17eedf822, type: 2}
@@ -51,14 +51,14 @@ MonoBehaviour:
   mapTitle: 'The Overgrown
 
     Valley of Variables'
-  mapBanner: {fileID: 779819565877610567, guid: fdf7a1b66cd821644ab47409246f65dd, type: 3}
-  mapBannerOverlay: {fileID: -3842137266171123239, guid: fdf7a1b66cd821644ab47409246f65dd, type: 3}
+  mapBanner: {fileID: 5751124201669863022, guid: b9dd50ac961b470db56f543f605b8408, type: 3}
+  mapBannerOverlay: {fileID: 7475947540385772472, guid: b9dd50ac961b470db56f543f605b8408, type: 3}
   mapTitleColor: {r: 0.14117648, g: 0.21960786, b: 0.08627451, a: 1}
-  background3: {fileID: 532808523598318773, guid: f592a81957bf1824496565054f45724e, type: 3}
-  background2: {fileID: 6629812147117271838, guid: a1118b91548173c4797c8e33ed5dcb75, type: 3}
-  fillerGround: {fileID: -3878557786174838139, guid: c173fa4075b04994a9124397685f550b, type: 3}
-  background1: {fileID: -2061658446968856285, guid: 104e56f630fa77947a45e67b69147df1, type: 3}
-  foreground: {fileID: -958774952785366596, guid: 087174ca7495c3546ac96f31e4b14979, type: 3}
+  background3: {fileID: 5683928522557989188, guid: acf20a17d9364620b5894597be03b950, type: 3}
+  background2: {fileID: 1820833159816741151, guid: acf20a17d9364620b5894597be03b950, type: 3}
+  fillerGround: {fileID: 4935900234784155177, guid: acf20a17d9364620b5894597be03b950, type: 3}
+  background1: {fileID: 6643760184090102714, guid: acf20a17d9364620b5894597be03b950, type: 3}
+  foreground: {fileID: 3473816919049724568, guid: acf20a17d9364620b5894597be03b950, type: 3}
   ambience:
   - prefab: {fileID: 151008, guid: 6fd3dd626230b244f80a741b439898b8, type: 3}
     sortingOrder: 105

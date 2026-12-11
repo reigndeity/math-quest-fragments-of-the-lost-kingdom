@@ -18,7 +18,7 @@ MonoBehaviour:
   story: 
   lessons: []
   islandSprite: {fileID: 0}
-  lockedIslandSprite: {fileID: -8699448416730748122, guid: 49396fa91a39307409a3b86922a612e5, type: 3}
+  lockedIslandSprite: {fileID: 3057059416252674918, guid: 8345b1b9770b48e5ad2bee3af08ee2f9, type: 3}
   levels: []
   mapTopPadding: 400
   levelSelectionBackground: {fileID: 0}

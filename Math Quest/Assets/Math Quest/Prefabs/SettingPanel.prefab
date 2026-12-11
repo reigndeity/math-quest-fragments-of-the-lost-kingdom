@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -956685825, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Sprite: {fileID: 1359910799301768725, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -280,7 +280,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -566187240, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
+  m_Sprite: {fileID: 5883705985790198300, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -347,7 +347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
   icon: {fileID: 6270165493018392050}
-  onSprite: {fileID: -7799082922944628085, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
+  onSprite: {fileID: 6186968429895414250, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   offSprite: {fileID: 8291676609045134360, guid: 92ecadef7a47eb64a88debe1ee60274d, type: 3}
   isOn: 1
   slider: {fileID: 56232161659720073}
@@ -419,7 +419,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7799082922944628085, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
+  m_Sprite: {fileID: 6186968429895414250, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -494,7 +494,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4191822192914508182, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
+  m_Sprite: {fileID: 7184345469625466894, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -571,7 +571,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1379367420, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Sprite: {fileID: 6136055649344828245, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -704,7 +704,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -463038505, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
+  m_Sprite: {fileID: 1420500918999753925, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1085,7 +1085,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1379367420, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Sprite: {fileID: 6136055649344828245, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1211,7 +1211,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -956685825, guid: d40097a5525219643906229d95cd69ea, type: 3}
+  m_Sprite: {fileID: 1359910799301768725, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1289,7 +1289,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -566187240, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
+  m_Sprite: {fileID: 5883705985790198300, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1356,8 +1356,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.IconToggleButton
   icon: {fileID: 4694779050449993770}
-  onSprite: {fileID: -4191822192914508182, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
-  offSprite: {fileID: -5115048854627480953, guid: 2899ba0e7288dfd45b51e5f5fa4457e6, type: 3}
+  onSprite: {fileID: 7184345469625466894, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
+  offSprite: {fileID: 6907155299011089645, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   isOn: 1
   slider: {fileID: 3014972832376965452}
   OnToggled:
@@ -1431,7 +1431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -566187240, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
+  m_Sprite: {fileID: 5883705985790198300, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1599,11 +1599,11 @@ PrefabInstance:
     - target: {fileID: 4549148821938876341, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -1979546737, guid: cf59d514d5170684ea00f728878dceab, type: 3}
+      objectReference: {fileID: 6079866295807283669, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
     - target: {fileID: 5440129430249112713, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -463038505, guid: 4e10dba5125f4244c9ab1674483b7451, type: 3}
+      objectReference: {fileID: 1420500918999753925, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
     - target: {fileID: 5440129430249112713, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
       propertyPath: m_PixelsPerUnitMultiplier
       value: 0.2
@@ -1619,7 +1619,7 @@ PrefabInstance:
     - target: {fileID: 7923583480554864191, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 6997824088059826318, guid: cf59d514d5170684ea00f728878dceab, type: 3}
+      objectReference: {fileID: 5093895637582754388, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
     - target: {fileID: 8571956166617673104, guid: 5896b4fd9cb49184f991493c24ede4f8, type: 3}
       propertyPath: m_SizeDelta.y
       value: -25
