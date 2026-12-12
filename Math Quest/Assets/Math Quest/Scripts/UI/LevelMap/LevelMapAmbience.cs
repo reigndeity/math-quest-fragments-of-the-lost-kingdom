@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MathQuest.Data;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace MathQuest.UI.LevelMap
@@ -102,6 +103,9 @@ namespace MathQuest.UI.LevelMap
             }
 
             stage = new GameObject("LevelMapAmbienceStage").transform;
+            // New objects go into the active scene. Back from a battle, the Menu scene loads while the Battle scene is
+            // still active and about to be unloaded, which would take the stage and its camera with it.
+            SceneManager.MoveGameObjectToScene(stage.gameObject, gameObject.scene);
             stage.position = stagePosition;
 
             stageCamera = new GameObject("LevelMapAmbienceCamera").AddComponent<Camera>();
@@ -154,6 +158,7 @@ namespace MathQuest.UI.LevelMap
             picture.Create();
             stageCamera.targetTexture = picture;
             image.texture = picture;
+            image.enabled = true;
         }
 
         private void ReleasePicture()
@@ -176,7 +181,7 @@ namespace MathQuest.UI.LevelMap
 
         private void RefreshCamera()
         {
-            bool showing = isActiveAndEnabled && spawned.Count > 0;
+            bool showing = isActiveAndEnabled && spawned.Count > 0 && stageCamera != null;
             if (stageCamera != null)
             {
                 stageCamera.enabled = showing;
@@ -187,9 +192,10 @@ namespace MathQuest.UI.LevelMap
                 stage.gameObject.SetActive(showing);
             }
 
+            // Only shown once it has a picture: with no texture, the additive image would paint the map white.
             if (image != null)
             {
-                image.enabled = showing;
+                image.enabled = showing && picture != null;
             }
 
             if (!showing)
