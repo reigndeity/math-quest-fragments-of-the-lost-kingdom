@@ -511,12 +511,8 @@ namespace MathQuest.Battle.Flow
 
         private void SpawnAnswerInput(QuestionResource question)
         {
-            hintText = DescribeAnswer(question.answer);
-            RefreshHintLabel();
-            if (debug != null && debug.ShowAnswerHint)
-            {
-                UnityEngine.Debug.Log($"[Answer hint] {question.name}: {PlainMath(hintText)}", this); // the Console cannot draw math
-            }
+            answerHint ??= new AnswerHint(debug, questionAndAnswer);
+            answerHint.Show(question);
 
             switch (question.answer)
             {
@@ -615,140 +611,7 @@ namespace MathQuest.Battle.Flow
             return group != null ? group.preferredHeight : rect.rect.height;
         }
 
-        // Debug: answer hint
-
-        private string hintText;
-
-        // Turns TEXDraw math into something readable on one line: $\frac{x+5}{2}$ becomes (x+5)/2.
-        private static string PlainMath(string math)
-        {
-            if (string.IsNullOrEmpty(math))
-            {
-                return math;
-            }
-
-            string text = math.Replace("$", string.Empty);
-            var fraction = new System.Text.RegularExpressions.Regex(@"\\frac\{([^{}]*)\}\{([^{}]*)\}");
-            string previous;
-            do
-            {
-                previous = text;
-                text = fraction.Replace(text, match => Wrap(match.Groups[1].Value) + "/" + Wrap(match.Groups[2].Value));
-            }
-            while (text != previous);
-
-            return text.Replace("\\cdot", "*").Replace("\\times", "*").Replace("\\", string.Empty);
-        }
-
-        private static string Wrap(string part)
-        {
-            return System.Text.RegularExpressions.Regex.IsMatch(part, @"^[\w.]+$") ? part : "(" + part + ")";
-        }
-
-        private static string DescribeAnswer(AnswerResource answer)
-        {
-            switch (answer)
-            {
-                case MultipleChoiceAnswerResource choice:
-                    return choice.GetOption(choice.CorrectIndex);
-                case NumberAnswerResource number:
-                    return number.CorrectValue.ToString("0.####");
-                case ExpressionBuilderAnswerResource expression:
-                    if (expression.AcceptedArrangements.Count == 0)
-                    {
-                        return "(no accepted arrangement)";
-                    }
-
-                    var lines = new List<string>();
-                    foreach (ExpressionArrangement arrangement in expression.AcceptedArrangements)
-                    {
-                        var parts = new List<string>();
-                        foreach (string tileId in arrangement.tileIds)
-                        {
-                            parts.Add(expression.TryGetTile(tileId, out ExpressionTile tile) ? tile.math : tileId);
-                        }
-
-                        lines.Add(string.Join(" ", parts));
-                    }
-
-                    return string.Join("\nor\n", lines);
-                default:
-                    return "?";
-            }
-        }
-
-        private const int HintSortingOrder = 300;
-
-        private TEXDraw hintLabel;
-
-        private void RefreshHintLabel()
-        {
-            bool visible = debug != null && debug.ShowAnswerHint && !string.IsNullOrEmpty(hintText);
-
-            if (hintLabel == null)
-            {
-                if (!visible)
-                {
-                    return;
-                }
-
-                hintLabel = CreateHintLabel();
-                if (hintLabel == null)
-                {
-                    return;
-                }
-
-                // The answer panel has its own Canvas above the characters, so the hint needs one that is higher still.
-                Canvas hintCanvas = hintLabel.gameObject.GetComponent<Canvas>();
-                if (hintCanvas == null)
-                {
-                    hintCanvas = hintLabel.gameObject.AddComponent<Canvas>();
-                }
-
-                hintCanvas.overrideSorting = true;
-                hintCanvas.sortingOrder = HintSortingOrder;
-            }
-
-            hintLabel.gameObject.SetActive(visible);
-            if (visible)
-            {
-                // Two backslashes are TEXDraw's line break.
-                hintLabel.text = "Answer:\\\\ " + hintText.Replace("\n", "\\\\ ");
-                hintLabel.transform.SetAsLastSibling();
-            }
-        }
-
-        private TEXDraw CreateHintLabel()
-        {
-            Canvas canvas = questionAndAnswer != null ? questionAndAnswer.GetComponentInParent<Canvas>() : null;
-            if (canvas == null)
-            {
-                return null;
-            }
-
-            if (debug != null && debug.AnswerHintPrefab != null)
-            {
-                return Instantiate(debug.AnswerHintPrefab, canvas.rootCanvas.transform, false);
-            }
-
-            var go = new GameObject("AnswerHint (debug)", typeof(RectTransform));
-            var rect = (RectTransform)go.transform;
-            rect.SetParent(canvas.rootCanvas.transform, false);
-
-            // Top left, clear of the camera notch.
-            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-            rect.pivot = new Vector2(0f, 1f);
-            rect.anchoredPosition = new Vector2(150f, -30f);
-            rect.sizeDelta = new Vector2(900f, 700f);
-
-            TEXDraw label = go.AddComponent<TEXDraw>();
-            label.size = 60f;
-            label.color = Color.yellow;
-            label.alignment = new Vector2(0f, 1f);
-            label.overflow = TexDrawLib.Core.Overflow.DownScale;
-            label.raycastTarget = false;
-            return label;
-        }
+        private AnswerHint answerHint;
 
         private void OnSubmitPressed()
         {
@@ -796,8 +659,7 @@ namespace MathQuest.Battle.Flow
 
         private void OnAnswered(QuestionResource question, string answerText, bool correct)
         {
-            hintText = null;
-            RefreshHintLabel();
+            answerHint?.Hide();
             Debug.Log(correct ? "Correct answer." : "Wrong answer.");
 
             // Only practice (with the guide) chimes or buzzes: there the quick feedback helps. In battle the attack

@@ -5821,6 +5821,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1026485730}
   m_CullTransparentMesh: 1
+--- !u!114 &1027698829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304469823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatHeight: 0.05
+  floatPeriod: 2
+  driftWidth: 0
+  driftPeriod: 3.6
+  breatheAmount: 0
+  breathePeriod: 2.2
+  swayAngle: 3
+  swayPeriod: 3
+  hopHeight: 0.08
+  hopDuration: 0.5
+  hopSquash: 0.1
+  randomStart: 1
+  previewInEditor: 0
 --- !u!1 &1037883521
 GameObject:
   m_ObjectHideFlags: 0
@@ -12123,22 +12148,3 @@ SceneRoots:
   - {fileID: 1125829677}
   - {fileID: 198591248}
   - {fileID: 198591281}
---- !u!114 &1027698829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 304469823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  floatHeight: 0.05
-  floatPeriod: 2
-  breatheAmount: 0
-  breathePeriod: 2.2
-  swayAngle: 3
-  swayPeriod: 3
-  randomStart: 1

@@ -1,6 +1,6 @@
 # Script refactor plan
 
-Stage 1 (folders and namespaces) is done. Behaviour stays the same in every stage: this is structure, formatting and comments only,
+All four stages are done. Behaviour stays the same in every stage: this is structure, formatting and comments only,
 plus splitting the two oversized files.
 
 ## What the audit found
@@ -87,5 +87,5 @@ Editor/                 unchanged (its own assembly)
 2. **Braces and formatting.** Add an `.editorconfig` with the brace rules and run the .NET formatter (already
    installed with the .NET SDK, nothing to download). Mechanical and exact.
 3. **Comments and tooltips,** folder by folder, compiling after each folder.
-4. **Big files: review only.** `BattleController` and `DialogueChatBox` are split only if, after the comment clean-up,
-   one clearly does more than one job. Length alone is not a reason, and editor scripts are never split for size.
+4. **Big files: review only.** Done: the debug answer hint moved out of `BattleController` into
+   `Testing/AnswerHint` (its one second job). `DialogueChatBox` does one job and stays as it is.
