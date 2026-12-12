@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In $4x-2+7y-3x$, how many terms involve the variable $x$?
-  answer: {fileID: 11400000, guid: da3b7edcca324ae5b528b6c137aad54c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: Three times the quantity four more than a number $a$, decreased by the
+    quotient of $b$ and five.
+  answer: {fileID: 11400000, guid: eb8c891b168b563fb70c795a3de75a5a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 2 terms.
+  - "Four more than $a$ is $a+4$, and three times it is $3(a+4)$. The quotient of $b$ and five is $\\frac{b}{5}$."
+  - "Decreased by means subtract: $3(a+4)-\\frac{b}{5}$."

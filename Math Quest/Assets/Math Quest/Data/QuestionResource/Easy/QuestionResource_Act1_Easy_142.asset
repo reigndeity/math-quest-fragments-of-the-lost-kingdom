@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: "Given the expression $4g-9h+2$, what is the numerical coefficient of $g$?"
-  answer: {fileID: 11400000, guid: 6d1b9c2c89e65f35a14c2174a5e0b9ec, type: 2}
+  question: In the expression $-8xy+15$, what is the coefficient of $xy$?
+  answer: {fileID: 11400000, guid: 9382fa8737fd48daa5ef359f2ebb67af, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $4g-9h+2$, the coefficient of $g$ is $4$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $-8xy$ it is $-8$.

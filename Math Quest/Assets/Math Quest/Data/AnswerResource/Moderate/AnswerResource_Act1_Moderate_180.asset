@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_180
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$22$"
-  - "$7$"
-  - "$-5$"
-  - "$-9$"
+  - "$56$"
+  - "$16$"
+  - "$44$"
+  - "$36$"
   correctIndex: 3

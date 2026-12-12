@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $8-4r+r^2$, what is the coefficient of $r$?
-  answer: {fileID: 11400000, guid: cbfc9ef5b4344de2af7a0b7a1648e489, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $(2x-3)^2-4y$ when $x=5$ and $y=-2$.
+  answer: {fileID: 11400000, guid: d579ba50b0145e79b18099431d3905f1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-4r$ it is $-4$.
+  - "Replace the letters: $(2(5)-3)^2-4(-2)$."
+  - "Simplify: $7^2+8=49+8=57$."

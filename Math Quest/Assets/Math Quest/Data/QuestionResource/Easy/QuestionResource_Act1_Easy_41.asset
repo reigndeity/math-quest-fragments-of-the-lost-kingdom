@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $3(w-4)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 1f7bd1950fd94432bc9759449d837029, type: 2}
+  topic: Components of Algebraic Expressions
+  question: 'Identify the constant term in: $8m-5$.'
+  answer: {fileID: 11400000, guid: db6ed657a708432bbb7749bd38d5d59f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "$w-4$ is the difference of a number $w$ and 4."
-  - "The 3 in front multiplies that whole difference: three times it."
-  - "In words: Three times the difference of a number w and 4."
+  - A constant term has no variable.
+  - In $8m-5$ it is $-5$ (keep its sign).

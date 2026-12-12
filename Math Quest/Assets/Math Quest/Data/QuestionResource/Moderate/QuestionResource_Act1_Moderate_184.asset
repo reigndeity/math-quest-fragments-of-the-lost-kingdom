@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $6a^2b-2ab^2+8$ when $a=3$ and $b=-1$."
-  answer: {fileID: 11400000, guid: 43f4d7d2a1765d4c947c50035d4b266e, type: 2}
+  question: "Evaluate $5(a-2b)+3a$ when $a=6$ and $b=2$."
+  answer: {fileID: 11400000, guid: 50e524f52b835004a2b0bf7e6f56c523, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $a$ with $3$ and $b$ with $-1$: $6(3)^2(-1)-2(3)(-1)^2+8$."
-  - "$-54-6+8=-52$."
+  - "Replace $a$ with $6$ and $b$ with $2$: $5(6-2(2))+3(6)$."
+  - "$10+18=28$."

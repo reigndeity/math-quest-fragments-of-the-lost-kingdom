@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $x+6$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 010549c9390e58c2aa4635272130c378, type: 2}
+  topic: Components of Algebraic Expressions
+  question: What is the coefficient of $p$ in $10p-3$?
+  answer: {fileID: 11400000, guid: eccc422b4f7543d6b0ecd8393075e748, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The plus sign adds 6 to $x$."
-  - "In words: six more than a number $x$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $p$ the coefficient is $10$.

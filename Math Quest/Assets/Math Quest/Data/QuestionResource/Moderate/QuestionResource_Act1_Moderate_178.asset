@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The difference between six times the cube of $x$ and twice the square of $x$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: e2b1ff2c9b71503d8c03082c8791d795, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: "How many terms are in the expression $5a^3-2ab+8b^2-4a$?"
+  answer: {fileID: 11400000, guid: 4d169bbd807a5a97a8876cc1fd449cb2, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - "Six times the cube of $x$ is $6x^3$; twice the square of $x$ is $2x^2$."
-  - "The difference keeps the order: $6x^3-2x^2$."
+  - "Terms are the parts separated by $+$ and $-$ signs."
+  - "$5a^3$, $-2ab$, $8b^2$ and $-4a$ make 4 terms."

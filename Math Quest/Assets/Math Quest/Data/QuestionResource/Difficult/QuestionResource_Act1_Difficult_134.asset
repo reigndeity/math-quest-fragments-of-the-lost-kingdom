@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $6(m-3n)+mn$ when $m=4$ and $n=-2$."
-  answer: {fileID: 11400000, guid: 661521f2e36557678df33a829ac55df4, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Three times the square of the sum of two numbers $x$ and $y$, decreased by the quotient of the difference of their cubes and five\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 2a889cc9d3ca568886201a36495da3fd, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $m$ with $4$ and $n$ with $-2$: $6(4-3(-2))+(4)(-2)$."
-  - "$60-8=52$."
+  - "Three times the square of their sum is $3(x+y)^2$. The difference of their cubes over five is $\\frac{x^3-y^3}{5}$; decreased by subtracts it."
+  - "So the expression is $3(x+y)^2-\\frac{x^3-y^3}{5}$."

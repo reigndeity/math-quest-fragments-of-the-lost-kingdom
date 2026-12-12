@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: 'Identify the constant term in: $6x+7$.'
-  answer: {fileID: 11400000, guid: 4baca693adb945aba38e1fae792f2b53, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate: "Four less than a number $n$"'
+  answer: {fileID: 11400000, guid: 7f27f38e952b45a5890d8cad97d34f90, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - A constant term has no variable.
-  - In $6x+7$ it is $7$ (keep its sign).
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $n-4$.

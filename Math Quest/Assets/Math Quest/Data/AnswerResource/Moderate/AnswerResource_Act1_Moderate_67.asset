@@ -13,26 +13,29 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_67
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$\\frac{k}{4}$"
-  - id: t2
-    math: "$9$"
+  - id: q
+    math: "$\\frac{x}{4}$"
   - id: plus
     math: "$+$"
+  - id: n10
+    math: "$10$"
   - id: minus
     math: "$-$"
-  - id: d1
-    math: "$\\frac{4}{k}$"
+  - id: qr
+    math: "$\\frac{4}{x}$"
+  - id: x4
+    math: "$4x$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
+    - q
     - plus
-    - t2
+    - n10
   - tileIds:
-    - t2
+    - n10
     - plus
-    - t1
+    - q
+  wordTiles: 0

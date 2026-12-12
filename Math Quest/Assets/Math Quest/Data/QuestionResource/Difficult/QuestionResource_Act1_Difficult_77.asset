@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3m^2+4n^3-9$ when $m=4$ and $n=-2$."
-  answer: {fileID: 11400000, guid: 9ee15bd76af74392856fca80a7f4e141, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $3x^2-2(x+4)$ as a verbal expression."
+  answer: {fileID: 11400000, guid: db169e1f59064bf095e3253c45552a70, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $m$ with $4$ and $n$ with $-2$: $3(4)^2+4(-2)^3-9$."
-  - "$48-32-9=7$."
+  - "$3x^2$ is three times the square of $x$; $2(x+4)$ is twice the sum of $x$ and four. The minus sign makes it their difference."
+  - "In words: The difference between three times the square of x and twice the sum of x and four."

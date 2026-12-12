@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: What is the coefficient of $y$ in $11-4y$?
-  answer: {fileID: 11400000, guid: b5a249f47bd344feaa6a392e3f863455, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate the verbal phrase into an algebraic expression: "9 less than
+    a number $n$"'
+  answer: {fileID: 11400000, guid: 5d93e7b2f2b842a5856a12efe7c7aa10, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-4y$ the coefficient is $-4$.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $n-9$.

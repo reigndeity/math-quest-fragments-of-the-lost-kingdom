@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_154
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "3 terms"
-  - "4 terms"
-  - "5 terms"
-  - "2 terms"
-  correctIndex: 1
+  - "$6k^2$"
+  - "-4k"
+  - "$k^2$"
+  - "k"
+  correctIndex: 0

@@ -14,10 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: A number $m$ multiplied by itself, then increased by the product of 8
-    and $m$.
-  answer: {fileID: 11400000, guid: c76fa3397e40452199cf14b4ceb50129, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $6m^3n-9m^2+4mn^2-7n+15$, what is the constant term?"
+  answer: {fileID: 11400000, guid: 7a1b18661e5152a1a60f63849c584f54, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -25,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $m^2+8m$.
+  - "The constant term is the term with no variable."
+  - "In $6m^3n-9m^2+4mn^2-7n+15$ it is $15$."

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "Five times a number $w$ minus eight"'
-  answer: {fileID: 11400000, guid: 38321ad3666747ecb94f2b269eebbb6a, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $b+9$ when $b=6$."
+  answer: {fileID: 11400000, guid: 1ad42212e854528dbfc73019376b2401, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $5w-8$.
+  - "Replace $b$ with $6$: $6+9$."
+  - "$6+9=15$."

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_153
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$2(x+5)^3-7$"
-  - "$7-2(x+5)^3$"
-  - "$[2(x+5)]^3-7$"
-  - "$2x^3+5-7$"
-  correctIndex: 0
+  - "3"
+  - "4"
+  - "5"
+  - "6"
+  correctIndex: 2

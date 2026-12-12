@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_32
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$\\frac{5-2n}{n+3}$"
-  - "$2n-\\frac{5}{n+3}$"
-  - "$\\frac{2n-5}{n+3}$"
-  - "$\\frac{2n-5}{n}+3$"
-  correctIndex: 2
+  - "$101$"
+  - "$21$"
+  - "$61$"
+  - "$141$"
+  correctIndex: 0

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_47
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "5"
+  - "$\\frac{5}{8}$"
+  - "$-\\frac{5}{8}$"
   - "-5"
-  - "4"
-  - "-3"
+  - "$-\\frac{8}{5}$"
   correctIndex: 1

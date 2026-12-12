@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3(2x+y)-4y$ when $x=5$ and $y=3$."
-  answer: {fileID: 11400000, guid: d8a50c6c087254a293014c0c37b3b327, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The quotient of a number $n$ and 8, decreased by 6.
+  answer: {fileID: 11400000, guid: 81dc3b26500c4fea95c511d11a50277c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $x$ with $5$ and $y$ with $3$: $3(2(5)+3)-4(3)$."
-  - "$39-12=27$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{n}{8}-6$.

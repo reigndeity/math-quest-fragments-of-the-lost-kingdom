@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The cube of a number $n$, decreased by twice the same number.
-  answer: {fileID: 11400000, guid: e61e8416a88a4edc8b0f2f895c09eb88, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the expression $9-3y^2+y$, what is the constant term?
+  answer: {fileID: 11400000, guid: d9fbb72285ca51a289944e184d92be7a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $n^3-2n$.
+  - The constant term has no variable.
+  - Only 9 has none.

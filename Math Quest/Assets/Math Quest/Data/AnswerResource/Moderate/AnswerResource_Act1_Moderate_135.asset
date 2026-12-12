@@ -9,33 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Moderate_135
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: q
-    math: "$\\frac{n}{4}$"
-  - id: plus
-    math: "$+$"
-  - id: n6
-    math: "$6$"
-  - id: minus
-    math: "$-$"
-  - id: qr
-    math: "$\\frac{4}{n}$"
-  - id: n4
-    math: "$4n$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - q
-    - plus
-    - n6
-  - tileIds:
-    - n6
-    - plus
-    - q
-  wordTiles: 0
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "3a+4"
+  - "a+12"
+  - "$\\frac{a+4}{3}$"
+  - "3(a+4)"
+  correctIndex: 3

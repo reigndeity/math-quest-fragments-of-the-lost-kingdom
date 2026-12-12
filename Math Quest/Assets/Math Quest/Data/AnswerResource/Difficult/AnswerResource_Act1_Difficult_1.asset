@@ -13,28 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_1
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: frac
-    math: "$\\frac{x^2-4}{3y+2}$"
-  - id: cube
-    math: "$[2(x-y)]^3$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: fracReversed
-    math: "$\\frac{4-x^2}{3y+2}$"
-  - id: cubePartial
-    math: "$2(x-y)^3$"
+  - id: twenty_less_than
+    math: "Twenty less than"
+  - id: the_sum_of
+    math: "the sum of"
+  - id: fifteen_times_a
+    math: "fifteen times a"
+  - id: and_eight_times_b
+    math: "and eight times b"
+  - id: twenty_more_than
+    math: "Twenty more than"
+  - id: the_product_of
+    math: "the product of"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - frac
-    - plus
-    - cube
-  - tileIds:
-    - cube
-    - plus
-    - frac
+    - twenty_less_than
+    - the_sum_of
+    - fifteen_times_a
+    - and_eight_times_b
+  wordTiles: 1

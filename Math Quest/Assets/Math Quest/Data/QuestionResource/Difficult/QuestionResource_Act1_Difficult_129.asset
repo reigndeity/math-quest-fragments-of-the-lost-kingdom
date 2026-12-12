@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Twice the sum of a number $x$ and seven, decreased by four\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 39456feb9e9644daa4204d1a6ed7efdc, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $\\frac{2m^2+3mn-n^2}{m+n}$ when $m=-4$ and $n=2$."
+  answer: {fileID: 11400000, guid: 219d9bd0c24b5bc6b600ed152512bb90, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Twice the sum of $x$ and seven is $2(x+7)$."
-  - "Decreased by four takes 4 away: $2(x+7)-4$."
+  - "Replace $m$ with $-4$ and $n$ with $2$: $\\frac{2(-4)^2+3(-4)(2)-2^2}{(-4)+2}$."
+  - "The top is $4$ and the bottom is $-2$, so $4\\div (-2)=-2$."

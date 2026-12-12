@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Nine more than one-fourth of a number $k$.
-  answer: {fileID: 11400000, guid: a5ff0e0f594f4f218b1f530c97f61284, type: 2}
+  question: "Translate the phrase \"The quotient of a number $x$ and 4, increased by 10\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 152051b157225a5ab0c7df8d4ec5730d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{k}{4}+9$.
+  - "The quotient of $x$ and 4 is $\\frac{x}{4}$."
+  - "Increased by 10 adds 10: $\\frac{x}{4}+10$."

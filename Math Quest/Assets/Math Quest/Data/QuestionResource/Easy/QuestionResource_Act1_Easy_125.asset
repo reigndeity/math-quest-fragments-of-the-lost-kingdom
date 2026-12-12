@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3x+4y-6$ when $x=5$ and $y=3$.
-  answer: {fileID: 11400000, guid: ede9d0bfd35a4a329133dddf597e0c85, type: 2}
+  question: "Evaluate $3f+4$ when $f=6$."
+  answer: {fileID: 11400000, guid: e98900c7e38f593e87d62c8b0c1d8892, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $5$ and $y$ with $3$: $3(5)+4(3)-6$."
-  - "$15+12-6=21$."
+  - "Replace $f$ with $6$: $3(6)+4$."
+  - "$18+4=22$."

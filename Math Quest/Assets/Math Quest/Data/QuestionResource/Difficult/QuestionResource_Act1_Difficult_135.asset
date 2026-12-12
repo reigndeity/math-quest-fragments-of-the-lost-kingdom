@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $x^2-y^2$ when $x=-5$ and $y=4$."
-  answer: {fileID: 11400000, guid: 23d7a0bcb0b4599f81617a7720ef9884, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The sum of the cube of twice a number $x$ and the quotient of the difference between the square of another number $y$ and nine, and the sum of the two numbers\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 041b273c1466549dbefe5f73e450cbdb, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $-5$ and $y$ with $4$: $(-5)^2-4^2$."
-  - "$25-16=9$."
+  - "The cube of twice $x$ is $(2x)^3$. The quotient of $y^2-9$ and the sum $x+y$ is $\\frac{y^2-9}{x+y}$. The sum adds the two parts."
+  - "So the expression is $(2x)^3+\\frac{y^2-9}{x+y}$."

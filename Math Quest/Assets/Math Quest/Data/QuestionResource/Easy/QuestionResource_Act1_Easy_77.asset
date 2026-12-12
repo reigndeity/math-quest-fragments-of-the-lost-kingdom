@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "The difference between a number $b$ and five"'
-  answer: {fileID: 11400000, guid: e9f24f35599e4569b436c13c3ae6652c, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $7d-14$, what is the constant term?"
+  answer: {fileID: 11400000, guid: 1989304b166a55f692835c3e523c51c1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $b-5$.
+  - "The constant term is the term with no variable."
+  - "In $7d-14$ it is $-14$. The sign stays with the number."

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2(m-n)^2+3mn$ when $m=-2$ and $n=5$.
-  answer: {fileID: 11400000, guid: 35b3d42af350482e92b2104023a6cd1a, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The sum of three times a number $w$ and 8, divided by the difference between $w$ and 4\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 9ebf1f8042ac5e418b04813617ad90e0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $m$ with $-2$ and $n$ with $5$: $2((-2)-5)^2+3(-2)(5)$."
-  - "$98-30=68$."
+  - "The sum of three times $w$ and 8 is $3w+8$; the difference between $w$ and 4 is $w-4$."
+  - "Divided by puts the first over the second: $\\frac{3w+8}{w-4}$."

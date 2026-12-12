@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $6x-7x$ when $x=4$."
-  answer: {fileID: 11400000, guid: 03c23fce7f2f4edbb5af7944155f2f60, type: 2}
+  topic: Components of Algebraic Expressions
+  question: What is the coefficient of $x$ in $7x+9$?
+  answer: {fileID: 11400000, guid: 71f8f8f109174d5c8eaff721e016c2b0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $4$: $6(4)-7(4)$."
-  - "$24-28=-4$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $7x$ the coefficient is $7$.

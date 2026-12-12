@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_51
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "6"
-  - "x"
-  - "7"
-  - "13"
-  correctIndex: 2
+  - "4-n"
+  - "n+4"
+  - "4n"
+  - "n-4"
+  correctIndex: 3

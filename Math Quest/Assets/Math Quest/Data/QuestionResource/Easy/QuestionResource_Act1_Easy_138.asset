@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $6v$ when $v=3$."
-  answer: {fileID: 11400000, guid: e6f48b5afec458679a1e670698bbf468, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the expression $-7xy+12$, what is the coefficient of $xy$?
+  answer: {fileID: 11400000, guid: 7c985c360c094be08c439b3e2674cc82, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $v$ with $3$: $6(3)$."
-  - "That makes $18$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $-7xy$ it is $-7$.

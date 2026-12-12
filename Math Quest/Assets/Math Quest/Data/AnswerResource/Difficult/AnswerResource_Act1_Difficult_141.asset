@@ -9,29 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Difficult_141
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: a
-    math: "$3(m+n)^3$"
-  - id: minus
-    math: "$-$"
-  - id: b
-    math: "$\\frac{m^2-n^2}{6}$"
-  - id: plus
-    math: "$+$"
-  - id: c
-    math: "$[3(m+n)]^3$"
-  - id: d
-    math: "$\\frac{(m-n)^2}{6}$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - a
-    - minus
-    - b
-  wordTiles: 0
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "$\\frac{(x+y)^3}{(x-y)^2}$"
+  - "$\\frac{x^3+y^3}{(x-y)^2}$"
+  - "$\\frac{(x-y)^2}{x^3+y^3}$"
+  - "$\\frac{x^3+y^3}{x^2-y^2}$"
+  correctIndex: 1

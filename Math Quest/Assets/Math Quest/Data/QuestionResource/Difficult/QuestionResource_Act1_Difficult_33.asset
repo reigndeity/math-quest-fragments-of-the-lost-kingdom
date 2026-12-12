@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "The product of three times a number $n$ and the difference
-    between its square and eight."'
-  answer: {fileID: 11400000, guid: 68206bda387944bb909c0659eb0f529b, type: 2}
+  question: "Translate the phrase \"The difference between six times the cube of $x$ and twice the square of $x$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: e2b1ff2c9b71503d8c03082c8791d795, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3n(n^2-8)$.
+  - "Six times the cube of $x$ is $6x^3$; twice the square of $x$ is $2x^2$."
+  - "The difference keeps the order: $6x^3-2x^2$."

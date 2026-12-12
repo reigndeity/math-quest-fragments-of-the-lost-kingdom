@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The difference between the square of $a$ and three times $b$.
-  answer: {fileID: 11400000, guid: f4fa2b2c65544685a5e539abc314b00e, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $9x+2y-7$ when $x=1$ and $y=4$.
+  answer: {fileID: 11400000, guid: 013089029505452b964a37fd6b060d2b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $a^2-3b$.
+  - "Replace $x$ with $1$ and $y$ with $4$: $9(1)+2(4)-7$."
+  - "$9+8-7=10$."

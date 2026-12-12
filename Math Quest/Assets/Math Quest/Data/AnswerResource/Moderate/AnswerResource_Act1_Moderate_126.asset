@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_126
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$2(a+\\frac{11}{3})$"
-  - "$\\frac{2a+11}{3}$"
-  - "2(a+11)+3"
-  - "$\\frac{2(a+11)}{3}$"
+  - "3 terms"
+  - "5 terms"
+  - "2 terms"
+  - "4 terms"
   correctIndex: 3

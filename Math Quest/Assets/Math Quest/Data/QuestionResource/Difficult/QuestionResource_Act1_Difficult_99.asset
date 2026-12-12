@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $\\frac{4(a+5)-b}{6}$ when $a=-7$ and $b=18$."
-  answer: {fileID: 11400000, guid: f3764e047f474fb0a50134ceec078f46, type: 2}
+  question: Evaluate $m^3-n^3+m^2n$ when $m=-1$ and $n=3$.
+  answer: {fileID: 11400000, guid: 4e42c706dd794e01b9dc87ee22925377, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $-7$ and $b$ with $18$: $\\frac{4((-7)+5)-18}{6}$."
-  - "The top is $-26$ and the bottom is $6$, so $-26\\div 6=-\\frac{13}{3}$."
+  - "Replace $m$ with $-1$ and $n$ with $3$: $(-1)^3-3^3+(-1)^2(3)$."
+  - "$-1-27+3=-25$."

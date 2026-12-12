@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Write an expression for: "Twice the difference of a number $c$ and 9."'
-  answer: {fileID: 11400000, guid: ab9401088b3f4ed1b79a8fa3d8ffca8d, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $g+6h$ when $g=5$ and $h=2$."
+  answer: {fileID: 11400000, guid: 65d16c671c9d59169147f31eb39c57ab, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $2(c-9)$.
+  - "Replace $g$ with $5$ and $h$ with $2$: $5+6(2)$."
+  - "$5+12=17$."

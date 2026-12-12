@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "Identify the coefficient of the term with the highest degree in $9k^3-12k^6+4k^2-8$."
-  answer: {fileID: 11400000, guid: 28e187ac480b50778f116c335990b3d7, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $48x-y^3$ when $x=2$ and $y=3$."
+  answer: {fileID: 11400000, guid: d6287f99dcdb437d9fdee15b7b67a776, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The degree of a term is its exponent."
-  - "$-12k^6$ has the highest degree, 6, so the coefficient is $-12$."
+  - "Replace $x$ with $2$ and $y$ with $3$: $48(2)-3^3$."
+  - "$96-27=69$."

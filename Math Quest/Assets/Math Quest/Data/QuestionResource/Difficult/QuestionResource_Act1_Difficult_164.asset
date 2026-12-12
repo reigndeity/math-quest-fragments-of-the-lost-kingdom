@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Seven less than the product of the square of a number $x$ and the sum of that number and four\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: c0b35b7312b45478b7cb07791cfac180, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $2(a-b)^2+5c-b^3$ when $a=-3$, $b=4$ and $c=-2$."
+  answer: {fileID: 11400000, guid: b7b33c83547a53bc863822519f9e46a0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The product of the square of $x$ and the sum of $x$ and four is $x^2(x+4)$."
-  - "Seven less than that takes 7 away."
-  - "So the expression is $x^2(x+4)-7$."
+  - "Replace $a$ with $-3$, $b$ with $4$ and $c$ with $-2$: $2((-3)-4)^2+5(-2)-4^3$."
+  - "$98-10-64=24$."

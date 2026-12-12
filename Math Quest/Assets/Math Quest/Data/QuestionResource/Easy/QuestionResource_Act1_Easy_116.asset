@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $9x+2y-7$ when $x=1$ and $y=4$.
-  answer: {fileID: 11400000, guid: 013089029505452b964a37fd6b060d2b, type: 2}
+  question: "Evaluate $j+16$ when $j=9$."
+  answer: {fileID: 11400000, guid: 1f5663d3b76f5eadb702062c45e5ec33, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $1$ and $y$ with $4$: $9(1)+2(4)-7$."
-  - "$9+8-7=10$."
+  - "Replace $j$ with $9$: $9+16$."
+  - "$9+16=25$."

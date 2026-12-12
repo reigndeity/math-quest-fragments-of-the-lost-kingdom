@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_159
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "3 terms"
-  - "5 terms"
-  - "4 terms"
-  - "6 terms"
-  correctIndex: 2
+  - "$\\frac{(x+y)^2-5}{x^2-y^2}$"
+  - "$\\frac{5-(x+y)^2}{x^2-y^2}$"
+  - "$\\frac{x^2-y^2}{(x+y)^2-5}$"
+  - "$\\frac{(x+y)^2-5}{(x-y)^2}$"
+  correctIndex: 0

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $11-x+5y-3z$, what is the coefficient of $x$?
-  answer: {fileID: 11400000, guid: 18d412860d1f4fafb8ffc176185780dc, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $\frac{x^2}{4}-3(x-6)$ when $x=-4$.
+  answer: {fileID: 11400000, guid: a54940e52497454d806dbdf801ce1d5f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-x$ it is $-1$.
+  - "Replace $x$ with $-4$: $\\frac{(-4)^2}{4}-3((-4)-6)$."
+  - "$4+30=34$."

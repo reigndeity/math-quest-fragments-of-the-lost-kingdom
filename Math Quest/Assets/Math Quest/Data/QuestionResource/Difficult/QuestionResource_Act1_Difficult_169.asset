@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5(x-y)^2-3(x+2y)$ when $x=2$ and $y=-3$."
-  answer: {fileID: 11400000, guid: 7d5aa0300ce05fc6b86211be3e61d401, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Three times the square of the sum of $x$ and $y$, decreased by twice the product of their difference and their sum\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 263434cc4a4f5fa4b9688f0e7e55426e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $x$ with $2$ and $y$ with $-3$: $5(2-(-3))^2-3(2+2(-3))$."
-  - "$125+12=137$."
+  - "Three times the square of their sum is $3(x+y)^2$. Twice the product of their difference and their sum is $2(x-y)(x+y)$; decreased by subtracts it."
+  - "So the expression is $3(x+y)^2-2(x-y)(x+y)$."

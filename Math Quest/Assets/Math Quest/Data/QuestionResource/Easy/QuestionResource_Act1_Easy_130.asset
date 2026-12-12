@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $4a+5b-7$ when $a=1$ and $b=4$.
-  answer: {fileID: 11400000, guid: e0671fcd6a2e4046ad5047d0303e2fc8, type: 2}
+  question: "Evaluate $7r+3$ when $r=2$."
+  answer: {fileID: 11400000, guid: 7c5ca53e50905ba8ab88278deb5dcdca, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $1$ and $b$ with $4$: $4(1)+5(4)-7$."
-  - "$4+20-7=17$."
+  - "Replace $r$ with $2$: $7(2)+3$."
+  - "$14+3=17$."

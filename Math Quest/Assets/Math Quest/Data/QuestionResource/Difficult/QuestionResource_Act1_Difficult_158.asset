@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "How many terms are in the expression $9m^3n-6m^2+4mn^2-11n$?"
-  answer: {fileID: 11400000, guid: 3e32d3e9d6f357859c2380794c2e5347, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Three times the cube of the difference between two numbers $x$ and $y$, increased by the square of their sum\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: e33bdbeb0ecf524fbfc53bc3f8f962f5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Terms are the parts separated by $+$ and $-$ signs."
-  - "$9m^3n$, $-6m^2$, $4mn^2$ and $-11n$ make 4 terms."
+  - "Three times the cube of their difference is $3(x-y)^3$. The square of their sum is $(x+y)^2$; increased by adds it."
+  - "So the expression is $3(x-y)^3+(x+y)^2$."

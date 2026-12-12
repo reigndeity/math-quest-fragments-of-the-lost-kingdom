@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: In the expression $9a^3-5a^2+2a-7$, identify the coefficient of $a^2$.
-  answer: {fileID: 11400000, guid: ac367dc22b484f37a6d5d035c7b74399, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2m+6n-5$ when $m=4$ and $n=2$.
+  answer: {fileID: 11400000, guid: da9ac70208f2442d9d2b20aa5384a42b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Find the term with $a^2$ and read the number in front of it, sign included.
-  - The coefficient is $-5$.
+  - "Replace $m$ with $4$ and $n$ with $2$: $2(4)+6(2)-5$."
+  - "$8+12-5=15$."

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $9-x+4y-2z$, what is the coefficient of $x$?
-  answer: {fileID: 11400000, guid: 5a30026ec0b349f88974cad381f6ee75, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms are there in the expression below? $-2(x+4)^3-\frac{y}{5}+6x-11$
+  answer: {fileID: 11400000, guid: 1751212dd040549badece30cda4b0d96, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-x$ it is $-1$.
+  - Terms are the parts separated by + and - signs.
+  - $-2(x+4)^3$, $-\frac{y}{5}$, $6x$ and $-11$ make 4 terms.

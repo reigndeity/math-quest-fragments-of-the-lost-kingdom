@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5(a-2b)+3a$ when $a=6$ and $b=2$."
-  answer: {fileID: 11400000, guid: 50e524f52b835004a2b0bf7e6f56c523, type: 2}
+  question: Evaluate $6x^2-xy+y^2$ when $x=2$ and $y=5$.
+  answer: {fileID: 11400000, guid: bb971a21e122405b978880dc28331cd0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $6$ and $b$ with $2$: $5(6-2(2))+3(6)$."
-  - "$10+18=28$."
+  - "Replace $x$ with $2$ and $y$ with $5$: $6(2)^2-(2)(5)+5^2$."
+  - "$24-10+25=39$."

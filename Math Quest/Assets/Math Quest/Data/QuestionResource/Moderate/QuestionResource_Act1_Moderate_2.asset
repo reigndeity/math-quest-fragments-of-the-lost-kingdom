@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $15a+8b-20$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 79def1727f1751a79284f8dc5388d5f6, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $5x-3y+4$ when $x=3$ and $y=2$.
+  answer: {fileID: 11400000, guid: a7f9e80272285cb5bcd86cbb0a8008b3, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$15a+8b$ is the sum of fifteen times $a$ and eight times $b$."
-  - "Minus 20 makes it twenty less than that sum."
-  - "In words: Twenty less than the sum of fifteen times a and eight times b."
+  - 'Replace $x$ with 3 and $y$ with 2: $5(3)-3(2)+4$.'
+  - $15-6+4=13$.

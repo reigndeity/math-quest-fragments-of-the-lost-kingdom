@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: How many terms are in the algebraic expression $7m^2-3k+9p-12$?
-  answer: {fileID: 11400000, guid: 02594365f0684f5fbbe4fd6731905c5c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate: "One-third of a number $v$"'
+  answer: {fileID: 11400000, guid: 9ee3d2bdabc7495898796e48d2a9b1b3, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 4 terms.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{v}{3}$.

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $\frac{4p^2q-r^2}{3p+q}$ when $p=-2$, $q=3$ and $r=-4$.
-  answer: {fileID: 11400000, guid: 19fce05fd8e84d54936e663f6503e878, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The quantity a number $x$ raised to the fourth power, diminished by three, multiplied by the quantity twice the cube of the same number, increased by nine\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 3c60427c350b4c61b24d967dacfee315, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $p$ with $-2$, $q$ with $3$ and $r$ with $-4$: $\\frac{4(-2)^2(3)-(-4)^2}{3(-2)+3}$."
-  - "The top is $32$ and the bottom is $-3$, so $32\\div (-3)=-\\frac{32}{3}$."
+  - "The first quantity is $x^4-3$ and the second is $2x^3+9$."
+  - "Multiplied means the two brackets sit side by side: $(x^4-3)(2x^3+9)$."

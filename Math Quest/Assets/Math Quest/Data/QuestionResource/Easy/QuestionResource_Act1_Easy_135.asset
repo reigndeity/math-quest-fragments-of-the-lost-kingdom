@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5h-3$ when $h=2$."
-  answer: {fileID: 11400000, guid: 8c65e9703173588db22547da597a1d9d, type: 2}
+  question: "Evaluate $5w+6$ when $w=3$."
+  answer: {fileID: 11400000, guid: f22e5d2e7da75986a5cfb99db7211d42, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $h$ with $2$: $5(2)-3$."
-  - "$10-3=7$."
+  - "Replace $w$ with $3$: $5(3)+6$."
+  - "$15+6=21$."

@@ -9,8 +9,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Moderate_156
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
-  correctValue: 78
-  alternateValues: []
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: the_product_of
+    math: "The product of"
+  - id: the_sum_of_x_and_2
+    math: "the sum of x and 2"
+  - id: and
+    math: "and"
+  - id: the_difference_of_y_and_5
+    math: "the difference of y and 5"
+  - id: the_quotient_of
+    math: "The quotient of"
+  - id: the_sum_of_y_and_5
+    math: "the sum of y and 5"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - the_product_of
+    - the_sum_of_x_and_2
+    - and
+    - the_difference_of_y_and_5
+  - tileIds:
+    - the_product_of
+    - the_difference_of_y_and_5
+    - and
+    - the_sum_of_x_and_2
+  wordTiles: 1

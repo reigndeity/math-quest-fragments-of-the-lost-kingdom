@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_12
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: three_times
-    math: "Three times"
-  - id: the_sum_of_x_and_five
-    math: "the sum of x and five,"
-  - id: divided_by
-    math: "divided by"
-  - id: the_difference_between_x_and_two
-    math: "the difference between x and two"
-  - id: multiplied_by
-    math: "multiplied by"
-  - id: the_sum_of_x_and_two
-    math: "the sum of x and two"
+  - id: ten
+    math: "Ten"
+  - id: less_than
+    math: "less than"
+  - id: the_product_of
+    math: "the product of"
+  - id: 6_and_a_number_z
+    math: "6 and a number z"
+  - id: more_than
+    math: "more than"
+  - id: the_sum_of
+    math: "the sum of"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
@@ -32,8 +32,8 @@ MonoBehaviour:
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - three_times
-    - the_sum_of_x_and_five
-    - divided_by
-    - the_difference_between_x_and_two
+    - ten
+    - less_than
+    - the_product_of
+    - 6_and_a_number_z
   wordTiles: 1

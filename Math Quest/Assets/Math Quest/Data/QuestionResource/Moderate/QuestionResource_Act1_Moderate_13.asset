@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2a^2-5b$ when $a=3$ and $b=4$.
-  answer: {fileID: 11400000, guid: 678c53048fc1515fa102db90f045abb1, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms are in the expression $5a+3b-2$?
+  answer: {fileID: 11400000, guid: 80831fe6d8734c4e9b85fff5d3d0015a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - 'Replace $a$ with 3 and $b$ with 4: $2(3)^2-5(4)$.'
-  - $18-20=-2$.
+  - Terms are the parts separated by $+$ and $-$ signs.
+  - Counting them gives 3 terms.

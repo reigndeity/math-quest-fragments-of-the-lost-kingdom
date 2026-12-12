@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_141
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$u$"
-  - "$9$"
-  - "$4$"
-  - "$9u$"
+  - "7"
+  - "8"
+  - "15"
+  - "w"
   correctIndex: 0

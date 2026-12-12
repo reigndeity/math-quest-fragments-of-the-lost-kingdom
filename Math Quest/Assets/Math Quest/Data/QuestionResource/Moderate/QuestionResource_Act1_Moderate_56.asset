@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2a^2+3ab-b^2$ when $a=5$ and $b=2$.
-  answer: {fileID: 11400000, guid: 8dafc0dd2f1b485c902a8fb461bd9d35, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $4g-9h+2$, what is the numerical coefficient of $g$?"
+  answer: {fileID: 11400000, guid: 6d1b9c2c89e65f35a14c2174a5e0b9ec, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $5$ and $b$ with $2$: $2(5)^2+3(5)(2)-2^2$."
-  - "$50+30-4=76$."
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $4g-9h+2$, the coefficient of $g$ is $4$."

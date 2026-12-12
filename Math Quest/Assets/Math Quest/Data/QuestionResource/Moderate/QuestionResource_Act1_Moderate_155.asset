@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{2m}{7}-10$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 31b80ccc64fe5e3992d8e8c56fb5922b, type: 2}
+  question: "Express $\\frac{3}{4}t+2t$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 8fbe0b2a45c8430dafa02c14edf2a078, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "$\\frac{2m}{7}$ is the quotient of twice a number $m$ and 7."
-  - "Minus 10 makes it ten less than that quotient."
-  - "In words: Ten less than the quotient of twice a number m and 7."
+  - "$\\frac{3}{4}t$ is three-fourths of a number $t$, and $2t$ is the product of 2 and $t$. The plus sign means one is added to the other."
+  - "In words: Three-fourths of a number t, added to the product of 2 and t."

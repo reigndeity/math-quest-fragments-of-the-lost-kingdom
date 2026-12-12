@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $7x-2y+9$ when $x=3$ and $y=5$.
-  answer: {fileID: 11400000, guid: 05c2d4dd166e47f5bc9a561fcb150d87, type: 2}
+  question: "Evaluate $g-7$ when $g=18$."
+  answer: {fileID: 11400000, guid: ed0ebbaa5ac85c358ca25b391b01f35d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $3$ and $y$ with $5$: $7(3)-2(5)+9$."
-  - "$21-10+9=20$."
+  - "Replace $g$ with $18$: $18-7$."
+  - "$18-7=11$."

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
   - "6"
-  - "10"
-  - "-10"
   - "y"
+  - "15"
+  - "21"
   correctIndex: 2

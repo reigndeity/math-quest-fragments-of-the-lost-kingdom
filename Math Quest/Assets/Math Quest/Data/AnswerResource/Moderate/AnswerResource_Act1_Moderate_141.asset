@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_141
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$\\frac{3(c+9)}{4}$"
-  - "$3c+\\frac{9}{4}$"
-  - "$\\frac{3c+9}{4}$"
-  - "$\\frac{4}{3(c+9)}$"
-  correctIndex: 0
+  - "2d+9"
+  - "d+18"
+  - "$\\frac{d+9}{2}$"
+  - "2(d+9)"
+  correctIndex: 3

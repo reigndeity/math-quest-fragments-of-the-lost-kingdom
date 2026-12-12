@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $10p-3q^3+4$ when $p=4$ and $q=2$."
-  answer: {fileID: 11400000, guid: 40ef611be0eb5c6e8a813c6ee9e53b0c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $\\frac{3}{4}x-9$ as a verbal expression."
+  answer: {fileID: 11400000, guid: f4cf19f0875b585eb72451320a5b2892, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $p$ with $4$ and $q$ with $2$: $10(4)-3(2)^3+4$."
-  - "$40-24+4=20$."
+  - "$\\frac{3}{4}x$ is three-fourths of a number $x$. Minus 9 means decreased by 9."
+  - "In words: Three-fourths of a number x decreased by 9."

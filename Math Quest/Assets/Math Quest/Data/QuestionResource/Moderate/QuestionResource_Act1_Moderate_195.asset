@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $4x^2-6xy+9y^2$ when $x=3$ and $y=2$."
-  answer: {fileID: 11400000, guid: 6f00763d73e45b7c867a8e4b392acabc, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: "How many terms are in the expression $7x^5-4x^3y+2xy^2-9$?"
+  answer: {fileID: 11400000, guid: 1f8e5d54c8735112a9552d3350d2d600, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $x$ with $3$ and $y$ with $2$: $4(3)^2-6(3)(2)+9(2)^2$."
-  - "$36-36+36=36$."
+  - "Terms are the parts separated by $+$ and $-$ signs."
+  - "$7x^5$, $-4x^3y$, $2xy^2$ and $-9$ make 4 terms."

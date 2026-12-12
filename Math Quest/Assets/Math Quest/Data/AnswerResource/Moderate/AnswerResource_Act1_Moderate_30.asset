@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_30
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "-9"
-  - "9"
-  - "3"
-  - "6"
-  correctIndex: 0
+  - "4h+2"
+  - "h+8"
+  - "4(h+2)"
+  - "4(h-2)"
+  correctIndex: 2

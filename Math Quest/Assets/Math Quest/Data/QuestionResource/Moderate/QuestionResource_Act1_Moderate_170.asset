@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $(a-7)(b+4)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 6242315aeba05fd19c3c6173fc9d6621, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $4(c-3d)+2c$ when $c=7$ and $d=2$.
+  answer: {fileID: 11400000, guid: b536fcd6e6cf43309f5f065cdb1561f5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Two brackets side by side are multiplied: a product."
-  - "$a-7$ is the difference of $a$ and 7; $b+4$ is the sum of $b$ and 4."
-  - "In words: The product of the difference of a and 7 and the sum of b and 4."
+  - "Replace $c$ with $7$ and $d$ with $2$: $4(7-3(2))+2(7)$."
+  - "$4+14=18$."

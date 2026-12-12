@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $2m^2+7mn-4n^2$ when $m=4$ and $n=-2$."
-  answer: {fileID: 11400000, guid: 22b65fa492d35877870c672bed67a4e9, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Nine less than twice the square of a number $y$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 8a93b17bf0665119a2e91b80ea4b60d5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $m$ with $4$ and $n$ with $-2$: $2(4)^2+7(4)(-2)-4(-2)^2$."
-  - "$32-56-16=-40$."
+  - "Twice the square of $y$ is $2y^2$."
+  - "Nine less than that takes 9 away: $2y^2-9$."

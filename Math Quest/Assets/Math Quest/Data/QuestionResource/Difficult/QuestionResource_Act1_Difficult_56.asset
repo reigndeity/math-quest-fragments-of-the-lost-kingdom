@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $3a-2(a+b)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 35b1f78b25524a94af6216a0ac1cd57c, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3(a+4)-\frac{b}{5}$ when $a=-6$ and $b=15$.
+  answer: {fileID: 11400000, guid: e105124a0d9f58c8a8c75ffffa4a08e9, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "$3a$ is three times a number $a$; $2(a+b)$ is twice the sum of $a$ and $b$."
-  - "The minus sign makes it their difference."
-  - "In words: The difference between three times a number a and twice the sum of a and b."
+  - "Replace the letters: $3(-6+4)-\\frac{15}{5}$."
+  - "Simplify: $3(-2)-3=-6-3=-9$."

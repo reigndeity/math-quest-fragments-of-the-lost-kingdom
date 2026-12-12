@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $a^2-b^2+3ab$ when $a=4$ and $b=2$.
-  answer: {fileID: 11400000, guid: 2d22dbe039e14ca28111770e39ca7bc7, type: 2}
+  question: Evaluate $4p+5q$ when $p=1$ and $q=3$.
+  answer: {fileID: 11400000, guid: a42372b1ba6d45af84cc5f34cb649440, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $a$ with $4$ and $b$ with $2$: $4^2-2^2+3(4)(2)$."
-  - "$16-4+24=36$."
+  - "Replace $p$ with $1$ and $q$ with $3$: $4(1)+5(3)$."
+  - "$4+15=19$."

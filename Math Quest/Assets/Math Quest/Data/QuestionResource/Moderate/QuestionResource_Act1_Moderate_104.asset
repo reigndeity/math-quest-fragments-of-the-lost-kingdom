@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $5m^2-11n^5+3$, what is the constant term?"
-  answer: {fileID: 11400000, guid: 95686ad50e324c29a0253460c3f6103c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $\\frac{n}{3}+7$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 80e2f94eaa8645b48dbf352ac2c6adc3, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The constant term is the term with no variable."
-  - "In $5m^2-11n^5+3$ it is $3$."
+  - "$\\frac{n}{3}$ is the quotient of $n$ and 3. Plus 7 means increased by 7."
+  - "In words: The quotient of a number n and 3, increased by 7."

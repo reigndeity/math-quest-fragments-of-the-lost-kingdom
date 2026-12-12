@@ -13,27 +13,25 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_198
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: fourteen_more_than
-    math: "Fourteen more than"
-  - id: the_product_of
-    math: "the product of"
-  - id: negative_eight
-    math: "negative eight"
-  - id: and_a_number_m
-    math: "and a number m"
-  - id: fourteen_less_than
-    math: "Fourteen less than"
-  - id: the_sum_of
-    math: "the sum of"
+  - id: t
+    math: "$-7y^3$"
+  - id: minus
+    math: "$-$"
+  - id: n14
+    math: "$14$"
+  - id: plus
+    math: "$+$"
+  - id: tp
+    math: "$7y^3$"
+  - id: tc
+    math: "$(-7y)^3$"
   slots:
-  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - fourteen_more_than
-    - the_product_of
-    - negative_eight
-    - and_a_number_m
-  wordTiles: 1
+    - t
+    - minus
+    - n14
+  wordTiles: 0

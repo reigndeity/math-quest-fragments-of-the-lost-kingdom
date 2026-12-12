@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $6p^2-3q^3$ when $p=3$ and $q=2$.
-  answer: {fileID: 11400000, guid: a621c0bb80c240758efd40208d60672d, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The sum of the square of $x$ and the cube of $y$.
+  answer: {fileID: 11400000, guid: 86c0c2ebd3a94542b3438eda4cb52cb6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $p$ with $3$ and $q$ with $2$: $6(3)^2-3(2)^3$."
-  - "$54-24=30$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $x^2+y^3$.

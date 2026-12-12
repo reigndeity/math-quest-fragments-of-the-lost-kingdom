@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $6m^2-5mn+2n^2$ when $m=-3$ and $n=-2$."
-  answer: {fileID: 11400000, guid: ad3a9fcfb0f555ce9f17ad738305b6cc, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Four times the difference between the square of $x$ and 6\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 2d0e9d7b127c5253896a04f6a0160773, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $m$ with $-3$ and $n$ with $-2$: $6(-3)^2-5(-3)(-2)+2(-2)^2$."
-  - "$54-30+8=32$."
+  - "The difference between the square of $x$ and 6 is $x^2-6$."
+  - "Four times that whole difference is $4(x^2-6)$."

@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $6x^4-2y^3+1$ when $x=-2$ and $y=3$."
-  answer: {fileID: 11400000, guid: f0ede9bdf4cd49dd83c00e5d644d4a0e, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate: "The product of three times a number $n$ and the difference
+    between its square and eight."'
+  answer: {fileID: 11400000, guid: 68206bda387944bb909c0659eb0f529b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $-2$ and $y$ with $3$: $6(-2)^4-2(3)^3+1$."
-  - "$96-54+1=43$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $3n(n^2-8)$.

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_140
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$-53$"
-  - "$53$"
-  - "$-43$"
-  - "$-35$"
-  correctIndex: 3
+  - "$3(x-y)^2+\\frac{x+y}{2xy}$"
+  - "$3(x-y)^2+\\frac{2xy}{x+y}$"
+  - "$[3(x-y)]^2+\\frac{x+y}{2xy}$"
+  - "$3(x^2-y^2)+\\frac{x+y}{2xy}$"
+  correctIndex: 0

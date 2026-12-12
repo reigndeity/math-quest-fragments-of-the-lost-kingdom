@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $23-6w^3+4w^2$, what is the constant term?"
-  answer: {fileID: 11400000, guid: d294cd3f18df5016bea4c0a83055df46, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The product of negative five and the square of $y$, decreased by 3.
+  answer: {fileID: 11400000, guid: 34029f5591b940f48d085a0cd17e6667, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The constant term is the term with no variable."
-  - "In $23-6w^3+4w^2$ it is $23$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $-5y^2-3$.

@@ -13,27 +13,25 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_186
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: six_times
-    math: "Six times"
-  - id: the_sum_of
-    math: "the sum of"
-  - id: twice_a_number_c
-    math: "twice a number c"
-  - id: and_five
-    math: "and five"
-  - id: six_more_than
-    math: "Six more than"
-  - id: the_difference_of
-    math: "the difference of"
+  - id: p5
+    math: "$5p$"
+  - id: minus
+    math: "$-$"
+  - id: psq
+    math: "$p^2$"
+  - id: plus
+    math: "$+$"
+  - id: p2
+    math: "$2p$"
+  - id: p5pow
+    math: "$p^5$"
   slots:
-  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - six_times
-    - the_sum_of
-    - twice_a_number_c
-    - and_five
-  wordTiles: 1
+    - p5
+    - minus
+    - psq
+  wordTiles: 0

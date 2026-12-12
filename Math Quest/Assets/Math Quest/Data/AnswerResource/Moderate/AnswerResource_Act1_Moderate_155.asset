@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_155
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: ten_less_than
-    math: "Ten less than"
-  - id: the_quotient_of
-    math: "the quotient of"
-  - id: twice_a_number_m
-    math: "twice a number m"
-  - id: and_7
-    math: "and 7"
-  - id: ten_more_than
-    math: "Ten more than"
-  - id: the_product_of
-    math: "the product of"
+  - id: three_fourths_of
+    math: "Three-fourths of"
+  - id: a_number_t
+    math: "a number t,"
+  - id: added_to
+    math: "added to"
+  - id: the_product_of_2_and_t
+    math: "the product of 2 and t"
+  - id: subtracted_from
+    math: "subtracted from"
+  - id: the_quotient_of_2_and_t
+    math: "the quotient of 2 and t"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
@@ -32,8 +32,8 @@ MonoBehaviour:
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - ten_less_than
-    - the_quotient_of
-    - twice_a_number_m
-    - and_7
+    - three_fourths_of
+    - a_number_t
+    - added_to
+    - the_product_of_2_and_t
   wordTiles: 1

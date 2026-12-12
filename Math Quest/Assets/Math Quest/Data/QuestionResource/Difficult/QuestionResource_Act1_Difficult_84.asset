@@ -15,16 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The square of four less than three times a number $x$, decreased by the
-    quotient of six times $y$ and the quantity two more than $x$, all increased by
-    one-third the difference of $x$ and $y$.
-  answer: {fileID: 11400000, guid: d39da33dc4c34074a30ecea46ce43868, type: 2}
+  question: "Translate the phrase \"The quantity six times a number $d$ to the fourth power minus twelve times another number $e$ cubed plus five, all divided by the quantity three times that second number plus a third number $b$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: f45a224e702d415eb621b6764fdbf46e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $(3x-4)^2-\frac{6y}{x+2}+\frac{x-y}{3}$.
+  - "The top is $6d^4-12e^3+5$ and the bottom is $3e+b$. All divided by means the whole top goes over the whole bottom."
+  - "So the expression is $\\frac{6d^4-12e^3+5}{3e+b}$."

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: In the expression $11m^4-6m^2+3m-8$, identify the coefficient of $m^2$.
-  answer: {fileID: 11400000, guid: 9b4bba2410f74372ae23176554c7eb9c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate to algebra: "The sum of a number $w$ and 7, divided by 3."'
+  answer: {fileID: 11400000, guid: 043fd894b6854913b29e798ced64cda6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Find the term with $m^2$ and read the number in front of it, sign included.
-  - The coefficient is $-6$.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{w+7}{3}$.

@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: Identify the coefficient of the term with the highest degree in the expression
-    $15-6x^4+2x$.
-  answer: {fileID: 11400000, guid: 5b4cbba296af49f78c853d83666b34c7, type: 2}
+  question: "Given the expression $-8f+9h-5$, what is the numerical coefficient of $f$?"
+  answer: {fileID: 11400000, guid: 60895fc502965d30bcc67b7116cc82ab, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - The highest degree is the largest exponent on the variable.
-  - That term's coefficient is $-6$ (keep its sign).
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $-8f+9h-5$, the coefficient of $f$ is $-8$. Keep the sign."

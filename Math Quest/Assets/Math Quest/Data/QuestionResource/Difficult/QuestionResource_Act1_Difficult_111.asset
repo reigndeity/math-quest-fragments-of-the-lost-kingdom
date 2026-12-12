@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In $3a-4b+5c-6d$, what is the coefficient of $d$?
-  answer: {fileID: 11400000, guid: 1481555d2ff2447ca4cfee994c511d95, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $\\frac{4(a+5)-b}{6}$ when $a=-7$ and $b=18$."
+  answer: {fileID: 11400000, guid: f3764e047f474fb0a50134ceec078f46, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-6d$ it is $-6$.
+  - "Replace $a$ with $-7$ and $b$ with $18$: $\\frac{4((-7)+5)-18}{6}$."
+  - "The top is $-26$ and the bottom is $6$, so $-26\\div 6=-\\frac{13}{3}$."

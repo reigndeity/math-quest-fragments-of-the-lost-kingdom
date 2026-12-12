@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $(2x-3)^2-4y$ when $x=5$ and $y=-2$.
-  answer: {fileID: 11400000, guid: d579ba50b0145e79b18099431d3905f1, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: One-half of a number $p$, plus the cube of a different number $r$.
+  answer: {fileID: 11400000, guid: 28e34b4e6ed3459caca52ef681f3b5be, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - 'Replace the letters: $(2(5)-3)^2-4(-2)$.'
-  - $7^2+8$.
-  - $49+8=57$.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{p}{2}+r^3$.

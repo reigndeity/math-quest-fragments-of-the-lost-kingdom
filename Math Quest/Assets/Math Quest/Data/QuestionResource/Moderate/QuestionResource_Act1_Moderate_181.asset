@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Eleven subtracted from the quotient of a number $p$ and 12\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: d36a3888e083545eaa57c10338d39625, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $23-6w^3+4w^2$, what is the constant term?"
+  answer: {fileID: 11400000, guid: d294cd3f18df5016bea4c0a83055df46, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The quotient of $p$ and 12 is $\\frac{p}{12}$."
-  - "Eleven subtracted from it puts $-11$ after: $\\frac{p}{12}-11$."
+  - "The constant term is the term with no variable."
+  - "In $23-6w^3+4w^2$ it is $23$."

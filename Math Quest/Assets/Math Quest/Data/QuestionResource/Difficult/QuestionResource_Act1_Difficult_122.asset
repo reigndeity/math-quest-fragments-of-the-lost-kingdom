@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The sum of six times a number $x$ and the square of the same number.
-  answer: {fileID: 11400000, guid: de42865ec79c45139268be87de1647eb, type: 2}
+  question: "Translate the phrase \"Three times the cube of the sum of $m$ and $n$, decreased by the quotient of the difference between their squares and six\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: c35a18ad059f54c9abe009e0a55bfc84, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $6x+x^2$.
+  - "Three times the cube of the sum of $m$ and $n$ is $3(m+n)^3$. The difference between their squares, over six, is $\\frac{m^2-n^2}{6}$. Decreased by means subtract it."
+  - "So the expression is $3(m+n)^3-\\frac{m^2-n^2}{6}$."

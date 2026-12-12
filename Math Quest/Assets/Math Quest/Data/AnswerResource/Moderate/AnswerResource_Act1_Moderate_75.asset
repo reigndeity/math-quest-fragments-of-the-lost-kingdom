@@ -9,26 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
   m_Name: AnswerResource_Act1_Moderate_75
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: t1
-    math: "$8b$"
-  - id: t2
-    math: "$6$"
-  - id: plus
-    math: "$+$"
-  - id: minus
-    math: "$-$"
-  - id: d1
-    math: "$b+8$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - t1
-    - minus
-    - t2
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
+  correctValue: 57
+  alternateValues: []

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $4a^2-3(b-c)^2+2bc$ when $a=-3$, $b=4$ and $c=-2$."
-  answer: {fileID: 11400000, guid: b5fb271d3c655b0e99c31f8c8a0f453f, type: 2}
+  question: "Evaluate $x^3-3x^2y+y^3$ when $x=-2$ and $y=-1$."
+  answer: {fileID: 11400000, guid: cefe3eb2429556228d47bcd4195c1562, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $a$ with $-3$, $b$ with $4$ and $c$ with $-2$: $4(-3)^2-3(4-(-2))^2+2(4)(-2)$."
-  - "$36-108-16=-88$."
+  - "Replace $x$ with $-2$ and $y$ with $-1$: $(-2)^3-3(-2)^2(-1)+(-1)^3$."
+  - "$-8+12-1=3$."

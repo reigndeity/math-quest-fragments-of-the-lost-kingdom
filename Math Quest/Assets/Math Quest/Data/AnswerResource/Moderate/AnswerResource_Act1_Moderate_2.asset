@@ -9,31 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
   m_Name: AnswerResource_Act1_Moderate_2
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: twenty_less_than
-    math: "Twenty less than"
-  - id: the_sum_of
-    math: "the sum of"
-  - id: fifteen_times_a
-    math: "fifteen times a"
-  - id: and_eight_times_b
-    math: "and eight times b"
-  - id: twenty_more_than
-    math: "Twenty more than"
-  - id: the_product_of
-    math: "the product of"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - twenty_less_than
-    - the_sum_of
-    - fifteen_times_a
-    - and_eight_times_b
-  wordTiles: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
+  correctValue: 13
+  alternateValues: []

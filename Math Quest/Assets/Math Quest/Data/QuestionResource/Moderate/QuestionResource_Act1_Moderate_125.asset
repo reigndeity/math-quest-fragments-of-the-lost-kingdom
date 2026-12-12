@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $4(c-3d)+2c$ when $c=7$ and $d=2$.
-  answer: {fileID: 11400000, guid: b536fcd6e6cf43309f5f065cdb1561f5, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The cube of a number $n$, decreased by twice the same number.
+  answer: {fileID: 11400000, guid: e61e8416a88a4edc8b0f2f895c09eb88, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $c$ with $7$ and $d$ with $2$: $4(7-3(2))+2(7)$."
-  - "$4+14=18$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $n^3-2n$.

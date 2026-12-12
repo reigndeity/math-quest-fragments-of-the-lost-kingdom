@@ -9,29 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
   m_Name: AnswerResource_Act1_Moderate_143
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: p5
-    math: "$5p$"
-  - id: minus
-    math: "$-$"
-  - id: psq
-    math: "$p^2$"
-  - id: plus
-    math: "$+$"
-  - id: p2
-    math: "$2p$"
-  - id: p5pow
-    math: "$p^5$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - p5
-    - minus
-    - psq
-  wordTiles: 0
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
+  correctValue: 34
+  alternateValues: []

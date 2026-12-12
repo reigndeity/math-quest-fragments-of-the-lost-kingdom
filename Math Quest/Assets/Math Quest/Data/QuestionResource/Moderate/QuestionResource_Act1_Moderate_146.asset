@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $12-7a^3+5a^2-a$, what is the coefficient of the linear term?"
-  answer: {fileID: 11400000, guid: e1c5ac376cd050bd8a4393cc46458605, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate to algebra: \"The quantity five less than three times a number $x$, all divided by 2.\""
+  answer: {fileID: 11400000, guid: 93c0369b899b43249b8fe63d6b6a3c72, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The linear term has the variable to the power 1. Here it is $-a$."
-  - "$-a$ means $-1a$, so the coefficient is $-1$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{3x-5}{2}$.

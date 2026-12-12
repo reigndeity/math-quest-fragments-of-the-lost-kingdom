@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "A number $r$ decreased by three"'
-  answer: {fileID: 11400000, guid: a1160d19aacf4a47bdb9a60921e7eee9, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $2t-7$ when $t=6$."
+  answer: {fileID: 11400000, guid: e89dc44069815b5a81ca9aa393d48ea1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $r-3$.
+  - "Replace $t$ with $6$: $2(6)-7$."
+  - "$12-7=5$."

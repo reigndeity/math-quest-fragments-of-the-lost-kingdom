@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: How many terms are in the expression $5a+3b-2$?
-  answer: {fileID: 11400000, guid: 80831fe6d8734c4e9b85fff5d3d0015a, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate: "Three times a number $y$"'
+  answer: {fileID: 11400000, guid: 18d7cd032bc74f4c94e8204e4314e28e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 3 terms.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $3y$.

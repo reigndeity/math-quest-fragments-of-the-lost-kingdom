@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: 'Identify the constant term in: $6y-10$.'
-  answer: {fileID: 11400000, guid: ff10ab3da7c1483b997dc665fd69a8cc, type: 2}
+  question: 'Identify the constant term in: $15+6y$.'
+  answer: {fileID: 11400000, guid: 0ef10fd75468454da8b6022af1bfb550, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - A constant term has no variable.
-  - In $6y-10$ it is $-10$ (keep its sign).
+  - In $15+6y$ it is $15$ (keep its sign).

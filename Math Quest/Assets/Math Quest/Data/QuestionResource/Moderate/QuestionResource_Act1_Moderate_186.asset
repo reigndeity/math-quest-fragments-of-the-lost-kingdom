@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $6(2c+5)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 9b2bc94cb0c05bfab6e0dc2a6d407ea2, type: 2}
+  question: "Translate the phrase \"The difference between five times a number $p$ and the square of $p$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 7fd4409e21d0577dbc78dcc55770dfc1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The 6 multiplies the whole bracket: six times."
-  - "$2c+5$ is the sum of twice a number $c$ and five."
-  - "In words: Six times the sum of twice a number c and five."
+  - "Five times $p$ is $5p$, and the square of $p$ is $p^2$."
+  - "The difference keeps the order: $5p-p^2$."

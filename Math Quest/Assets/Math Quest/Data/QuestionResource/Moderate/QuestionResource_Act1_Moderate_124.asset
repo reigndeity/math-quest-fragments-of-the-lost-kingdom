@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The product of negative four and the cube of $x$, increased by ten.
-  answer: {fileID: 11400000, guid: 3092979eee7e443eaeda220cf70e89e5, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $6a^2-5b+2$ when $a=3$ and $b=7$.
+  answer: {fileID: 11400000, guid: 14a6acc8017b4409a1de2863e958a8ff, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $-4x^3+10$.
+  - "Replace $a$ with $3$ and $b$ with $7$: $6(3)^2-5(7)+2$."
+  - "$54-35+2=21$."

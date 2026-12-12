@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Eight more than the quotient of a number $y$ and 5.
-  answer: {fileID: 11400000, guid: 7e0dba6a850646bb897c5d7050422fb1, type: 2}
+  question: Nine more than one-fourth of a number $k$.
+  answer: {fileID: 11400000, guid: a5ff0e0f594f4f218b1f530c97f61284, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{y}{5}+8$.
+  - The expression is $\frac{k}{4}+9$.

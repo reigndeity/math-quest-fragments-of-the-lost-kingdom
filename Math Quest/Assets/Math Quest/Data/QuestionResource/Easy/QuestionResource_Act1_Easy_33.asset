@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Write as an algebraic expression: "The sum of a number $n$ and 12"'
-  answer: {fileID: 11400000, guid: eb11bfff844e477e864ac4e460ab4646, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $5m-4$ when $m=6$.
+  answer: {fileID: 11400000, guid: 88e6bc74813f4dd28746aba94ae7bb7c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $n+12$.
+  - "Replace $m$ with $6$: $5(6)-4$."
+  - "$30-4=26$."

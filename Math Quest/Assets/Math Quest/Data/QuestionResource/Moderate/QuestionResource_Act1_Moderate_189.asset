@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{x-5}{8}$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 2e2cae01ef71599fa9a02fb67f45ac47, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $12-7a^3+5a^2-a$, what is the coefficient of the linear term?"
+  answer: {fileID: 11400000, guid: e1c5ac376cd050bd8a4393cc46458605, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "A fraction is a quotient. The top, $x-5$, is five less than a number $x$."
-  - "The bottom is 8."
-  - "In words: The quotient of five less than a number x and 8."
+  - "The linear term has the variable to the power 1. Here it is $-a$."
+  - "$-a$ means $-1a$, so the coefficient is $-1$."

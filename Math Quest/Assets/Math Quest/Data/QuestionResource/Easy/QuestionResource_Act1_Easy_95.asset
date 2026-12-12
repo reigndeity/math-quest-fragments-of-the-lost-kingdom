@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $7k-5$ when $k=5$.
-  answer: {fileID: 11400000, guid: c5b03332bd8a4c57ace169250075ad62, type: 2}
+  question: "Evaluate $t-4$ when $t=13$."
+  answer: {fileID: 11400000, guid: 906fa73c7e4d55509154e9a4fc07d2b6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $k$ with $5$: $7(5)-5$."
-  - "$35-5=30$."
+  - "Replace $t$ with $13$: $13-4$."
+  - "$13-4=9$."

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: "Given the expression $16p^3-13p^2+8p-21$, what is the sum of the coefficients of the variable terms?"
-  answer: {fileID: 11400000, guid: 6d67c251060252ae855325072bb113a3, type: 2}
+  question: In the expression $19-8n^3+3n^2$, what is the constant term?
+  answer: {fileID: 11400000, guid: 0b95b8ebc36d4c6d8e968db1997f5076, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The variable terms are $16p^3$, $-13p^2$ and $8p$. Leave out $-21$."
-  - "$16-13+8=11$."
+  - A constant term has no variable.
+  - Here it is $19$.

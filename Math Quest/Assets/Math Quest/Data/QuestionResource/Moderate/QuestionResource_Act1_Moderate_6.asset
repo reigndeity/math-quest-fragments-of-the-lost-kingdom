@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5(2c-d)+d^2-4c$ when $c=5$ and $d=4$."
-  answer: {fileID: 11400000, guid: f50046a17a325737a59b15b9ec73dde1, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $7x-2y+13$, what is the numerical coefficient of $x$?"
+  answer: {fileID: 11400000, guid: 76b0447008ca50a6aae698b1363f1f4b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $c$ with $5$ and $d$ with $4$: $5(2(5)-4)+4^2-4(5)$."
-  - "$30+16-20=26$."
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $7x-2y+13$, the coefficient of $x$ is $7$."

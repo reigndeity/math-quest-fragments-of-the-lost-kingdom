@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quotient of the sum of the cubes of two numbers $x$ and $y$ and the square of their difference\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 20aff60daa2f5be991eaf997352c00f1, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $2[3x^2-(y-2x)^2]+5xy$ when $x=-2$ and $y=5$."
+  answer: {fileID: 11400000, guid: 86b2b0a8aecb51bcaea50cb1e0fe0b62, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The sum of the cubes is $x^3+y^3$; the square of their difference is $(x-y)^2$."
-  - "The quotient puts the first over the second."
-  - "So the expression is $\\frac{x^3+y^3}{(x-y)^2}$."
+  - "Replace $x$ with $-2$ and $y$ with $5$: $2[3(-2)^2-(5-2(-2))^2]+5(-2)(5)$."
+  - "$-138-50=-188$."

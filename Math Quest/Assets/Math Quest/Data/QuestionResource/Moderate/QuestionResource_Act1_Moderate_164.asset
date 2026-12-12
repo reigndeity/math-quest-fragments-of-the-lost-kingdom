@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The sum of three times a number $w$ and 8, divided by the difference between $w$ and 4\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 9ebf1f8042ac5e418b04813617ad90e0, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: "How many terms are in the expression $7p^3-4pq+2q^2-1$?"
+  answer: {fileID: 11400000, guid: 492e47ec68f64fc4a29da2e420900ed6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The sum of three times $w$ and 8 is $3w+8$; the difference between $w$ and 4 is $w-4$."
-  - "Divided by puts the first over the second: $\\frac{3w+8}{w-4}$."
+  - "Terms are the parts separated by $+$ and $-$ signs."
+  - "$7p^3$, $-4pq$, $2q^2$ and $-1$ make 4 terms."

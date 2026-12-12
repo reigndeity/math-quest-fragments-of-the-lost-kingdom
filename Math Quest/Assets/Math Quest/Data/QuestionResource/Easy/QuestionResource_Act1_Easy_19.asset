@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3a+2b-5$ when $a=4$ and $b=3$.
-  answer: {fileID: 11400000, guid: 6b22063dd8665c9aa4f9696ce0212510, type: 2}
+  question: Evaluate $5s$ when $s=4$.
+  answer: {fileID: 11400000, guid: 17248ac220d6597ab179df3be6c08ff0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - 'Replace $a$ with 4 and $b$ with 3: $3(4)+2(3)-5$.'
-  - $12+6-5=13$.
+  - $5s$ means 5 times $s$.
+  - $5(4)=20$.

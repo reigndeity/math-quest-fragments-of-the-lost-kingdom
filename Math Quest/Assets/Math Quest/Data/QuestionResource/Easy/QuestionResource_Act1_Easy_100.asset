@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $5+2n$ when $n=7$.
-  answer: {fileID: 11400000, guid: 36ca328848af497db99198e350e89068, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $23-5h$, what is the constant term?"
+  answer: {fileID: 11400000, guid: e361ff6e5199585aa1bbe8f46ff76ac7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $n$ with $7$: $5+2(7)$."
-  - "$5+14=19$."
+  - "The constant term is the term with no variable."
+  - "In $23-5h$ it is $23$."

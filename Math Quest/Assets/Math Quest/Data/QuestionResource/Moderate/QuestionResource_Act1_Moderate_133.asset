@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: "Given the expression $14k^4-9k^2+6k-2$, what is the coefficient of $k^2$?"
-  answer: {fileID: 11400000, guid: a19eb2b1055055af8bb5897ab46cffd8, type: 2}
+  question: In the expression $10-3a^4+5a^2$, what is the constant term?
+  answer: {fileID: 11400000, guid: 940c46a9a706496f8a04d80fdaa80cb6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Find the term with $k^2$: it is $-9k^2$."
-  - "So the coefficient is $-9$. Keep the sign."
+  - A constant term has no variable.
+  - Here it is $10$.

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_76
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "-8"
-  - "8"
-  - "3"
-  - "-4"
-  correctIndex: 0
+  - "4w+5"
+  - "w+20"
+  - "$\\frac{w+5}{4}$"
+  - "4(w+5)"
+  correctIndex: 3

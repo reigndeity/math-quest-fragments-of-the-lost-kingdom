@@ -15,14 +15,15 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: "How many terms are in the expression $7p^3-4pq+2q^2-1$?"
-  answer: {fileID: 11400000, guid: 492e47ec68f64fc4a29da2e420900ed6, type: 2}
+  question: Identify the coefficient of the term with the highest degree in the expression
+    $15-6x^4+2x$.
+  answer: {fileID: 11400000, guid: 5b4cbba296af49f78c853d83666b34c7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Terms are the parts separated by $+$ and $-$ signs."
-  - "$7p^3$, $-4pq$, $2q^2$ and $-1$ make 4 terms."
+  - The highest degree is the largest exponent on the variable.
+  - That term's coefficient is $-6$ (keep its sign).

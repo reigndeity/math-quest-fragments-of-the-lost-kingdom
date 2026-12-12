@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $x^2-y^2+2xy$ when $x=3$ and $y=4$.
-  answer: {fileID: 11400000, guid: 3cdc08f93b4553989685719d793b42f4, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $3x-5y+6$, what is the numerical coefficient of $y$?"
+  answer: {fileID: 11400000, guid: 72779addbc7552a09f3339b1495e595a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - 'Replace $x$ with 3 and $y$ with 4: $3^2-4^2+2(3)(4)$.'
-  - $9-16+24=17$.
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $3x-5y+6$, the coefficient of $y$ is $-5$. Keep the sign."

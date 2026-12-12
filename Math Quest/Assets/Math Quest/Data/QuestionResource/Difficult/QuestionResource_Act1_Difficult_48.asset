@@ -15,8 +15,9 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Components of Algebraic Expressions
-  question: In the expression $-7xy+12$, what is the coefficient of $xy$?
-  answer: {fileID: 11400000, guid: 7c985c360c094be08c439b3e2674cc82, type: 2}
+  question: What is the numerical coefficient of the term $-\frac{7a^2b}{10}$ in
+    $-\frac{7a^2b}{10}+3a-5$?
+  answer: {fileID: 11400000, guid: e04e204180cc50528a91a848cbe7be74, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-7xy$ it is $-7$.
+  - Remove the variables $a^2b$ and keep the sign.
+  - The coefficient is $-\frac{7}{10}$.

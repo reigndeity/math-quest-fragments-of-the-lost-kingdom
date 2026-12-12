@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "What is the constant term in the expression $12x^3-8x^2+5x-21$?"
-  answer: {fileID: 11400000, guid: 23340245d890512bb76554796a1532c9, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $5(x-y)^2-3(x+2y)$ when $x=2$ and $y=-3$."
+  answer: {fileID: 11400000, guid: 7d5aa0300ce05fc6b86211be3e61d401, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The constant term is the term with no variable."
-  - "Here it is $-21$. The sign stays with the number."
+  - "Replace $x$ with $2$ and $y$ with $-3$: $5(2-(-3))^2-3(2+2(-3))$."
+  - "$125+12=137$."

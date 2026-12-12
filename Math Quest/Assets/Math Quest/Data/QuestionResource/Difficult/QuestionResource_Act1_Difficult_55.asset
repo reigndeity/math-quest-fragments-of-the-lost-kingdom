@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Five less than three times a number $n$.
-  answer: {fileID: 11400000, guid: d49929ec201f4079bfabe24196759629, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $\frac{5m}{m+2}+(n-6)$ when $m=3$ and $n=-4$.
+  answer: {fileID: 11400000, guid: 88c6d46d71445812a33c12f3d2356746, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3n-5$.
+  - "Replace the letters: $\\frac{5(3)}{3+2}+(-4-6)$."
+  - "Simplify: $\\frac{15}{5}-10=3-10=-7$."

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $6x+4y-9$ when $x=2$ and $y=3$.
-  answer: {fileID: 11400000, guid: ed73883908a64ba384373919a7486048, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Write as an algebraic expression: "The sum of a number $n$ and 12"'
+  answer: {fileID: 11400000, guid: eb11bfff844e477e864ac4e460ab4646, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $2$ and $y$ with $3$: $6(2)+4(3)-9$."
-  - "$12+12-9=15$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $n+12$.

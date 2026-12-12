@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $12+3b$ when $b=2$.
-  answer: {fileID: 11400000, guid: efb39d7ccee04178afa8249047a76403, type: 2}
+  question: "Evaluate $6s+2$ when $s=3$."
+  answer: {fileID: 11400000, guid: 8e2130ff3de65b8f88bcd6ec648800f8, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $b$ with $2$: $12+3(2)$."
-  - "$12+6=18$."
+  - "Replace $s$ with $3$: $6(3)+2$."
+  - "$18+2=20$."

@@ -9,31 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
   m_Name: AnswerResource_Act1_Moderate_52
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: the_sum_of
-    math: "The sum of"
-  - id: 12_and
-    math: "12 and"
-  - id: the_product_of
-    math: "the product of"
-  - id: 7_and_a_number_m
-    math: "7 and a number m"
-  - id: the_difference_of
-    math: "The difference of"
-  - id: the_quotient_of
-    math: "the quotient of"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - the_sum_of
-    - 12_and
-    - the_product_of
-    - 7_and_a_number_m
-  wordTiles: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
+  correctValue: 20
+  alternateValues: []

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "How many terms are in the expression $8a^2-5ab+3b^2-7$?"
-  answer: {fileID: 11400000, guid: cde00ee1740b4ee38262bf58e4a91c26, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $4b+2c-7$ when $b=3$ and $c=5$."
+  answer: {fileID: 11400000, guid: b2a559de995a518db3f8564a4c5b61a6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Terms are the parts separated by $+$ and $-$ signs."
-  - "$8a^2$, $-5ab$, $3b^2$ and $-7$ make 4 terms."
+  - "Replace $b$ with $3$ and $c$ with $5$: $4(3)+2(5)-7$."
+  - "$12+10-7=15$."

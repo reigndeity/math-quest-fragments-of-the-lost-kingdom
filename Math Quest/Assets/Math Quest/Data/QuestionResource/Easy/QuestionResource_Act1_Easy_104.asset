@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $6w-8$ when $w=6$.
-  answer: {fileID: 11400000, guid: fc6fa56e23944ea99c31882098903fec, type: 2}
+  question: "Evaluate $2f+3$ when $f=7$."
+  answer: {fileID: 11400000, guid: fd70d1e016775132879845ea1fdd49ef, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $w$ with $6$: $6(6)-8$."
-  - "$36-8=28$."
+  - "Replace $f$ with $7$: $2(7)+3$."
+  - "$14+3=17$."

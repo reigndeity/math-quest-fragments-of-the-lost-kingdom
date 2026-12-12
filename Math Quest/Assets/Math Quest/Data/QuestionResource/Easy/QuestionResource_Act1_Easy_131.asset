@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: "Given the expression $2c+13$, what is the literal coefficient?"
-  answer: {fileID: 11400000, guid: ea70b06f12745b06b3fa9b0057c6a024, type: 2}
+  question: "Given the expression $28-12t$, what is the numerical coefficient of $t$?"
+  answer: {fileID: 11400000, guid: a44ed7280c3658459f4e7021a7439dcd, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The literal coefficient is the letter (variable) in a term."
-  - "In $2c+13$ it is $c$."
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $28-12t$, the coefficient of $t$ is $-12$. Keep the sign."

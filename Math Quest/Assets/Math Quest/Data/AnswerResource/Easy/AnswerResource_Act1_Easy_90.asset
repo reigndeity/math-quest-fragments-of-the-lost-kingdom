@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_90
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "4h+2"
-  - "h+8"
-  - "4(h+2)"
-  - "4(h-2)"
+  - "$r-15$"
+  - "$15r$"
+  - "$r+15$"
+  - "$15-r$"
   correctIndex: 2

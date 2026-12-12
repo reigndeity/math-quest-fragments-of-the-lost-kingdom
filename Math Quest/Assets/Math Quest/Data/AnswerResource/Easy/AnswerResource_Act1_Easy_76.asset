@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_76
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "k-9"
-  - "9-k"
-  - "k+9"
-  - "9k"
-  correctIndex: 0
+  - "$2$"
+  - "$13$"
+  - "$c$"
+  - "$2c$"
+  correctIndex: 2

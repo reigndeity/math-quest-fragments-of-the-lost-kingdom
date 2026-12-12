@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $2(b+5)-8$ as a verbal expression."
-  answer: {fileID: 11400000, guid: cd102baf25e545628815315267edea95, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3a+6b$ when $a=5$ and $b=1$.
+  answer: {fileID: 11400000, guid: c8dd3dbc82594bb49e11a338b9ea0119, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "$2(b+5)$ is twice the sum of a number $b$ and 5."
-  - "Minus 8 means eight is subtracted from it."
-  - "In words: Eight subtracted from twice the sum of a number b and 5."
+  - "Replace $a$ with $5$ and $b$ with $1$: $3(5)+6(1)$."
+  - "$15+6=21$."

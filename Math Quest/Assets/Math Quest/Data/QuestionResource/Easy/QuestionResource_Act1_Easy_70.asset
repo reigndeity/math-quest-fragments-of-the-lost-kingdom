@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $14-2k$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 411c3780ceb54d46a3556c67af309b67, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $5+2n$ when $n=7$.
+  answer: {fileID: 11400000, guid: 36ca328848af497db99198e350e89068, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "$2k$ is twice a number $k$."
-  - "$14-2k$ starts at 14 and takes $2k$ away: fourteen decreased by twice $k$."
-  - "In words: Fourteen decreased by twice a number k."
+  - "Replace $n$ with $7$: $5+2(7)$."
+  - "$5+14=19$."

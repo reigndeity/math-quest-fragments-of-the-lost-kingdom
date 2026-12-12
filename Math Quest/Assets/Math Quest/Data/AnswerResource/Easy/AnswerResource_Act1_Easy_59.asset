@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_59
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "Monomial"
-  - "Trinomial"
-  - "Binomial"
-  - "Quadrinomial"
-  correctIndex: 1
+  - "m+6"
+  - "m-6"
+  - "6m"
+  - "$\\frac{m}{6}$"
+  correctIndex: 2

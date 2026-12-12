@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $2x-8y+11$, what is the numerical coefficient of $y$?"
-  answer: {fileID: 11400000, guid: 688af3b3ae6c558e83ae3033830dbfd6, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $6p-7$ when $p=3$.
+  answer: {fileID: 11400000, guid: 6bf85951c7c9400ca41bc82a51ee126e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $2x-8y+11$, the coefficient of $y$ is $-8$. Keep the sign."
+  - "Replace $p$ with $3$: $6(3)-7$."
+  - "$18-7=11$."

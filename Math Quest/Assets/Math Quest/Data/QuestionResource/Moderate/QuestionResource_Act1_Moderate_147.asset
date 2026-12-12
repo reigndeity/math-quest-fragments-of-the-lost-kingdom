@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Nine less than twice the square of a number $y$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 8a93b17bf0665119a2e91b80ea4b60d5, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms are in the algebraic expression $12x^2-5xy+3y^2-8$?
+  answer: {fileID: 11400000, guid: c1469a8a4fa148b28f16409631601e1e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Twice the square of $y$ is $2y^2$."
-  - "Nine less than that takes 9 away: $2y^2-9$."
+  - Terms are the parts separated by $+$ and $-$ signs.
+  - Counting them gives 4 terms.

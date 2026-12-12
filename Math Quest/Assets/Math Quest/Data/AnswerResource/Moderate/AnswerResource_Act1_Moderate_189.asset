@@ -9,31 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Moderate_189
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: the_quotient_of
-    math: "The quotient of"
-  - id: five_less_than
-    math: "five less than"
-  - id: a_number_x
-    math: "a number x"
-  - id: and_8
-    math: "and 8"
-  - id: the_product_of
-    math: "The product of"
-  - id: five_more_than
-    math: "five more than"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - the_quotient_of
-    - five_less_than
-    - a_number_x
-    - and_8
-  wordTiles: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "$1$"
+  - "$-1$"
+  - "$5$"
+  - "$12$"
+  correctIndex: 1

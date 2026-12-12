@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: Identify the coefficient of the term with the highest degree in the expression
-    $5w^2-7w^5+4w$.
-  answer: {fileID: 11400000, guid: ba3dd966ad27452da7ef8867618ce49c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The difference between three times a number $d$ and the square of $d$.
+  answer: {fileID: 11400000, guid: 3952d798aefd4578827ceabd6a8fb3dd, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - The highest degree is the largest exponent on the variable.
-  - That term's coefficient is $-7$ (keep its sign).
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $3d-d^2$.

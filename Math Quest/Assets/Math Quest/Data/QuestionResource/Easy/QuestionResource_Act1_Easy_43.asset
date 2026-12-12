@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Three more than a number $n$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 9046871f40f841768179aa81f3be731e, type: 2}
+  topic: Components of Algebraic Expressions
+  question: 'Identify the constant term in: $-5m+8$.'
+  answer: {fileID: 11400000, guid: eb7625155b6c49f2afd3eaa372933bb3, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "More than means add."
-  - "Three more than $n$ is $n+3$."
+  - A constant term has no variable.
+  - In $-5m+8$ it is $8$ (keep its sign).

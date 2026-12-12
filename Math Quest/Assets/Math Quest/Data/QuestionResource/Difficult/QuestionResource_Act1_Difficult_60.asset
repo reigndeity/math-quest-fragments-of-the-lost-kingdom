@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $3x^2-2(x+4)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: db169e1f59064bf095e3253c45552a70, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: "How many terms are in the algebraic expression $(3a-b)^2+\\frac{a+4}{5}-11$ before expansion?"
+  answer: {fileID: 11400000, guid: 1b475f6c05b15534afc7611939dae625, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "$3x^2$ is three times the square of $x$; $2(x+4)$ is twice the sum of $x$ and four."
-  - "The minus sign makes it their difference."
-  - "In words: The difference between three times the square of x and twice the sum of x and four."
+  - "Before expanding, a whole bracket or fraction counts as one term."
+  - "$(3a-b)^2$, $\\frac{a+4}{5}$ and $-11$ make 3 terms."

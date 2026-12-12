@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: In the expression $12-4y^3+y^2$, what is the constant term?
-  answer: {fileID: 11400000, guid: bdd1531d9e374819b2ecc1e152ee3081, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $3p+2q-5$ when $p=2$ and $q=4$."
+  answer: {fileID: 11400000, guid: e2def8c67bb95973bf5304bc3615ae3b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - A constant term has no variable.
-  - Here it is $12$.
+  - "Replace $p$ with $2$ and $q$ with $4$: $3(2)+2(4)-5$."
+  - "$6+8-5=9$."

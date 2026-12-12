@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $2n^2-\\frac{n}{4}$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 4bd660aacaa358efa3aaa4298a6b089f, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2a+3b-4$ when $a=5$ and $b=4$.
+  answer: {fileID: 11400000, guid: 38b8448e2507464e877448bea768730d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "$\\frac{n}{4}$ is the quotient of $n$ and 4, and $2n^2$ is twice the square of $n$."
-  - "The quotient is taken away from $2n^2$, so it is subtracted from it."
-  - "In words: The quotient of a number n and 4, subtracted from twice the square of n."
+  - "Replace $a$ with $5$ and $b$ with $4$: $2(5)+3(4)-4$."
+  - "$10+12-4=18$."

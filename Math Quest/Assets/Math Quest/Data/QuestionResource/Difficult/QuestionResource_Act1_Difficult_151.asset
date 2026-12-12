@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $\\frac{(a-b)^2+3ab}{a+b}$ when $a=6$ and $b=-2$."
-  answer: {fileID: 11400000, guid: a413cf758b4e567186e34a9cabb9e482, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $7a^2b-5bc^3+9d^2a-14$, how many different variables (letters) are present?"
+  answer: {fileID: 11400000, guid: 7de1637381a05cba877a245353c0c19d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $a$ with $6$ and $b$ with $-2$: $\\frac{(6-(-2))^2+3(6)(-2)}{6+(-2)}$."
-  - "The top is $28$ and the bottom is $4$, so $28\\div 4=7$."
+  - "The literal coefficients are the letters (variables) used."
+  - "Here they are $a$, $b$, $c$ and $d$: 4 in all."

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Four less than the quotient of a number $n$ and 6.
-  answer: {fileID: 11400000, guid: a64aa5f7117c4501b9878dafbf8fd6c4, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $4a+5b-7$ when $a=1$ and $b=4$.
+  answer: {fileID: 11400000, guid: e0671fcd6a2e4046ad5047d0303e2fc8, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{n}{6}-4$.
+  - "Replace $a$ with $1$ and $b$ with $4$: $4(1)+5(4)-7$."
+  - "$4+20-7=17$."

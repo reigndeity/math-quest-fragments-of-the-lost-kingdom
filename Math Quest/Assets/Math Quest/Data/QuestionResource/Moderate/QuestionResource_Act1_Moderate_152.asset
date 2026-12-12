@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $25n+12p-15$ as a verbal expression."
-  answer: {fileID: 11400000, guid: d4d0f625fc155dd198597f7048a505b9, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the expression $18-7y^3+2y$, what is the constant term?
+  answer: {fileID: 11400000, guid: e5657ed91489479b964723d0e2392538, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$25n+12p$ is the sum of twenty-five times $n$ and twelve times $p$."
-  - "Minus 15 makes it fifteen less than that sum."
-  - "In words: Fifteen less than the sum of twenty-five times n and twelve times p."
+  - A constant term has no variable.
+  - Here it is $18$.

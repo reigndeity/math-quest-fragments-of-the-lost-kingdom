@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_200
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$92$"
-  - "$52$"
-  - "$24$"
-  - "$32$"
-  correctIndex: 3
+  - "$4(x^2-6)$"
+  - "$4x^2-6$"
+  - "$4(x-6)^2$"
+  - "$(4x)^2-6$"
+  correctIndex: 0

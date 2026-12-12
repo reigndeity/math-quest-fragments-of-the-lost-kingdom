@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Eleven subtracted from the product of a number $x$ and negative three.
-  answer: {fileID: 11400000, guid: 2bc7307eeea8430d9e21169ef37b6e7c, type: 2}
+  question: "Translate the phrase \"The quotient of three times the difference between $x$ and $y$, and the square of their sum\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: a3b0faf0b8fb5054a31b53e587ce5204, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $-3x-11$.
+  - "Three times the difference between $x$ and $y$ is $3(x-y)$; the square of their sum is $(x+y)^2$. The quotient puts the first over the second."
+  - "So the expression is $\\frac{3(x-y)}{(x+y)^2}$."

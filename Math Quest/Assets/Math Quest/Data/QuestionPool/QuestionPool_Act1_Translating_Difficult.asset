@@ -13,6 +13,30 @@ MonoBehaviour:
   m_Name: QuestionPool_Act1_Translating_Difficult
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionWeightedPoolResource
   entries:
+  - question: {fileID: 11400000, guid: f3c4c95491f95eaaa66de60153d6bedd, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 0f309d319ff85f12a7ffef03c927609f, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: a577b52eb6d85d2193af88efa8082e5b, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 0082061410625a7fb085225ca14f0379, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 2f1b581e110d422293dba12855c42903, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 130e50719d9b4ff5ae72b78975003a5c, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: ee16d2b5f15c425e9ab9e427db8302e4, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: bbbc8d41fc4f5f31a90ee7f18a305e58, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 5f246fab91755ca8a5beefb17faa9cbb, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: d4d427bb91f55b328a53c779e3350742, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: cc5386550e445c0baed0972f6149b989, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 7a87351cf1b15a3eaa1b1d5ccf964be4, type: 2}
+    weight: 1
   - question: {fileID: 11400000, guid: ff474744ffa25d259fc4d4e4d5e6e5c8, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 4c3778673cb35e4f8c9b903ff8dfe958, type: 2}
@@ -42,8 +66,6 @@ MonoBehaviour:
   - question: {fileID: 11400000, guid: 402cb56795004a2ea6b0aff0320f829c, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: b28e7f9c4cd14a129bdd3b549f548962, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: c3c8e7d96dbc4fa5a23ff5453144b005, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 4f6d3410b59248f286401adf09e24d60, type: 2}
     weight: 1
@@ -82,32 +104,6 @@ MonoBehaviour:
   - question: {fileID: 11400000, guid: 99a1fcdf84e141b791b8961be6d35fde, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 32d8cee813a14f6293ad5d694d54cbe0, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: ad62c59ea12f4287b4d51b0ccb06628c, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: f4d15e5bda8648be901d42256a07668c, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 7a58f92e42514d96842c91abeb9dacb4, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 6d23c49ec79c4ec588a0fd9b5bc975d1, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: a77da88803b14ee0b53199b36e5f04c6, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 994d7afb05f84eccb9294e0ca023db52, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 6ca3c887e3bf4aa296d66304a583557d, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: aedcdf5fc9d14249a0fc0023892ba654, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 7be558bd54fe42a5be97529798b1cf4d, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 51609eb63e02417097ca3adfd0b6b67c, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 4aacbd816f4f4a67af520f2af378f023, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: e0c1ae9a09ae4ddeb331b79118a2b332, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: d29488d76b5e5dbaa75a02f835e37760, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 7156ce87ed165264b820d24c857c0f5f, type: 2}
     weight: 1

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_127
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$4x-\\frac{5}{3}$"
-  - "$\\frac{4x-5}{3}$"
-  - "$\\frac{4(x-5)}{3}$"
-  - "$\\frac{4(x+5)}{3}$"
-  correctIndex: 2
+  - "$-68$"
+  - "$92$"
+  - "$-52$"
+  - "$-88$"
+  correctIndex: 3

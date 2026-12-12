@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3x^3-5x^2+4x-9$ when $x=2$."
-  answer: {fileID: 11400000, guid: 2fe9f3f52ec1536da2b3f8264649269d, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Identify the coefficient of the term with the highest degree in $8y^2-5y^5+3y$."
+  answer: {fileID: 11400000, guid: 280a0218013c507fa07e1d10ee2c672c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $x$ with $2$: $3(2)^3-5(2)^2+4(2)-9$."
-  - "$24-20+8-9=3$."
+  - "The degree of a term is its exponent."
+  - "$-5y^5$ has the highest degree, 5, so the coefficient is $-5$."

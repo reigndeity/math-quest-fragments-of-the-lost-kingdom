@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "How many terms are in the expression $15y^6-8y^4+3y^2-12$?"
-  answer: {fileID: 11400000, guid: ebcd3185c115507e874c3e8589e931fa, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Three times the sum of a number $c$ and 9, divided by 4\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: e5a10ff5d7515ef994046863c4030ce9, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Terms are the parts separated by $+$ and $-$ signs."
-  - "$15y^6$, $-8y^4$, $3y^2$ and $-12$ make 4 terms."
+  - "Three times the sum of $c$ and 9 is $3(c+9)$."
+  - "Divided by 4 puts it over 4: $\\frac{3(c+9)}{4}$."

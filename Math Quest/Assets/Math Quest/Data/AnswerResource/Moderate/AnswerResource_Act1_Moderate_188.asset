@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_188
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$8w^3$"
-  - "$12w$"
-  - "$-30$"
-  - "$-15w^2$"
-  correctIndex: 3
+  - "$26$"
+  - "$62$"
+  - "$134$"
+  - "$44$"
+  correctIndex: 0

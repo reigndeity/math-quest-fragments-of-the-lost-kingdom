@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quotient of a number $x$ and three, increased by the product of two and the number\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: ffa9b8caa13d54d9b863259ea708fc8f, type: 2}
+  question: "Translate the phrase \"Four times the square of the difference between a number $x$ and six, decreased by twice the cube of the number\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 9a64b97e8cdb547593768311e54c097c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The quotient of $x$ and three is $\\frac{x}{3}$; the product of two and $x$ is $2x$."
-  - "Increased by means add them."
-  - "So the expression is $\\frac{x}{3}+2x$."
+  - "The square of the difference between $x$ and six, four times, is $4(x-6)^2$. Twice the cube of the number is $2x^3$; decreased by subtracts it."
+  - "So the expression is $4(x-6)^2-2x^3$."

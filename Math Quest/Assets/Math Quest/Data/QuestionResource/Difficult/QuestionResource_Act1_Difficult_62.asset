@@ -15,15 +15,16 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $7(x^2+2y)-3$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 18b9acb448bd4109a607728f184ac8fa, type: 2}
+  question: Three times the cube of the difference of $p$ and $q$, decreased by the
+    quotient of eight less than the product of seven and $p$, and the sum of $q$
+    and four.
+  answer: {fileID: 11400000, guid: ede44e607c8b44e59edef9f283c1bd66, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$x^2+2y$ is the sum of the square of $x$ and twice $y$, and the 7 multiplies all of it."
-  - "Minus 3 makes it three less than that."
-  - "In words: Three less than seven times the sum of the square of x and twice y."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $3(p-q)^3-\frac{7p-8}{q+4}$.

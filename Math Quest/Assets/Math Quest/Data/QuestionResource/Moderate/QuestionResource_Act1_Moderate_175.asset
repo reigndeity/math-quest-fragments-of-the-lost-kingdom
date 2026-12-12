@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $19x^2-14x^5+6x-1$, identify the coefficient of the linear term."
-  answer: {fileID: 11400000, guid: 6398b2d2033d5b1aae28cec919b72eee, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $4x^2+3y-8$ when $x=3$ and $y=5$."
+  answer: {fileID: 11400000, guid: b6ecd7d249945072a20f5fa64b651dab, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The linear term has the variable to the power 1. Here it is $6x$."
-  - "So the coefficient is 6."
+  - "Replace $x$ with $3$ and $y$ with $5$: $4(3)^2+3(5)-8$."
+  - "$36+15-8=43$."

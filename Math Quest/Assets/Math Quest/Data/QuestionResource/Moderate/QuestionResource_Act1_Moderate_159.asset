@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The product of negative seven and the cube of $y$, decreased by fourteen\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 9b7e37ff9cea51e8a6fe4bf3acef9241, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $4x^2y-3xy^2$ when $x=2$ and $y=3$.
+  answer: {fileID: 11400000, guid: 51f7499bfe124339b0591eff35b7ede5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The product of negative seven and the cube of $y$ is $-7y^3$."
-  - "Decreased by fourteen takes 14 away: $-7y^3-14$."
+  - "Replace $x$ with $2$ and $y$ with $3$: $4(2)^2(3)-3(2)(3)^2$."
+  - "$48-54=-6$."

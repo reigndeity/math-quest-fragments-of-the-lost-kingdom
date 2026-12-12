@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $12+7m$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 607a79c3099549b28f22b6e97114cec0, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $9a+4b-10$ when $a=2$ and $b=3$.
+  answer: {fileID: 11400000, guid: 13b0eb35f7934679b818af7deab56704, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$7m$ is the product of 7 and a number $m$."
-  - "The plus sign makes it the sum of 12 and that product."
-  - "In words: The sum of 12 and the product of 7 and a number m."
+  - "Replace $a$ with $2$ and $b$ with $3$: $9(2)+4(3)-10$."
+  - "$18+12-10=20$."

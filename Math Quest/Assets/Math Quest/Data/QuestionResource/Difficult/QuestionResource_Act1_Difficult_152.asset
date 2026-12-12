@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Four times the square of the difference between a number $x$ and six, decreased by twice the cube of the number\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 9a64b97e8cdb547593768311e54c097c, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $15x^5-8x^3y+6y^2-12x+31$, what is the constant term?"
+  answer: {fileID: 11400000, guid: a6dcb0d3e9555603b3452cb917fe07a1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The square of the difference between $x$ and six, four times, is $4(x-6)^2$."
-  - "Twice the cube of the number is $2x^3$; decreased by subtracts it."
-  - "So the expression is $4(x-6)^2-2x^3$."
+  - "The constant term is the term with no variable."
+  - "In $15x^5-8x^3y+6y^2-12x+31$ it is $31$."

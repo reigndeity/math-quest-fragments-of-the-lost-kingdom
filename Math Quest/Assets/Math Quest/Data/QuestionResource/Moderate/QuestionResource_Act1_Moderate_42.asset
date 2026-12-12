@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3(a+4b)$ when $a=6$ and $b=-2$.
-  answer: {fileID: 11400000, guid: a220de5cc07b486a85674b846f06c56d, type: 2}
+  question: Evaluate $4c-5d+6$ when $c=2$ and $d=2$.
+  answer: {fileID: 11400000, guid: 32c4dbedca0b458f9b0eef4ecd5dab79, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $a$ with $6$ and $b$ with $-2$: $3(6+4(-2))$."
-  - "Inside the bracket: $-2$. Then $3(-2)=-6$."
+  - "Replace $c$ with $2$ and $d$ with $2$: $4(2)-5(2)+6$."
+  - "$8-10+6=4$."

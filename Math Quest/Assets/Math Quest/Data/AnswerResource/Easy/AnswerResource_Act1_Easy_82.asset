@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_82
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "c-11"
-  - "11c"
-  - "c+11"
-  - "11-c"
-  correctIndex: 2
+  - "$19$"
+  - "$18$"
+  - "$3$"
+  - "$88$"
+  correctIndex: 0

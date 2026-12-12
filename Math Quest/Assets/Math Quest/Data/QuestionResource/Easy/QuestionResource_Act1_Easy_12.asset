@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $3x-5y+6$, what is the numerical coefficient of $y$?"
-  answer: {fileID: 11400000, guid: 72779addbc7552a09f3339b1495e595a, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $x+8$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 4128d6a1fae054ccacd4a04d1d65a1d5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $3x-5y+6$, the coefficient of $y$ is $-5$. Keep the sign."
+  - "The plus sign adds 8 to $x$."
+  - "In words: eight more than a number $x$."

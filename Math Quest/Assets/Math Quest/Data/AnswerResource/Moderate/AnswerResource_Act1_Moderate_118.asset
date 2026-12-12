@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_118
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "6"
-  - "-6"
-  - "11"
-  - "3"
-  correctIndex: 1
+  - "$w+\\frac{7}{3}$"
+  - "$\\frac{w}{3}+7$"
+  - "$\\frac{w+7}{3}$"
+  - "$\\frac{3}{w+7}$"
+  correctIndex: 2

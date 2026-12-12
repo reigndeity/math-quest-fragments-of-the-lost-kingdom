@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Seven less than four times a number $n$.
-  answer: {fileID: 11400000, guid: f1ee700b84d047ab960417b2d4531c92, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $-3p^3+5p$ when $p=-2$."
+  answer: {fileID: 11400000, guid: 6273ca2126e95cbea33491589ab2d480, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $4n-7$.
+  - "Replace $p$ with $-2$: $-3(-2)^3+5(-2)$."
+  - "$24-10=14$."

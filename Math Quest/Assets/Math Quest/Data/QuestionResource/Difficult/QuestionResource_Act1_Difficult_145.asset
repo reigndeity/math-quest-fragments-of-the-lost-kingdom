@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $6m^3n-9m^2+4mn^2-7n+15$, what is the constant term?"
-  answer: {fileID: 11400000, guid: 7a1b18661e5152a1a60f63849c584f54, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $-p^2+4pq-2q^2$ when $p=-3$ and $q=-2$."
+  answer: {fileID: 11400000, guid: bf7c3a92da8258a2a802c73f835f1a8d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The constant term is the term with no variable."
-  - "In $6m^3n-9m^2+4mn^2-7n+15$ it is $15$."
+  - "Replace $p$ with $-3$ and $q$ with $-2$: $-(-3)^2+4(-3)(-2)-2(-2)^2$."
+  - "$-9+24-8=7$."

@@ -9,26 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
   m_Name: AnswerResource_Act1_Difficult_15
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: quot
-    math: "$\\frac{5m}{m+2}$"
-  - id: plus
-    math: "$+$"
-  - id: br
-    math: "$(n-6)$"
-  - id: minus
-    math: "$-$"
-  - id: brRev
-    math: "$(6-n)$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - quot
-    - plus
-    - br
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
+  correctValue: 21
+  alternateValues: []

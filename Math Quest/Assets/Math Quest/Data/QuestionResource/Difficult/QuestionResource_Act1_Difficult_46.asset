@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Components of Algebraic Expressions
-  question: In the expression $6+5w$, what is the coefficient of $w$?
-  answer: {fileID: 11400000, guid: 7bc3925726914afda9ea2af7efb93313, type: 2}
+  question: "What is the constant term in the expression below? $-\\frac{4x^2}{3}+7x-15$"
+  answer: {fileID: 11400000, guid: ddb4111b99bf5ca6a510a980a53a7d98, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $5w$ it is $5$.
+  - A constant term has no variable.
+  - Only $-15$ qualifies.

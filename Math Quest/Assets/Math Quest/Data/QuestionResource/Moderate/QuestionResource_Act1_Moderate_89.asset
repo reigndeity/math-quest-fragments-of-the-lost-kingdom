@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $2p-\\frac{1}{3}p$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 5be8be6807eb4b9d9fec78dbf49b8a1e, type: 2}
+  topic: Components of Algebraic Expressions
+  question: Identify the coefficient of the term with the highest degree in the expression
+    $3w-9w^4+6v$.
+  answer: {fileID: 11400000, guid: 3e1dcce6dd71419a8d117e50e7b4bba5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "$2p$ is twice a number $p$ and $\\frac{1}{3}p$ is one-third of $p$."
-  - "The minus sign makes it their difference."
-  - "In words: The difference between twice a number p and one-third of p."
+  - The highest degree is the largest exponent on the variable.
+  - That term's coefficient is $-9$ (keep its sign).

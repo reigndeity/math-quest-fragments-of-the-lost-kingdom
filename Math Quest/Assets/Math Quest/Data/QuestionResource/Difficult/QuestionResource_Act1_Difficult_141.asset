@@ -15,16 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Three times the cube of the sum of $m$ and $n$, decreased by the quotient of the difference between their squares and six\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: c35a18ad059f54c9abe009e0a55bfc84, type: 2}
+  question: "Translate the phrase \"The quotient of the sum of the cubes of two numbers $x$ and $y$ and the square of their difference\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 20aff60daa2f5be991eaf997352c00f1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Three times the cube of the sum of $m$ and $n$ is $3(m+n)^3$."
-  - "The difference between their squares, over six, is $\\frac{m^2-n^2}{6}$."
-  - "Decreased by means subtract it."
-  - "So the expression is $3(m+n)^3-\\frac{m^2-n^2}{6}$."
+  - "The sum of the cubes is $x^3+y^3$; the square of their difference is $(x-y)^2$. The quotient puts the first over the second."
+  - "So the expression is $\\frac{x^3+y^3}{(x-y)^2}$."

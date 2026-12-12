@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Twelve more than a number $s$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 99a5100549c055038114fe8628a9f7b9, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the term $-18abc$, what is the coefficient?
+  answer: {fileID: 11400000, guid: b3a27d3ed67340f494785ccf2d30b734, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "More than means add."
-  - "Twelve more than $s$ is $s+12$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $-18abc$ it is $-18$.

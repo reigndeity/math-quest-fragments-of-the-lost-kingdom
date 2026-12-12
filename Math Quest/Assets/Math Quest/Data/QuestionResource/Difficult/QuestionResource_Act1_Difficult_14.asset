@@ -14,10 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The square of three less than twice a number $x$, decreased by four times
-    $y$.
-  answer: {fileID: 11400000, guid: cbba634d3267577188582530bb76454d, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2x^2-3xy+4y^2$ when $x=3$ and $y=-2$.
+  answer: {fileID: 11400000, guid: 1f8acfba75b44e9ca51beb8f9d554433, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -25,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $(2x-3)^2-4y$.
+  - "Replace $x$ with $3$ and $y$ with $-2$: $2(3)^2-3(3)(-2)+4(-2)^2$."
+  - "$18+18+16=52$."

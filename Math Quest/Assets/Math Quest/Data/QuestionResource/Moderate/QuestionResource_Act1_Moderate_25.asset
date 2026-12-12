@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The product of 6 and a number $p$, decreased by 12.
-  answer: {fileID: 11400000, guid: 158c00af0de24065b18496cb849e544f, type: 2}
+  question: 'Translate: "Ten more than three times a number $q$"'
+  answer: {fileID: 11400000, guid: 993d7040405143a492466f333a801aea, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
   - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $6p-12$.
+  - The expression is $3q+10$.

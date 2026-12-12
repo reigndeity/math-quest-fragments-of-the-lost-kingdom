@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the term $-q$, what is the coefficient?
-  answer: {fileID: 11400000, guid: c2931a8d91d24b438941c77e77077304, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $(3x-4)^2-5y$ when $x=4$ and $y=-3$.
+  answer: {fileID: 11400000, guid: ef444110016d4cbea9a0130e7ed8f993, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-q$ it is $-1$.
+  - "Replace $x$ with $4$ and $y$ with $-3$: $(3(4)-4)^2-5(-3)$."
+  - "$64+15=79$."

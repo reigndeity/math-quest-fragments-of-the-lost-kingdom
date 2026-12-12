@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quantity thirty-six times a number $a$ to the fifth power, minus twelve times another number $b$ to the fourth power, plus four times a third number $c$, plus nine, all divided by the quantity a fourth number $d$ squared plus four\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: a9ffb0984fda4fe8937d76a46227fa56, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2x^2y-3xy^2+4y^3$ when $x=-2$ and $y=3$.
+  answer: {fileID: 11400000, guid: 073138298a9a41c089d3ab97fbd7bab9, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The top is $36a^5-12b^4+4c+9$ and the bottom is $d^2+4$."
-  - "All divided by means the whole top goes over the whole bottom."
-  - "So the expression is $\\frac{36a^5-12b^4+4c+9}{d^2+4}$."
+  - "Replace $x$ with $-2$ and $y$ with $3$: $2(-2)^2(3)-3(-2)(3)^2+4(3)^3$."
+  - "$24+54+108=186$."

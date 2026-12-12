@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $m^3-n^3+m^2n$ when $m=-1$ and $n=3$.
-  answer: {fileID: 11400000, guid: 4e42c706dd794e01b9dc87ee22925377, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The quantity thirty-six times a number $a$ to the fifth power, minus twelve times another number $b$ to the fourth power, plus four times a third number $c$, plus nine, all divided by the quantity a fourth number $d$ squared plus four\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: a9ffb0984fda4fe8937d76a46227fa56, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $m$ with $-1$ and $n$ with $3$: $(-1)^3-3^3+(-1)^2(3)$."
-  - "$-1-27+3=-25$."
+  - "The top is $36a^5-12b^4+4c+9$ and the bottom is $d^2+4$. All divided by means the whole top goes over the whole bottom."
+  - "So the expression is $\\frac{36a^5-12b^4+4c+9}{d^2+4}$."

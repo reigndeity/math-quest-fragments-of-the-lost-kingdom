@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
   - id: t1
-    math: "$\\frac{y}{5}$"
+    math: "$\\frac{k}{4}$"
   - id: t2
-    math: "$8$"
+    math: "$9$"
   - id: plus
     math: "$+$"
   - id: minus
     math: "$-$"
   - id: d1
-    math: "$\\frac{5}{y}$"
+    math: "$\\frac{4}{k}$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 

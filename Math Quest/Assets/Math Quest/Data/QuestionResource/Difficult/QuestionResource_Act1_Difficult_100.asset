@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3pq^3+(p-8)^2$ when $p=2$ and $q=-3$.
-  answer: {fileID: 11400000, guid: 94ce84b3ffaa4eff921cbb280d9070f2, type: 2}
+  question: Evaluate $\frac{4p^2q-r^2}{3p+q}$ when $p=-2$, $q=3$ and $r=-4$.
+  answer: {fileID: 11400000, guid: 19fce05fd8e84d54936e663f6503e878, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $p$ with $2$ and $q$ with $-3$: $3(2)(-3)^3+(2-8)^2$."
-  - "$-162+36=-126$."
+  - "Replace $p$ with $-2$, $q$ with $3$ and $r$ with $-4$: $\\frac{4(-2)^2(3)-(-4)^2}{3(-2)+3}$."
+  - "The top is $32$ and the bottom is $-3$, so $32\\div (-3)=-\\frac{32}{3}$."

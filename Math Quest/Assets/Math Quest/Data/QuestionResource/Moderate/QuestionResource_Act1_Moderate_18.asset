@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $5m-3n^2$ when $m=6$ and $n=2$.
-  answer: {fileID: 11400000, guid: 17bdec93ea2552479f3b532b87f52d8a, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $4a-6b+5$, what is the numerical coefficient of $a$?"
+  answer: {fileID: 11400000, guid: 071208b13d254159b899d7a725287f76, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - 'Replace $m$ with 6 and $n$ with 2: $5(6)-3(2)^2$.'
-  - $30-12=18$.
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $4a-6b+5$, the coefficient of $a$ is $4$."

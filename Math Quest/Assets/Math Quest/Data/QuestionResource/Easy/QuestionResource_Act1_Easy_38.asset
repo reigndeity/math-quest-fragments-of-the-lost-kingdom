@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $5a$ when $a=4$.
-  answer: {fileID: 11400000, guid: dda45f54555a495e9aaab39dac0c1a47, type: 2}
+  question: Evaluate $4m+6$ when $m=5$.
+  answer: {fileID: 11400000, guid: c22c9d32dbb04f24ab33f78a004b8d64, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $a$ with $4$: $5(4)$."
-  - "That makes $20$."
+  - "Replace $m$ with $5$: $4(5)+6$."
+  - "$20+6=26$."

@@ -9,8 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Difficult_138
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
-  correctValue: -14
-  alternateValues: []
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "$\\frac{(x-y)^2}{5(x+y)}$"
+  - "$\\frac{5(x+y)}{x^2-y^2}$"
+  - "$\\frac{x^2-y^2}{5(x+y)}$"
+  - "$\\frac{x^2-y^2}{5x+y}$"
+  correctIndex: 2

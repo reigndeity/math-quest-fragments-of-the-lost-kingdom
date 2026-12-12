@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $5s$ when $s=4$.
-  answer: {fileID: 11400000, guid: 17248ac220d6597ab179df3be6c08ff0, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $8x+11$, what is the literal coefficient?"
+  answer: {fileID: 11400000, guid: 3dd0ac8358564c638bc8cc836174e1a2, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - $5s$ means 5 times $s$.
-  - $5(4)=20$.
+  - "The literal coefficient is the letter (variable) in a term."
+  - "In $8x+11$ it is $x$."

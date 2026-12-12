@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: "Given the expression $17+3q$, what is the constant term?"
-  answer: {fileID: 11400000, guid: 957bc534e85056688afd3d1997a9b54f, type: 2}
+  question: In the term $-15abc$, what is the coefficient?
+  answer: {fileID: 11400000, guid: efa3191562874a46af8d2b397b4ccd4a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The constant term is the term with no variable."
-  - "In $17+3q$ it is $17$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $-15abc$ it is $-15$.

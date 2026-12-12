@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "The difference between twice a number $f$ and nine"'
-  answer: {fileID: 11400000, guid: 5b7ccec0da2846288afaa54a09826fbd, type: 2}
+  question: "Translate the phrase \"Six less than a number $c$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: a20af83e45cc5a63a888242689766406, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $2f-9$.
+  - "Less than flips the order."
+  - "Six less than $c$ is $c-6$, not $6-c$."

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_119
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "3 terms"
-  - "5 terms"
-  - "4 terms"
-  - "6 terms"
-  correctIndex: 2
+  - "6"
+  - "15"
+  - "2"
+  - "-6"
+  correctIndex: 3

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $7a^2-4ab+2b^2$ when $a=2$ and $b=-3$."
-  answer: {fileID: 11400000, guid: 24ef6b3272555ef2b2e416ffa83219ee, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the expression $12x^4-8x^2+5x-3$, identify the coefficient of $x^2$.
+  answer: {fileID: 11400000, guid: b516c291acdf4663af40ca5e42ee061a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $a$ with $2$ and $b$ with $-3$: $7(2)^2-4(2)(-3)+2(-3)^2$."
-  - "$28+24+18=70$."
+  - Find the term with $x^2$ and read the number in front of it, sign included.
+  - The coefficient is $-8$.

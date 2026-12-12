@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $5-3a+2ab-b$, what is the coefficient of the term $ab$?
-  answer: {fileID: 11400000, guid: da83a2b05c084389b547db4fb2e02c40, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $\frac{m^2-n^2}{m+n}+m^3$ when $m=-2$ and $n=5$.
+  answer: {fileID: 11400000, guid: eba8abcb56e550cb8820f52902867bef, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $2ab$ it is $2$.
+  - "Replace the letters: $\\frac{(-2)^2-5^2}{-2+5}+(-2)^3$."
+  - "Simplify: $\\frac{4-25}{3}+(-8)=-7-8=-15$."

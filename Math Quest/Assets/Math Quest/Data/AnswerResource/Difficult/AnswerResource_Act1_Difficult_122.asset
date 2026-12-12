@@ -13,26 +13,25 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_122
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$6x$"
-  - id: t2
-    math: "$x^2$"
-  - id: plus
-    math: "$+$"
+  - id: a
+    math: "$3(m+n)^3$"
   - id: minus
     math: "$-$"
-  - id: d1
-    math: "$6x^2$"
+  - id: b
+    math: "$\\frac{m^2-n^2}{6}$"
+  - id: plus
+    math: "$+$"
+  - id: c
+    math: "$[3(m+n)]^3$"
+  - id: d
+    math: "$\\frac{(m-n)^2}{6}$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - plus
-    - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1
+    - a
+    - minus
+    - b
+  wordTiles: 0

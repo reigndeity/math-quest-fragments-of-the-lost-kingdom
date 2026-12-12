@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Five-sixths of a number $y$, decreased by three times a number $z$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 4ce250ce61455930973c32739255eda2, type: 2}
+  question: "Translate the phrase \"Seven less than the product of 8 and a number $m$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: c6422c55799e5073848d17641458aee0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Five-sixths of $y$ is $\\frac{5}{6}y$, and three times $z$ is $3z$."
-  - "Decreased by means subtract: $\\frac{5}{6}y-3z$."
+  - "The product of 8 and $m$ is $8m$."
+  - "Seven less than that takes 7 away: $8m-7$."

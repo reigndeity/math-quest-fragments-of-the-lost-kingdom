@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $\frac{m^2-n^2}{m+n}+m^3$ when $m=-2$ and $n=5$.
-  answer: {fileID: 11400000, guid: eba8abcb56e550cb8820f52902867bef, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $2n^2-\\frac{n}{4}$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 4bd660aacaa358efa3aaa4298a6b089f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - 'Replace the letters: $\frac{(-2)^2-5^2}{-2+5}+(-2)^3$.'
-  - $\frac{4-25}{3}+(-8)$.
-  - $-7-8=-15$.
+  - "$\\frac{n}{4}$ is the quotient of $n$ and 4, and $2n^2$ is twice the square of $n$. The quotient is taken away from $2n^2$, so it is subtracted from it."
+  - "In words: The quotient of a number n and 4, subtracted from twice the square of n."

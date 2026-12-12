@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $7d-14$, what is the constant term?"
-  answer: {fileID: 11400000, guid: 1989304b166a55f692835c3e523c51c1, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $b+24$ when $b=6$."
+  answer: {fileID: 11400000, guid: bdb921d654ec5ce9842fa779ddab4044, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The constant term is the term with no variable."
-  - "In $7d-14$ it is $-14$. The sign stays with the number."
+  - "Replace $b$ with $6$: $6+24$."
+  - "$6+24=30$."

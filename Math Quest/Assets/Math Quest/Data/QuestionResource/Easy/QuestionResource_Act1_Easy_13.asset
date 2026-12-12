@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $x+8$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 4128d6a1fae054ccacd4a04d1d65a1d5, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate the algebraic expression $4x-5$ when $x=3$.
+  answer: {fileID: 11400000, guid: 9771439eb4145a8391ec02e57b7907a0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The plus sign adds 8 to $x$."
-  - "In words: eight more than a number $x$."
+  - 'Replace $x$ with 3: $4(3)-5$.'
+  - $12-5=7$.

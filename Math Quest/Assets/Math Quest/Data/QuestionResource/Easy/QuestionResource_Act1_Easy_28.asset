@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $4a+6$ when $a=3$.
-  answer: {fileID: 11400000, guid: 4b4805092f38417e9e3e4c0f27283c9d, type: 2}
+  question: Evaluate $5k-6$ when $k=3$.
+  answer: {fileID: 11400000, guid: 71d7d2c9ec144c99899263b5ccea4bbe, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $a$ with $3$: $4(3)+6$."
-  - "$12+6=18$."
+  - "Replace $k$ with $3$: $5(3)-6$."
+  - "$15-6=9$."

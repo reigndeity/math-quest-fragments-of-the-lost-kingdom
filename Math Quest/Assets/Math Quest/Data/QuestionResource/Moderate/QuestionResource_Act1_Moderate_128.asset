@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The difference between four times a number $m$ and the square of $m$.
-  answer: {fileID: 11400000, guid: 5225da7b65844bf0a9d48933a744d5e6, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the expression $3y^5-8y^2+y-4$, identify the coefficient of $y^2$.
+  answer: {fileID: 11400000, guid: 4b9aa4f1b66b4f8db5f3663de65b37a0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $4m-m^2$.
+  - Find the term with $y^2$ and read the number in front of it, sign included.
+  - The coefficient is $-8$.

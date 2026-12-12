@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quotient of the cube of a number $n$ and 9, subtracted from 25\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 4673fa5bda0f5b27b2fb7af4c623385f, type: 2}
+  question: The product of negative four and the cube of $x$, increased by ten.
+  answer: {fileID: 11400000, guid: 3092979eee7e443eaeda220cf70e89e5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The quotient of the cube of $n$ and 9 is $\\frac{n^3}{9}$."
-  - "Subtracted from 25 means 25 comes first: $25-\\frac{n^3}{9}$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $-4x^3+10$.

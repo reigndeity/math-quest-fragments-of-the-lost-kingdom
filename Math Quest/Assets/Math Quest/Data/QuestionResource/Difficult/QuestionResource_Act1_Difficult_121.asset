@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Three times a number $x$ decreased by the quotient of the number and
-    4.
-  answer: {fileID: 11400000, guid: 39b9829046194862b80627e44382f261, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $5k^2+3k-9$ when $k=\\frac{1}{2}$."
+  answer: {fileID: 11400000, guid: f0048fb9f6515a76b06a2df37ae73b7c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3x-\frac{x}{4}$.
+  - "Replace $k$ with $\\frac{1}{2}$: $5(\\frac{1}{2})^2+3(\\frac{1}{2})-9$."
+  - "$\\frac{5}{4}+\\frac{3}{2}-9=-\\frac{25}{4}$, which is $-6.25$."

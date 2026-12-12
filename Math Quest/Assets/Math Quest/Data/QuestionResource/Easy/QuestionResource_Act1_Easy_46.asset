@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate the verbal phrase into an algebraic expression: "9 less than
-    a number $n$"'
-  answer: {fileID: 11400000, guid: 5d93e7b2f2b842a5856a12efe7c7aa10, type: 2}
+  topic: Components of Algebraic Expressions
+  question: What is the coefficient of $x$ in $10x-7$?
+  answer: {fileID: 11400000, guid: 62a1a30444b34c1f97620d74fb6adcb7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $n-9$.
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $10x$ the coefficient is $10$.

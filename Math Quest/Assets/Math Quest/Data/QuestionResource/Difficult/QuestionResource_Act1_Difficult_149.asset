@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $\\frac{3x^2y-2xy^2+y^3}{x+y}$ when $x=4$ and $y=-2$."
-  answer: {fileID: 11400000, guid: 2ca89cfb25725b51907005fad2a8f853, type: 2}
+  question: "Evaluate $3[2x^2-(4y-7)]$ when $x=-2$ and $y=3$."
+  answer: {fileID: 11400000, guid: aa4c3862fd9058f3a909c9edbb1d7e46, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $x$ with $4$ and $y$ with $-2$: $\\frac{3(4)^2(-2)-2(4)(-2)^2+(-2)^3}{4+(-2)}$."
-  - "The top is $-136$ and the bottom is $2$, so $-136\\div 2=-68$."
+  - "Replace $x$ with $-2$ and $y$ with $3$: $3[2(-2)^2-(4(3)-7)]$."
+  - "That makes $9$."

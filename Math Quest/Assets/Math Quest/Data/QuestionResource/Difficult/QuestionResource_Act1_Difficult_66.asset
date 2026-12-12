@@ -15,14 +15,15 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quantity a number $x$ raised to the fourth power, diminished by three, multiplied by the quantity twice the cube of the same number, increased by nine\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 3c60427c350b4c61b24d967dacfee315, type: 2}
+  question: Three times the square of the difference between $x$ and $y$, increased
+    by twice their product.
+  answer: {fileID: 11400000, guid: 8ee9eef1f18d4ca089d03f2ca931dfc7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The first quantity is $x^4-3$ and the second is $2x^3+9$."
-  - "Multiplied means the two brackets sit side by side: $(x^4-3)(2x^3+9)$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $3(x-y)^2+2xy$.

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_61
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "2c-9"
-  - "c-18"
-  - "2(c-9)"
-  - "2(9-c)"
-  correctIndex: 2
+  - "$22$"
+  - "$13$"
+  - "$66$"
+  - "$17$"
+  correctIndex: 3

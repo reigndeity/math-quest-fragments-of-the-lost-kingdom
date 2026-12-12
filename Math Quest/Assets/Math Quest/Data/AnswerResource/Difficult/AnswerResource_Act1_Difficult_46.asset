@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_46
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "5"
-  - "6"
-  - "11"
-  - "w"
+  - "-15"
+  - "7"
+  - "$-\\frac{4}{3}$"
+  - "15"
   correctIndex: 0

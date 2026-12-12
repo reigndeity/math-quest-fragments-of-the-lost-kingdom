@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $5r+2s-8$ when $r=4$ and $s=5$.
-  answer: {fileID: 11400000, guid: 0b514299621a44f1af6a2b1ef1f82f30, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The sum of a number $u$ and 19\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: d44d44b9cc9f59728a031a97770764ac, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $r$ with $4$ and $s$ with $5$: $5(4)+2(5)-8$."
-  - "$20+10-8=22$."
+  - "Sum means add."
+  - "The sum of $u$ and 19 is $u+19$."

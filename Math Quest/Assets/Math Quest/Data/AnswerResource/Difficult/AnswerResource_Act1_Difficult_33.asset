@@ -9,12 +9,29 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Difficult_33
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
-  options:
-  - "$3n(n^2-8)$"
-  - "$3n(8-n^2)$"
-  - "$3n+(n^2-8)$"
-  - "$3(n^2-8)$"
-  correctIndex: 0
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: a
+    math: "$6x^3$"
+  - id: minus
+    math: "$-$"
+  - id: b
+    math: "$2x^2$"
+  - id: plus
+    math: "$+$"
+  - id: c
+    math: "$6x^2$"
+  - id: d
+    math: "$2x^3$"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - a
+    - minus
+    - b
+  wordTiles: 0

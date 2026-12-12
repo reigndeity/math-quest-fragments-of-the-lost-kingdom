@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_87
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "5d-8"
-  - "8-5d"
-  - "5d+8"
-  - "5(d-8)"
-  correctIndex: 0
+  - "$s-12$"
+  - "$12s$"
+  - "$s+12$"
+  - "$12-s$"
+  correctIndex: 2

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $2p^2+3pq-5q^2$ when $p=4$ and $q=2$."
-  answer: {fileID: 11400000, guid: 522678f9d3e955078101e1d4f6ba2f8e, type: 2}
+  question: Evaluate $7(a-2b)$ when $a=6$ and $b=1$.
+  answer: {fileID: 11400000, guid: f59b9c341b894f98b39e2541811bd03f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $p$ with $4$ and $q$ with $2$: $2(4)^2+3(4)(2)-5(2)^2$."
-  - "$32+24-20=36$."
+  - "Replace $a$ with $6$ and $b$ with $1$: $7(6-2(1))$."
+  - "Inside the bracket: $4$. Then $7(4)=28$."

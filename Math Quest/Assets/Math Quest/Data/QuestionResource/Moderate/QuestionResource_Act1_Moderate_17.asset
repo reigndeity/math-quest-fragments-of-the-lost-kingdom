@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2(p+3q)$ when $p=5$ and $q=-1$.
-  answer: {fileID: 11400000, guid: 29de6645623d5ebb82eb44022fb92397, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: Classify the expression $2x^2+3x-5$ as monomial, binomial, or trinomial.
+  answer: {fileID: 11400000, guid: 2ba8d5808b084a69baf2b9dfededdd0f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - 'Replace $p$ with 5 and $q$ with $-1$: $2(5+3(-1))$.'
-  - $2(5-3)=2(2)=4$.
+  - A monomial has 1 term, a binomial 2 terms and a trinomial 3 terms.
+  - $2x^2+3x-5$ has 3 terms, so it is trinomial.

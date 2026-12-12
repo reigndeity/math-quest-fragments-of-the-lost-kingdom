@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $48x-y^3$ when $x=2$ and $y=3$."
-  answer: {fileID: 11400000, guid: d6287f99dcdb437d9fdee15b7b67a776, type: 2}
+  question: Evaluate $2a^2+3ab-b^2$ when $a=5$ and $b=2$.
+  answer: {fileID: 11400000, guid: 8dafc0dd2f1b485c902a8fb461bd9d35, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $2$ and $y$ with $3$: $48(2)-3^3$."
-  - "$96-27=69$."
+  - "Replace $a$ with $5$ and $b$ with $2$: $2(5)^2+3(5)(2)-2^2$."
+  - "$50+30-4=76$."

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3x^2y-2xy^2+5y^3$ when $x=-2$ and $y=3$."
-  answer: {fileID: 11400000, guid: 8c3a6cd97c4059b68918ee2f4d8ee148, type: 2}
+  question: "Evaluate $3a^2b-2ab^2+6$ when $a=2$ and $b=-3$."
+  answer: {fileID: 11400000, guid: d5f2fb7a953b52b08fbd1d3842fc1bca, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $-2$ and $y$ with $3$: $3(-2)^2(3)-2(-2)(3)^2+5(3)^3$."
-  - "$36+36+135=207$."
+  - "Replace $a$ with $2$ and $b$ with $-3$: $3(2)^2(-3)-2(2)(-3)^2+6$."
+  - "$-36-36+6=-66$."

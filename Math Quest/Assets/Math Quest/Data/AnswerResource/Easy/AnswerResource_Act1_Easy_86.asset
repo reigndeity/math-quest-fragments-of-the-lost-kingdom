@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_86
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "2s-4"
-  - "2s+4"
-  - "s+8"
-  - "2(s+4)"
-  correctIndex: 1
+  - "$u$"
+  - "$9$"
+  - "$4$"
+  - "$9u$"
+  correctIndex: 0

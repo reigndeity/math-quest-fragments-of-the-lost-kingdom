@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $6c+8d-5$ when $c=3$ and $d=2$.
-  answer: {fileID: 11400000, guid: 3added26fff943da9e8f0e06d5e279f9, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $u+22$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 2b3adeb9d9065ecba792cdd4716e5c4a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $c$ with $3$ and $d$ with $2$: $6(3)+8(2)-5$."
-  - "$18+16-5=29$."
+  - "The plus sign means a sum."
+  - "In words: the sum of $u$ and 22."

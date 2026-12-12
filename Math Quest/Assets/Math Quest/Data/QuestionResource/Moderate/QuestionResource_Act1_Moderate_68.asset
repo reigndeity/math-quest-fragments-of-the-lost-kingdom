@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2(3x-y)+4y$ when $x=5$ and $y=2$.
-  answer: {fileID: 11400000, guid: 96ed1ac46c87403dbec363004fb3bec7, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: Eight subtracted from the product of 3 and a number $b$.
+  answer: {fileID: 11400000, guid: 3436ccda9b3c58d19dd8a03050868f9e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $5$ and $y$ with $2$: $2(3(5)-2)+4(2)$."
-  - "$26+8=34$."
+  - The product of 3 and $b$ is $3b$.
+  - 'Eight subtracted from it: $3b-8$.'

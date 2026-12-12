@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: One-half of a number $p$, plus the cube of a different number $r$.
-  answer: {fileID: 11400000, guid: 28e34b4e6ed3459caca52ef681f3b5be, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms are in the algebraic expression $6x^4-3x^2+8x-1$?
+  answer: {fileID: 11400000, guid: 56ddd153b6c34c45814650849c1f7b5d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{p}{2}+r^3$.
+  - Terms are the parts separated by $+$ and $-$ signs.
+  - Counting them gives 4 terms.

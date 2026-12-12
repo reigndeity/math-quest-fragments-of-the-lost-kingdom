@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $7r^3+4s^2-2$ when $r=2$ and $s=-2$."
-  answer: {fileID: 11400000, guid: 77d9f736d811402b88870258724e8e77, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms does the expression $-8m^3+4m^2n-6mn^2+n^3-1$ contain?
+  answer: {fileID: 11400000, guid: f63a06fa7f574e98821b5e0ce3c9cd61, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $r$ with $2$ and $s$ with $-2$: $7(2)^3+4(-2)^2-2$."
-  - "$56+16-2=70$."
+  - Terms are the parts separated by $+$ and $-$ signs.
+  - Counting them gives 5 terms.

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5k^2+3k-9$ when $k=\\frac{1}{2}$."
-  answer: {fileID: 11400000, guid: f0048fb9f6515a76b06a2df37ae73b7c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Seven less than the product of the square of a number $x$ and the sum of that number and four\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: c0b35b7312b45478b7cb07791cfac180, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $k$ with $\\frac{1}{2}$: $5(\\frac{1}{2})^2+3(\\frac{1}{2})-9$."
-  - "$\\frac{5}{4}+\\frac{3}{2}-9=-\\frac{25}{4}$, which is $-6.25$."
+  - "The product of the square of $x$ and the sum of $x$ and four is $x^2(x+4)$. Seven less than that takes 7 away."
+  - "So the expression is $x^2(x+4)-7$."

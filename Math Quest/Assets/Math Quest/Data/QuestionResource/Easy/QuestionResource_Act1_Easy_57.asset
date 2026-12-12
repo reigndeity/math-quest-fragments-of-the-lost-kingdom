@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{1}{2}p+7$ as a verbal expression."
-  answer: {fileID: 11400000, guid: d193ff89840141bbb90225657b473b94, type: 2}
+  question: 'Translate: "The total of a number $t$ and twelve"'
+  answer: {fileID: 11400000, guid: 2088f8255a504e54931543b73e85706d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "$\\frac{1}{2}p$ is half a number $p$."
-  - "Plus 7 makes it seven more than that."
-  - "In words: Seven more than half a number p."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $t+12$.

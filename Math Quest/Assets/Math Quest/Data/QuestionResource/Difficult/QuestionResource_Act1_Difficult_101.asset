@@ -14,15 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $\frac{x^2}{4}-3(x-6)$ when $x=-4$.
-  answer: {fileID: 11400000, guid: a54940e52497454d806dbdf801ce1d5f, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The square of four less than three times a number $x$, decreased by the
+    quotient of six times $y$ and the quantity two more than $x$, all increased by
+    one-third the difference of $x$ and $y$.
+  answer: {fileID: 11400000, guid: d39da33dc4c34074a30ecea46ce43868, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $-4$: $\\frac{(-4)^2}{4}-3((-4)-6)$."
-  - "$4+30=34$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $(3x-4)^2-\frac{6y}{x+2}+\frac{x-y}{3}$.

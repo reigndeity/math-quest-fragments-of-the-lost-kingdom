@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $4p+5q$ when $p=1$ and $q=3$.
-  answer: {fileID: 11400000, guid: a42372b1ba6d45af84cc5f34cb649440, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $25-9r$, what is the constant term?"
+  answer: {fileID: 11400000, guid: d6fe518ae5ad5b1cad87f20f3fa7fc01, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $p$ with $1$ and $q$ with $3$: $4(1)+5(3)$."
-  - "$4+15=19$."
+  - "The constant term is the term with no variable."
+  - "In $25-9r$ it is $25$."

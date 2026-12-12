@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Seven less than the product of 8 and a number $m$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: c6422c55799e5073848d17641458aee0, type: 2}
+  question: Twelve more than the quotient of a number $n$ and 4.
+  answer: {fileID: 11400000, guid: 355e6344b424407d96f4e76eb2e31374, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The product of 8 and $m$ is $8m$."
-  - "Seven less than that takes 7 away: $8m-7$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{n}{4}+12$.

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Three times the sum of eight and the difference between a number $x$ to the fourth power and twice its square, all over four\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 841d8b85b6944d1f9a6c13a237f6d4c6, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2(m-n)^2+3mn$ when $m=-2$ and $n=5$.
+  answer: {fileID: 11400000, guid: 35b3d42af350482e92b2104023a6cd1a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The difference between $x^4$ and twice its square is $x^4-2x^2$; the sum with eight is $x^4-2x^2+8$."
-  - "Three times that, all over four: $\\frac{3(x^4-2x^2+8)}{4}$."
+  - "Replace $m$ with $-2$ and $n$ with $5$: $2((-2)-5)^2+3(-2)(5)$."
+  - "$98-30=68$."

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38a67493121d927458369348e77f5f07, type: 3}
+  m_Name: QuestionResource_Act1_Moderate_275
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
+  act: 1
+  difficulty: 1
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $8x-4y+3z$ when $x=\\frac{1}{2}$, $y=3$ and $z=-2$."
+  answer: {fileID: 11400000, guid: 5de5447c187e5d3fb2fc0622489cb275, type: 2}
+  askedByGuide: {fileID: 0}
+  explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
+  encourageDialogue:
+  - "Hmm. You really do see it."
+  tauntDialogue:
+  - "See? Names just tangle you up."
+  solutionDialogue:
+  - "Replace $x$ with $\\frac{1}{2}$, $y$ with $3$ and $z$ with $-2$: $8(\\frac{1}{2})-4(3)+3(-2)$."
+  - "$4-12-6=-14$."

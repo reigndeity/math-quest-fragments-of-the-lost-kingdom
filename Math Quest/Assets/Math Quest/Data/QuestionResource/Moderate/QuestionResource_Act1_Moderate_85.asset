@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $7(a-2b)$ when $a=6$ and $b=1$.
-  answer: {fileID: 11400000, guid: f59b9c341b894f98b39e2541811bd03f, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms are in the algebraic expression $3x^2-5x+7$?
+  answer: {fileID: 11400000, guid: 0b9b6f9e8df24913a2d3e2477215a09a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $6$ and $b$ with $1$: $7(6-2(1))$."
-  - "Inside the bracket: $4$. Then $7(4)=28$."
+  - Terms are the parts separated by $+$ and $-$ signs.
+  - Counting them gives 3 terms.

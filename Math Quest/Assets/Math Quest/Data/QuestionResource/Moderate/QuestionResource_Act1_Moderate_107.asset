@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{m^2}{3}-2p$ as a verbal expression."
-  answer: {fileID: 11400000, guid: ff0bf8562b9848919eedf0724c5b8f57, type: 2}
+  question: "Express $12+7m$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 607a79c3099549b28f22b6e97114cec0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "$\\frac{m^2}{3}$ is the quotient of the square of $m$ and 3."
-  - "Then $2p$, twice $p$, is taken away."
-  - "In words: The quotient of the square of m and 3, minus twice p."
+  - "$7m$ is the product of 7 and a number $m$. The plus sign makes it the sum of 12 and that product."
+  - "In words: The sum of 12 and the product of 7 and a number m."

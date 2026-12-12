@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: What is the coefficient of $x$ in $3x^2-5x+7$?
-  answer: {fileID: 11400000, guid: c1da69d5ad284f8792ac79461d40ccb0, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2a+5b-3$ when $a=5$ and $b=2$.
+  answer: {fileID: 11400000, guid: e9b8fe4ad68e4e0ea34556b31555a672, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-5x$ the coefficient is $-5$.
+  - "Replace $a$ with $5$ and $b$ with $2$: $2(5)+5(2)-3$."
+  - "$10+10-3=17$."

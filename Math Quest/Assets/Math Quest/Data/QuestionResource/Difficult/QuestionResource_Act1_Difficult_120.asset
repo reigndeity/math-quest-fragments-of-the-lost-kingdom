@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "The product of nine and the sum of a number $x$ and six."'
-  answer: {fileID: 11400000, guid: db7ec151a2054b008b276c4329a83c00, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $(a+b)^2-3ab$ when $a=6$ and $b=-2$."
+  answer: {fileID: 11400000, guid: 9b622ee2a8175181802de69b5b6e4b60, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $9(x+6)$.
+  - "Replace $a$ with $6$ and $b$ with $-2$: $(6+(-2))^2-3(6)(-2)$."
+  - "$16+36=52$."

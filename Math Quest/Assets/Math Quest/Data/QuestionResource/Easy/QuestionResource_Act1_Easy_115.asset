@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $7m-4n+3$ when $m=3$ and $n=2$.
-  answer: {fileID: 11400000, guid: 824fb374c1f141a983d018ad6bebe4e1, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $19-11f$, what is the numerical coefficient of $f$?"
+  answer: {fileID: 11400000, guid: f7619f7a955151f1ab35ae0e36e1cd44, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $m$ with $3$ and $n$ with $2$: $7(3)-4(2)+3$."
-  - "$21-8+3=16$."
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $19-11f$, the coefficient of $f$ is $-11$. Keep the sign."

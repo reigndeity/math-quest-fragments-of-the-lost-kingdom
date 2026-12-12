@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "Half of a number $z$"'
-  answer: {fileID: 11400000, guid: c9387fe8860946a497856fbe8ce59674, type: 2}
+  question: "Translate the phrase \"The sum of a number $p$ and 11\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 91f24f05150f5a89ab363d49ff11f7bd, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{z}{2}$.
+  - "Sum means add."
+  - "The sum of $p$ and 11 is $p+11$."

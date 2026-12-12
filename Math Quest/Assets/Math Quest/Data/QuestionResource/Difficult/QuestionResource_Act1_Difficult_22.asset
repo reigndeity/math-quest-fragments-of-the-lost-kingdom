@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $\frac{x^2}{3}-2(x-5)$ when $x=-3$.
-  answer: {fileID: 11400000, guid: 15290ba711a15df885377b50509e3097, type: 2}
+  question: "Evaluate $4m^2-3mn+n^2$ when $m=3$ and $n=-2$."
+  answer: {fileID: 11400000, guid: 18799e9a6a6f5a8d8c7bda57ae057251, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - 'Replace $x$ with $-3$: $\frac{(-3)^2}{3}-2(-3-5)$.'
-  - $\frac{9}{3}-2(-8)$.
-  - $3+16=19$.
+  - "Replace $m$ with $3$ and $n$ with $-2$: $4(3)^2-3(3)(-2)+(-2)^2$."
+  - "$36+18+4=58$."

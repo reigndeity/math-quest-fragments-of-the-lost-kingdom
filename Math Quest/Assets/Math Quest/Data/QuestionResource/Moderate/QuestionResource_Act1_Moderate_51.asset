@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3x^2-2y+5$ when $x=4$ and $y=6$.
-  answer: {fileID: 11400000, guid: c6bc6256d4904a97acdd9ba55eb70ebf, type: 2}
+  question: Evaluate $5p-3q+8$ when $p=2$ and $q=1$.
+  answer: {fileID: 11400000, guid: 9cfac749edc94eeb96df288deb471a73, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $x$ with $4$ and $y$ with $6$: $3(4)^2-2(6)+5$."
-  - "$48-12+5=41$."
+  - "Replace $p$ with $2$ and $q$ with $1$: $5(2)-3(1)+8$."
+  - "$10-3+8=15$."

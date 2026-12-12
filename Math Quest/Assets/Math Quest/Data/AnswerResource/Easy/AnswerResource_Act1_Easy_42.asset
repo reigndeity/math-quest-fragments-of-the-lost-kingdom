@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_42
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$8$"
-  - "$-8$"
-  - "$4$"
-  - "$10$"
-  correctIndex: 1
+  - "Binomial"
+  - "Trinomial"
+  - "Monomial"
+  - "Quadrinomial"
+  correctIndex: 2

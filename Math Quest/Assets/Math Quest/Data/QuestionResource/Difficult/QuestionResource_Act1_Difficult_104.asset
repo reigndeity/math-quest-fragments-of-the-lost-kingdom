@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: What is the constant term in the expression $-4x^2+9x-17$?
-  answer: {fileID: 11400000, guid: 8cc8d5d02e0547ff85a0d9bb2b25e28c, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms are there in the expression below? $-3(x+5)^2-y^6+7x-13$
+  answer: {fileID: 11400000, guid: d63f13f60fb849b1aaa28c45fdc55601, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - A constant term has no variable.
-  - Here it is $-17$.
+  - Terms are the parts separated by $+$ and $-$ signs.
+  - Counting them gives 4 terms.

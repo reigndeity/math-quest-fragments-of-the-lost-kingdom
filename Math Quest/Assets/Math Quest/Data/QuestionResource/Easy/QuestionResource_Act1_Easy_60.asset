@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: 'Identify the constant term in: $-5m+8$.'
-  answer: {fileID: 11400000, guid: eb7625155b6c49f2afd3eaa372933bb3, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate: "A number $r$ decreased by three"'
+  answer: {fileID: 11400000, guid: a1160d19aacf4a47bdb9a60921e7eee9, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - A constant term has no variable.
-  - In $-5m+8$ it is $8$ (keep its sign).
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $r-3$.

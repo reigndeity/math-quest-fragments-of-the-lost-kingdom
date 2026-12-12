@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_185
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "4 terms"
-  - "3 terms"
-  - "5 terms"
-  - "6 terms"
+  - "$\\frac{3(c+9)}{4}$"
+  - "$3c+\\frac{9}{4}$"
+  - "$\\frac{3c+9}{4}$"
+  - "$\\frac{4}{3(c+9)}$"
   correctIndex: 0

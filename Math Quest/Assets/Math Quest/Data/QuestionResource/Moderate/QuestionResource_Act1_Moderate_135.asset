@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Six more than the quotient of a number $n$ and 4\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 6c876c7e8e8b5ab8bc62a7c3aa09fe05, type: 2}
+  question: 'Translate to algebra: "Three times the sum of a number $a$ and 4."'
+  answer: {fileID: 11400000, guid: e0cb1e5383584724990b5f901e09fdb9, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The quotient of $n$ and 4 is $\\frac{n}{4}$."
-  - "Six more than that adds 6: $\\frac{n}{4}+6$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $3(a+4)$.

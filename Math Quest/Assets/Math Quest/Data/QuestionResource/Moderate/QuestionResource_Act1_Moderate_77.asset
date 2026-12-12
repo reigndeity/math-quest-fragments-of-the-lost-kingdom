@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $m^2+2mn-n^2$ when $m=6$ and $n=3$.
-  answer: {fileID: 11400000, guid: f965931f0ddd40789bd43b72f399286d, type: 2}
+  question: Evaluate $5m-3n^2$ when $m=6$ and $n=2$.
+  answer: {fileID: 11400000, guid: 17bdec93ea2552479f3b532b87f52d8a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $m$ with $6$ and $n$ with $3$: $6^2+2(6)(3)-3^2$."
-  - "$36+36-9=63$."
+  - 'Replace $m$ with 6 and $n$ with 2: $5(6)-3(2)^2$.'
+  - $30-12=18$.

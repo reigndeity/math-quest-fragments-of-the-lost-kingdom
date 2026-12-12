@@ -13,23 +13,24 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_62
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: three_less_than
-    math: "Three less than"
-  - id: seven_times
-    math: "seven times"
-  - id: the_sum_of_the_square_of_x_and_twice_y
-    math: "the sum of the square of x and twice y"
-  - id: three_more_than
-    math: "Three more than"
-  - id: the_difference_of_the_square_of_x_and_twice_y
-    math: "the difference of the square of x and twice y"
+  - id: t1
+    math: "$3(p-q)^3$"
+  - id: t2
+    math: "$\\frac{7p-8}{q+4}$"
+  - id: plus
+    math: "$+$"
+  - id: minus
+    math: "$-$"
+  - id: d1
+    math: "$3(p-q^3)$"
+  - id: d2
+    math: "$\\frac{7p}{q+4}-8$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - three_less_than
-    - seven_times
-    - the_sum_of_the_square_of_x_and_twice_y
-  wordTiles: 1
+    - t1
+    - minus
+    - t2

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5(3x-2y)+6y$ when $x=4$ and $y=5$."
-  answer: {fileID: 11400000, guid: 1bac8689661951dfbf3a80a43961d495, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The quotient of the cube of a number $d$ and 6, increased by 11\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: c4075549583b5541b08dde12dcc619aa, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $4$ and $y$ with $5$: $5(3(4)-2(5))+6(5)$."
-  - "$10+30=40$."
+  - "The quotient of the cube of $d$ and 6 is $\\frac{d^3}{6}$. Increased by 11 adds 11."
+  - "So the expression is $\\frac{d^3}{6}+11$."

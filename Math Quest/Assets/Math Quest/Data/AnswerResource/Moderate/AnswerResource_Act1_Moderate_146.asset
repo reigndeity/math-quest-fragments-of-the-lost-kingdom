@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_146
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$1$"
-  - "$-1$"
-  - "$5$"
-  - "$12$"
-  correctIndex: 1
+  - "$3x-\\frac{5}{2}$"
+  - "$\\frac{3x}{2}-5$"
+  - "$\\frac{5-3x}{2}$"
+  - "$\\frac{3x-5}{2}$"
+  correctIndex: 3

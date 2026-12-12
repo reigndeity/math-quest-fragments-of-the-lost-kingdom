@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $9x-4$ when $x=4$.
-  answer: {fileID: 11400000, guid: 6bfb00499b9a460fa69ece9e3eaa4a37, type: 2}
+  question: "Evaluate $4r+3$ when $r=5$."
+  answer: {fileID: 11400000, guid: 80ecb1c74d5d533ba49aa2b0d2eb4cf7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $x$ with $4$: $9(4)-4$."
-  - "$36-4=32$."
+  - "Replace $r$ with $5$: $4(5)+3$."
+  - "$20+3=23$."

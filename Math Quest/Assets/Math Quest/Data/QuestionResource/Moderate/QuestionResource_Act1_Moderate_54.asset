@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: How many terms are in the algebraic expression $6x^4-3x^2+8x-1$?
-  answer: {fileID: 11400000, guid: 56ddd153b6c34c45814650849c1f7b5d, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $7x-2y+9$ when $x=3$ and $y=5$.
+  answer: {fileID: 11400000, guid: 05c2d4dd166e47f5bc9a561fcb150d87, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 4 terms.
+  - "Replace $x$ with $3$ and $y$ with $5$: $7(3)-2(5)+9$."
+  - "$21-10+9=20$."

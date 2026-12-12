@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3m^3-4n^2+7n$ when $m=-2$ and $n=3$."
-  answer: {fileID: 11400000, guid: 29cf6448705353a2aa86eccc249158c7, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: Six less than the product of 9 and a number $k$.
+  answer: {fileID: 11400000, guid: c6220b79d5fa432ebfc6cf72c20de791, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $m$ with $-2$ and $n$ with $3$: $3(-2)^3-4(3)^2+7(3)$."
-  - "$-24-36+21=-39$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $9k-6$.

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $8x+11$, what is the literal coefficient?"
-  answer: {fileID: 11400000, guid: 3dd0ac8358564c638bc8cc836174e1a2, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $5a$ when $a=4$.
+  answer: {fileID: 11400000, guid: dda45f54555a495e9aaab39dac0c1a47, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The literal coefficient is the letter (variable) in a term."
-  - "In $8x+11$ it is $x$."
+  - "Replace $a$ with $4$: $5(4)$."
+  - "That makes $20$."

@@ -15,16 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The sum of the cube of twice a number $x$ and the quotient of the difference between the square of another number $y$ and nine, and the sum of the two numbers\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 041b273c1466549dbefe5f73e450cbdb, type: 2}
+  question: "Translate the phrase \"The quotient of the difference between the cubes of two numbers $x$ and $y$ and twice their sum\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 4ddb383857f35cf498d830452f50df36, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The cube of twice $x$ is $(2x)^3$."
-  - "The quotient of $y^2-9$ and the sum $x+y$ is $\\frac{y^2-9}{x+y}$."
-  - "The sum adds the two parts."
-  - "So the expression is $(2x)^3+\\frac{y^2-9}{x+y}$."
+  - "The difference between their cubes is $x^3-y^3$; twice their sum is $2(x+y)$. The quotient puts the first over the second."
+  - "So the expression is $\\frac{x^3-y^3}{2(x+y)}$."

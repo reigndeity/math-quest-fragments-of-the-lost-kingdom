@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $8+7w$, what is the coefficient of $w$?
-  answer: {fileID: 11400000, guid: ed23491ca97848b7bf5ec7bc85ae6d23, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $\frac{6m}{m+3}+(n-8)$ when $m=2$ and $n=-5$.
+  answer: {fileID: 11400000, guid: 70aba0a054e746ad960e9b72367ec021, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $7w$ it is $7$.
+  - "Replace $m$ with $2$ and $n$ with $-5$: $\\frac{6(2)}{2+3}+((-5)-8)$."
+  - "$\\frac{12}{5}-13=-\\frac{53}{5}$, which is $-10.6$."

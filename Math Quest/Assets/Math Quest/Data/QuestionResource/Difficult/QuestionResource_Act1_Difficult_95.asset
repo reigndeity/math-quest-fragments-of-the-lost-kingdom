@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Four times the quantity six more than a number $a$, decreased by the
-    quotient of $b$ and seven.
-  answer: {fileID: 11400000, guid: 060a1f477a124ec290a844e1fe625881, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $6p^3-2q^2+5$ when $p=2$ and $q=-3$."
+  answer: {fileID: 11400000, guid: 09c33e7a98e64884a91b131c706d2aac, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $4(a+6)-\frac{b}{7}$.
+  - "Replace $p$ with $2$ and $q$ with $-3$: $6(2)^3-2(-3)^2+5$."
+  - "$48-18+5=35$."

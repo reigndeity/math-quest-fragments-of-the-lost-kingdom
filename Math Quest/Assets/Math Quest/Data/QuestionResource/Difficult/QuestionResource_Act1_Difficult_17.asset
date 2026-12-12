@@ -15,16 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The product of twice $p$ and the cube of $q$, increased by half the difference
-    of $p$ and seven.
-  answer: {fileID: 11400000, guid: bdc32b933fbf56e48033354c21f52fc9, type: 2}
+  question: "Express $\\frac{m^2}{3}-2p$ as a verbal expression."
+  answer: {fileID: 11400000, guid: ff0bf8562b9848919eedf0724c5b8f57, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - The product of twice $p$ and the cube of $q$ is $2pq^3$.
-  - Half the difference of $p$ and seven is $\frac{p-7}{2}$.
-  - 'Increased by means add: $2pq^3+\frac{p-7}{2}$.'
+  - "$\\frac{m^2}{3}$ is the quotient of the square of $m$ and 3. Then $2p$, twice $p$, is taken away."
+  - "In words: The quotient of the square of m and 3, minus twice p."

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_29
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "-5"
-  - "1"
-  - "14"
-  - "x"
-  correctIndex: 2
+  - "9-2f"
+  - "2f-9"
+  - "2f+9"
+  - "2(f-9)"
+  correctIndex: 1

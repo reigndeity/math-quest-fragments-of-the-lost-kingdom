@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: Identify the coefficient of the term with the highest degree in the expression
-    $6m-4m^3+2n$.
-  answer: {fileID: 11400000, guid: be2133f6659b55af98969d20f9680d90, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $4x-2y+6$ when $x=5$ and $y=3$.
+  answer: {fileID: 11400000, guid: f653ce41cd0c4a3ba22e36e111ff672b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The degrees are 1, 3 and 1.
-  - The highest is $-4m^3$, so the coefficient is $-4$.
+  - "Replace $x$ with $5$ and $y$ with $3$: $4(5)-2(3)+6$."
+  - "$20-6+6=20$."

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $5m^2-4mn+n^2$ when $m=3$ and $n=2$.
-  answer: {fileID: 11400000, guid: 885904ed799442c190788569e7b5e187, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The product of negative three and the square of $x$, increased by eight.
+  answer: {fileID: 11400000, guid: e8a941ddaf4544ac9b361a28874e46a8, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $m$ with $3$ and $n$ with $2$: $5(3)^2-4(3)(2)+2^2$."
-  - "$45-24+4=25$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $-3x^2+8$.

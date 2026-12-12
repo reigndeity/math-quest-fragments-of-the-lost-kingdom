@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: What is the coefficient of $x$ in $7x+9$?
-  answer: {fileID: 11400000, guid: 71f8f8f109174d5c8eaff721e016c2b0, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3x+8$ when $x=2$.
+  answer: {fileID: 11400000, guid: afc77ec5d3914cd28c075dd8070eac1b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $7x$ the coefficient is $7$.
+  - "Replace $x$ with $2$: $3(2)+8$."
+  - "$6+8=14$."

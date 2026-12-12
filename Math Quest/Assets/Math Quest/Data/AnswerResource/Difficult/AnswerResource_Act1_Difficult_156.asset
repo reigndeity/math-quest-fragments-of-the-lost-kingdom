@@ -9,33 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Difficult_156
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: a
-    math: "$(2x)^3$"
-  - id: plus
-    math: "$+$"
-  - id: b
-    math: "$\\frac{y^2-9}{x+y}$"
-  - id: minus
-    math: "$-$"
-  - id: c
-    math: "$2x^3$"
-  - id: d
-    math: "$\\frac{y^2-9}{x-y}$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - a
-    - plus
-    - b
-  - tileIds:
-    - b
-    - plus
-    - a
-  wordTiles: 0
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "$\\frac{(x-y)^3}{2(x+y)}$"
+  - "$\\frac{x^3-y^3}{2(x+y)}$"
+  - "$\\frac{2(x+y)}{x^3-y^3}$"
+  - "$\\frac{x^3-y^3}{2x+y}$"
+  correctIndex: 1

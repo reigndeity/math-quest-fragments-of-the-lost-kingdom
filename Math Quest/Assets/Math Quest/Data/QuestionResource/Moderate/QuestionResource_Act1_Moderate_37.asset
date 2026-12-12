@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Eleven more than the quotient of a number $d$ and 2.
-  answer: {fileID: 11400000, guid: 1ef71fca404445cca7fd886b05bcf3a7, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $5r+2s-8$ when $r=4$ and $s=5$.
+  answer: {fileID: 11400000, guid: 0b514299621a44f1af6a2b1ef1f82f30, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{d}{2}+11$.
+  - "Replace $r$ with $4$ and $s$ with $5$: $5(4)+2(5)-8$."
+  - "$20+10-8=22$."

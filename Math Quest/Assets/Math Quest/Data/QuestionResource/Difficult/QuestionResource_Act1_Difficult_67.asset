@@ -15,15 +15,15 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quantity six times a number $d$ to the fourth power minus twelve times another number $e$ cubed plus five, all divided by the quantity three times that second number plus a third number $b$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: f45a224e702d415eb621b6764fdbf46e, type: 2}
+  question: 'Translate: "The quotient of five less than twice a number $n$ and the
+    sum of $n$ and three."'
+  answer: {fileID: 11400000, guid: 184f0c16bc2f47eeaf2c4f22b80a98fb, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The top is $6d^4-12e^3+5$ and the bottom is $3e+b$."
-  - "All divided by means the whole top goes over the whole bottom."
-  - "So the expression is $\\frac{6d^4-12e^3+5}{3e+b}$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{2n-5}{n+3}$.

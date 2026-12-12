@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Six less than the product of 9 and a number $k$.
-  answer: {fileID: 11400000, guid: c6220b79d5fa432ebfc6cf72c20de791, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: "How many terms are in the expression $8a^2-5ab+3b^2-7$?"
+  answer: {fileID: 11400000, guid: cde00ee1740b4ee38262bf58e4a91c26, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $9k-6$.
+  - "Terms are the parts separated by $+$ and $-$ signs."
+  - "$8a^2$, $-5ab$, $3b^2$ and $-7$ make 4 terms."

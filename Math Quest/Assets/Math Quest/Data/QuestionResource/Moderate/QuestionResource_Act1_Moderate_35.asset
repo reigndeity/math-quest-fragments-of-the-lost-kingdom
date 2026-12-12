@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: One-third of a number $p$, plus the cube of a different number $w$.
-  answer: {fileID: 11400000, guid: 23750681ed354464bd9e16ca0a8f2dfd, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $6c-3d+2$ when $c=3$ and $d=4$.
+  answer: {fileID: 11400000, guid: dd68234a2e3343b8bcb531427cbf5192, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{p}{3}+w^3$.
+  - "Replace $c$ with $3$ and $d$ with $4$: $6(3)-3(4)+2$."
+  - "$18-12+2=8$."

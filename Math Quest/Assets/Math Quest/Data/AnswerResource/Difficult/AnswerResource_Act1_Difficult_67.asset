@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_67
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$\\frac{6d^4-12e^3+5}{3e}+b$"
-  - "$\\frac{3e+b}{6d^4-12e^3+5}$"
-  - "$\\frac{6d^4-12e^3+5}{3e+b}$"
-  - "$\\frac{6d^4-12e^3}{3e+b}+5$"
+  - "$\\frac{5-2n}{n+3}$"
+  - "$2n-\\frac{5}{n+3}$"
+  - "$\\frac{2n-5}{n+3}$"
+  - "$\\frac{2n-5}{n}+3$"
   correctIndex: 2

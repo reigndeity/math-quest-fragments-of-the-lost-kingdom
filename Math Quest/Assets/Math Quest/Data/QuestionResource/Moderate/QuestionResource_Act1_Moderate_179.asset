@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $4m^3+2n^3$ when $m=2$ and $n=3$."
-  answer: {fileID: 11400000, guid: 4e9562b14b4f53b5ab47004a40d03ee0, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Six more than the quotient of a number $n$ and 4\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 6c876c7e8e8b5ab8bc62a7c3aa09fe05, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $m$ with $2$ and $n$ with $3$: $4(2)^3+2(3)^3$."
-  - "$32+54=86$."
+  - "The quotient of $n$ and 4 is $\\frac{n}{4}$."
+  - "Six more than that adds 6: $\\frac{n}{4}+6$."

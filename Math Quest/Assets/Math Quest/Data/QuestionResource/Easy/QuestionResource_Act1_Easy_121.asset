@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2a+5b-3$ when $a=5$ and $b=2$.
-  answer: {fileID: 11400000, guid: e9b8fe4ad68e4e0ea34556b31555a672, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Fifteen more than a number $g$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 30c5688bdcf75519a8db9b4b87a96c5d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $a$ with $5$ and $b$ with $2$: $2(5)+5(2)-3$."
-  - "$10+10-3=17$."
+  - "More than means add."
+  - "Fifteen more than $g$ is $g+15$."

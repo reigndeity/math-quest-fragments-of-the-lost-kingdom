@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $4xy-3x+y$ when $x=-3$ and $y=4$."
-  answer: {fileID: 11400000, guid: 4556f568e289519da1b50db92ddbf7de, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Three times the square of the difference between two numbers $x$ and $y$, increased by the quotient of their sum and twice their product\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: b0f1eed06fda51d78b1ba07982c31f9f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $-3$ and $y$ with $4$: $4(-3)(4)-3(-3)+4$."
-  - "$-48+9+4=-35$."
+  - "Three times the square of their difference is $3(x-y)^2$. The quotient of their sum and twice their product is $\\frac{x+y}{2xy}$; increased by adds it."
+  - "So the expression is $3(x-y)^2+\\frac{x+y}{2xy}$."

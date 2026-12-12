@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3x+8$ when $x=2$.
-  answer: {fileID: 11400000, guid: afc77ec5d3914cd28c075dd8070eac1b, type: 2}
+  question: "Evaluate $4w+5$ when $w=3$."
+  answer: {fileID: 11400000, guid: f4e7632ed03751758badc9b27678b5be, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $2$: $3(2)+8$."
-  - "$6+8=14$."
+  - "Replace $w$ with $3$: $4(3)+5$."
+  - "$12+5=17$."

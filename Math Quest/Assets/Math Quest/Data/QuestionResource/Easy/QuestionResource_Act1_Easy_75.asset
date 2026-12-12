@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "Twice a number $p$ plus seven"'
-  answer: {fileID: 11400000, guid: 027fcad90c1f4451a25302c7bf0332ce, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $15-5t$ when $t=2$.
+  answer: {fileID: 11400000, guid: eda174ff12c44a7e8d8c70c1136bf4e8, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $2p+7$.
+  - "Replace $t$ with $2$: $15-5(2)$."
+  - "$15-10=5$."

@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Two-fifths of a number $k$, increased by the square of a different number $r$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 38c478b4892b5739a8ace95f79048ae6, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3a^2+2ab-4b^2$ when $a=4$ and $b=2$.
+  answer: {fileID: 11400000, guid: fd4726dfb8574b14941eb2bc9a0ac770, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Two-fifths of $k$ is $\\frac{2}{5}k$, and the square of $r$ is $r^2$."
-  - "Increased by means add them."
-  - "So the expression is $\\frac{2}{5}k+r^2$."
+  - "Replace $a$ with $4$ and $b$ with $2$: $3(4)^2+2(4)(2)-4(2)^2$."
+  - "$48+16-16=48$."

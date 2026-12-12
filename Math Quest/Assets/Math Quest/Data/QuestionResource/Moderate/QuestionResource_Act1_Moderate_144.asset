@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{3}{4}x-9$ as a verbal expression."
-  answer: {fileID: 11400000, guid: f4cf19f0875b585eb72451320a5b2892, type: 2}
+  question: 'Write an expression for: "One-half of the sum of a number $m$ and 6."'
+  answer: {fileID: 11400000, guid: 0eb7ba82d1864cfba5e6e84cef5c3b1f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "$\\frac{3}{4}x$ is three-fourths of a number $x$."
-  - "Minus 9 means decreased by 9."
-  - "In words: Three-fourths of a number x decreased by 9."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{m+6}{2}$.

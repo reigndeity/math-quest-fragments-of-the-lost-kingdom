@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Components of Algebraic Expressions
-  question: "How many terms are in the expression $8a^3b-9b+4a-17$?"
-  answer: {fileID: 11400000, guid: 41336fab7a2350c59e31eb7b2e62bbe8, type: 2}
+  question: "Given the expression $6a^2b-9bc^3+4d^2e-7af+15$, how many different variables (letters) are present?"
+  answer: {fileID: 11400000, guid: 77cd1c4500285aebbe045b0468bd0372, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Terms are the parts separated by $+$ and $-$ signs."
-  - "$8a^3b$, $-9b$, $4a$ and $-17$ make 4 terms."
+  - "The literal coefficients are the letters (variables) used."
+  - "Here they are $a$, $b$, $c$, $d$, $e$ and $f$: 6 in all."

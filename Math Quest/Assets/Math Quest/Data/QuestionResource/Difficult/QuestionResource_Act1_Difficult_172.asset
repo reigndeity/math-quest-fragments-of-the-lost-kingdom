@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3a^2b-2ab^2+6$ when $a=2$ and $b=-3$."
-  answer: {fileID: 11400000, guid: d5f2fb7a953b52b08fbd1d3842fc1bca, type: 2}
+  question: "Evaluate $5(s-r)^2+6t-r^3$ when $r=-4$, $s=2$ and $t=-1$."
+  answer: {fileID: 11400000, guid: eca9aeef73b25b88b5ff80abd676d1f3, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $2$ and $b$ with $-3$: $3(2)^2(-3)-2(2)(-3)^2+6$."
-  - "$-36-36+6=-66$."
+  - "Replace $r$ with $-4$, $s$ with $2$ and $t$ with $-1$: $5(2-(-4))^2+6(-1)-(-4)^3$."
+  - "$180-6+64=238$."

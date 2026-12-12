@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"A number $x$ diminished by the sum of twice its fourth power, five times the square of another number $y$, nine times a third number $z$, and nine\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: a1b116741cf94a989e907a99a146a4f4, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $4p^2-3(q-r)^2+2qr$ when $p=-2$, $q=3$ and $r=-1$.
+  answer: {fileID: 11400000, guid: 1d88a25e039a4bf48ef33d554e711e2f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The sum is $2x^4+5y^2+9z+9$, kept together in brackets."
-  - "Diminished by means subtract the whole sum from $x$: $x-(2x^4+5y^2+9z+9)$."
+  - "Replace $p$ with $-2$, $q$ with $3$ and $r$ with $-1$: $4(-2)^2-3(3-(-1))^2+2(3)(-1)$."
+  - "$16-48-6=-38$."

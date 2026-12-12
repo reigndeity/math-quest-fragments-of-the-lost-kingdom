@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_28
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "3 terms"
-  - "4 terms"
-  - "5 terms"
-  - "2 terms"
+  - "3v"
+  - "$\\frac{v}{3}$"
+  - "v+3"
+  - "v-3"
   correctIndex: 1

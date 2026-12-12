@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $8a^2-3b+2$ when $a=3$ and $b=5$."
-  answer: {fileID: 11400000, guid: 6c5bb5a7fe9450af9cb2164ddee9109c, type: 2}
+  topic: Components of Algebraic Expressions
+  question: Identify the coefficient of the term with the highest degree in the expression
+    $5w^2-7w^5+4w$.
+  answer: {fileID: 11400000, guid: ba3dd966ad27452da7ef8867618ce49c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $a$ with $3$ and $b$ with $5$: $8(3)^2-3(5)+2$."
-  - "$72-15+2=59$."
+  - The highest degree is the largest exponent on the variable.
+  - That term's coefficient is $-7$ (keep its sign).

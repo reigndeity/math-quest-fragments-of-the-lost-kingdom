@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quotient of a number $x$ and 4, increased by 10\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 152051b157225a5ab0c7df8d4ec5730d, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3a+2b-5$ when $a=4$ and $b=3$.
+  answer: {fileID: 11400000, guid: 6b22063dd8665c9aa4f9696ce0212510, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The quotient of $x$ and 4 is $\\frac{x}{4}$."
-  - "Increased by 10 adds 10: $\\frac{x}{4}+10$."
+  - 'Replace $a$ with 4 and $b$ with 3: $3(4)+2(3)-5$.'
+  - $12+6-5=13$.

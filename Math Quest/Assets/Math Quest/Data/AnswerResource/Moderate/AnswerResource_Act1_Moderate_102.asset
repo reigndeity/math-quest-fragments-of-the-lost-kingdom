@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_102
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "3 terms"
-  - "4 terms"
-  - "5 terms"
-  - "2 terms"
-  correctIndex: 1
+  - "$y^3$"
+  - "$2x^2$"
+  - "-9xy"
+  - "-1"
+  correctIndex: 0

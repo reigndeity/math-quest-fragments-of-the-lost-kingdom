@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3a+6b$ when $a=5$ and $b=1$.
-  answer: {fileID: 11400000, guid: c8dd3dbc82594bb49e11a338b9ea0119, type: 2}
+  question: "Evaluate $6d-8$ when $d=3$."
+  answer: {fileID: 11400000, guid: 6b4c9187532e52a5be30343a650cc8f4, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $a$ with $5$ and $b$ with $1$: $3(5)+6(1)$."
-  - "$15+6=21$."
+  - "Replace $d$ with $3$: $6(3)-8$."
+  - "$18-8=10$."

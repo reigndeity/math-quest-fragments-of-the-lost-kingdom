@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $8w^3-15w^2+12w-30$, which variable term has the smallest coefficient?"
-  answer: {fileID: 11400000, guid: 2b1dbaf7e1585bfab25f9f51d1f29ec5, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $5k^2-2m^3$ when $k=4$ and $m=3$."
+  answer: {fileID: 11400000, guid: 668c4ed7a1495b8e83c3acde7f587355, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The variable terms are $8w^3$, $-15w^2$ and $12w$. $-30$ has no variable."
-  - "Their coefficients are 8, $-15$ and 12, and $-15$ is the smallest."
+  - "Replace $k$ with $4$ and $m$ with $3$: $5(4)^2-2(3)^3$."
+  - "$80-54=26$."

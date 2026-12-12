@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: What is the coefficient of $x$ in $10x-7$?
-  answer: {fileID: 11400000, guid: 62a1a30444b34c1f97620d74fb6adcb7, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $7k-5$ when $k=5$.
+  answer: {fileID: 11400000, guid: c5b03332bd8a4c57ace169250075ad62, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $10x$ the coefficient is $10$.
+  - "Replace $k$ with $5$: $7(5)-5$."
+  - "$35-5=30$."

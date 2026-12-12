@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate to algebra: "The sum of a number $w$ and 7, divided by 3."'
-  answer: {fileID: 11400000, guid: 043fd894b6854913b29e798ced64cda6, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $2v+4w-3$ when $v=5$ and $w=2$."
+  answer: {fileID: 11400000, guid: e9dfc5f4dfd6555ab1c6c29b68e1fca8, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{w+7}{3}$.
+  - "Replace $v$ with $5$ and $w$ with $2$: $2(5)+4(2)-3$."
+  - "$10+8-3=15$."

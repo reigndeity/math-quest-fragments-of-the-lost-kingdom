@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $2t-7$ when $t=6$."
-  answer: {fileID: 11400000, guid: e89dc44069815b5a81ca9aa393d48ea1, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the term $-q$, what is the coefficient?
+  answer: {fileID: 11400000, guid: c2931a8d91d24b438941c77e77077304, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $t$ with $6$: $2(6)-7$."
-  - "$12-7=5$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $-q$ it is $-1$.

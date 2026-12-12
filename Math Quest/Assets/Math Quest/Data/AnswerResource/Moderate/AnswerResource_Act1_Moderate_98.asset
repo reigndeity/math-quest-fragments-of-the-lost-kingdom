@@ -9,8 +9,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Moderate_98
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
-  correctValue: 113
-  alternateValues: []
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: the_sum_of
+    math: "The sum of"
+  - id: a_number_x_and_8
+    math: "a number x and 8,"
+  - id: multiplied_by_5
+    math: "multiplied by 5"
+  - id: divided_by_5
+    math: "divided by 5"
+  - id: the_difference_of
+    math: "The difference of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - the_sum_of
+    - a_number_x_and_8
+    - multiplied_by_5
+  wordTiles: 1

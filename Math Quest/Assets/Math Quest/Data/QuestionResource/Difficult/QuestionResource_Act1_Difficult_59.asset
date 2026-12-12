@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $5(2a+b)-8$ as a verbal expression."
-  answer: {fileID: 11400000, guid: d579240b47c9434486f8cb535a655525, type: 2}
+  topic: Components of Algebraic Expressions
+  question: What is the numerical coefficient of the first term in the expression
+    below? $-\frac{4x^3y}{9}+2x-5$
+  answer: {fileID: 11400000, guid: 80103b4844f957ba83fc48dd6374eca4, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$5(2a+b)$ is five times the sum of twice $a$ and $b$."
-  - "Minus 8 makes it eight less than that."
-  - "In words: Eight less than five times the sum of twice a and b."
+  - The first term is $-\frac{4x^3y}{9}$.
+  - 'Remove the variables and keep the sign: $-\frac{4}{9}$.'

@@ -9,8 +9,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Difficult_69
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
-  correctValue: 17
-  alternateValues: []
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: t1
+    math: "$n^3$"
+  - id: t2
+    math: "$2(\\frac{n-6}{5})$"
+  - id: plus
+    math: "$+$"
+  - id: minus
+    math: "$-$"
+  - id: d1
+    math: "$2(\\frac{6-n}{5})$"
+  - id: d2
+    math: "$(n-6)^3$"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - t1
+    - plus
+    - t2
+  - tileIds:
+    - t2
+    - plus
+    - t1

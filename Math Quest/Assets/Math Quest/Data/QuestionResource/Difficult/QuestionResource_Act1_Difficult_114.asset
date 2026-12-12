@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: How many terms are in the expression $4(x+y)$ before expansion?
-  answer: {fileID: 11400000, guid: 6a76f90f6f064e619484a98ca8484db8, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: "How many terms are in the unexpanded algebraic expression below? $-3(2a-b)^2+a+\\frac{5b}{6}-13$"
+  answer: {fileID: 11400000, guid: 8e8cfb4436bd430db6613927d1dd53e2, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
   - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 1 term.
+  - Counting them gives 4 terms.

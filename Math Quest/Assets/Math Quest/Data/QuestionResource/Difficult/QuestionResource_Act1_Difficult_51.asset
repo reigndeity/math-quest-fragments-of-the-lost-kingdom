@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $-m^2+6n-9$, what is the numerical coefficient of $m^2$?"
-  answer: {fileID: 11400000, guid: 6546e01aa92a406692a139f9584463b9, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The quotient of five times $m$ and the sum of $m$ and two, increased
+    by six subtracted from $n$.
+  answer: {fileID: 11400000, guid: 6a6287f0735c54a199c3df93ead5f091, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$-m^2$ means $-1m^2$."
-  - "So the coefficient of $m^2$ is $-1$."
+  - "The quotient of five times $m$ and the sum of $m$ and two is $\\frac{5m}{m+2}$. Six subtracted from $n$ is $n-6$."
+  - "Increased by means add: $\\frac{5m}{m+2}+(n-6)$."

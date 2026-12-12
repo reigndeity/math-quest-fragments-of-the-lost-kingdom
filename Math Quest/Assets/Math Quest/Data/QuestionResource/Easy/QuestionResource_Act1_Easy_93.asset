@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $9-2y$ when $y=3$.
-  answer: {fileID: 11400000, guid: 96e2aa60717146a48a790b5b95c3bbeb, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $8j+19$, what is the constant term?"
+  answer: {fileID: 11400000, guid: 3b0d29fbfc4453afba153693905c4ef0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $y$ with $3$: $9-2(3)$."
-  - "$9-6=3$."
+  - "The constant term is the term with no variable."
+  - "In $8j+19$ it is $19$."

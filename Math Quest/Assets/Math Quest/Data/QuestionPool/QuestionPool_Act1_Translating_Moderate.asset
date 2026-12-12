@@ -13,19 +13,39 @@ MonoBehaviour:
   m_Name: QuestionPool_Act1_Translating_Moderate
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionWeightedPoolResource
   entries:
-  - question: {fileID: 11400000, guid: f3c4c95491f95eaaa66de60153d6bedd, type: 2}
+  - question: {fileID: 11400000, guid: 38a551bedf8348c69809b604c301cfb3, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 970064bcd2dd4ac08789cfeab0afcdc0, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 107056379f0f48938b77c550e497eff7, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: f53360c5d99a4a19a7b908eee3add8a0, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 3a27b8b4fdd64531b4591cb166f725e6, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 85a5828015344f858c8158b8ac1642d7, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 22c06d4f438b439fb76e8e56fb528f57, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 507179ae101d4358b464aa87119cabf4, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 2ca7a8f1c00a4ad1b8905227a9af3f6e, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 5afc95d4b153468ba34fb1c71eedcd96, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: f6383bc3603243039163f860e59008c8, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 5dd3a865ae7d4eda999f1f031c9a11de, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 3404c926443f4280afdedaaa30c3093d, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 46e65e7b4b774f4d8c054e765d323960, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: af2764f716de59aea5dbbd44181c2995, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 49903a19fa3856c483f7bac89c833c75, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: f5a98d9887a957d8ae85d2c087c88060, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 0f309d319ff85f12a7ffef03c927609f, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: a577b52eb6d85d2193af88efa8082e5b, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 0082061410625a7fb085225ca14f0379, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 96f9fd502cf5552b815e031de3464e47, type: 2}
     weight: 1
@@ -42,8 +62,6 @@ MonoBehaviour:
   - question: {fileID: 11400000, guid: d089b8a74db14f189260eacf25ee2ece, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 6ce36dee537b44a5923a077d22511a36, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 2f1b581e110d422293dba12855c42903, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 76e153090fdd4ace9e4f11752c1f0fb5, type: 2}
     weight: 1
@@ -95,11 +113,7 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 105cc8dee21e475580f597eb453f4b71, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 130e50719d9b4ff5ae72b78975003a5c, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 4d240efc30ce4dcfa2461b210745c5c9, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: ee16d2b5f15c425e9ab9e427db8302e4, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: a8a9c92d46dd4d65988850ff67942b49, type: 2}
     weight: 1
@@ -131,15 +145,9 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 812336f5184658f88e5ad2d58bd5c32b, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: bbbc8d41fc4f5f31a90ee7f18a305e58, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 5f246fab91755ca8a5beefb17faa9cbb, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 2eb9113f68e15549b9e00fce593d8b90, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 750ebff173ae5e40ab4519a6e53e9b3a, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: d4d427bb91f55b328a53c779e3350742, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 6f16907cf56c534e8d4218c359cb7ac4, type: 2}
     weight: 1
@@ -150,8 +158,6 @@ MonoBehaviour:
   - question: {fileID: 11400000, guid: ea244694a46c5013879f363887e85d7a, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: d3fe062cb5465a0bb8b0d147a619e645, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: cc5386550e445c0baed0972f6149b989, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 8c82b89800875abc948edb8164ca5d0c, type: 2}
     weight: 1
@@ -165,9 +171,35 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: d08681916181557b977352c1f1013b17, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 7a87351cf1b15a3eaa1b1d5ccf964be4, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 94abe1caee8b5e54933097b959643d84, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: c3c8e7d96dbc4fa5a23ff5453144b005, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: ad62c59ea12f4287b4d51b0ccb06628c, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: f4d15e5bda8648be901d42256a07668c, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 7a58f92e42514d96842c91abeb9dacb4, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 6d23c49ec79c4ec588a0fd9b5bc975d1, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: a77da88803b14ee0b53199b36e5f04c6, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 994d7afb05f84eccb9294e0ca023db52, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 6ca3c887e3bf4aa296d66304a583557d, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: aedcdf5fc9d14249a0fc0023892ba654, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 7be558bd54fe42a5be97529798b1cf4d, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 51609eb63e02417097ca3adfd0b6b67c, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: 4aacbd816f4f4a67af520f2af378f023, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: e0c1ae9a09ae4ddeb331b79118a2b332, type: 2}
+    weight: 1
+  - question: {fileID: 11400000, guid: d29488d76b5e5dbaa75a02f835e37760, type: 2}
     weight: 1
   drawCount: 3
   allowRepeats: 0

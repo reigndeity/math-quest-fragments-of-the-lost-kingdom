@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $9w^2-5z^3+3$ when $w=3$ and $z=-1$."
-  answer: {fileID: 11400000, guid: 14c30ff89c3d4e88aabcbe12c203075c, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $5a-3b+7$ as a verbal expression."
+  answer: {fileID: 11400000, guid: f4ac232639904d129df5f56485802ec8, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $w$ with $3$ and $z$ with $-1$: $9(3)^2-5(-1)^3+3$."
-  - "$81+5+3=89$."
+  - "$5a-3b$ is the difference between five times $a$ and three times $b$. Plus 7 makes it seven more than that."
+  - "In words: Seven more than the difference between five times a and three times b."

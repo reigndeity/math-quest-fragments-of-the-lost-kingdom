@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_104
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "17"
-  - "9"
-  - "-17"
-  - "-4"
-  correctIndex: 2
+  - "3 terms"
+  - "5 terms"
+  - "2 terms"
+  - "4 terms"
+  correctIndex: 3

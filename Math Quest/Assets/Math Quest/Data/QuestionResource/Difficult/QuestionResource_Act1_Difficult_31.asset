@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Three times the square of the difference between $x$ and $y$, increased
-    by twice their product.
-  answer: {fileID: 11400000, guid: 8ee9eef1f18d4ca089d03f2ca931dfc7, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $7(p^2-2q)-3p$ when $p=3$ and $q=4$."
+  answer: {fileID: 11400000, guid: 6dd626585e5359f2bde4c22415129a9a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3(x-y)^2+2xy$.
+  - "Replace $p$ with $3$ and $q$ with $4$: $7(3^2-2(4))-3(3)$."
+  - "$7-9=-2$."

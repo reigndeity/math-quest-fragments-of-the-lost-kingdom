@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The sum of a number $p$ and 11\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 91f24f05150f5a89ab363d49ff11f7bd, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $9c$ when $c=3$."
+  answer: {fileID: 11400000, guid: 7f0f4a74a2e45d70941e23efadc92d3c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Sum means add."
-  - "The sum of $p$ and 11 is $p+11$."
+  - "Replace $c$ with $3$: $9(3)$."
+  - "That makes $27$."

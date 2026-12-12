@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $4d+11$ when $d=5$.
-  answer: {fileID: 11400000, guid: bfb1c114076141f4a3aac714d035a456, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The product of 9 and a number $b$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 74bed39a6fa95bd1b7395647b07eec7e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $d$ with $5$: $4(5)+11$."
-  - "$20+11=31$."
+  - "Product means multiply."
+  - "9 times $b$ is written $9b$."

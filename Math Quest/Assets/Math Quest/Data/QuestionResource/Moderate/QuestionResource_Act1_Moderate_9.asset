@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: In the expression $9-3y^2+y$, what is the constant term?
-  answer: {fileID: 11400000, guid: d9fbb72285ca51a289944e184d92be7a, type: 2}
+  question: "Given the expression $4x-8y+10$, what is the numerical coefficient of $y$?"
+  answer: {fileID: 11400000, guid: b623a90184834bff89b0f8720df3394f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - The constant term has no variable.
-  - Only 9 has none.
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $4x-8y+10$, the coefficient of $y$ is $-8$. Keep the sign."

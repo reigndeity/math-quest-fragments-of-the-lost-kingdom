@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3(b-a)^2-4c+a^3$ when $a=-2$, $b=3$ and $c=5$.
-  answer: {fileID: 11400000, guid: 5817aa5ec3a9524389c3c8e1902f833f, type: 2}
+  question: "Evaluate $5(2c-d)+d^2-4c$ when $c=5$ and $d=4$."
+  answer: {fileID: 11400000, guid: f50046a17a325737a59b15b9ec73dde1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - 'Replace the letters: $3(3-(-2))^2-4(5)+(-2)^3$.'
-  - $3(5)^2-20-8$.
-  - $75-20-8=47$.
+  - "Replace $c$ with $5$ and $d$ with $4$: $5(2(5)-4)+4^2-4(5)$."
+  - "$30+16-20=26$."

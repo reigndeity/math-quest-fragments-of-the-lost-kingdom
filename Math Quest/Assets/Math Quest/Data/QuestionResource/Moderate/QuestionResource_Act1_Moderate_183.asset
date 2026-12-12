@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{4}{7}m+9n$ as a verbal expression."
-  answer: {fileID: 11400000, guid: ab727ec4eef95ae5b359328448298420, type: 2}
+  question: "Translate the phrase \"The product of negative three and the cube of $x$, increased by twelve\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 631ad1dc80e65858bb7b96b700d04fcf, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$\\frac{4}{7}m$ is four-sevenths of a number $m$, and $9n$ is nine times a number $n$."
-  - "The plus sign makes it their sum."
-  - "In words: The sum of four-sevenths of a number m and nine times a number n."
+  - "The product of negative three and the cube of $x$ is $-3x^3$."
+  - "Increased by twelve adds 12: $-3x^3+12$."

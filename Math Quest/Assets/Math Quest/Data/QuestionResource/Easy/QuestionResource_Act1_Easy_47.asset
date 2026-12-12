@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate the verbal phrase into an algebraic expression: "The sum of
-    $m$ and 12"'
-  answer: {fileID: 11400000, guid: dc8dd5f331bc4b63b4c60016d857f6af, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $p+6q$, what is the numerical coefficient of $p$?"
+  answer: {fileID: 11400000, guid: 001f398e106e4b108ab0f2f39c4aa85d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $m+12$.
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "$p$ on its own means $1p$, so the coefficient of $p$ is 1."

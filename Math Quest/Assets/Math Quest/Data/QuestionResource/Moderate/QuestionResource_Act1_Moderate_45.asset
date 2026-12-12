@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate to algebra: "A number $n$ decreased by 8, then divided by
-    2."'
-  answer: {fileID: 11400000, guid: d0348e4d0b504fa5be074310c53b149e, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $8x-5y+4$ when $x=2$ and $y=3$.
+  answer: {fileID: 11400000, guid: 181961774a2541d2b949df566382517c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{n-8}{2}$.
+  - "Replace $x$ with $2$ and $y$ with $3$: $8(2)-5(3)+4$."
+  - "$16-15+4=5$."

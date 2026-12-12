@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $a+6$ when $a=5$.
-  answer: {fileID: 11400000, guid: efc80c9634504c728da692749f613d0f, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Three more than a number $n$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 9046871f40f841768179aa81f3be731e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $a$ with $5$: $5+6$."
-  - "$5+6=11$."
+  - "More than means add."
+  - "Three more than $n$ is $n+3$."

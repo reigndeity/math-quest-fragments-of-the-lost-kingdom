@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3p^2-6q^3+8$ when $p=5$ and $q=-1$."
-  answer: {fileID: 11400000, guid: 83db0e1add9342aeb4ee4ab88951029a, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate: "The square of the difference between twice a number $n$
+    and seven, divided by the sum of that number and five."'
+  answer: {fileID: 11400000, guid: ab3cdeff6e6849488b5e66997772fcbd, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $p$ with $5$ and $q$ with $-1$: $3(5)^2-6(-1)^3+8$."
-  - "$75+6+8=89$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{(2n-7)^2}{n+5}$.

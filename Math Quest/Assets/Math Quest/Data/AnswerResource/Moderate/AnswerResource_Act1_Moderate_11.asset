@@ -9,31 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
   m_Name: AnswerResource_Act1_Moderate_11
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: the_quotient_of
-    math: "The quotient of"
-  - id: a_number_n_and_4
-    math: "a number n and 4,"
-  - id: subtracted_from
-    math: "subtracted from"
-  - id: twice_the_square_of_n
-    math: "twice the square of n"
-  - id: the_product_of
-    math: "the product of"
-  - id: added_to
-    math: "added to"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - the_quotient_of
-    - a_number_n_and_4
-    - subtracted_from
-    - twice_the_square_of_n
-  wordTiles: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
+  correctValue: 18
+  alternateValues: []

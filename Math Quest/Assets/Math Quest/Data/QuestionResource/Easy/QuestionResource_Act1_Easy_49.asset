@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2a+3b-4$ when $a=5$ and $b=4$.
-  answer: {fileID: 11400000, guid: 38b8448e2507464e877448bea768730d, type: 2}
+  topic: Components of Algebraic Expressions
+  question: What is the coefficient of $k$ in $15-2k$?
+  answer: {fileID: 11400000, guid: 1e0c0efa7d034241ac3e27c5ded183ec, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $a$ with $5$ and $b$ with $4$: $2(5)+3(4)-4$."
-  - "$10+12-4=18$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $-2k$ the coefficient is $-2$.

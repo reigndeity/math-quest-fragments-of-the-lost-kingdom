@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $4c-5d+6$ when $c=2$ and $d=2$.
-  answer: {fileID: 11400000, guid: 32c4dbedca0b458f9b0eef4ecd5dab79, type: 2}
+  question: "Evaluate $8p$ when $p=4$."
+  answer: {fileID: 11400000, guid: 7a5e1b3be03b50f8a844ba54fa47df1e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $c$ with $2$ and $d$ with $2$: $4(2)-5(2)+6$."
-  - "$8-10+6=4$."
+  - "Replace $p$ with $4$: $8(4)$."
+  - "That makes $32$."

@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5a^3-3b^2+4$ when $a=2$ and $b=-3$."
-  answer: {fileID: 11400000, guid: 81e6fce249af4561be45659bb78dc4b1, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The sum of the cube of a number $n$ and twice the quotient of six less
+    than the number and five.
+  answer: {fileID: 11400000, guid: ef4e5021ebf247d2b4e329d71a0f168d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $2$ and $b$ with $-3$: $5(2)^3-3(-3)^2+4$."
-  - "$40-27+4=17$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $n^3+2(\frac{n-6}{5})$.

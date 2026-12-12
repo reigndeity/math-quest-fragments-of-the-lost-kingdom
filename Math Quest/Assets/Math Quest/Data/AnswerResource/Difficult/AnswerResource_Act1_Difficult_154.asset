@@ -9,28 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Difficult_154
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: a
-    math: "$(2x-3)$"
-  - id: b
-    math: "$(x^2+4)$"
-  - id: c
-    math: "$(3-2x)$"
-  - id: d
-    math: "$(x+4)^2$"
-  - id: plus
-    math: "$+$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - a
-    - b
-  - tileIds:
-    - b
-    - a
-  wordTiles: 0
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "6 terms"
+  - "8 terms"
+  - "5 terms"
+  - "7 terms"
+  correctIndex: 3

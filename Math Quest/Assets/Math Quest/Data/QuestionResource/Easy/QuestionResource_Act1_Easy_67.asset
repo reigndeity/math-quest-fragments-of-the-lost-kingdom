@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: What is the coefficient of $z$ in $9z+13$?
-  answer: {fileID: 11400000, guid: a2fadf269dab4362b140c1e9cbd6ec5d, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $10-4z$ when $z=2$.
+  answer: {fileID: 11400000, guid: df5c0c645ba647588cf74d06fe7b6847, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $9z$ the coefficient is $9$.
+  - "Replace $z$ with $2$: $10-4(2)$."
+  - "$10-8=2$."

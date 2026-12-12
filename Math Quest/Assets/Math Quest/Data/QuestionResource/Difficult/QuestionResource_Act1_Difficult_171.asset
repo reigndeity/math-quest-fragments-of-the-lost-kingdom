@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $(2m-n)^3-4mn$ when $m=-1$ and $n=-5$."
-  answer: {fileID: 11400000, guid: a1e6ce0a92c45ffda1c9f4cc984f3c73, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Four times the difference between a number $m$ and six, divided by the sum of the number and two\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 831c9f8585cc5238a6f104404fbfd03c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $m$ with $-1$ and $n$ with $-5$: $(2(-1)-(-5))^3-4(-1)(-5)$."
-  - "$27-20=7$."
+  - "Four times the difference between $m$ and six is $4(m-6)$. Divided by the sum of $m$ and two puts it over $m+2$."
+  - "So the expression is $\\frac{4(m-6)}{m+2}$."

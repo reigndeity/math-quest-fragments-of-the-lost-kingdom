@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_47
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "m-12"
-  - "12m"
-  - "12-m"
-  - "m+12"
-  correctIndex: 3
+  - "$0$"
+  - "$1$"
+  - "$6$"
+  - "$p$"
+  correctIndex: 1

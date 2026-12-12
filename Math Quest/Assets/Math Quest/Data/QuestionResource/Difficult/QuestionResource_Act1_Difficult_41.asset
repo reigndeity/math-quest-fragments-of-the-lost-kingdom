@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $-4x^2y+7xy-2x+9$, what is the coefficient of the term
-    $x^2y$?
-  answer: {fileID: 11400000, guid: d32022a6ea6547898ce389c6dbbf6ea3, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3(b-a)^2-4c+a^3$ when $a=-2$, $b=3$ and $c=5$.
+  answer: {fileID: 11400000, guid: 5817aa5ec3a9524389c3c8e1902f833f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-4x^2y$ it is $-4$.
+  - "Replace the letters: $3(3-(-2))^2-4(5)+(-2)^3$."
+  - "Simplify: $3(5)^2-20-8=75-20-8=47$."

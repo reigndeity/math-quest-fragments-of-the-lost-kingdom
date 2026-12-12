@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $5k^2-2m^3$ when $k=4$ and $m=3$."
-  answer: {fileID: 11400000, guid: 668c4ed7a1495b8e83c3acde7f587355, type: 2}
+  question: Evaluate $2a^3-3b^2$ when $a=3$ and $b=4$.
+  answer: {fileID: 11400000, guid: df64e898fd304e1e8a8c3df537a0026c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $k$ with $4$ and $m$ with $3$: $5(4)^2-2(3)^3$."
-  - "$80-54=26$."
+  - "Replace $a$ with $3$ and $b$ with $4$: $2(3)^3-3(4)^2$."
+  - "$54-48=6$."

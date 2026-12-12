@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $b+9$ when $b=6$."
-  answer: {fileID: 11400000, guid: 1ad42212e854528dbfc73019376b2401, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $34-6u$, what is the constant term?"
+  answer: {fileID: 11400000, guid: 54fa753526495a308e8af45e95eba69f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $b$ with $6$: $6+9$."
-  - "$6+9=15$."
+  - "The constant term is the term with no variable."
+  - "In $34-6u$ it is $34$."

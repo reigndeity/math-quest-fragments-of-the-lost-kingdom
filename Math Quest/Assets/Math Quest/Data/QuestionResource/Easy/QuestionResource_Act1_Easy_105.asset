@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $15-5t$ when $t=2$.
-  answer: {fileID: 11400000, guid: eda174ff12c44a7e8d8c70c1136bf4e8, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Eight times a number $w$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: f9b4cd137bec5ee2be3f5d2508f1c6bb, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $t$ with $2$: $15-5(2)$."
-  - "$15-10=5$."
+  - "Times means multiply."
+  - "Eight times $w$ is $8w$."

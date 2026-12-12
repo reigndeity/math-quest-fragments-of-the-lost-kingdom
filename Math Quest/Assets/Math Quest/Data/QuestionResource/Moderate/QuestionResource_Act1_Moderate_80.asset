@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Twelve more than the quotient of a number $n$ and 4.
-  answer: {fileID: 11400000, guid: 355e6344b424407d96f4e76eb2e31374, type: 2}
+  question: The sum of five times a number $y$ and the square of $y$.
+  answer: {fileID: 11400000, guid: 1bec4c8c25e45bc79fdbbe6e2f9bc2df, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{n}{4}+12$.
+  - Five times $y$ is $5y$, and the square of $y$ is $y^2$.
+  - 'The sum means add: $5y+y^2$.'

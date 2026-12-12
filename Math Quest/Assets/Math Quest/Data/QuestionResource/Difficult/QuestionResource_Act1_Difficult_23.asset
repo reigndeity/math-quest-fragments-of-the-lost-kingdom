@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: What is the numerical coefficient of the first term in the expression
-    below? $-\frac{4x^3y}{9}+2x-5$
-  answer: {fileID: 11400000, guid: 80103b4844f957ba83fc48dd6374eca4, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $7a^2-4ab+2b^2$ when $a=2$ and $b=-3$."
+  answer: {fileID: 11400000, guid: 24ef6b3272555ef2b2e416ffa83219ee, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - The first term is $-\frac{4x^3y}{9}$.
-  - 'Remove the variables and keep the sign: $-\frac{4}{9}$.'
+  - "Replace $a$ with $2$ and $b$ with $-3$: $7(2)^2-4(2)(-3)+2(-3)^2$."
+  - "$28+24+18=70$."

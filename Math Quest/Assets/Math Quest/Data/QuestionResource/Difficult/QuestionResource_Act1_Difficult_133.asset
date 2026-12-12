@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3a+4b-c$ when $a=5$, $b=-2$ and $c=6$."
-  answer: {fileID: 11400000, guid: 19351bc5c07e5e71b5b856022e89dc42, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The product of the difference between twice a number $x$ and three, and the sum of the square of that number and four\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: bf60bbb09cde561e9bf443dd581b9e7f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $5$, $b$ with $-2$ and $c$ with $6$: $3(5)+4(-2)-6$."
-  - "$15-8-6=1$."
+  - "The difference between twice $x$ and three is $(2x-3)$; the sum of the square of $x$ and four is $(x^2+4)$."
+  - "A product puts the two brackets side by side: $(2x-3)(x^2+4)$."

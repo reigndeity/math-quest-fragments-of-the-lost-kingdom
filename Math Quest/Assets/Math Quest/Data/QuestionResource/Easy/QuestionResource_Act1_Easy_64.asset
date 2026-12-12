@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $-2m+8n-3$, what is the numerical coefficient of $n$?"
-  answer: {fileID: 11400000, guid: 3c6a88e499164221b62f88b3e7433638, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $4a+6$ when $a=1$.
+  answer: {fileID: 11400000, guid: 95d08a0804be4f429f22e01ffa34049d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $-2m+8n-3$, the coefficient of $n$ is $8$."
+  - "Replace $a$ with $1$: $4(1)+6$."
+  - "$4+6=10$."

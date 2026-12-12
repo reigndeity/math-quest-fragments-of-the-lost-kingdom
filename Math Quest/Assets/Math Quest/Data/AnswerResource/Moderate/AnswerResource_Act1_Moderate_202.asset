@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Name: AnswerResource_Act1_Moderate_202
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: k
+    math: "$\\frac{2}{5}k$"
+  - id: plus
+    math: "$+$"
+  - id: r2
+    math: "$r^2$"
+  - id: minus
+    math: "$-$"
+  - id: kr
+    math: "$\\frac{5}{2}k$"
+  - id: r2b
+    math: "$2r$"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - k
+    - plus
+    - r2
+  - tileIds:
+    - r2
+    - plus
+    - k
+  wordTiles: 0

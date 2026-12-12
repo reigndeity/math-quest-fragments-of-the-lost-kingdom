@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The product of three times $p$ and the cube of $q$, increased by half
-    the difference of $p$ and nine.
-  answer: {fileID: 11400000, guid: ac9ba9e3d51348a2b7d8a41ec2c5c592, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $2r^4+3s^3-4$ when $r=-2$ and $s=2$."
+  answer: {fileID: 11400000, guid: 161450ced98345739c93a8f6d7406b75, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3pq^3+\frac{p-9}{2}$.
+  - "Replace $r$ with $-2$ and $s$ with $2$: $2(-2)^4+3(2)^3-4$."
+  - "$32+24-4=52$."

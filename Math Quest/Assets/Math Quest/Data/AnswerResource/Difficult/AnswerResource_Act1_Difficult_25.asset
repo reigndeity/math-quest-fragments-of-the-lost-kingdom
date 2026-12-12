@@ -9,12 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Difficult_25
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
-  options:
-  - "-14"
-  - "14"
-  - "8"
-  - "-3"
-  correctIndex: 0
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: ten_less_than
+    math: "Ten less than"
+  - id: the_quotient_of
+    math: "the quotient of"
+  - id: twice_a_number_m
+    math: "twice a number m"
+  - id: and_7
+    math: "and 7"
+  - id: ten_more_than
+    math: "Ten more than"
+  - id: the_product_of
+    math: "the product of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - ten_less_than
+    - the_quotient_of
+    - twice_a_number_m
+    - and_7
+  wordTiles: 1

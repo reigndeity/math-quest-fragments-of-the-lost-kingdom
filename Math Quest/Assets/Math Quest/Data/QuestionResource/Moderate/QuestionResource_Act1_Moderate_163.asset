@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: "Given the expression $5x^3y^2-8x^4+2y^5-11$, which of these terms has a degree of 5?"
-  answer: {fileID: 11400000, guid: 594e0177125c51e98ac681b90db8230b, type: 2}
+  question: In the expression $11m^4-6m^2+3m-8$, identify the coefficient of $m^2$.
+  answer: {fileID: 11400000, guid: 9b4bba2410f74372ae23176554c7eb9c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The degree of a term is the sum of its exponents."
-  - "$5x^3y^2$ has $3+2=5$, $-8x^4$ has 4 and $-11$ has 0."
+  - Find the term with $m^2$ and read the number in front of it, sign included.
+  - The coefficient is $-6$.

@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Four times the product of the sum and difference of two numbers $x$ and $y$, increased by the cube of the first number\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: d3b3ee65e0bb5ba9b0ea687d33d523c6, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $4(y-x)^2-3z+x^3$ when $x=-2$, $y=5$ and $z=-3$."
+  answer: {fileID: 11400000, guid: 77c4ff928c4053ef9abb98f7624c1c9a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The product of their sum and difference, four times, is $4(x+y)(x-y)$."
-  - "The cube of the first number is $x^3$; increased by adds it."
-  - "So the expression is $4(x+y)(x-y)+x^3$."
+  - "Replace $x$ with $-2$, $y$ with $5$ and $z$ with $-3$: $4(5-(-2))^2-3(-3)+(-2)^3$."
+  - "$196+9-8=197$."

@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quotient of the difference between the squares of two numbers $x$ and $y$ and five times their sum\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 08e7d41478a752c0a10b618248402929, type: 2}
+  question: "Translate the phrase \"The quotient of five more than the cube of a number $x$ and twice the difference of $y$ and three, decreased by the square of the sum of $x$ and $y$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 2b9196146edd5252a18b2a84c04ab201, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The difference between their squares is $x^2-y^2$; five times their sum is $5(x+y)$."
-  - "The quotient puts the first over the second."
-  - "So the expression is $\\frac{x^2-y^2}{5(x+y)}$."
+  - "Five more than the cube of $x$, over twice the difference of $y$ and three, is $\\frac{x^3+5}{2(y-3)}$. The square of the sum of $x$ and $y$ is $(x+y)^2$; decreased by subtracts it."
+  - "So the expression is $\\frac{x^3+5}{2(y-3)}-(x+y)^2$."

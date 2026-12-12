@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "Ten more than three times a number $q$"'
-  answer: {fileID: 11400000, guid: 993d7040405143a492466f333a801aea, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $17+3q$, what is the constant term?"
+  answer: {fileID: 11400000, guid: 957bc534e85056688afd3d1997a9b54f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3q+10$.
+  - "The constant term is the term with no variable."
+  - "In $17+3q$ it is $17$."

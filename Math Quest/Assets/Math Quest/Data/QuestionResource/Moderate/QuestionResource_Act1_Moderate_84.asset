@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate to algebra: "Three times the sum of a number $a$ and 4."'
-  answer: {fileID: 11400000, guid: e0cb1e5383584724990b5f901e09fdb9, type: 2}
+  question: The product of 6 and a number $p$, decreased by 12.
+  answer: {fileID: 11400000, guid: 158c00af0de24065b18496cb849e544f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
   - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3(a+4)$.
+  - The expression is $6p-12$.

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_147
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$9-2y^2$"
-  - "$(2y)^2-9$"
-  - "$2y^2-9$"
-  - "$2y-9$"
-  correctIndex: 2
+  - "4 terms"
+  - "3 terms"
+  - "5 terms"
+  - "2 terms"
+  correctIndex: 0

@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "The quotient of five less than twice a number $n$ and the
-    sum of $n$ and three."'
-  answer: {fileID: 11400000, guid: 184f0c16bc2f47eeaf2c4f22b80a98fb, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $9a^2-4ab+b^2$ when $a=-2$ and $b=5$."
+  answer: {fileID: 11400000, guid: 42695f2252b4546287621298959221ed, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{2n-5}{n+3}$.
+  - "Replace $a$ with $-2$ and $b$ with $5$: $9(-2)^2-4(-2)(5)+5^2$."
+  - "$36+40+25=101$."

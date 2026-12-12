@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "Seven less than twice a number $a$"'
-  answer: {fileID: 11400000, guid: b7b49de112f04499ae2376bd2d69d4dc, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $14-6r$, what is the numerical coefficient of $r$?"
+  answer: {fileID: 11400000, guid: 7083a59ee5a65fca9c84b6c683818ca4, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $2a-7$.
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $14-6r$, the coefficient of $r$ is $-6$. Keep the sign."

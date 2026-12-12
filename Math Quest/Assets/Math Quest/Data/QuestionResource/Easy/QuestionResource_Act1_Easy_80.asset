@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "The total of a number $t$ and twelve"'
-  answer: {fileID: 11400000, guid: 2088f8255a504e54931543b73e85706d, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $5h-3$ when $h=2$."
+  answer: {fileID: 11400000, guid: 8c65e9703173588db22547da597a1d9d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $t+12$.
+  - "Replace $h$ with $2$: $5(2)-3$."
+  - "$10-3=7$."

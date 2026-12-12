@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The sum of five times a number $y$ and the square of $y$.
-  answer: {fileID: 11400000, guid: 1bec4c8c25e45bc79fdbbe6e2f9bc2df, type: 2}
+  question: "Express $14-2k$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 411c3780ceb54d46a3556c67af309b67, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Five times $y$ is $5y$, and the square of $y$ is $y^2$.
-  - 'The sum means add: $5y+y^2$.'
+  - "$2k$ is twice a number $k$. $14-2k$ starts at 14 and takes $2k$ away: fourteen decreased by twice $k$."
+  - "In words: Fourteen decreased by twice a number k."

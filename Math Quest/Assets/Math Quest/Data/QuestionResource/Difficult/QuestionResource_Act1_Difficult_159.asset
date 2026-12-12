@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "How many terms are in the expression $5x^2y-3yz^3+8w^2x-12$?"
-  answer: {fileID: 11400000, guid: 151d0430246756abad840db8c1878057, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The quotient of five less than the square of the sum of two numbers $x$ and $y$ and the difference between their squares\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 8991ae92eb4c5ecd972280bfe3faa32a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Terms are the parts separated by $+$ and $-$ signs."
-  - "$5x^2y$, $-3yz^3$, $8w^2x$ and $-12$ make 4 terms."
+  - "Five less than the square of their sum is $(x+y)^2-5$. The difference between their squares is $x^2-y^2$, and goes on the bottom."
+  - "So the expression is $\\frac{(x+y)^2-5}{x^2-y^2}$."

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Name: AnswerResource_Act1_Moderate_224
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: three_eighths_of
+    math: "Three-eighths of"
+  - id: the_sum_of
+    math: "the sum of"
+  - id: a_number_b
+    math: "a number b"
+  - id: and_sixteen
+    math: "and sixteen"
+  - id: eight_thirds_of
+    math: "Eight-thirds of"
+  - id: the_product_of
+    math: "the product of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - three_eighths_of
+    - the_sum_of
+    - a_number_b
+    - and_sixteen
+  wordTiles: 1

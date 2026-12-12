@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $8p-12$ when $p=3$.
-  answer: {fileID: 11400000, guid: 601ac79454004bd09b700400c817429c, type: 2}
+  question: "Evaluate $7u$ when $u=4$."
+  answer: {fileID: 11400000, guid: 3f5f45114245535ab1b46b0c322d829d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $p$ with $3$: $8(3)-12$."
-  - "$24-12=12$."
+  - "Replace $u$ with $4$: $7(4)$."
+  - "That makes $28$."

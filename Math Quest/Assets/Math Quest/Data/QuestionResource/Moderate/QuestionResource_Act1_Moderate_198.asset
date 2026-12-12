@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $-8m+14$ as a verbal expression."
-  answer: {fileID: 11400000, guid: dec3eadb7c865dcb883ad6cacd26bbc8, type: 2}
+  question: "Translate the phrase \"The product of negative seven and the cube of $y$, decreased by fourteen\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 9b7e37ff9cea51e8a6fe4bf3acef9241, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$-8m$ is the product of negative eight and a number $m$."
-  - "Plus 14 makes it fourteen more than that product."
-  - "In words: Fourteen more than the product of negative eight and a number m."
+  - "The product of negative seven and the cube of $y$ is $-7y^3$."
+  - "Decreased by fourteen takes 14 away: $-7y^3-14$."

@@ -14,18 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The product of three and the cube of $a$, increased by five subtracted
-    from twice the difference of $a$ and $b$.
-  answer: {fileID: 11400000, guid: 9324eef4e4e45291848c522853e448c7, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2(p+3q)$ when $p=5$ and $q=-1$.
+  answer: {fileID: 11400000, guid: 29de6645623d5ebb82eb44022fb92397, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The product of three and the cube of $a$ is $3a^3$.
-  - Twice the difference of $a$ and $b$ is $2(a-b)$.
-  - Five subtracted from it is $2(a-b)-5$.
-  - 'Increased by means add: $3a^3+[2(a-b)-5]$.'
+  - 'Replace $p$ with 5 and $q$ with $-1$: $2(5+3(-1))$.'
+  - $2(5-3)=2(2)=4$.

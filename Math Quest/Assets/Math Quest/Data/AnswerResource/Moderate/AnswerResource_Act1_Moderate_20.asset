@@ -9,31 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Moderate_20
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: the_difference_between
-    math: "The difference between"
-  - id: the_square_of_x
-    math: "the square of x"
-  - id: and
-    math: "and"
-  - id: twice_y
-    math: "twice y"
-  - id: the_sum_of
-    math: "The sum of"
-  - id: the_cube_of_x
-    math: "the cube of x"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - the_difference_between
-    - the_square_of_x
-    - and
-    - twice_y
-  wordTiles: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "$3$"
+  - "$-4$"
+  - "$8$"
+  - "$-3$"
+  correctIndex: 3

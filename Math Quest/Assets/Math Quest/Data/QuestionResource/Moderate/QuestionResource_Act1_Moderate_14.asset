@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $24c+d^2$ when $c=2$ and $d=3$."
-  answer: {fileID: 11400000, guid: 07516eea6d885ee39daf5283146789a1, type: 2}
+  topic: Components of Algebraic Expressions
+  question: 'Identify the constant term in: $2p+9q-12$.'
+  answer: {fileID: 11400000, guid: 2df678d15a074514876cfce7b4f84595, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $c$ with $2$ and $d$ with $3$: $24(2)+3^2$."
-  - "$48+9=57$."
+  - A constant term has no variable.
+  - In $2p+9q-12$ it is $-12$ (keep its sign).

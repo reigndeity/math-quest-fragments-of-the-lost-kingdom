@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $4m+6$ when $m=5$.
-  answer: {fileID: 11400000, guid: c22c9d32dbb04f24ab33f78a004b8d64, type: 2}
+  topic: Components of Algebraic Expressions
+  question: What is the coefficient of $z$ in $9z+13$?
+  answer: {fileID: 11400000, guid: a2fadf269dab4362b140c1e9cbd6ec5d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $m$ with $5$: $4(5)+6$."
-  - "$20+6=26$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $9z$ the coefficient is $9$.

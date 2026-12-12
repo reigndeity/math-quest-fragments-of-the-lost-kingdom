@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_36
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "3 terms"
-  - "5 terms"
-  - "6 terms"
-  - "4 terms"
+  - "$\\frac{q}{5}-p^3$"
+  - "$\\frac{p^3-q}{5}$"
+  - "$3p-\\frac{q}{5}$"
+  - "$p^3-\\frac{q}{5}$"
   correctIndex: 3

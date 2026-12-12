@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Components of Algebraic Expressions
-  question: How many terms are in the unexpanded algebraic expression below? $-3(2a-b)^2+a+56-13$
-  answer: {fileID: 11400000, guid: 8e8cfb4436bd430db6613927d1dd53e2, type: 2}
+  question: "What is the constant term in the expression $-\\frac{5x^3}{2}+9x-18$?"
+  answer: {fileID: 11400000, guid: 8886f66d869a4931b893f0c533843b68, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 4 terms.
+  - A constant term has no variable.
+  - Only $-18$ qualifies.

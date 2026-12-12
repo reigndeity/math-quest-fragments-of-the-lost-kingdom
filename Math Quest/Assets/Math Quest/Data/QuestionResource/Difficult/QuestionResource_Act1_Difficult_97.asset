@@ -14,15 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $(3x-4)^2-5y$ when $x=4$ and $y=-3$.
-  answer: {fileID: 11400000, guid: ef444110016d4cbea9a0130e7ed8f993, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The quotient of three less than the square of a number $x$, and the sum
+    of four times $y$ and five, increased by the cube of the difference of $x$ and
+    $y$.
+  answer: {fileID: 11400000, guid: d53c2c3173624b8fb3f989a708be56d0, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $4$ and $y$ with $-3$: $(3(4)-4)^2-5(-3)$."
-  - "$64+15=79$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{x^2-3}{4y+5}+(x-y)^3$.

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $3[2x^2-(4y-7)]$ when $x=-2$ and $y=3$."
-  answer: {fileID: 11400000, guid: aa4c3862fd9058f3a909c9edbb1d7e46, type: 2}
+  question: "Evaluate $\\frac{m^2-n^2}{m-n}+n^3$ when $m=-5$ and $n=2$."
+  answer: {fileID: 11400000, guid: 9f4ddaa8705454328dec6c96f59e2aec, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $-2$ and $y$ with $3$: $3[2(-2)^2-(4(3)-7)]$."
-  - "That makes $9$."
+  - "Replace $m$ with $-5$ and $n$ with $2$: $\\frac{(-5)^2-2^2}{(-5)-2}+2^3$."
+  - "$-3+8=5$."

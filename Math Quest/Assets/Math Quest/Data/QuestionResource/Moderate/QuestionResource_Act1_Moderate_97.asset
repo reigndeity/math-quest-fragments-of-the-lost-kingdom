@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: How many terms are in the algebraic expression $12x^2-5xy+3y^2-8$?
-  answer: {fileID: 11400000, guid: c1469a8a4fa148b28f16409631601e1e, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The difference between the square of $a$ and three times $b$.
+  answer: {fileID: 11400000, guid: f4fa2b2c65544685a5e539abc314b00e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 4 terms.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $a^2-3b$.

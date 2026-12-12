@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $5m-7$ when $m=4$.
-  answer: {fileID: 11400000, guid: 3a6a14b7999c4df99ca4b88266ced132, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $11f-6$, what is the literal coefficient?"
+  answer: {fileID: 11400000, guid: edf83e4bfaa2577ebbb7cf5141ea8222, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $m$ with $4$: $5(4)-7$."
-  - "$20-7=13$."
+  - "The literal coefficient is the letter (variable) in a term."
+  - "In $11f-6$ it is $f$."

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $7-3m$ when $m=1$.
-  answer: {fileID: 11400000, guid: 9fc95ef6200f4b82bc9b5350176d1d92, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $5c+3$, what is the literal coefficient?"
+  answer: {fileID: 11400000, guid: fa2dc3450528524484756ad0d0ba16ba, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $m$ with $1$: $7-3(1)$."
-  - "$7-3=4$."
+  - "The literal coefficient is the letter (variable) in a term."
+  - "In $5c+3$ it is $c$."

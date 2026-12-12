@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2x+7y-5$ when $x=4$ and $y=2$.
-  answer: {fileID: 11400000, guid: c1dd5bc9b8d74d98acff51cb1348929c, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $4q-18$, what is the constant term?"
+  answer: {fileID: 11400000, guid: e6c2a3e1218459ddaed247feff998f5e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $4$ and $y$ with $2$: $2(4)+7(2)-5$."
-  - "$8+14-5=17$."
+  - "The constant term is the term with no variable."
+  - "In $4q-18$ it is $-18$. The sign stays with the number."

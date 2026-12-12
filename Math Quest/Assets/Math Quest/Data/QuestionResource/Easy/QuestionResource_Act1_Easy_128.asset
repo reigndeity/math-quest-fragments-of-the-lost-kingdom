@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $2m+6n-5$ when $m=4$ and $n=2$.
-  answer: {fileID: 11400000, guid: da9ac70208f2442d9d2b20aa5384a42b, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"A number $d$ decreased by 13\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 45890ee85e5d5e3d92874635d961b487, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $m$ with $4$ and $n$ with $2$: $2(4)+6(2)-5$."
-  - "$8+12-5=15$."
+  - "Decreased by means subtract."
+  - "$d$ decreased by 13 is $d-13$."

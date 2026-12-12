@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $4m^4+2n^3-5$ when $m=-2$ and $n=1$."
-  answer: {fileID: 11400000, guid: 8fdfba80687c4d7193c98c944bd7d775, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $4(x+y)-2(x-y)$ as a verbal expression."
+  answer: {fileID: 11400000, guid: 65b1a120d4494c4482c853832aa37115, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $m$ with $-2$ and $n$ with $1$: $4(-2)^4+2(1)^3-5$."
-  - "$64+2-5=61$."
+  - "$4(x+y)$ is four times the sum of $x$ and $y$; $2(x-y)$ is twice the difference between $x$ and $y$. The minus sign between them makes it their difference."
+  - "In words: The difference between four times the sum of x and y and twice the difference between x and y."

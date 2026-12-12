@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $\frac{5m}{m+2}+(n-6)$ when $m=3$ and $n=-4$.
-  answer: {fileID: 11400000, guid: 88c6d46d71445812a33c12f3d2356746, type: 2}
+  question: "Evaluate $\\frac{x^3}{2+3y}$ when $x=4$ and $y=-2$."
+  answer: {fileID: 11400000, guid: e59f223060044055a1c7d8edb8cd2da2, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - 'Replace the letters: $\frac{5(3)}{3+2}+(-4-6)$.'
-  - $\frac{15}{5}-10$.
-  - $3-10=-7$.
+  - "Replace $x$ with $4$ and $y$ with $-2$: $\\frac{4^3}{2+3(-2)}$."
+  - "The top is $64$ and the bottom is $-4$, so $64\\div (-4)=-16$."

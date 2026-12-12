@@ -9,12 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Moderate_96
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
-  options:
-  - "$3x-\\frac{5}{2}$"
-  - "$\\frac{3x}{2}-5$"
-  - "$\\frac{5-3x}{2}$"
-  - "$\\frac{3x-5}{2}$"
-  correctIndex: 3
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: eight_subtracted_from
+    math: "Eight subtracted from"
+  - id: twice
+    math: "twice"
+  - id: the_sum_of
+    math: "the sum of"
+  - id: a_number_b_and_5
+    math: "a number b and 5"
+  - id: eight_added_to
+    math: "Eight added to"
+  - id: the_difference_of
+    math: "the difference of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - eight_subtracted_from
+    - twice
+    - the_sum_of
+    - a_number_b_and_5
+  wordTiles: 1

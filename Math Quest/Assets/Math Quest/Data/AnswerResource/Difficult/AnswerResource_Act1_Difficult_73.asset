@@ -9,8 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Difficult_73
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
-  correctValue: -71
-  alternateValues: []
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: the_difference_between
+    math: "The difference between"
+  - id: three_times_a_number_a
+    math: "three times a number a"
+  - id: and
+    math: "and"
+  - id: twice_the_sum_of_a_and_b
+    math: "twice the sum of a and b"
+  - id: the_sum_of
+    math: "The sum of"
+  - id: twice_the_difference_of_a_and_b
+    math: "twice the difference of a and b"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - the_difference_between
+    - three_times_a_number_a
+    - and
+    - twice_the_sum_of_a_and_b
+  wordTiles: 1

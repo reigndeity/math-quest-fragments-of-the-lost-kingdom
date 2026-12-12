@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $7m+3n$ when $m=1$ and $n=6$.
-  answer: {fileID: 11400000, guid: 9c408af540904c8a883ecf5a3b953c11, type: 2}
+  question: "Evaluate $2h-6$ when $h=8$."
+  answer: {fileID: 11400000, guid: d9cfe6a339b95d52bf46cb5705f02687, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $m$ with $1$ and $n$ with $6$: $7(1)+3(6)$."
-  - "$7+18=25$."
+  - "Replace $h$ with $8$: $2(8)-6$."
+  - "$16-6=10$."

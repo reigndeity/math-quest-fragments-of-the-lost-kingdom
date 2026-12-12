@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $m+8$ as a verbal expression."
-  answer: {fileID: 11400000, guid: acd20a163db1518fa8e7355f26d0f572, type: 2}
+  topic: Components of Algebraic Expressions
+  question: What is the numerical coefficient of $a$ in $12-4a$?
+  answer: {fileID: 11400000, guid: d7203e39243b5b6780040a7c5cab703a, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The plus sign means a sum."
-  - "In words: the sum of $m$ and 8."
+  - The numerical coefficient is the number multiplied with $a$.
+  - In $12-4a$ it is $-4$.

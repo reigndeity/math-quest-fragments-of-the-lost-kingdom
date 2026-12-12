@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Classifying Algebraic Expressions
-  question: Classify the expression $2x^2+3x-5$ as monomial, binomial, or trinomial.
-  answer: {fileID: 11400000, guid: 2ba8d5808b084a69baf2b9dfededdd0f, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate: "The product of six and a number $m$"'
+  answer: {fileID: 11400000, guid: 3043f9d3894a4bb0a5464309bf0cdb1e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Hehe... lost in the maybe."
   solutionDialogue:
-  - A monomial has 1 term, a binomial 2 terms and a trinomial 3 terms.
-  - $2x^2+3x-5$ has 3 terms, so it is trinomial.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $6m$.

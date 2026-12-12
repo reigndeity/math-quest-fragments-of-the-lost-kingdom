@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate the phrase: "The sum of a number $w$ and 5, multiplied by
-    4."'
-  answer: {fileID: 11400000, guid: a19af80e029d521c9554c6feaad03716, type: 2}
+  question: "Express $4r-9$ as a verbal expression."
+  answer: {fileID: 11400000, guid: d91bd22ed55b4114a25f0a1bab448bdb, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - 'The sum comes first, so it goes in parentheses: $(w+5)$.'
-  - 'Multiply it by 4: $4(w+5)$.'
+  - "$4r$ is four times a number $r$. The minus sign makes it the difference between $4r$ and 9."
+  - "In words: The difference between four times a number r and 9."

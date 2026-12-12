@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{3(x+5)}{x-2}$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 20987ad8b6a051d89449f36ae380a9a6, type: 2}
+  question: "Express $6z-10$ as a verbal expression."
+  answer: {fileID: 11400000, guid: a7b3cb42b6ae4221a517cf731c5793ec, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The top, $3(x+5)$, is three times the sum of $x$ and five."
-  - "The fraction bar means divided by, and $x-2$ is the difference between $x$ and two."
-  - "In words: Three times the sum of x and five, divided by the difference between x and two."
+  - "$6z$ is the product of 6 and a number $z$. Minus 10 makes it ten less than that product."
+  - "In words: Ten less than the product of 6 and a number z."

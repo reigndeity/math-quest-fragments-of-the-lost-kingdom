@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $2x^3-3xy+4y$ when $x=2$ and $y=5$."
-  answer: {fileID: 11400000, guid: dd24b254a8185229b3d4df9b115acb8e, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: "How many terms are in the expression $4a^3-2ab+7b^2-9$?"
+  answer: {fileID: 11400000, guid: f4ee6801422f4b5ebcba7302be92a6a3, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $x$ with $2$ and $y$ with $5$: $2(2)^3-3(2)(5)+4(5)$."
-  - "$16-30+20=6$."
+  - "Terms are the parts separated by $+$ and $-$ signs."
+  - "$4a^3$, $-2ab$, $7b^2$ and $-9$ make 4 terms."

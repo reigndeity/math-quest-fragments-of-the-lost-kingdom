@@ -9,12 +9,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Difficult_44
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
-  options:
-  - "4"
-  - "3"
-  - "-4"
-  - "-2"
-  correctIndex: 2
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: t1
+    math: "$(2x-3)^2$"
+  - id: t2
+    math: "$-\frac{4y}{x+5}$"
+  - id: t3
+    math: "$+\frac{x-y}{2}$"
+  - id: d1
+    math: "$(2x)^2-3$"
+  - id: d2
+    math: "$-\frac{4y}{x}+5$"
+  - id: d3
+    math: "$+\frac{4y}{x+5}$"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - t1
+    - t2
+    - t3
+  - tileIds:
+    - t1
+    - t3
+    - t2

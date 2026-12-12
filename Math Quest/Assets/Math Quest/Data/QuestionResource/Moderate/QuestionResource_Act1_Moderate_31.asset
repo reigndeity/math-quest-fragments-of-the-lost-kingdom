@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $-4y^2+7$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 18f15eb361c94207b9922dc4f0ac6101, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $2x+3y$ when $x=2$ and $y=4$.
+  answer: {fileID: 11400000, guid: 7cbaea058dac4716a3f03023a979e747, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "$-4y^2$ is the product of negative four and the square of $y$."
-  - "Plus 7 makes it seven more than that."
-  - "In words: Seven more than the product of negative four and the square of y."
+  - "Replace $x$ with $2$ and $y$ with $4$: $2(2)+3(4)$."
+  - "$4+12=16$."

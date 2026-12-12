@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $-8a^2b+6ab^2-13a+9$, what is the numerical coefficient
-    of the term $-8a^2b$?
-  answer: {fileID: 11400000, guid: 9651634e66ef49c9b55ac5a821fe36a8, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $\\frac{7x-3y^2}{2}$ when $x=8$ and $y=4$."
+  answer: {fileID: 11400000, guid: 9b5c7af1edbc56299607f2e7aa3f998f, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - The numerical coefficient is the number part of the term, sign included.
-  - For $-8a^2b$ it is $-8$.
+  - "Replace $x$ with $8$ and $y$ with $4$: $\\frac{7(8)-3(4)^2}{2}$."
+  - "The top is $8$ and the bottom is $2$, so $8\\div 2=4$."

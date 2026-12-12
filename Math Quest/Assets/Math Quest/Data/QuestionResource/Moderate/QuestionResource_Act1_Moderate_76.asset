@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: In the expression $3y^5-8y^2+y-4$, identify the coefficient of $y^2$.
-  answer: {fileID: 11400000, guid: 4b9aa4f1b66b4f8db5f3663de65b37a0, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate the phrase: "The sum of a number $w$ and 5, multiplied by
+    4."'
+  answer: {fileID: 11400000, guid: a19af80e029d521c9554c6feaad03716, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Find the term with $y^2$ and read the number in front of it, sign included.
-  - The coefficient is $-8$.
+  - 'The sum comes first, so it goes in parentheses: $(w+5)$.'
+  - 'Multiply it by 4: $4(w+5)$.'

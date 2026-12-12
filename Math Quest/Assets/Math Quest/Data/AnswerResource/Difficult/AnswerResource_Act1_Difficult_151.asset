@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_151
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$5$"
-  - "$25$"
-  - "$7$"
-  - "$4$"
-  correctIndex: 2
+  - "3"
+  - "5"
+  - "2"
+  - "4"
+  correctIndex: 3

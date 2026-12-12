@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quotient of three times the difference between $x$ and $y$, and the square of their sum\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: a3b0faf0b8fb5054a31b53e587ce5204, type: 2}
+  question: "Translate the phrase \"Four times the product of the sum and difference of two numbers $x$ and $y$, increased by the cube of the first number\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: d3b3ee65e0bb5ba9b0ea687d33d523c6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Three times the difference between $x$ and $y$ is $3(x-y)$; the square of their sum is $(x+y)^2$."
-  - "The quotient puts the first over the second."
-  - "So the expression is $\\frac{3(x-y)}{(x+y)^2}$."
+  - "The product of their sum and difference, four times, is $4(x+y)(x-y)$. The cube of the first number is $x^3$; increased by adds it."
+  - "So the expression is $4(x+y)(x-y)+x^3$."

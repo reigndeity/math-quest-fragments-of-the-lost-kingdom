@@ -15,8 +15,8 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Thirteen more than half the square of a number $d$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 8a34d65dab605b24b9e899760cd3aec2, type: 2}
+  question: Two-thirds of a number $n$, decreased by 7.
+  answer: {fileID: 11400000, guid: c04b950a41834bebb1e2f6c47e62bc2c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,6 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Half the square of $d$ is $\\frac{d^2}{2}$."
-  - "Thirteen more than that adds 13."
-  - "So the expression is $\\frac{d^2}{2}+13$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $\frac{2}{3}n-7$.

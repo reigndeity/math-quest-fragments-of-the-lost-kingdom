@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: Identify the coefficient of the term with the highest degree in the expression
-    $7p^2-3p^5+9p$.
-  answer: {fileID: 11400000, guid: 70da25350e404392a26897b1aa7efd37, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $2c+5d-4$ when $c=3$ and $d=2$."
+  answer: {fileID: 11400000, guid: 7daa23f9d2c85be49c44adca6634a83b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The highest degree is the largest exponent on the variable.
-  - That term's coefficient is $-3$ (keep its sign).
+  - "Replace $c$ with $3$ and $d$ with $2$: $2(3)+5(2)-4$."
+  - "$6+10-4=12$."

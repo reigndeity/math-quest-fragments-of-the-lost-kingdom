@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $2x^3+3y^2-6$ when $x=3$ and $y=-2$."
-  answer: {fileID: 11400000, guid: 3696748afb3e4bc6ae55221477172ad4, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $6(p-q)+3q$ as a verbal expression."
+  answer: {fileID: 11400000, guid: e17661e7eead4e1ca176a7d768ae791e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $x$ with $3$ and $y$ with $-2$: $2(3)^3+3(-2)^2-6$."
-  - "$54+12-6=60$."
+  - "$6(p-q)$ is six times the difference between $p$ and $q$; $3q$ is three times $q$. The plus sign makes it their sum."
+  - "In words: The sum of six times the difference between p and q, and three times q."

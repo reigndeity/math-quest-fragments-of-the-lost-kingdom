@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{3}{4}t+2t$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 8fbe0b2a45c8430dafa02c14edf2a078, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3x^2-2y+5$ when $x=4$ and $y=6$.
+  answer: {fileID: 11400000, guid: c6bc6256d4904a97acdd9ba55eb70ebf, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "$\\frac{3}{4}t$ is three-fourths of a number $t$, and $2t$ is the product of 2 and $t$."
-  - "The plus sign means one is added to the other."
-  - "In words: Three-fourths of a number t, added to the product of 2 and t."
+  - "Replace $x$ with $4$ and $y$ with $6$: $3(4)^2-2(6)+5$."
+  - "$48-12+5=41$."

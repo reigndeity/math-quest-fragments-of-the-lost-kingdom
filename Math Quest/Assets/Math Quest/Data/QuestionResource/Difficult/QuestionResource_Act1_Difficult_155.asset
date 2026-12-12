@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Three times the square of the sum of two numbers $x$ and $y$, decreased by the quotient of the difference of their cubes and five\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 2a889cc9d3ca568886201a36495da3fd, type: 2}
+  question: "Translate the phrase \"Four times the square of the sum of a number $x$ and six, decreased by the cube of the number\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 56cc8c8c9c745c81af69fd6ee9bb5809, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Three times the square of their sum is $3(x+y)^2$."
-  - "The difference of their cubes over five is $\\frac{x^3-y^3}{5}$; decreased by subtracts it."
-  - "So the expression is $3(x+y)^2-\\frac{x^3-y^3}{5}$."
+  - "Four times the square of the sum of $x$ and six is $4(x+6)^2$. Decreased by the cube of the number subtracts $x^3$."
+  - "So the expression is $4(x+6)^2-x^3$."

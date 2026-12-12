@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $(x+2)(y-5)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: b1ef6702940b49f4b1aa3f7f8c7c2d28, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the expression $9a^3-5a^2+2a-7$, identify the coefficient of $a^2$.
+  answer: {fileID: 11400000, guid: ac367dc22b484f37a6d5d035c7b74399, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Two brackets side by side are multiplied: a product."
-  - "$x+2$ is the sum of $x$ and 2; $y-5$ is the difference of $y$ and 5."
-  - "In words: The product of the sum of x and 2 and the difference of y and 5."
+  - Find the term with $a^2$ and read the number in front of it, sign included.
+  - The coefficient is $-5$.

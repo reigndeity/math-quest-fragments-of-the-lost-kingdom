@@ -9,32 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Difficult_84
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: t1
-    math: "$(3x-4)^2$"
-  - id: t2
-    math: "$-\frac{6y}{x+2}$"
-  - id: t3
-    math: "$+\frac{x-y}{3}$"
-  - id: d1
-    math: "$(3x)^2-4$"
-  - id: d2
-    math: "$-\frac{6y}{x}+2$"
-  - id: d3
-    math: "$+\frac{6y}{x+2}$"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - t1
-    - t2
-    - t3
-  - tileIds:
-    - t1
-    - t3
-    - t2
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "$\\frac{6d^4-12e^3+5}{3e}+b$"
+  - "$\\frac{3e+b}{6d^4-12e^3+5}$"
+  - "$\\frac{6d^4-12e^3+5}{3e+b}$"
+  - "$\\frac{6d^4-12e^3}{3e+b}+5$"
+  correctIndex: 2

@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $n-5$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 9d9370c26aae516ea10ac2edfdbac90c, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3m+2$ when $m=4$.
+  answer: {fileID: 11400000, guid: dcbff6feafb0557e932d048d1a2f58ac, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "$n-5$ takes 5 away from $n$."
-  - "In words: five less than a number $n$."
+  - 'Replace $m$ with 4: $3(4)+2$.'
+  - $12+2=14$.

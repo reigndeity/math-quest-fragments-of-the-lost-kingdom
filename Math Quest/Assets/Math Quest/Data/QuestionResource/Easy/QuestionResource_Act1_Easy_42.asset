@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $4x-8y+10$, what is the numerical coefficient of $y$?"
-  answer: {fileID: 11400000, guid: b623a90184834bff89b0f8720df3394f, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: Classify the expression $3x$ as monomial, binomial, or trinomial.
+  answer: {fileID: 11400000, guid: a27209028df14ecbba3acd14ab23b4fe, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $4x-8y+10$, the coefficient of $y$ is $-8$. Keep the sign."
+  - A monomial has 1 term, a binomial 2 terms and a trinomial 3 terms.
+  - $3x$ has 1 terms, so it is monomial.

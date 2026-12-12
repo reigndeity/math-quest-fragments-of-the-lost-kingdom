@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: Identify the coefficient of the term with the highest degree in the expression
-    $4k-6k^3+2k^2$.
-  answer: {fileID: 11400000, guid: 0ec9dfe5fa274745a0b8a3a30d5b7619, type: 2}
+  topic: Classifying Algebraic Expressions
+  question: How many terms are in the algebraic expression $7m^2-3k+9p-12$?
+  answer: {fileID: 11400000, guid: 02594365f0684f5fbbe4fd6731905c5c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - The highest degree is the largest exponent on the variable.
-  - That term's coefficient is $-6$ (keep its sign).
+  - Terms are the parts separated by $+$ and $-$ signs.
+  - Counting them gives 4 terms.

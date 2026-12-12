@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $8x-4y+3z$ when $x=\\frac{1}{2}$, $y=3$ and $z=-2$."
-  answer: {fileID: 11400000, guid: 5de5447c187e5d3fb2fc0622489cb275, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The quotient of the difference between the squares of two numbers $x$ and $y$ and five times their sum\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 08e7d41478a752c0a10b618248402929, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $x$ with $\\frac{1}{2}$, $y$ with $3$ and $z$ with $-2$: $8(\\frac{1}{2})-4(3)+3(-2)$."
-  - "$4-12-6=-14$."
+  - "The difference between their squares is $x^2-y^2$; five times their sum is $5(x+y)$. The quotient puts the first over the second."
+  - "So the expression is $\\frac{x^2-y^2}{5(x+y)}$."

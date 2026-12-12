@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
   - id: t1
-    math: "$\\frac{d}{4}$"
+    math: "$\\frac{n}{6}$"
   - id: t2
-    math: "$15$"
+    math: "$4$"
   - id: plus
     math: "$+$"
   - id: minus
     math: "$-$"
   - id: d1
-    math: "$\\frac{4}{d}$"
+    math: "$\\frac{6}{n}$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
@@ -30,9 +30,5 @@ MonoBehaviour:
   acceptedArrangements:
   - tileIds:
     - t1
-    - plus
+    - minus
     - t2
-  - tileIds:
-    - t2
-    - plus
-    - t1

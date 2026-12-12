@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: 'Translate: "The sum of two consecutive odd integers, where the smaller
-    is $n$."'
-  answer: {fileID: 11400000, guid: 3e30db190fde463893b98d04ea99df76, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $\\frac{3x^2y-2xy^2+y^3}{x+y}$ when $x=4$ and $y=-2$."
+  answer: {fileID: 11400000, guid: 2ca89cfb25725b51907005fad2a8f853, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $2n+2$.
+  - "Replace $x$ with $4$ and $y$ with $-2$: $\\frac{3(4)^2(-2)-2(4)(-2)^2+(-2)^3}{4+(-2)}$."
+  - "The top is $-136$ and the bottom is $2$, so $-136\\div 2=-68$."

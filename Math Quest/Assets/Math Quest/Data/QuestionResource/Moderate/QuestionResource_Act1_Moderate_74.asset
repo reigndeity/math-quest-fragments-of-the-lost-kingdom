@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $4(x^2+y)$ when $x=3$ and $y=-5$.
-  answer: {fileID: 11400000, guid: 9fec620375824aac8b1d5e0af02e14ad, type: 2}
+  question: Evaluate $2a^2-5b$ when $a=3$ and $b=4$.
+  answer: {fileID: 11400000, guid: 678c53048fc1515fa102db90f045abb1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $3$ and $y$ with $-5$: $4(3^2+(-5))$."
-  - "Inside the bracket: $4$. Then $4(4)=16$."
+  - 'Replace $a$ with 3 and $b$ with 4: $2(3)^2-5(4)$.'
+  - $18-20=-2$.

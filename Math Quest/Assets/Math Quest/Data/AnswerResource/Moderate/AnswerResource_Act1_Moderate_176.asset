@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_176
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$\\frac{6}{5}y-3z$"
-  - "$\\frac{5}{6}y+3z$"
-  - "$\\frac{5y-3z}{6}$"
-  - "$\\frac{5}{6}y-3z$"
+  - "$7-8m$"
+  - "$8(m-7)$"
+  - "$7m-8$"
+  - "$8m-7$"
   correctIndex: 3

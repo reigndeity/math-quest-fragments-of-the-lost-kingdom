@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The quotient of the cube of a number $d$ and 6, increased by 11\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: c4075549583b5541b08dde12dcc619aa, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $3x^2+4xy-2y^2$ when $x=5$ and $y=2$.
+  answer: {fileID: 11400000, guid: 3fbb2684d9724c759f3d3c5f23d455ed, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The quotient of the cube of $d$ and 6 is $\\frac{d^3}{6}$."
-  - "Increased by 11 adds 11."
-  - "So the expression is $\\frac{d^3}{6}+11$."
+  - "Replace $x$ with $5$ and $y$ with $2$: $3(5)^2+4(5)(2)-2(2)^2$."
+  - "$75+40-8=107$."

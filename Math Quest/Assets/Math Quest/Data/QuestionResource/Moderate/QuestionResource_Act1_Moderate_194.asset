@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $\\frac{3}{8}(b+16)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: 67e0c8b724ae56a18812e47547472458, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $14a^4-9a^3+6a^2-2a$, identify the coefficient of $a^3$."
+  answer: {fileID: 11400000, guid: 73f6b4ccabe35ad8af05a5cc87cfee61, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "$\\frac{3}{8}$ in front of the bracket means three-eighths of it."
-  - "$b+16$ is the sum of a number $b$ and sixteen."
-  - "In words: Three-eighths of the sum of a number b and sixteen."
+  - "Find the term with $a^3$: it is $-9a^3$."
+  - "So the coefficient is $-9$. Keep the sign."

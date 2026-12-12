@@ -15,14 +15,16 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: In the expression $19-8n^3+3n^2$, what is the constant term?
-  answer: {fileID: 11400000, guid: 0b95b8ebc36d4c6d8e968db1997f5076, type: 2}
+  question: In the expression $7m^3-2m+11$, identify the coefficient of the middle
+    term.
+  answer: {fileID: 11400000, guid: 290eddb9ef944eec9eecd21f1f0f6a33, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - A constant term has no variable.
-  - Here it is $19$.
+  - The middle term is the second term. Its coefficient is the number in front of
+    the variable part.
+  - Here that number is $-2$ (keep its sign).

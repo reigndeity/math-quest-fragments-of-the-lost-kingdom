@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "How many terms are in the expression $4a^3+3ab^2-8b+15$?"
-  answer: {fileID: 11400000, guid: 03ca8bd4f8724fb095125ee91005e227, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"The difference between the cube of $p$ and one-fifth of $q$\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 8cca14f5c83351e5b43bc4118ea78cfa, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Terms are the parts separated by $+$ and $-$ signs."
-  - "$4a^3$, $3ab^2$, $-8b$ and $15$ make 4 terms."
+  - "The cube of $p$ is $p^3$, and one-fifth of $q$ is $\\frac{q}{5}$."
+  - "The difference keeps the order: $p^3-\\frac{q}{5}$."

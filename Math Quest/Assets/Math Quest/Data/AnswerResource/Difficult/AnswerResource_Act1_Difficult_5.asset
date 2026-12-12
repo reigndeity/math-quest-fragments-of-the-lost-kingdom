@@ -13,28 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_5
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$(2x-3)^2$"
-  - id: t2
-    math: "$-\frac{4y}{x+5}$"
-  - id: t3
-    math: "$+\frac{x-y}{2}$"
-  - id: d1
-    math: "$(2x)^2-3$"
-  - id: d2
-    math: "$-\frac{4y}{x}+5$"
-  - id: d3
-    math: "$+\frac{4y}{x+5}$"
+  - id: half_of_a_number_m
+    math: "Half of a number m,"
+  - id: plus
+    math: "plus"
+  - id: the_cube_of
+    math: "the cube of"
+  - id: a_different_number_k
+    math: "a different number k"
+  - id: the_square_of
+    math: "the square of"
+  - id: minus
+    math: "minus"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
-    - t2
-    - t3
-  - tileIds:
-    - t1
-    - t3
-    - t2
+    - half_of_a_number_m
+    - plus
+    - the_cube_of
+    - a_different_number_k
+  wordTiles: 1

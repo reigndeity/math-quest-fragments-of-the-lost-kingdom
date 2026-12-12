@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: "Evaluate $\\frac{7x-3y^2}{2}$ when $x=8$ and $y=4$."
-  answer: {fileID: 11400000, guid: 9b5c7af1edbc56299607f2e7aa3f998f, type: 2}
+  question: "Evaluate $6(2a-3b)+4ab$ when $a=4$ and $b=2$."
+  answer: {fileID: 11400000, guid: a611b23b0f845c178c2c82802b001142, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $x$ with $8$ and $y$ with $4$: $\\frac{7(8)-3(4)^2}{2}$."
-  - "The top is $8$ and the bottom is $2$, so $8\\div 2=4$."
+  - "Replace $a$ with $4$ and $b$ with $2$: $6(2(4)-3(2))+4(4)(2)$."
+  - "$12+32=44$."

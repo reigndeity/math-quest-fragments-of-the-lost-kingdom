@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "How many terms are in the algebraic expression $(3a-b)^2+\\frac{a+4}{5}-11$ before expansion?"
-  answer: {fileID: 11400000, guid: 1b475f6c05b15534afc7611939dae625, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $25n+12p-15$ as a verbal expression."
+  answer: {fileID: 11400000, guid: d4d0f625fc155dd198597f7048a505b9, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Before expanding, a whole bracket or fraction counts as one term."
-  - "$(3a-b)^2$, $\\frac{a+4}{5}$ and $-11$ make 3 terms."
+  - "$25n+12p$ is the sum of twenty-five times $n$ and twelve times $p$. Minus 15 makes it fifteen less than that sum."
+  - "In words: Fifteen less than the sum of twenty-five times n and twelve times p."

@@ -25,17 +25,9 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: e3e1f2d568435733b2edd5a5e7cba6cf, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 73d6228ce3755b8a895e24a61ff1933b, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 04f6338462815f98b337ee9ae9ef7f50, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 5609e2676e08576abe9410b8b8ddf215, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 0f8b8990879752008d02e9882ccce7c3, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 3599c24cbc5d53738da26fed8b5fd179, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: eb00478d8e81467289f94a78bb8f9f7e, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 490103ac887f4e4a8d77bdf9c7c9f1e1, type: 2}
     weight: 1
@@ -55,11 +47,7 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 66cd651dd3d848d48df01f9f9469c242, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: c43615f67a8b44c9bceb67b5cc921ad9, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 2f276195f7254f3cb15099e5674e3be0, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: a42635e795004744bf224179fe745041, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 4fee74077e834a9b9894133d69ef8572, type: 2}
     weight: 1
@@ -91,56 +79,6 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 4c6c39c400f9457a81cd58b750210565, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 6004e04026074eb498c4d029d1a1354e, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 2d815f2b139e4511966e4cbf9c2e2b2d, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 71070ab8ae624453a6e4aa042a10914a, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 8f4f0ce873c740a4a42d598a01f81679, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: ea976b2802b6457ab1284ee2850dd764, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 88102d26d1ed4d83818b280976f54e4a, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 21b617a00d19471ca82842b8c7444ef7, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 123d95bb09f6426e8994c0920e9c15e5, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 575617bbe5ee4f2e90db27f8d529e967, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: f4715128b34b4f448df91da82355502c, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 549ce47bd9db4c94b680b5885f27b4c4, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: d9a1578f1d894f13b909398949e2f602, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: fe15a8a09f4a4d9da2114535caf3a142, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: a35a98aff4b540ad877499a94ef68826, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 305e567b570c4afa96f60603884999c0, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 64e032093569466b88c81570a0c89210, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 9a5e5503c71940139fc033631d3435e6, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 99fd8b86b85446d0bb96a3b1f15ed49d, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 738cf8aac3e04f7b8d7562830bf822d4, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 2d2e5913cf8f4595903836214631129b, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: e6666fbceb4f49e69109c52086f1c7fd, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 4727ccd4575d43c086039d5e46f9d3d7, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 657594f65cf448efb244d5a133b8e391, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 7e07c3bf54e04885b5e9415944c5b7a7, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: 995d7f036b114041b2ef7a15431d48a0, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: ae45896c3b4d523caf95c4c273f7ff17, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 7f31950c6b0653afb9207db19e74fee7, type: 2}
@@ -153,11 +91,7 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 2baa9c8356695d489c5c69352f753d88, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 5f7de9379f1f516bae85187cc9059178, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 880cb235d51d5a2caef0939b590d0444, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: b4d6969bf2a654d9a31f51ede48247f7, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 3d7abba8b1cd5e409aef9d6810fb8059, type: 2}
     weight: 1
@@ -171,11 +105,7 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: 61048318eca65b808f1dd10f0a8542bc, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: 7267b69b571e57e39f3c440f7b0755d9, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: 917b704f95995fada70bdc13fea3c074, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: b988657a08e15fcca3eb13bcf298ffd4, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: a9606761b6375b04b382f10087f41d3d, type: 2}
     weight: 1
@@ -189,11 +119,7 @@ MonoBehaviour:
     weight: 1
   - question: {fileID: 11400000, guid: c681695486bd5efea1efcaa7d99c8366, type: 2}
     weight: 1
-  - question: {fileID: 11400000, guid: b68af9e66be25a57a79884177f703f85, type: 2}
-    weight: 1
   - question: {fileID: 11400000, guid: d2a8ed8b194c548d9280668941923159, type: 2}
-    weight: 1
-  - question: {fileID: 11400000, guid: e17735240c555781a7b694e260288f61, type: 2}
     weight: 1
   - question: {fileID: 11400000, guid: 1a012d1773bf5499887b16be9f77b2a6, type: 2}
     weight: 1

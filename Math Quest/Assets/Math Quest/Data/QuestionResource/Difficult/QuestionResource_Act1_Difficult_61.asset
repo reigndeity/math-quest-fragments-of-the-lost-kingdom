@@ -15,15 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $7a-3(2a-b+4)$ as a verbal expression."
-  answer: {fileID: 11400000, guid: ffd2bf1f7e3f4e0f99ee0e42c1a364f1, type: 2}
+  question: "Express $5(2m-3)+n$ as a verbal expression."
+  answer: {fileID: 11400000, guid: bbe5753947c643b6b973edac655bdd47, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Inside the bracket, $2a-b+4$ is the sum of twice $a$, the opposite of $b$, and four."
-  - "$7a$ minus three times that bracket is the difference between them."
-  - "In words: The difference between seven times a and three times the sum of twice a, the opposite of b, and four."
+  - "$2m-3$ is the difference between twice $m$ and three, and the 5 multiplies all of it. Plus $n$ makes the whole thing a sum with a number $n$."
+  - "In words: The sum of five times the difference between twice m and three, and a number n."

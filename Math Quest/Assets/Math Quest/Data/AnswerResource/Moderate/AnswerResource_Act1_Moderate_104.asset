@@ -9,12 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Moderate_104
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
-  options:
-  - "$5$"
-  - "$-11$"
-  - "$0$"
-  - "$3$"
-  correctIndex: 3
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: the_quotient_of
+    math: "The quotient of"
+  - id: a_number_n_and_3
+    math: "a number n and 3,"
+  - id: increased_by
+    math: "increased by"
+  - id: 7
+    math: "7"
+  - id: decreased_by
+    math: "decreased by"
+  - id: the_product_of
+    math: "the product of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - the_quotient_of
+    - a_number_n_and_3
+    - increased_by
+    - 7
+  wordTiles: 1

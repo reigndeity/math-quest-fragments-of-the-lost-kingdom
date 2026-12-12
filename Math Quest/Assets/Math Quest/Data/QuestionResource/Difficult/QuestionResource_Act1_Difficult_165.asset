@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"Three times the square of the difference between two numbers $x$ and $y$, increased by the quotient of their sum and twice their product\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: b0f1eed06fda51d78b1ba07982c31f9f, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $\\frac{x^2-y^2}{x-y}+y^3$ when $x=-4$ and $y=3$."
+  answer: {fileID: 11400000, guid: 18d8be6414805a90b4d5e2044f9167a4, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Three times the square of their difference is $3(x-y)^2$."
-  - "The quotient of their sum and twice their product is $\\frac{x+y}{2xy}$; increased by adds it."
-  - "So the expression is $3(x-y)^2+\\frac{x+y}{2xy}$."
+  - "Replace $x$ with $-4$ and $y$ with $3$: $\\frac{(-4)^2-3^2}{(-4)-3}+3^3$."
+  - "$-1+27=26$."

@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The quotient of seven times $m$ and the sum of $m$ and three, increased
-    by eight subtracted from $n$.
-  answer: {fileID: 11400000, guid: 76289a789c914cc8bb1f58d6eba6af82, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $3m^2+4n^3-9$ when $m=4$ and $n=-2$."
+  answer: {fileID: 11400000, guid: 9ee15bd76af74392856fca80a7f4e141, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{7m}{m+3}+(n-8)$.
+  - "Replace $m$ with $4$ and $n$ with $-2$: $3(4)^2+4(-2)^3-9$."
+  - "$48-32-9=7$."

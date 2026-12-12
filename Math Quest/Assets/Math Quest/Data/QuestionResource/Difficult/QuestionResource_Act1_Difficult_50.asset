@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: How many terms are in the expression $3(x+y)$ before expansion?
-  answer: {fileID: 11400000, guid: 7a532d86420046f69e67498140ee4357, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The square of three less than twice a number $x$, decreased by four times
+    $y$.
+  answer: {fileID: 11400000, guid: cbba634d3267577188582530bb76454d, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "See? Names just tangle you up."
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 1 term.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $(2x-3)^2-4y$.

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: "Given the expression $7x-2y+13$, what is the numerical coefficient of $x$?"
-  answer: {fileID: 11400000, guid: 76b0447008ca50a6aae698b1363f1f4b, type: 2}
+  question: 'Identify the constant term in: $6y-10$.'
+  answer: {fileID: 11400000, guid: ff10ab3da7c1483b997dc665fd69a8cc, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $7x-2y+13$, the coefficient of $x$ is $7$."
+  - A constant term has no variable.
+  - In $6y-10$ it is $-10$ (keep its sign).

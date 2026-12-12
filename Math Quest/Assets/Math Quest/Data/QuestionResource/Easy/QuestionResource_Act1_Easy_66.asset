@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $p+6q$, what is the numerical coefficient of $p$?"
-  answer: {fileID: 11400000, guid: 001f398e106e4b108ab0f2f39c4aa85d, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $12+3b$ when $b=2$.
+  answer: {fileID: 11400000, guid: efb39d7ccee04178afa8249047a76403, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "$p$ on its own means $1p$, so the coefficient of $p$ is 1."
+  - "Replace $b$ with $2$: $12+3(2)$."
+  - "$12+6=18$."

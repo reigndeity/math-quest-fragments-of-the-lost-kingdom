@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $4a+6$ when $a=1$.
-  answer: {fileID: 11400000, guid: 95d08a0804be4f429f22e01ffa34049d, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"A number $v$ decreased by 9\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 203d328fb4f35d6784668806cdc4b3e6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $a$ with $1$: $4(1)+6$."
-  - "$4+6=10$."
+  - "Decreased by means subtract."
+  - "$v$ decreased by 9 is $v-9$."

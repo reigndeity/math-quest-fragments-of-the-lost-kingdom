@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: "Given the expression $9u+4$, what is the literal coefficient?"
-  answer: {fileID: 11400000, guid: 94bb8a791324598c9c6186d212672dd6, type: 2}
+  question: In the expression $8+7w$, what is the coefficient of $w$?
+  answer: {fileID: 11400000, guid: ed23491ca97848b7bf5ec7bc85ae6d23, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "The literal coefficient is the letter (variable) in a term."
-  - "In $9u+4$ it is $u$."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $7w$ it is $7$.

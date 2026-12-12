@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: How many terms does the expression $-8m^3+4m^2n-6mn^2+n^3-1$ contain?
-  answer: {fileID: 11400000, guid: f63a06fa7f574e98821b5e0ce3c9cd61, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $\frac{3p^2q-r^2}{2p+q}$ when $p=-1$, $q=4$ and $r=-6$.
+  answer: {fileID: 11400000, guid: a1d5706a6a4c5e84b86ebcd54f732df5, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - Terms are the parts separated by $+$ and $-$ signs.
-  - Counting them gives 5 terms.
+  - "Evaluate top and bottom separately: Top: $3(-1)^2(4)-(-6)^2=12-36=-24$ and bottom: $2(-1)+4=2$."
+  - "$\\frac{-24}{2}=-12$."

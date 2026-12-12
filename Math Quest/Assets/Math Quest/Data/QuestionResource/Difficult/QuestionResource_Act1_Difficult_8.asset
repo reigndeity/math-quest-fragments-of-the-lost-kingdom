@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: How many terms are in the expression $-\frac{5x^3y}{8}+\frac{x}{6}-y^5+14$?
-  answer: {fileID: 11400000, guid: 38af8dc71085516d935673817a11b6cb, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $m^2-2n+4$ when $m=-3$ and $n=4$."
+  answer: {fileID: 11400000, guid: 9097cf6a3c284609ab57445f34c7e3ff, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - Terms are the parts separated by + and - signs.
-  - $-\frac{5x^3y}{8}$, $\frac{x}{6}$, $-y^5$ and 14 make 4 terms.
+  - "Replace $m$ with $-3$ and $n$ with $4$: $(-3)^2-2(4)+4$."
+  - "$9-8+4=5$."

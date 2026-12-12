@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the term $-p$, what is the coefficient?
-  answer: {fileID: 11400000, guid: 497339ca82244a84bfdf2c22c207f317, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The product of three and the cube of $a$, increased by five subtracted
+    from twice the difference of $a$ and $b$.
+  answer: {fileID: 11400000, guid: 9324eef4e4e45291848c522853e448c7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-p$ it is $-1$.
+  - "The product of three and the cube of $a$ is $3a^3$. Twice the difference of $a$ and $b$ is $2(a-b)$. Five subtracted from it is $2(a-b)-5$."
+  - "Increased by means add: $3a^3+[2(a-b)-5]$."

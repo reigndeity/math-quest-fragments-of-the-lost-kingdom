@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the expression $x-3y+4z-6$, what is the constant term?
-  answer: {fileID: 11400000, guid: aefd81972f774247b83345486faaa475, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The product of three times $p$ and the cube of $q$, increased by half
+    the difference of $p$ and nine.
+  answer: {fileID: 11400000, guid: ac9ba9e3d51348a2b7d8a41ec2c5c592, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - A constant term has no variable.
-  - Here it is $-6$.
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $3pq^3+\frac{p-9}{2}$.

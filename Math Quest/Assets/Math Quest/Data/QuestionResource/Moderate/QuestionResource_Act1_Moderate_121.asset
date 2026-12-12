@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $3a^2+2ab-4b^2$ when $a=4$ and $b=2$.
-  answer: {fileID: 11400000, guid: fd4726dfb8574b14941eb2bc9a0ac770, type: 2}
+  question: Evaluate $2(3x-y)+4y$ when $x=5$ and $y=2$.
+  answer: {fileID: 11400000, guid: 96ed1ac46c87403dbec363004fb3bec7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $a$ with $4$ and $b$ with $2$: $3(4)^2+2(4)(2)-4(2)^2$."
-  - "$48+16-16=48$."
+  - "Replace $x$ with $5$ and $y$ with $2$: $2(3(5)-2)+4(2)$."
+  - "$26+8=34$."

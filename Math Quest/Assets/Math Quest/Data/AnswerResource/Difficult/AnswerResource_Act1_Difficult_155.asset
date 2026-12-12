@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_155
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$3(x+y)^2-\\frac{(x-y)^3}{5}$"
-  - "$[3(x+y)]^2-\\frac{x^3-y^3}{5}$"
-  - "$3(x+y)^2-\\frac{x^3-y^3}{5}$"
-  - "$3(x^2+y^2)-\\frac{x^3-y^3}{5}$"
-  correctIndex: 2
+  - "$4(x+6)^2-x^3$"
+  - "$[4(x+6)]^2-x^3$"
+  - "$4(x^2+6)-x^3$"
+  - "$4(x+6)^2-3x$"
+  correctIndex: 0

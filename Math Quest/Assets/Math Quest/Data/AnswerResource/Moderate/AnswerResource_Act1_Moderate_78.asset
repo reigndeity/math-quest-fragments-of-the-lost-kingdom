@@ -13,26 +13,26 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_78
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: t1
-    math: "$x^2$"
-  - id: t2
-    math: "$y^3$"
+  - id: quot
+    math: "$\\frac{d}{3}$"
   - id: plus
     math: "$+$"
+  - id: nine
+    math: "$9$"
   - id: minus
     math: "$-$"
-  - id: d1
-    math: "$(x+y)^3$"
+  - id: rev
+    math: "$\\frac{3}{d}$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - t1
+    - quot
     - plus
-    - t2
+    - nine
   - tileIds:
-    - t2
+    - nine
     - plus
-    - t1
+    - quot

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_111
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "6"
-  - "5"
-  - "-4"
-  - "-6"
-  correctIndex: 3
+  - "$-11$"
+  - "$-\\frac{26}{3}$"
+  - "$-\\frac{13}{3}$"
+  - "$\\frac{13}{3}$"
+  correctIndex: 2

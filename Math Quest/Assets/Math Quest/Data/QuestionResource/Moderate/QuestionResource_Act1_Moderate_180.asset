@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $22-9k^4+7k^2-5k$, identify the leading coefficient when written in standard form."
-  answer: {fileID: 11400000, guid: 2fafe7d4ec545f7aa3ef14acef426280, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $2p^2+3pq-5q^2$ when $p=4$ and $q=2$."
+  answer: {fileID: 11400000, guid: 522678f9d3e955078101e1d4f6ba2f8e, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +24,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Standard form starts with the highest power: $-9k^4+7k^2-5k+22$."
-  - "The leading coefficient is the first one, $-9$."
+  - "Replace $p$ with $4$ and $q$ with $2$: $2(4)^2+3(4)(2)-5(2)^2$."
+  - "$32+24-20=36$."

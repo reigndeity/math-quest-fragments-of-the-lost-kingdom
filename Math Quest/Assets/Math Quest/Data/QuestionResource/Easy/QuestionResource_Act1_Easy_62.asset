@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $4a-6b+5$, what is the numerical coefficient of $a$?"
-  answer: {fileID: 11400000, guid: 071208b13d254159b899d7a725287f76, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: Evaluate $5m-7$ when $m=4$.
+  answer: {fileID: 11400000, guid: 3a6a14b7999c4df99ca4b88266ced132, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $4a-6b+5$, the coefficient of $a$ is $4$."
+  - "Replace $m$ with $4$: $5(4)-7$."
+  - "$20-7=13$."

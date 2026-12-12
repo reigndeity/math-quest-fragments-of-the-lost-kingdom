@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The difference between three times a number $d$ and the square of $d$.
-  answer: {fileID: 11400000, guid: 3952d798aefd4578827ceabd6a8fb3dd, type: 2}
+  topic: Components of Algebraic Expressions
+  question: In the expression $4x^2-7x+2$, identify the coefficient of the middle
+    term.
+  answer: {fileID: 11400000, guid: 1bf2c0897ec350dfb3f68658ba37eb0b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $3d-d^2$.
+  - The middle term is $-7x$.
+  - Its coefficient is $-7$. Keep the sign.

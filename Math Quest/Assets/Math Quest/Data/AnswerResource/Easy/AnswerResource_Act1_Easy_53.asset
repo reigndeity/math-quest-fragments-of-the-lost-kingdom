@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Easy_53
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "2 terms"
-  - "4 terms"
-  - "3 terms"
-  - "5 terms"
-  correctIndex: 2
+  - "y+3"
+  - "y-3"
+  - "$\\frac{y}{3}$"
+  - "3y"
+  correctIndex: 3

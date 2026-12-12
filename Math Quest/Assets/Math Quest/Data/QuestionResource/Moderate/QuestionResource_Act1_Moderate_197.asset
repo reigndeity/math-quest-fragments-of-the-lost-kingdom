@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $2a^3+3b^2-4$ when $a=-3$ and $b=4$."
-  answer: {fileID: 11400000, guid: bf106ff96431521988f84e4646dcd013, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Identify the coefficient of the term with the highest degree in $9k^3-12k^6+4k^2-8$."
+  answer: {fileID: 11400000, guid: 28e187ac480b50778f116c335990b3d7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $a$ with $-3$ and $b$ with $4$: $2(-3)^3+3(4)^2-4$."
-  - "$-54+48-4=-10$."
+  - "The degree of a term is its exponent."
+  - "$-12k^6$ has the highest degree, 6, so the coefficient is $-12$."

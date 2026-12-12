@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: What is the numerical coefficient of the term $-9a^3b^7$ in the expression
-    $-9a^3b^7+5a-3$?
-  answer: {fileID: 11400000, guid: a6f9a13f5f9e4c8fb5d4042cbd6e9274, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $9w^2-5z^3+3$ when $w=3$ and $z=-1$."
+  answer: {fileID: 11400000, guid: 14c30ff89c3d4e88aabcbe12c203075c, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - The numerical coefficient is the number part of the term, sign included.
-  - For $-9a^3b^7$ it is $-9$.
+  - "Replace $w$ with $3$ and $z$ with $-1$: $9(3)^2-5(-1)^3+3$."
+  - "$81+5+3=89$."

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 0
   topic: Components of Algebraic Expressions
-  question: "Given the expression $14-6r$, what is the numerical coefficient of $r$?"
-  answer: {fileID: 11400000, guid: 7083a59ee5a65fca9c84b6c683818ca4, type: 2}
+  question: In the term $-p$, what is the coefficient?
+  answer: {fileID: 11400000, guid: 497339ca82244a84bfdf2c22c207f317, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The numerical coefficient is the number multiplied with the variable."
-  - "In $14-6r$, the coefficient of $r$ is $-6$. Keep the sign."
+  - The coefficient is the number multiplied by the variable part, sign included.
+  - For $-p$ it is $-1$.

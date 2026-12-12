@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $5p-2q^2$ when $p=8$ and $q=3$.
-  answer: {fileID: 11400000, guid: c4e9a1e74796423b85264b6af6455302, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $x^2-2y$ as a verbal expression."
+  answer: {fileID: 11400000, guid: e593568abd5c5fb6bcfab4a09ba7fca7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "Replace $p$ with $8$ and $q$ with $3$: $5(8)-2(3)^2$."
-  - "$40-18=22$."
+  - "$x^2$ is the square of $x$ and $2y$ is twice $y$. The minus sign makes it their difference."
+  - "In words: The difference between the square of x and twice y."

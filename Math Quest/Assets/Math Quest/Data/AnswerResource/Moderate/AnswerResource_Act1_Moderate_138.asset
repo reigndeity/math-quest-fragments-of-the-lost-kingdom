@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_138
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
   options:
-  - "$8$"
-  - "$-5$"
-  - "$3$"
-  - "$5$"
-  correctIndex: 1
+  - "6"
+  - "4"
+  - "-6"
+  - "2"
+  correctIndex: 2

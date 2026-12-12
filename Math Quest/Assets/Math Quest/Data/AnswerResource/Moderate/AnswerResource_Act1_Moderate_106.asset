@@ -9,31 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 08dc27f697929e2438ab161d1a7ee3d8, type: 3}
   m_Name: AnswerResource_Act1_Moderate_106
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: three_fourths_of
-    math: "Three-fourths of"
-  - id: a_number_t
-    math: "a number t,"
-  - id: added_to
-    math: "added to"
-  - id: the_product_of_2_and_t
-    math: "the product of 2 and t"
-  - id: subtracted_from
-    math: "subtracted from"
-  - id: the_quotient_of_2_and_t
-    math: "the quotient of 2 and t"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - three_fourths_of
-    - a_number_t
-    - added_to
-    - the_product_of_2_and_t
-  wordTiles: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.NumberAnswerResource
+  correctValue: 41
+  alternateValues: []

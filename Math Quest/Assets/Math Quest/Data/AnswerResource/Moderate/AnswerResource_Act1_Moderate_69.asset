@@ -9,12 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
   m_Name: AnswerResource_Act1_Moderate_69
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
-  options:
-  - "2"
-  - "7"
-  - "-2"
-  - "11"
-  correctIndex: 2
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
+  tiles:
+  - id: five_more_than
+    math: "Five more than"
+  - id: the_product_of
+    math: "the product of"
+  - id: negative_two
+    math: "negative two"
+  - id: and_the_square_of_x
+    math: "and the square of x"
+  - id: five_less_than
+    math: "Five less than"
+  - id: the_sum_of
+    math: "the sum of"
+  slots:
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  - prefilledTileId: 
+  acceptedArrangements:
+  - tileIds:
+    - five_more_than
+    - the_product_of
+    - negative_two
+    - and_the_square_of_x
+  wordTiles: 1

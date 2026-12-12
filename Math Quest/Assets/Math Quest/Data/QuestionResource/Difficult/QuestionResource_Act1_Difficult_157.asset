@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: "Given the expression $6a^2b-4bc^3+9acd-15$, how many different literal coefficients are present?"
-  answer: {fileID: 11400000, guid: 19a9c24aa5815145a326cfe8667e1b3b, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Seven more than the product of twice a number $x$ and the difference between its square and nine\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 435a7f0038f05cceac7de42efb8ca450, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "The literal coefficients are the letters (variables) used."
-  - "Here they are $a$, $b$, $c$ and $d$: 4 in all."
+  - "Twice $x$ times the difference between its square and nine is $2x(x^2-9)$. Seven more than that adds 7."
+  - "So the expression is $2x(x^2-9)+7$."

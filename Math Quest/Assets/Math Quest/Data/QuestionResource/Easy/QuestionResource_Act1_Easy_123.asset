@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $4r-2s+7$ when $r=5$ and $s=4$.
-  answer: {fileID: 11400000, guid: e9fe241ccffe46c399264d38d4eeb94b, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Express $q-9$ as a verbal expression."
+  answer: {fileID: 11400000, guid: c20889d4ad2057b4a1e856b707690521, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Hmm. You really do see it."
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "See? Names just tangle you up."
   solutionDialogue:
-  - "Replace $r$ with $5$ and $s$ with $4$: $4(5)-2(4)+7$."
-  - "$20-8+7=19$."
+  - "$q-9$ takes 9 away from $q$."
+  - "In words: nine less than a number $q$."

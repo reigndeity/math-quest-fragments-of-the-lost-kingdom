@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Components of Algebraic Expressions
-  question: In the term $-15abc$, what is the coefficient?
-  answer: {fileID: 11400000, guid: efa3191562874a46af8d2b397b4ccd4a, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: The product of twice $p$ and the cube of $q$, increased by half the difference
+    of $p$ and seven.
+  answer: {fileID: 11400000, guid: bdc32b933fbf56e48033354c21f52fc9, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
@@ -24,5 +25,5 @@ MonoBehaviour:
   tauntDialogue:
   - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - The coefficient is the number multiplied by the variable part, sign included.
-  - For $-15abc$ it is $-15$.
+  - "The product of twice $p$ and the cube of $q$ is $2pq^3$. Half the difference of $p$ and seven is $\\frac{p-7}{2}$."
+  - "Increased by means add: $2pq^3+\\frac{p-7}{2}$."

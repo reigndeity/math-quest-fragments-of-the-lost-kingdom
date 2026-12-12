@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_61
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: the_difference_between
-    math: "The difference between"
-  - id: seven_times_a
-    math: "seven times a"
-  - id: and_three_times_the_sum_of
-    math: "and three times the sum of"
-  - id: twice_a_the_opposite_of_b_and_four
-    math: "twice a, the opposite of b, and four"
   - id: the_sum_of
     math: "The sum of"
-  - id: twice_a_b_and_four
-    math: "twice a, b, and four"
+  - id: five_times
+    math: "five times"
+  - id: the_difference_between_twice_m_and_three
+    math: "the difference between twice m and three,"
+  - id: and_a_number_n
+    math: "and a number n"
+  - id: the_product_of
+    math: "The product of"
+  - id: the_quotient_of
+    math: "the quotient of"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
@@ -32,8 +32,8 @@ MonoBehaviour:
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - the_difference_between
-    - seven_times_a
-    - and_three_times_the_sum_of
-    - twice_a_the_opposite_of_b_and_four
+    - the_sum_of
+    - five_times
+    - the_difference_between_twice_m_and_three
+    - and_a_number_n
   wordTiles: 1

@@ -15,14 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Evaluating Algebraic Expressions
-  question: Evaluate $10-2a^3+b$ when $a=-1$ and $b=4$.
-  answer: {fileID: 11400000, guid: bd72aaf022a04f1aa07baf8ca08a17ef, type: 2}
+  question: Evaluate $7m-4n+3$ when $m=3$ and $n=2$.
+  answer: {fileID: 11400000, guid: 824fb374c1f141a983d018ad6bebe4e1, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $a$ with $-1$ and $b$ with $4$: $10-2(-1)^3+4$."
-  - "$10+2+4=16$."
+  - "Replace $m$ with $3$ and $n$ with $2$: $7(3)-4(2)+3$."
+  - "$21-8+3=16$."

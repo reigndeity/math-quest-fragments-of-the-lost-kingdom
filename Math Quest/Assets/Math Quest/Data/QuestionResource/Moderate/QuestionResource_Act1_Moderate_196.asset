@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Translate the phrase \"The difference between the cube of $p$ and one-fifth of $q$\" into an algebraic expression."
-  answer: {fileID: 11400000, guid: 8cca14f5c83351e5b43bc4118ea78cfa, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $27-11c^4+5c^2-3c$, what is the constant term?"
+  answer: {fileID: 11400000, guid: 961b814b07455c6fa556761cd76751fa, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "The cube of $p$ is $p^3$, and one-fifth of $q$ is $\\frac{q}{5}$."
-  - "The difference keeps the order: $p^3-\\frac{q}{5}$."
+  - "The constant term is the term with no variable."
+  - "In $27-11c^4+5c^2-3c$ it is $27$."

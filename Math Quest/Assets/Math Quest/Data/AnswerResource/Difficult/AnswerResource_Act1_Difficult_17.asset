@@ -13,22 +13,27 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Difficult_17
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: prod
-    math: "$2pq^3$"
-  - id: plus
-    math: "$+$"
-  - id: half
-    math: "$\\frac{p-7}{2}$"
+  - id: the_quotient_of
+    math: "The quotient of"
+  - id: the_square_of_m_and_3
+    math: "the square of m and 3,"
   - id: minus
-    math: "$-$"
-  - id: halfRev
-    math: "$\\frac{7-p}{2}$"
+    math: "minus"
+  - id: twice_p
+    math: "twice p"
+  - id: plus
+    math: "plus"
+  - id: the_cube_of_m
+    math: "the cube of m"
   slots:
+  - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - prod
-    - plus
-    - half
+    - the_quotient_of
+    - the_square_of_m_and_3
+    - minus
+    - twice_p
+  wordTiles: 1

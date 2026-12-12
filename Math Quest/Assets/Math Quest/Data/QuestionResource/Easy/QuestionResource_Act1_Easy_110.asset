@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $6c-3d+2$ when $c=3$ and $d=4$.
-  answer: {fileID: 11400000, guid: dd68234a2e3343b8bcb531427cbf5192, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $16b-11$, what is the literal coefficient?"
+  answer: {fileID: 11400000, guid: 690ba051c10557cba9edbb2df0d837a6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "You... named it right."
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $c$ with $3$ and $d$ with $4$: $6(3)-3(4)+2$."
-  - "$18-12+2=8$."
+  - "The literal coefficient is the letter (variable) in a term."
+  - "In $16b-11$ it is $b$."

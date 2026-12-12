@@ -15,16 +15,14 @@ MonoBehaviour:
   act: 1
   difficulty: 2
   topic: Translating Verbal Phrases into Algebraic Expressions
-  question: The quotient of three less than the square of a number $x$, and the sum
-    of four times $y$ and five, increased by the cube of the difference of $x$ and
-    $y$.
-  answer: {fileID: 11400000, guid: d53c2c3173624b8fb3f989a708be56d0, type: 2}
+  question: "Translate the phrase \"Three times the sum of eight and the difference between a number $x$ to the fourth power and twice its square, all over four\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: 841d8b85b6944d1f9a6c13a237f6d4c6, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "You... named it right."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - Turn each part of the phrase into math, then join the pieces.
-  - The expression is $\frac{x^2-3}{4y+5}+(x-y)^3$.
+  - "The difference between $x^4$ and twice its square is $x^4-2x^2$; the sum with eight is $x^4-2x^2+8$."
+  - "Three times that, all over four: $\\frac{3(x^4-2x^2+8)}{4}$."

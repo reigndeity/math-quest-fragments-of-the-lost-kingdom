@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $4x^2-3x+2$ when $x=-3$."
-  answer: {fileID: 11400000, guid: 739dba402d2d514db8655418ed689cbf, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: "Translate the phrase \"Seven less than twice the cube of the sum of a number $x$ and five\" into an algebraic expression."
+  answer: {fileID: 11400000, guid: e9942ca6f9eb5338b97d77dfc43b0962, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $x$ with $-3$: $4(-3)^2-3(-3)+2$."
-  - "$36+9+2=47$."
+  - "The cube of the sum of $x$ and five is $(x+5)^3$; twice it is $2(x+5)^3$. Seven less than that takes 7 away."
+  - "So the expression is $2(x+5)^3-7$."

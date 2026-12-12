@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Evaluating Algebraic Expressions
-  question: "Evaluate $-3p^3+5p$ when $p=-2$."
-  answer: {fileID: 11400000, guid: 6273ca2126e95cbea33491589ab2d480, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $6a^2b-4bc^3+9acd-15$, how many different variables (letters) are present?"
+  answer: {fileID: 11400000, guid: 19a9c24aa5815145a326cfe8667e1b3b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Correct... how did you know?"
+  - "Oh! That's exactly it."
   tauntDialogue:
-  - "Not that one. Out here, nothing stays right for long."
+  - "Not quite... maybe nothing has a right answer?"
   solutionDialogue:
-  - "Replace $p$ with $-2$: $-3(-2)^3+5(-2)$."
-  - "$24-10=14$."
+  - "The literal coefficients are the letters (variables) used."
+  - "Here they are $a$, $b$, $c$ and $d$: 4 in all."

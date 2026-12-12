@@ -14,16 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 2
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: "Express $5(2m-3)+n$ as a verbal expression."
-  answer: {fileID: 11400000, guid: bbe5753947c643b6b973edac655bdd47, type: 2}
+  topic: Evaluating Algebraic Expressions
+  question: "Evaluate $4p^2-5pq+3q^2$ when $p=3$ and $q=-2$."
+  answer: {fileID: 11400000, guid: cb823d09e9715b429a733c6c8c4e83c7, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Hmm. You really do see it."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "See? Names just tangle you up."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - "$2m-3$ is the difference between twice $m$ and three, and the 5 multiplies all of it."
-  - "Plus $n$ makes the whole thing a sum with a number $n$."
-  - "In words: The sum of five times the difference between twice m and three, and a number n."
+  - "Replace $p$ with $3$ and $q$ with $-2$: $4(3)^2-5(3)(-2)+3(-2)^2$."
+  - "$36+30+12=78$."

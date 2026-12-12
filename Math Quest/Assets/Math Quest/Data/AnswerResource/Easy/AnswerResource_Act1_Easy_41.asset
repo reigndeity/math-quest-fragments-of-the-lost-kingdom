@@ -9,31 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f48fad98311d407881a9a16b9a75ac2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 91d8f944e4af36545b643e33300c0c1a, type: 3}
   m_Name: AnswerResource_Act1_Easy_41
-  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
-  tiles:
-  - id: three_times
-    math: "Three times"
-  - id: the_difference_of
-    math: "the difference of"
-  - id: a_number_w
-    math: "a number w"
-  - id: and_4
-    math: "and 4"
-  - id: the_sum_of
-    math: "the sum of"
-  - id: four_times
-    math: "Four times"
-  slots:
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  - prefilledTileId: 
-  acceptedArrangements:
-  - tileIds:
-    - three_times
-    - the_difference_of
-    - a_number_w
-    - and_4
-  wordTiles: 1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.MultipleChoiceAnswerResource
+  options:
+  - "8"
+  - "5"
+  - "-5"
+  - "m"
+  correctIndex: 2

@@ -13,29 +13,22 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_173
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
-  - id: h
-    math: "$\\frac{d^2}{2}$"
+  - id: t1
+    math: "$\\frac{2}{3}n$"
+  - id: t2
+    math: "$7$"
   - id: plus
     math: "$+$"
-  - id: n13
-    math: "$13$"
   - id: minus
     math: "$-$"
-  - id: hd
-    math: "$\\frac{d}{2}$"
-  - id: d2
-    math: "$2d^2$"
+  - id: d1
+    math: "$\\frac{3}{2}n$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - h
-    - plus
-    - n13
-  - tileIds:
-    - n13
-    - plus
-    - h
-  wordTiles: 0
+    - t1
+    - minus
+    - t2

@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: AnswerResource_Act1_Moderate_107
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.ExpressionBuilderAnswerResource
   tiles:
+  - id: the_sum_of
+    math: "The sum of"
+  - id: 12_and
+    math: "12 and"
+  - id: the_product_of
+    math: "the product of"
+  - id: 7_and_a_number_m
+    math: "7 and a number m"
+  - id: the_difference_of
+    math: "The difference of"
   - id: the_quotient_of
-    math: "The quotient of"
-  - id: the_square_of_m_and_3
-    math: "the square of m and 3,"
-  - id: minus
-    math: "minus"
-  - id: twice_p
-    math: "twice p"
-  - id: plus
-    math: "plus"
-  - id: the_cube_of_m
-    math: "the cube of m"
+    math: "the quotient of"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
@@ -32,8 +32,8 @@ MonoBehaviour:
   - prefilledTileId: 
   acceptedArrangements:
   - tileIds:
-    - the_quotient_of
-    - the_square_of_m_and_3
-    - minus
-    - twice_p
+    - the_sum_of
+    - 12_and
+    - the_product_of
+    - 7_and_a_number_m
   wordTiles: 1

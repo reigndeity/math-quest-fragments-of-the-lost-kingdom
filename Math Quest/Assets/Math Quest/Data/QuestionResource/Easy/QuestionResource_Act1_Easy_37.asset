@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 0
-  topic: Evaluating Algebraic Expressions
-  question: Evaluate $x+14$ when $x=7$.
-  answer: {fileID: 11400000, guid: 84ea55343d4c4c72a41e0a2b18058d40, type: 2}
+  topic: Translating Verbal Phrases into Algebraic Expressions
+  question: 'Translate the verbal phrase into an algebraic expression: "The sum of
+    $m$ and 12"'
+  answer: {fileID: 11400000, guid: dc8dd5f331bc4b63b4c60016d857f6af, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "Oh! That's exactly it."
+  - "You... named it right."
   tauntDialogue:
-  - "Not quite... maybe nothing has a right answer?"
+  - "Hehe... lost in the maybe."
   solutionDialogue:
-  - "Replace $x$ with $7$: $7+14$."
-  - "$7+14=21$."
+  - Turn each part of the phrase into math, then join the pieces.
+  - The expression is $m+12$.

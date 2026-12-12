@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.QuestionResource
   act: 1
   difficulty: 1
-  topic: Translating Verbal Phrases into Algebraic Expressions
-  question: Nine more than the quotient of a number $d$ and 3.
-  answer: {fileID: 11400000, guid: 31ef01882f7c538281b09d5be345f8f1, type: 2}
+  topic: Components of Algebraic Expressions
+  question: "Given the expression $-2m+8n-3$, what is the numerical coefficient of $n$?"
+  answer: {fileID: 11400000, guid: 3c6a88e499164221b62f88b3e7433638, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
   encourageDialogue:
-  - "You... named it right."
+  - "Correct... how did you know?"
   tauntDialogue:
-  - "Hehe... lost in the maybe."
+  - "Not that one. Out here, nothing stays right for long."
   solutionDialogue:
-  - The quotient of $d$ and 3 is $\frac{d}{3}$.
-  - 'Nine more than it means add 9: $\frac{d}{3}+9$.'
+  - "The numerical coefficient is the number multiplied with the variable."
+  - "In $-2m+8n-3$, the coefficient of $n$ is $8$."
