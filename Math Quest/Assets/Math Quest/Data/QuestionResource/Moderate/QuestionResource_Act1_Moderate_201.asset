@@ -15,7 +15,7 @@ MonoBehaviour:
   act: 1
   difficulty: 1
   topic: Components of Algebraic Expressions
-  question: "Given the expression $5x^3y^2-8x^4+2y^5-11$, which of these terms has a degree of 5?"
+  question: "Given the expression $5x^3y^2-8x^4+2y^3-11$, which of these terms has a degree of 5?"
   answer: {fileID: 11400000, guid: 594e0177125c51e98ac681b90db8230b, type: 2}
   askedByGuide: {fileID: 0}
   explainedByGuide: {fileID: 11400000, guid: 83ff694a7788da24498d14928bc1a0d3, type: 2}
@@ -25,4 +25,4 @@ MonoBehaviour:
   - "Hehe... lost in the maybe."
   solutionDialogue:
   - "The degree of a term is the sum of its exponents."
-  - "$5x^3y^2$ has $3+2=5$, $-8x^4$ has 4 and $-11$ has 0."
+  - "$5x^3y^2$ has $3+2=5$, $-8x^4$ has 4, $2y^3$ has 3 and $-11$ has 0."

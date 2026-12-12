@@ -15,5 +15,6 @@ MonoBehaviour:
   options:
   - "$5x^3y^2$"
   - "$-8x^4$"
+  - "$2y^3$"
   - "$-11$"
   correctIndex: 0
