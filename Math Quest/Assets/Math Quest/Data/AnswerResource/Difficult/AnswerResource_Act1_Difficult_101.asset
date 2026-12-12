@@ -16,15 +16,15 @@ MonoBehaviour:
   - id: t1
     math: "$(3x-4)^2$"
   - id: t2
-    math: "$-\frac{6y}{x+2}$"
+    math: "$-\\frac{6y}{x+2}$"
   - id: t3
-    math: "$+\frac{x-y}{3}$"
+    math: "$+\\frac{x-y}{3}$"
   - id: d1
     math: "$(3x)^2-4$"
   - id: d2
-    math: "$-\frac{6y}{x}+2$"
+    math: "$-\\frac{6y}{x}+2$"
   - id: d3
-    math: "$+\frac{6y}{x+2}$"
+    math: "$+\\frac{6y}{x+2}$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 

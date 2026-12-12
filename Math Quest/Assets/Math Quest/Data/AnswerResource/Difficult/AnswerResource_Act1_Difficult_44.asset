@@ -16,15 +16,15 @@ MonoBehaviour:
   - id: t1
     math: "$(2x-3)^2$"
   - id: t2
-    math: "$-\frac{4y}{x+5}$"
+    math: "$-\\frac{4y}{x+5}$"
   - id: t3
-    math: "$+\frac{x-y}{2}$"
+    math: "$+\\frac{x-y}{2}$"
   - id: d1
     math: "$(2x)^2-3$"
   - id: d2
-    math: "$-\frac{4y}{x}+5$"
+    math: "$-\\frac{4y}{x}+5$"
   - id: d3
-    math: "$+\frac{4y}{x+5}$"
+    math: "$+\\frac{4y}{x+5}$"
   slots:
   - prefilledTileId: 
   - prefilledTileId: 
