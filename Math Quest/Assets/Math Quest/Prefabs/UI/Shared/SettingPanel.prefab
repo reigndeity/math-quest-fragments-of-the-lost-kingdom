@@ -348,7 +348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.IconToggleButton
   icon: {fileID: 6270165493018392050}
   onSprite: {fileID: 6186968429895414250, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
-  offSprite: {fileID: 8291676609045134360, guid: 92ecadef7a47eb64a88debe1ee60274d, type: 3}
+  offSprite: {fileID: 7994132934663945822, guid: e3d6df4881ed487481bccad7bde8db6d, type: 3}
   isOn: 1
   slider: {fileID: 56232161659720073}
   OnToggled:
