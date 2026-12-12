@@ -149,7 +149,8 @@ namespace MathQuest.UI.LevelMap
         private void MakePicture(int width, int height)
         {
             ReleasePicture();
-            picture = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32) { name = "LevelMapAmbience" };
+            // A camera draws into it, and Unity 6's renderer needs a depth buffer on a camera's output texture.
+            picture = new RenderTexture(width, height, 16, RenderTextureFormat.ARGB32) { name = "LevelMapAmbience" };
             picture.Create();
             stageCamera.targetTexture = picture;
             image.texture = picture;
