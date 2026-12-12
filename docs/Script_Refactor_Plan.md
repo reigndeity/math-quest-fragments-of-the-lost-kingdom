@@ -70,7 +70,7 @@ Scripts/
                         LevelMapAmbience
     Common/             AnimatorBoolButton, PanelToggleButton, IconToggleButton, SwipeHandler, CurvedText,
                         FlowLayoutGroup, RadialLayoutGroup, RepeatingBackground
-Editor/                 unchanged (its own assembly)
+  Editor/               the editor tools, in their own editor-only assembly (MathQuest.Editor)
 ```
 
 ## Comment rules for the clean-up
