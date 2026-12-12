@@ -28,7 +28,7 @@ GAP = 1  # blank pixel columns after each glyph
 
 FONT_DIR = (
     Path(__file__).resolve().parents[2]
-    / "Math Quest/Assets/Math Quest/Imported Assets/TEXDraw/Fonts/User"
+    / "Math Quest/Assets/Math Quest/ImportedAssets/TEXDraw/Fonts/User"
 )
 
 # name -> (rows, d)
