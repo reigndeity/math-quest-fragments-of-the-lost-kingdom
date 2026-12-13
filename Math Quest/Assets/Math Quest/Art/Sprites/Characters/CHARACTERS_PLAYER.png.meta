@@ -14,6 +14,12 @@ TextureImporter:
   - first:
       213: 6731330307383695664
     second: PLAYER_GIRL_FRONT
+  - first:
+      213: 8647558591497220541
+    second: PLAYER_BOY_BUST
+  - first:
+      213: 6749713761021720247
+    second: PLAYER_GIRL_BUST
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -222,6 +228,50 @@ TextureImporter:
       indices:
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: PLAYER_BOY_BUST
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 53
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66ae59a9419b4ecc9d40983240f1a61c
+      internalID: 8647558591497220541
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_GIRL_BUST
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 2
+        width: 61
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8b7db13a61a44158ab2214b7a80eaba
+      internalID: 6749713761021720247
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -242,6 +292,8 @@ TextureImporter:
       PLAYER_BOY_FRONT: 2046652954262905829
       PLAYER_GIRL_BACK: 1301801190204627719
       PLAYER_GIRL_FRONT: 6731330307383695664
+      PLAYER_BOY_BUST: 8647558591497220541
+      PLAYER_GIRL_BUST: 6749713761021720247
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

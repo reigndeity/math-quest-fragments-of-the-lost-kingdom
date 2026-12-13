@@ -155,6 +155,9 @@ namespace MathQuest.Battle.Dialogue
         /// <summary>True from Show until the line has finished typing or was skipped.</summary>
         public bool IsTyping { get; private set; }
 
+        // On while FitTo measures a line it is not going to show.
+        private bool sizingOnly;
+
         /// <summary>Fires once when the current line finishes typing, or is skipped.</summary>
         public event Action Typed;
 
@@ -362,7 +365,7 @@ namespace MathQuest.Battle.Dialogue
             ApplyHeight(root, Mathf.Clamp(bubbleHeight, fit.minBubbleHeight, maxBubble));
 
             // Measuring re-parsed the line, so put the reveal back where it was.
-            if (usingMath)
+            if (usingMath && !sizingOnly)
             {
                 SetMathReveal(mathCut);
             }
@@ -373,6 +376,53 @@ namespace MathQuest.Battle.Dialogue
             if (!muteLetters)
             {
                 LetterTyped?.Invoke(letter);
+            }
+        }
+
+        /// <summary>
+        /// Sizes the box (height and font) for a line without showing it, so a box can appear already the right size
+        /// before the line starts typing.
+        /// </summary>
+        public void FitTo(string text, ChatBoxSettings fitSettings)
+        {
+            Clear();
+            if (fitSettings == null || string.IsNullOrEmpty(text))
+            {
+                return;
+            }
+
+            fit = fitSettings;
+            currentText = BreakLongEquations(text, fit.breakEquationsLongerThan);
+            usingMath = mathLabel != null && currentText.Contains('$');
+
+            sizingOnly = true;
+            Refit();
+            sizingOnly = false;
+
+            currentText = null;
+            usingMath = false;
+            if (mathLabel != null)
+            {
+                mathLabel.text = string.Empty;
+            }
+        }
+
+        /// <summary>Empties the box without typing anything (for a box that stays in the scene between lines).</summary>
+        public void Clear()
+        {
+            StopMath();
+            IsTyping = false;
+            currentText = null;
+            typewriter.ShowText(string.Empty);
+            if (mathLabel != null)
+            {
+                mathLabel.text = string.Empty;
+                mathLabel.gameObject.SetActive(false);
+            }
+
+            if (label != null)
+            {
+                label.gameObject.SetActive(true);
             }
         }
 

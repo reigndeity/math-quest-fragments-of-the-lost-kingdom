@@ -33,6 +33,8 @@ namespace MathQuest.Battle.Flow
         [SerializeField] private BattleDialogueController dialogue;
         [Tooltip("The guide book's part of the screen (GuideBookHolder).")]
         [SerializeField] private GuideStage guideStage;
+        [Tooltip("Optional. Plays the level's Intro Cutscene before anything else (CutsceneDialogue).")]
+        [SerializeField] private CutscenePlayer cutscene;
         [SerializeField] private BlurBackdropController blur;
         [Tooltip("Optional. Lets the player swap the answers for a calculator during a question.")]
         [SerializeField] private CalculatorToggle calculator;
@@ -321,6 +323,12 @@ namespace MathQuest.Battle.Flow
             }
 
             yield return new WaitForSeconds(startDelay);
+
+            // A story scene first, if the level has one: the names, hearts and start dialogue wait until it is over.
+            if (cutscene != null && level.introCutscene != null)
+            {
+                yield return cutscene.Play(level.introCutscene);
+            }
 
             if (characters != null)
             {

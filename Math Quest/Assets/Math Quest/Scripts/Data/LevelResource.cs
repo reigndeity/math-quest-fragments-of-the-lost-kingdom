@@ -42,6 +42,9 @@ namespace MathQuest.Data
         /// <summary>The music for this level's battle: its own Battle Music, or the act's.</summary>
         public AudioClip BattleMusicIn(ActResource act) => battleMusic != null ? battleMusic : act != null ? act.battleMusic : null;
 
+        [Tooltip("Optional. Plays first, over a blur, before the names and hearts appear and before the start dialogue.")]
+        public CutsceneResource introCutscene;
+
         [Tooltip("Plays before the battle. Each line says who speaks, so either side can go first.")]
         public List<DialogueLine> startDialogue = new();
 

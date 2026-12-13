@@ -1,0 +1,248 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b4852e0765dd5f4da2f3d719e8553e1, type: 3}
+  m_Name: CutsceneResource_Act1_1
+  m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.Data.CutsceneResource
+  calmSprite: {fileID: 7233039621865120351, guid: 80649247a99343dab1ee92aa98e5e0fe, type: 3}
+  smileSprite: {fileID: 2859583979491478863, guid: 80649247a99343dab1ee92aa98e5e0fe, type: 3}
+  excitedSprite: {fileID: 6217053259054920501, guid: 80649247a99343dab1ee92aa98e5e0fe, type: 3}
+  sighSprite: {fileID: 8996324203940322667, guid: 80649247a99343dab1ee92aa98e5e0fe, type: 3}
+  exclaimSprite: {fileID: 4663271196961428890, guid: 80649247a99343dab1ee92aa98e5e0fe, type: 3}
+  lines:
+  - speaker: 1
+    text: "Stay calm, young one. Those are creatures corrupted by the fragments of the Great Equation."
+    pose: 0
+    effect: 1
+  - speaker: 0
+    text: "How do we defeat them?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Their strength comes from the disorder surrounding them. Ordinary attacks may not be enough."
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "Then what should we do?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Remember what I told you about the language of this kingdom?"
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "Through magic, perhaps?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "In a way, yes. But beneath that magic lies something much greater."
+    pose: 0
+    effect: 1
+  - speaker: 1
+    text: "Mathematics!"
+    pose: 2
+    effect: 2
+  - speaker: 0
+    text: "Mathematics? How does that have anything to do with this kingdom?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Mathematics is the foundation of everything here. Even these creatures are bound by its rules."
+    pose: 2
+    effect: 2
+  - speaker: 0
+    text: "You mean we can use mathematics to fight them?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Precisely. But first, you must learn to understand the language of their magic."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Then let us begin with the basics."
+    pose: 0
+    effect: 1
+  - speaker: 1
+    text: "Mathematics can be expressed not only through numbers and symbols but also through words."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "We call these verbal phrases."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "First, we must understand the meaning of certain words."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "There are four fundamental operations in mathematics."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Each has words that can help us identify what operation is being described."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Addition (+)\nWords such as sum, plus, increased by, and more than indicate addition."
+    pose: 2
+    effect: 2
+  - speaker: 1
+    text: "Subtraction (-)\nWords such as difference, minus, decreased by, and less than indicate subtraction."
+    pose: 2
+    effect: 2
+  - speaker: 1
+    text: "Multiplication ($\\times$)\nWords such as product, times, twice, and thrice indicate multiplication."
+    pose: 2
+    effect: 2
+  - speaker: 1
+    text: "Division ($\\div$)\nWords such as quotient, divided by, and ratio indicate division."
+    pose: 2
+    effect: 2
+  - speaker: 1
+    text: "Memorizing them helps, but understanding the entire phrase is far more important."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Now, let us begin with something simple."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Suppose I say, \"the sum of a number and five.\" How would you express that mathematically?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "That's alright. Let us break it down. When we say sum, what operation comes to mind?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Exactly! And since we do not know the number, let us represent it with a letter, say $x$."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Very good! You've just translated a verbal phrase into a mathematical expression."
+    pose: 2
+    effect: 2
+  - speaker: 0
+    text: "Sir, now that I understand how to write expressions, how do I know what number they actually represent?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "An excellent question! That brings us to another important skill: evaluating algebraic expressions."
+    pose: 2
+    effect: 2
+  - speaker: 0
+    text: "Evaluating?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Yes. It means finding the value of an expression by replacing its variables with given numbers."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Take this expression, for example: $x+5$"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Suppose I tell you that $x=3$. What would you do?"
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "Replace $x$ with three?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Exactly. Let us see: $x+5=3+5=8$"
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "So the value of the expression is eight!"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Correct. This process is called substitution."
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "That seems simple enough. Is it always just a matter of replacing the letters?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Substitution is only the first step. You must also know how to simplify what remains."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Remember the order of operations. We follow PEMDAS:"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Parentheses"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Exponents"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Multiplication and Division"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Addition and Subtraction"
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "So I cannot just solve from left to right?"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Not always. The order matters, especially when an expression contains several operations."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Let me show you. Suppose $x=2$ in $2x^2+3$"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "First, substitute the value: $2(2)^2+3$"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Calculate the exponent first: $2(4)+3$"
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Then calculate: $2(4)+3=11$"
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "I see! Following the correct order gives us the right answer."
+    pose: 1
+    effect: 0
+  - speaker: 0
+    text: "Sir, I think I understand now. First, I translate the words into an expression. Then, when given a value for the variable, I substitute and simplify."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "You've learned well, young one."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "There are expressions that appear complicated at first glance, yet contain patterns that can make them much simpler."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "Perhaps, when the time comes, you'll learn to see those patterns yourself."
+    pose: 1
+    effect: 0
+  - speaker: 1
+    text: "We still have a long way to go."
+    pose: 1
+    effect: 0

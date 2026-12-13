@@ -32,6 +32,8 @@ namespace MathQuest.Battle.Flow
         [Min(0.1f)] public float enemyPitch = 0.85f;
         [Tooltip("Multiplies the pitch for the guide's bubbles.")]
         [Min(0.1f)] public float guidePitch = 1f;
+        [Tooltip("Multiplies the pitch for the cutscene character's lines (for example the old man).")]
+        [Min(0.1f)] public float cutsceneCharacterPitch = 0.9f;
 
         [Tooltip("On: spaces beep too. Off: only letters do.")]
         public bool beepOnSpaces;
@@ -57,6 +59,20 @@ namespace MathQuest.Battle.Flow
         [FormerlySerializedAs("chatBoxFit")]
         [SerializeField] private ChatBoxSettings chatBox = new();
 
+        [Header("Cutscene box (tune live in Play mode)")]
+        [Tooltip("How the cutscene's box (the scene's DialogueBox) types and sizes itself: it keeps Max Bubble Width and its height adapts, growing down from its top edge.")]
+        [SerializeField] private ChatBoxSettings cutsceneBox = new()
+        {
+            plainTextAlign = ChatBoxTextAlign.Left,
+            maxFontSize = 48f,
+            minFontSize = 28f,
+            minBubbleHeight = 140f,
+            maxBubbleHeight = 420f,
+            growFrom = ChatBoxGrow.Top,
+            minBubbleWidth = 750f,
+            maxBubbleWidth = 750f,
+        };
+
         [Header("Typing sound (tune live in Play mode)")]
         [SerializeField] private DialogueSoundSettings sound = new();
 
@@ -75,6 +91,19 @@ namespace MathQuest.Battle.Flow
         private int index;
         private Action onFinished;
         private int fitHash;
+        private ChatBoxSettings currentSettings;
+
+        /// <summary>How the cutscene's box sizes itself, so the cutscene can size it for its first line before it shows.</summary>
+        public ChatBoxSettings CutsceneBoxSettings => cutsceneBox;
+
+        // While a cutscene plays: its lines and who to tell when a line starts.
+        private IReadOnlyList<CutsceneLine> cutsceneLines;
+        private Action<int> cutsceneLineStarted;
+
+        // The cutscene types into a box that lives in the scene, so it is reused, never spawned or destroyed.
+        private DialogueChatBox sceneBox;
+
+        private int LineCount => cutsceneLines != null ? cutsceneLines.Count : lines != null ? lines.Count : 0;
 
         private void Awake()
         {
@@ -87,12 +116,13 @@ namespace MathQuest.Battle.Flow
 
         private void Update()
         {
-            if (current == null || chatBox.Hash == fitHash)
+            ChatBoxSettings settings = currentSettings ?? chatBox;
+            if (current == null || settings.Hash == fitHash)
             {
                 return;
             }
 
-            fitHash = chatBox.Hash;
+            fitHash = settings.Hash;
             current.Refit();
         }
 
@@ -105,7 +135,31 @@ namespace MathQuest.Battle.Flow
                 return;
             }
 
+            cutsceneLines = null;
             lines = dialogue;
+            index = 0;
+            onFinished = finished;
+            mode = Mode.Lines;
+            SetTappable(true);
+            ShowLine();
+        }
+
+        /// <summary>
+        /// Plays a cutscene's lines in its box (one that lives in the scene), one at a time on tap, then calls finished.
+        /// lineStarted gets each line's index as it appears, so the cutscene can change faces and play effects.
+        /// </summary>
+        public void PlayCutscene(IReadOnlyList<CutsceneLine> dialogue, DialogueChatBox box, Action<int> lineStarted, Action finished)
+        {
+            if (dialogue == null || dialogue.Count == 0)
+            {
+                finished?.Invoke();
+                return;
+            }
+
+            lines = null;
+            cutsceneLines = dialogue;
+            sceneBox = box;
+            cutsceneLineStarted = lineStarted;
             index = 0;
             onFinished = finished;
             mode = Mode.Lines;
@@ -144,8 +198,38 @@ namespace MathQuest.Battle.Flow
 
         private void ShowLine()
         {
+            if (cutsceneLines != null)
+            {
+                CutsceneLine cutsceneLine = cutsceneLines[index];
+                cutsceneLineStarted?.Invoke(index);
+                ShowCutsceneLine(cutsceneLine.speaker == CutsceneSpeaker.Player, cutsceneLine.text);
+                return;
+            }
+
             DialogueLine line = lines[index];
             Spawn(line.speaker, line.text);
+        }
+
+        // A cutscene line types into the cutscene's own box in the scene.
+        private DialogueChatBox ShowCutsceneLine(bool isPlayer, string text)
+        {
+            DestroyChatBox();
+            if (sceneBox == null)
+            {
+                Debug.LogWarning("No box was given for the cutscene.", this);
+                return null;
+            }
+
+            current = sceneBox;
+            currentSettings = cutsceneBox;
+            fitHash = cutsceneBox.Hash;
+
+            letterCount = 0;
+            voicePitch = isPlayer ? sound.playerPitch : sound.cutsceneCharacterPitch;
+            current.LetterTyped += OnLetterTyped;
+
+            current.Show(text, cutsceneBox);
+            return current;
         }
 
         private DialogueChatBox Spawn(DialogueSpeaker speaker, string text)
@@ -166,6 +250,7 @@ namespace MathQuest.Battle.Flow
             // The prefab is laid out for the enemy; the player's faces the other way.
             current.SetMirrored(isPlayer);
             current.SetGuideStyle(speaker == DialogueSpeaker.Guide);
+            currentSettings = chatBox;
             fitHash = chatBox.Hash;
 
             letterCount = 0;
@@ -244,13 +329,18 @@ namespace MathQuest.Battle.Flow
                     }
 
                     index++;
-                    if (index < lines.Count)
+                    if (index < LineCount)
                     {
                         ShowLine();
                         break;
                     }
 
-                    DestroyChatBox();
+                    // A cutscene keeps its last box so it can fade out with the rest of the scene (it clears it then).
+                    if (cutsceneLines == null)
+                    {
+                        DestroyChatBox();
+                    }
+
                     Action callback = onFinished;
                     Release();
                     callback?.Invoke();
@@ -262,6 +352,8 @@ namespace MathQuest.Battle.Flow
         {
             mode = Mode.Idle;
             onFinished = null;
+            cutsceneLines = null;
+            cutsceneLineStarted = null;
             SetTappable(false);
         }
 
@@ -277,10 +369,18 @@ namespace MathQuest.Battle.Flow
         {
             if (current != null)
             {
-                Destroy(current.gameObject);
+                if (current == sceneBox)
+                {
+                    current.LetterTyped -= OnLetterTyped; // the scene's box stays; it is only let go
+                }
+                else
+                {
+                    Destroy(current.gameObject);
+                }
             }
 
             current = null;
+            currentSettings = null;
         }
     }
 }
