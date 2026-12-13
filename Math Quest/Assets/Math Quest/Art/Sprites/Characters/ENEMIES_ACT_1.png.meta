@@ -160,7 +160,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 894
+        y: 4
         width: 128
         height: 128
       alignment: 0
@@ -181,8 +181,8 @@ TextureImporter:
       name: ENEMY_ACT1_SHRUB
       rect:
         serializedVersion: 2
-        x: 132
-        y: 894
+        x: 2
+        y: 914
         width: 128
         height: 128
       alignment: 0
@@ -203,8 +203,8 @@ TextureImporter:
       name: ENEMY_ACT1_BUSHWICK
       rect:
         serializedVersion: 2
-        x: 262
-        y: 894
+        x: 2
+        y: 784
         width: 128
         height: 128
       alignment: 0
@@ -226,7 +226,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 764
+        y: 394
         width: 128
         height: 128
       alignment: 0
@@ -248,7 +248,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 132
-        y: 764
+        y: 394
         width: 128
         height: 128
       alignment: 0
@@ -269,8 +269,8 @@ TextureImporter:
       name: ENEMY_ACT1_GLOOMFERN
       rect:
         serializedVersion: 2
-        x: 262
-        y: 764
+        x: 2
+        y: 264
         width: 128
         height: 128
       alignment: 0
@@ -292,7 +292,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 634
+        y: 134
         width: 128
         height: 128
       alignment: 0
@@ -313,8 +313,8 @@ TextureImporter:
       name: ENEMY_ACT1_GNARL
       rect:
         serializedVersion: 2
-        x: 132
-        y: 634
+        x: 2
+        y: 654
         width: 128
         height: 128
       alignment: 0
@@ -335,8 +335,8 @@ TextureImporter:
       name: ENEMY_ACT1_ASHPEN
       rect:
         serializedVersion: 2
-        x: 262
-        y: 634
+        x: 2
+        y: 524
         width: 128
         height: 128
       alignment: 0
@@ -358,7 +358,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 504
+        y: 1174
         width: 128
         height: 128
       alignment: 0
@@ -379,8 +379,8 @@ TextureImporter:
       name: ENEMY_ACT1_PYRE_WISP
       rect:
         serializedVersion: 2
-        x: 132
-        y: 504
+        x: 2
+        y: 1044
         width: 128
         height: 128
       alignment: 0
@@ -393,6 +393,380 @@ TextureImporter:
       bones: []
       spriteID: 3fa95fa7dad447d78ae8878a6a21bf7b
       internalID: 3930329409104981038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_SPROUT_GLOW
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 394
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a0f3dc0757406f9f82b9a7982e94ac
+      internalID: 1644638560732431718
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_VERDANT_WISP_WIND
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 1174
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2025d8e9f0b4bc88d86c9ebb803109b
+      internalID: 4048000290974075065
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_VERDANT_WISP_GLOW
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 1174
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ff84b07aeef4f7d84928050da6ab1d0
+      internalID: 5328754976249300175
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_PYRE_WISP_WIND
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 1044
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4fef780339649209954cdc93efa5b33
+      internalID: 7723217697641309406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_PYRE_WISP_GLOW
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 1044
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b9217b8fcfd4260bcd61f4ee76fcc2d
+      internalID: 5361252059174941509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_GLOOMFERN_GLOW
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 264
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac176560a7b24ac08cef6bb724761d6e
+      internalID: 5323694301170285632
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_SCORCHMOSS_GLOW
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 134
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb9dd45e90ee44d6a900f4d7bf7dd517
+      internalID: 8526345949664389028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_GNARL_GLOW
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 654
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c41f6851e4994daba1eabfcec7d894cc
+      internalID: 2170247618026519332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_ASHPEN_GLOW
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 524
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fa0ec84d8b0434285302dd5b44daa3a
+      internalID: 1405319604158883070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_MUSHROOM_LEFT
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 739
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9a732bcc5d046a7b9303ea10feecd2a
+      internalID: 7836793477570124827
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_MUSHROOM_RIGHT
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 721
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b4f38d83ddf4b98bf6995e8421bf3ee
+      internalID: 4922129040443863205
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_GNARL_SHARD
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 756
+        width: 10
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35451e2354914a828b7579f5e9113f1b
+      internalID: 3168375938814380311
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_ASHPEN_SHARD
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 626
+        width: 10
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a256a69efe4331ae39b2a5c1b72f82
+      internalID: 1281267665561187133
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_SHRUB_GLOW
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 1033
+        width: 30
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b558c268d279460b9beb6fb2e762b04d
+      internalID: 5390656896177149285
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_BUSHWICK_GLOW
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 903
+        width: 30
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eedb8a28371548fca8eed21be6e82e3a
+      internalID: 1473644271465805776
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_FRACTAL_BRAMBLE_GEMS
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 56
+        width: 72
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9df6ed0d0f44801bc4c4c905c65f5ca
+      internalID: 3794636520239719190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENEMY_ACT1_FRACTAL_BRAMBLE_WIND
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 84
+        width: 89
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7838b5e653a94eae99ff780f85487a73
+      internalID: 4937463049175290301
       vertices: []
       indices:
       edges: []
@@ -424,6 +798,23 @@ TextureImporter:
       ENEMY_ACT1_ASHPEN: 3011587041506287724
       ENEMY_ACT1_VERDANT_WISP: 2743819406108073383
       ENEMY_ACT1_PYRE_WISP: 3930329409104981038
+      ENEMY_ACT1_SPROUT_GLOW: 1644638560732431718
+      ENEMY_ACT1_VERDANT_WISP_WIND: 4048000290974075065
+      ENEMY_ACT1_VERDANT_WISP_GLOW: 5328754976249300175
+      ENEMY_ACT1_PYRE_WISP_WIND: 7723217697641309406
+      ENEMY_ACT1_PYRE_WISP_GLOW: 5361252059174941509
+      ENEMY_ACT1_GLOOMFERN_GLOW: 5323694301170285632
+      ENEMY_ACT1_SCORCHMOSS_GLOW: 8526345949664389028
+      ENEMY_ACT1_GNARL_GLOW: 2170247618026519332
+      ENEMY_ACT1_ASHPEN_GLOW: 1405319604158883070
+      ENEMY_ACT1_MUSHROOM_LEFT: 7836793477570124827
+      ENEMY_ACT1_MUSHROOM_RIGHT: 4922129040443863205
+      ENEMY_ACT1_GNARL_SHARD: 3168375938814380311
+      ENEMY_ACT1_ASHPEN_SHARD: 1281267665561187133
+      ENEMY_ACT1_SHRUB_GLOW: 5390656896177149285
+      ENEMY_ACT1_BUSHWICK_GLOW: 1473644271465805776
+      ENEMY_ACT1_FRACTAL_BRAMBLE_GEMS: 3794636520239719190
+      ENEMY_ACT1_FRACTAL_BRAMBLE_WIND: 4937463049175290301
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
