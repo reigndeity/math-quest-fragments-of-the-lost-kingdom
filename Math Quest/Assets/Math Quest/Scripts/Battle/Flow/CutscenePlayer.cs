@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MathQuest.Audio;
 using MathQuest.Battle.Characters;
 using MathQuest.Battle.Dialogue;
 using MathQuest.Battle.Vfx;
@@ -89,6 +90,12 @@ namespace MathQuest.Battle.Flow
 
         private bool initialized;
 
+        // Leaving the battle mid-cutscene (quitting from the pause menu) must not leave the music down.
+        private void OnDestroy()
+        {
+            AudioManager.SetMusicQuietForCutscene(false);
+        }
+
         private void Awake()
         {
             Initialize();
@@ -156,6 +163,8 @@ namespace MathQuest.Battle.Flow
                 blur.FadeIn();
             }
 
+            AudioManager.SetMusicQuietForCutscene(true);
+
             yield return new WaitForSeconds(blurLead);
             yield return Animate(showDuration, t =>
             {
@@ -172,6 +181,7 @@ namespace MathQuest.Battle.Flow
             }
 
             StopEffects();
+            AudioManager.SetMusicQuietForCutscene(false);
             float blurOut = blur != null ? blur.FadeOutDuration : 0f;
             if (blur != null)
             {

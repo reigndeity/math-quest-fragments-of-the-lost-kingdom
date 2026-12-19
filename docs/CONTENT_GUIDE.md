@@ -41,9 +41,32 @@ pool is used up, and adds spares automatically so a long battle never runs out.
 
 1. Duplicate a `Data/LevelResource/LevelResource_Act1_N` asset and renumber it.
 2. Set: the **enemy** (a `CharacterResource`), **enemy hearts** and **player hearts** (0 uses the character's own),
-   optional **battle music** (a boss theme, for example), the **star times** (seconds of answering time for 3 and 2
-   stars), the **start, victory and defeat dialogue**, and the **question pools** in the order they are used.
+   optional **battle music** (a boss theme, for example), an optional **intro cutscene** ([Cutscenes](#cutscenes)),
+   the **star times** (seconds of answering time for 3 and 2 stars), the **start, victory and defeat dialogue**, and
+   the **question pools** in the order they are used.
 3. Add it to its act (next section) and place it on the map.
+
+## Cutscenes
+
+A cutscene is a conversation between the player and a character (the old man in Level 1) that plays before a level's
+battle, over a blur, with both portraits on screen.
+
+1. Add the character's faces to a sheet in `Art/Sprites/Characters` (like `CHARACTERS_OLD_MAN`): **Calm**, **Smile**
+   and **Excited** cut on the same size canvas, aligned at the bottom, so swapping faces never shifts the picture. The
+   **Sigh** puff and **Exclaim** lines are separate sprites.
+2. Create a `CutsceneResource` in `Data/CutsceneResource/` (**Create > Math Quest > Resources > Cutscene Resource**),
+   named after its level (`CutsceneResource_Act1_1`), and set the five sprites.
+3. Write the **lines** in order. Each has a **speaker** (Player or Character), the **text** (`$…$` for math, Enter for a
+   new line), the character's **pose**, and an **effect** (None, Sigh, Exclaim). Pose and effect only apply to the
+   character's lines; on the player's lines the character keeps the face it had. Use Exclaim with the Excited face.
+4. Set it as the level's **Intro Cutscene**. It plays every time the level starts.
+
+The scene side lives in the Battle scene under `UiCanvas/CutsceneDialogue`: the player's boy and girl portraits (the
+one matching the chosen character shows), the character's portrait with its `OldManSigh` and `OldManExclaim` children
+(move these to place the effects), and `DialogueBox` with its `Text (TMP)` and `TEXDraw`. Timings, the listener's dim
+colour and the effects are tuned on `CutscenePlayer`; the box's font sizes and height range on
+`BattleDialogueController` (**Cutscene Box**); the old man's beep on **Cutscene Character Pitch**. All of them can be
+tuned live in Play mode. A new character with different art needs its own portrait and effect objects there.
 
 ## A new act
 
@@ -66,7 +89,14 @@ pool is used up, and adds spares automatically so a long battle never runs out.
 3. Duplicate a `Data/CharacterResource/CharacterResource_Enemy_ActN_<Name>`: display name, max hearts, prefab,
    asker sprite, defeat dissolve material (`Shaders/PixelDissolve_*`), model scale and offset, and **skills per
    difficulty** (several per difficulty are picked at random).
-4. Try it in `Scenes/Demos/EnemyAttackTest`: **Next enemy** cycles enemies, each button plays an attack, **Dissolve
+4. Optional **effect layers** make parts of the enemy glow or sway. Cut the part (eyes, gems, flames, a crown) from
+   the enemy's sheet as its own sprite, add it as an `Image` child of the prefab's `Model`, placed exactly over the
+   body, with raycasting off and **no Canvas of its own** (a nested canvas would draw it over or under the wrong
+   things). Give it a material from `Shaders/`: `GlowPulse_*` for a pulsing glow (eyes, gems; the material sets the
+   tint, strength and glint) or `WindRipple_*` for a gentle sway (flames, leaves). Duplicate a material to tune it for
+   one enemy, as `GlowPulse_BrambleGems` does. Small parts can also get their own `IdleMotion` (the Gnarl's mushrooms
+   breathe).
+5. Try it in `Scenes/Demos/EnemyAttackTest`: **Next enemy** cycles enemies, each button plays an attack, **Dissolve
    enemy** plays the defeat.
 
 ## Attacks (skills and effects)
@@ -104,7 +134,8 @@ Sprites are combined into **sheets**: one PNG per group holding only the sprites
 |---|---|
 | `Art/Sprites/UI/UI_ELEMENTS` | Shared UI: buttons, panels, ribbons, icons, hearts, stars |
 | `Art/Sprites/UI/UI_TITLE`, `UI_ACT_SELECTION`, `UI_ACT_1` | Title art, act islands, Act 1 map banners and level buttons |
-| `Art/Sprites/Characters/CHARACTERS_PLAYER`, `ENEMIES_ACT_1`, `ASKERS_ACT_1` | Player, enemies (128 px), asker portraits (96 px) |
+| `Art/Sprites/Characters/CHARACTERS_PLAYER`, `ENEMIES_ACT_1`, `ASKERS_ACT_1` | Player (and the boy and girl cutscene busts), enemies (one row per enemy, effect-layer cuts beside each), asker portraits (96 px) |
+| `Art/Sprites/Characters/CHARACTERS_OLD_MAN` | The old man's cutscene faces and his sigh and exclaim |
 | `Art/Sprites/Environments/ENVIRONMENT_ACT_1` | Battle background layers |
 | `Art/Sprites/Maps`, `Backgrounds`, `Branding`, `UI/Standalone`, `Characters/Guide` | Single large pictures, kept as their own files |
 

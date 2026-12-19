@@ -16,7 +16,7 @@ Prefabs/      Characters/ (Player, Enemies/Act1, AnchorVFX), UI/ (Menu, Battle, 
 Resources/    only what code loads by name: Config/, Systems/, VfxResource/
 Scenes/       Menu, Battle, Demos/
 Scripts/      see ARCHITECTURE.md; Editor/ is the editor-only assembly
-Shaders/      UI shaders and their materials (pixel dissolve, additive)
+Shaders/      UI shaders and their materials (pixel dissolve, additive, glow pulse, wind ripple)
 ```
 
 New content goes **per act**: `Audio/Act2/`, `Prefabs/Characters/Enemies/Act2/`, sheets `UI_ACT_2`, `ENEMIES_ACT_2`.
@@ -28,6 +28,8 @@ New content goes **per act**: `Audio/Act2/`, `Prefabs/Characters/Enemies/Act2/`,
 | Resource assets | `<Kind>_<Act>_<Name or number>` | `LevelResource_Act1_10`, `CharacterResource_Enemy_Act1_PyreWisp`, `QuestionResource_Act1_Easy_42` |
 | Question and its answer | same number | `QuestionResource_Act1_Easy_42` + `AnswerResource_Act1_Easy_42` |
 | Pools | `QuestionPool_<Act>_<Topic>_<Difficulty>` | `QuestionPool_Act1_Evaluating_Moderate` |
+| Cutscenes | `CutsceneResource_<Act>_<Level>` | `CutsceneResource_Act1_1` |
+| Effect materials | `<Effect>_<Enemy or use>` | `GlowPulse_Eyes`, `GlowPulse_BrambleGems`, `WindRipple_Wisp` |
 | Skills / effects | `SkillResource_<Side>_<Attack>[_<Enemy or V2>]`, `VFX_<Side>_<Attack>…` | `SkillResource_Enemy_Pound_FractalBramble` |
 | Enemy prefabs | `Enemy_<Act>_<RealName>` | `Enemy_Act1_Scorchmoss` |
 | Sprite sheets | UPPER_SNAKE by group | `UI_ELEMENTS`, `ENEMIES_ACT_1` |

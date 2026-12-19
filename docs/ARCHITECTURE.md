@@ -6,7 +6,7 @@ How Math Quest is put together. Paths are relative to `Math Quest/Assets/Math Qu
 
 ```
 Menu scene                                                Battle scene
-  Main menu ─► Character creation ─► Intro cutscene         Start dialogue
+  Main menu ─► Character creation ─► Intro cutscene         Level cutscene (optional) ─► Start dialogue
       │                                   │                 ┌─► Question ─► Answer ─┬─ right: player attacks
       └──────────────► Act selection ◄────┘                 │                      └─ wrong: enemy attacks,
                             │                               │                         guide explains + practice
@@ -14,6 +14,9 @@ Menu scene                                                Battle scene
                             ▲                                         │
                             └────────── results (stars, best time) ◄──┘
 ```
+
+The Menu's intro cutscene plays once, for a new player. A **level cutscene** is a conversation set on a level
+(`LevelResource` **Intro Cutscene**) that plays at the start of that level's battle, every time.
 
 Moving between screens inside the Menu scene switches panels on and off; moving between scenes goes through
 `SceneLoader` with the pixel `ScreenTransition` covering the swap.
@@ -30,7 +33,7 @@ All game code is in `Scripts/`, one assembly (`MathQuest.Runtime`) plus an edito
 | `Core/Save/` | `SaveSystem` (the save file), `PlayerProfile`, `GameSettings` (volumes, haptics), `LevelSession` (what is being played right now) |
 | `Audio/` | `AudioManager` (music with beat-synced blends, sound effects, heartbeat), `AudioLibrary` (every clip), `Sfx` (sound ids) |
 | `Data/` | The ScriptableObject definitions ("Resources", see below) and their enums, plus `GameConfig` |
-| `Battle/Flow/` | `BattleController` (the battle itself), `BattleDialogueController`, `MatchEndController` (results), `PauseController`, `TutorialController` |
+| `Battle/Flow/` | `BattleController` (the battle itself), `BattleDialogueController`, `CutscenePlayer` (a level's cutscene), `MatchEndController` (results), `PauseController`, `TutorialController` |
 | `Battle/Characters/` | Showing the player, enemy and guide: `CharacterAssetConfig`, health views, `IdleMotion`, `AttackLunge`, animation events |
 | `Battle/Answers/` | The answer inputs (multiple choice, number keypad, expression builder), the calculator, the question box, `QuestionSimilarity` |
 | `Battle/Dialogue/` | `DialogueChatBox`: the speech bubble that types text and math |
@@ -69,6 +72,8 @@ ActResource ── levels[] (with map positions) ──► LevelResource ── 
    │                                                                  VfxResource (by id)
    │                                                                     steps: spawn effect / camera shake
    └─► GuideResource (the Magical Guide Book): practice lines, practice pools
+
+LevelResource ── intro cutscene (optional) ──► CutsceneResource: the character's faces and effects, the lines
 ```
 
 | Resource | Folder | Notes |
@@ -81,6 +86,7 @@ ActResource ── levels[] (with map positions) ──► LevelResource ── 
 | `SkillResource` | `Data/SkillResource` | An attack: animation trigger, sound, and the id of its `VfxResource`. |
 | `VfxResource` | `Resources/VfxResource` | An effect timeline. Must stay in this folder: skills find effects by id at runtime. Edit in **Math Quest > VFX Editor**. |
 | `GuideResource` | `Data/GuideResource` | The guide's pictures, lines and practice settings. |
+| `CutsceneResource` | `Data/CutsceneResource` | A level's conversation between the player and a character: the character's faces and effect sprites, and the lines. |
 
 ### What lives in `Resources/`
 
@@ -100,18 +106,23 @@ Everything else is linked directly from scenes, prefabs and other resources.
 
 `BattleController` reads the level from `LevelSession` (set by the level map), builds the question list, then:
 
-1. **Start dialogue** plays.
-2. **A question opens:** the blur comes in, the question box types the question, the answer input for its type
+1. **The level's cutscene** plays, if it has one, before the names and hearts appear. `CutscenePlayer` (on
+   `UiCanvas/CutsceneDialogue` in the Battle scene) brings in the blur and both portraits; the lines type into the
+   scene's `DialogueBox` through `BattleDialogueController`, sized by its **Cutscene Box** settings. The speaker
+   brightens and the listener dims, the character's face changes per line, Sigh and Exclaim effects play, and the
+   music is lowered until it ends.
+2. **Start dialogue** plays.
+3. **A question opens:** the blur comes in, the question box types the question, the answer input for its type
    (`AnswerResource`) appears. The first time an answer type is met, its tutorial shows first.
-3. **Right answer:** optional encourage line, the player's skill for that difficulty plays, the enemy loses a heart.
-4. **Wrong answer:** optional taunt, the enemy attacks, the player loses a heart. Then the guide explains the
+4. **Right answer:** optional encourage line, the player's skill for that difficulty plays, the enemy loses a heart.
+5. **Wrong answer:** optional taunt, the enemy attacks, the player loses a heart. Then the guide explains the
    solution and runs **practice**: similar questions (`QuestionSimilarity`) until the player gets one right.
    Practised questions are not asked again in that battle.
-5. Repeat until one side has no hearts, then the **victory or defeat dialogue** and the **results screen**
+6. Repeat until one side has no hearts, then the **victory or defeat dialogue** and the **results screen**
    (stars by answering time, best time, saved by `SaveSystem`).
 
-Only the seconds the question panel is open count as answering time. A level's hearts, star times, dialogue, enemy and
-music all come from its `LevelResource`; the battle code is the same for every act.
+Only the seconds the question panel is open count as answering time. A level's hearts, star times, cutscene, dialogue,
+enemy and music all come from its `LevelResource`; the battle code is the same for every act.
 
 ## Saving
 

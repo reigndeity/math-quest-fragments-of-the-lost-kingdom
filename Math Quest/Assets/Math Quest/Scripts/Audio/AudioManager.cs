@@ -34,6 +34,7 @@ namespace MathQuest.Audio
         private AudioClip pendingClip;
         private int waitingForBeat = -1;
         private bool ducked;
+        private bool quietForCutscene; // apart from ducked, so resuming from pause mid-cutscene keeps it down
         private AudioSource heartbeat;
         private float heartbeatLevel;
         private bool heartbeatOn;
@@ -322,6 +323,18 @@ namespace MathQuest.Audio
             heartbeatRoutine = null;
         }
 
+        /// <summary>Keeps the music down (to the paused level) while a cutscene plays, so its dialogue is heard.</summary>
+        public static void SetMusicQuietForCutscene(bool quiet)
+        {
+            if (instance == null)
+            {
+                return;
+            }
+
+            instance.quietForCutscene = quiet;
+            instance.ApplyVolumes();
+        }
+
         public static void SetMusicDucked(bool duck)
         {
             if (instance == null)
@@ -474,7 +487,7 @@ namespace MathQuest.Audio
             }
 
             float own = library != null ? library.musicVolume : 0.55f;
-            float duck = ducked && library != null ? library.pausedMusicLevel : 1f;
+            float duck = (ducked || quietForCutscene) && library != null ? library.pausedMusicLevel : 1f;
 
             if (heartbeat != null)
             {
