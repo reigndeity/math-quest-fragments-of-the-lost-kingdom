@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace MathQuest.Battle.Vfx
 {
     /// <summary>
-    /// Put on Environement. Tilting the phone slides each background layer by its own amount, far layers a little and
+    /// Put on Environment. Tilting the phone slides each background layer by its own amount, far layers a little and
     /// near layers more, so the scene gets depth.
     /// </summary>
     [DisallowMultipleComponent]

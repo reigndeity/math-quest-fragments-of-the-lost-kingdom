@@ -102,6 +102,28 @@ loads that way:
 
 Everything else is linked directly from scenes, prefabs and other resources.
 
+## The Battle scene
+
+What each top-level object is and what controls it. The objects under the second `=====` line hold the battle's
+controllers; everything above is what the player sees.
+
+| Object | What it is | Controlled by |
+|---|---|---|
+| `MainCamera` | The camera; `BattleCameraFit` keeps world-space effects the same size as the UI on any phone | |
+| `BattleCanvas` | The battlefield: `Environment` (background layers, ambience, tilt parallax) and `BattleArea` (each side's model, shadow, name, hearts and dialogue holder), plus `TapArea`, the full-screen button that moves dialogue on | `BattleController`, `BattleDialogueController` |
+| `AnswerCanvas` | The blur, the pause button, the calculator button, and `QuestionAndAnswerHolder` (question box, answers, submit) | `BattleController`, `PauseController`, `CalculatorToggle` |
+| `UiCanvas` | Overlays: `GuideBookHolder`, `CutsceneDialogue`, `TutorialPanel`, `PausePanel`, `MatchEndPanel` | each panel's own script, `MatchEndController` |
+| `BattleController` | Runs the battle; also holds `CharacterAssetConfig`, `VfxManager`, `CalculatorToggle` | |
+| `BattleDialogueController`, `BlurBackdropController` | Dialogue lines and their chat boxes; the blur behind questions and cutscenes | |
+| `DebugController` | Developer options (show the answer, force a skill, play a test level) | |
+
+**The overlays can be left on or off while editing.** When the battle loads, `BattleController` hides the guide,
+cutscene, tutorial and question panel, and `PauseController` hides the pause panel; `MatchEndController` and
+`CalculatorToggle` hide theirs. Each one switches itself on when it is needed. The scene is saved with them off, so
+opening it shows the battlefield as the battle starts: switch a panel on to work on it. A new overlay should follow the
+same rule: its owner hides it when the battle loads, and its script never switches itself off in `Awake` (that would
+undo the first time it is shown).
+
 ## The battle
 
 `BattleController` reads the level from `LevelSession` (set by the level map), builds the question list, then:

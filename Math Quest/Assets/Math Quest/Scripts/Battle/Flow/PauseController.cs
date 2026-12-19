@@ -73,6 +73,15 @@ namespace MathQuest.Battle.Flow
             pauseButton = GetComponent<Button>();
             pauseButton.onClick.AddListener(Pause);
 
+            // The battle starts unpaused, whatever was left switched on in the scene.
+            foreach (GameObject panel in new[] { pausePanel, settingsHolder, confirmationHolder })
+            {
+                if (panel != null)
+                {
+                    panel.SetActive(false);
+                }
+            }
+
             if (resumeButton != null)
             {
                 resumeButton.onClick.AddListener(Resume);

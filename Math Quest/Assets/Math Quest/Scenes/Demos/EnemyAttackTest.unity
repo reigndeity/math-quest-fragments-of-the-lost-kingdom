@@ -9754,7 +9754,7 @@ GameObject:
   - component: {fileID: 1701803126}
   - component: {fileID: 1701803127}
   m_Layer: 5
-  m_Name: Environement
+  m_Name: Environment
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

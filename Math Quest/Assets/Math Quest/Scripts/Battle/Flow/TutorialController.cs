@@ -9,7 +9,10 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Flow
 {
-    /// <summary>On the TutorialPanel in the Battle scene.</summary>
+    /// <summary>
+    /// On the TutorialPanel in the Battle scene. The BattleController switches it off when the battle starts and Show
+    /// switches it on, so it works whether it was left on or off in the scene.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class TutorialController : MonoBehaviour
     {
@@ -49,8 +52,19 @@ namespace MathQuest.Battle.Flow
         private bool closeRequested;
         private bool countdownDone;
 
+        // Only gets ready: switching itself off here would undo Show when Show is what woke it.
         private void Awake()
         {
+            Initialize();
+        }
+
+        private void Initialize()
+        {
+            if (panelGroup != null)
+            {
+                return;
+            }
+
             panelGroup = GetComponent<CanvasGroup>();
             if (panelGroup == null)
             {
@@ -61,8 +75,6 @@ namespace MathQuest.Battle.Flow
             {
                 closeButton.onClick.AddListener(() => closeRequested = true);
             }
-
-            gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -88,6 +100,7 @@ namespace MathQuest.Battle.Flow
                 yield break;
             }
 
+            Initialize();
             closeRequested = false;
             countdownDone = false;
 

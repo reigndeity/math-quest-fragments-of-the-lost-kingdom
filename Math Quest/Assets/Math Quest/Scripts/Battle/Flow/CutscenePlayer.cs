@@ -96,15 +96,10 @@ namespace MathQuest.Battle.Flow
             AudioManager.SetMusicQuietForCutscene(false);
         }
 
+        // Only gets ready; the BattleController switches it off when the battle starts and Play switches it on.
         private void Awake()
         {
             Initialize();
-
-            // Hidden until a cutscene plays (if this wakes up because Play switched it on, it stays on).
-            if (playing == null)
-            {
-                gameObject.SetActive(false);
-            }
         }
 
         private void Initialize()

@@ -4,15 +4,19 @@ using UnityEngine.UI;
 namespace MathQuest.UI.Common
 {
     /// <summary>
-    /// Put it on a Raw Image showing a seamless pattern: the pattern repeats across the whole image and scrolls
-    /// forever.
+    /// Put it on a Raw Image showing a seamless pattern: the pattern repeats across the whole image, can be tilted, and
+    /// scrolls forever. The tilt is drawn inside the image, so the image itself stays straight and can fill the screen
+    /// exactly (a rotated image would have to be oversized to cover the corners).
     /// </summary>
     [ExecuteAlways]
     [RequireComponent(typeof(RawImage))]
     [AddComponentMenu("Math Quest/UI/Repeating Background")]
-    public sealed class RepeatingBackground : MonoBehaviour
+    public sealed class RepeatingBackground : MonoBehaviour, IMeshModifier
     {
-        [Tooltip("Which way the pattern moves, in degrees: 0 is right, 90 up, 180 left, 270 down.")]
+        [Tooltip("Tilts the pattern inside the image, in degrees (counter-clockwise).")]
+        [SerializeField] private float patternAngle;
+
+        [Tooltip("Which way the pattern moves along its own tilt, in degrees: 0 is right, 90 up, 180 left, 270 down.")]
         [SerializeField] private float scrollAngle = 90f;
 
         [Tooltip("How fast the pattern moves, in UI units per second. 0 stands still.")]
@@ -36,6 +40,14 @@ namespace MathQuest.UI.Common
             image = GetComponent<RawImage>();
             rect = (RectTransform)transform;
             Apply();
+        }
+
+        private void OnDisable()
+        {
+            if (image != null)
+            {
+                image.SetVerticesDirty(); // back to the plain picture
+            }
         }
 
 #if UNITY_EDITOR
@@ -72,16 +84,43 @@ namespace MathQuest.UI.Common
             Apply();
         }
 
+        // The texture coordinates are worked out per corner in ModifyMesh; this asks the image to rebuild them.
         private void Apply()
         {
-            if (image == null || rect == null)
+            if (image != null)
+            {
+                image.SetVerticesDirty();
+            }
+        }
+
+        public void ModifyMesh(VertexHelper vertices)
+        {
+            if (!isActiveAndEnabled || rect == null)
             {
                 return;
             }
 
             Vector2 tile = TileSize();
-            Vector2 size = rect.rect.size;
-            image.uvRect = new Rect(offset.x, offset.y, size.x / tile.x, size.y / tile.y);
+            Vector2 centre = rect.rect.center;
+            float radians = -patternAngle * Mathf.Deg2Rad; // a point on screen, seen from the tilted pattern
+            float cos = Mathf.Cos(radians);
+            float sin = Mathf.Sin(radians);
+
+            UIVertex vertex = default;
+            for (int i = 0; i < vertices.currentVertCount; i++)
+            {
+                vertices.PopulateUIVertex(ref vertex, i);
+                Vector2 p = (Vector2)vertex.position - centre;
+                Vector2 turned = new Vector2(p.x * cos - p.y * sin, p.x * sin + p.y * cos);
+
+                // The middle of the image shows the middle of a copy of the pattern, shifted by the scroll.
+                vertex.uv0 = new Vector4(offset.x + 0.5f + turned.x / tile.x, offset.y + 0.5f + turned.y / tile.y, 0f, 0f);
+                vertices.SetUIVertex(vertex, i);
+            }
+        }
+
+        public void ModifyMesh(Mesh mesh)
+        {
         }
 
         private Vector2 TileSize()

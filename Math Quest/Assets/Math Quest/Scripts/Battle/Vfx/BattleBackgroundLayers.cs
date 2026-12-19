@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace MathQuest.Battle.Vfx
 {
-    /// <summary>The battle's background Images, back to front, under BattleCanvas > Environement.</summary>
+    /// <summary>The battle's background Images, back to front, under BattleCanvas > Environment.</summary>
     [Serializable]
     public sealed class BattleBackgroundLayers
     {

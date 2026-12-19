@@ -2443,6 +2443,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 343611722}
   m_CullTransparentMesh: 1
+--- !u!114 &354397940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493836643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatHeight: 0
+  floatPeriod: 2.4
+  driftWidth: 0
+  driftPeriod: 3.6
+  breatheAmount: 0.02
+  breathePeriod: 2.4
+  swayAngle: 0
+  swayPeriod: 3.2
+  hopHeight: 0.08
+  hopDuration: 0.5
+  hopSquash: 0.1
+  randomStart: 1
+  previewInEditor: 0
 --- !u!1 &372380981
 GameObject:
   m_ObjectHideFlags: 0
@@ -5066,8 +5091,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Menu.CharacterCreationView
   boyButton: {fileID: 102665756}
   boySelected: {fileID: 138373456}
+  boyFigure: {fileID: 0}
   girlButton: {fileID: 9433361}
   girlSelected: {fileID: 1635160044}
+  girlFigure: {fileID: 0}
   nameInput: {fileID: 157686011}
   proceedButton: {fileID: 2004093161}
   introCutscene: {fileID: 613199797}
@@ -8505,17 +8532,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1430409621}
-  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.92387956}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 477868249}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3, y: 3}
-  m_SizeDelta: {x: 2201.6, y: 2201.6}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1430409624
 CanvasRenderer:
@@ -8537,6 +8564,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a10f2a68696a6784fb7391fb74fe101e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MathQuest.Runtime::MathQuest.UI.Common.RepeatingBackground
+  patternAngle: 45
   scrollAngle: 90
   speed: 40
   tileSize: {x: 2201.6, y: 2201.6}
@@ -11602,6 +11630,31 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1975077427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262449865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatHeight: 0
+  floatPeriod: 2.4
+  driftWidth: 0
+  driftPeriod: 3.6
+  breatheAmount: 0.02
+  breathePeriod: 2.4
+  swayAngle: 0
+  swayPeriod: 3.2
+  hopHeight: 0.08
+  hopDuration: 0.5
+  hopSquash: 0.1
+  randomStart: 1
+  previewInEditor: 0
 --- !u!114 &1981660215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14825,49 +14878,3 @@ SceneRoots:
   - {fileID: 1992225702}
   - {fileID: 1817771405}
   - {fileID: 1409853962}
---- !u!114 &354397940
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 493836643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  floatHeight: 0
-  floatPeriod: 2.4
-  breatheAmount: 0.02
-  breathePeriod: 2.4
-  swayAngle: 0
-  swayPeriod: 3.2
-  hopHeight: 0.08
-  hopDuration: 0.5
-  hopSquash: 0.1
-  randomStart: 1
-  previewInEditor: 0
---- !u!114 &1975077427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1262449865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 943cac91098ecaa4cbbc2e39f17a46e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  floatHeight: 0
-  floatPeriod: 2.4
-  breatheAmount: 0.02
-  breathePeriod: 2.4
-  swayAngle: 0
-  swayPeriod: 3.2
-  hopHeight: 0.08
-  hopDuration: 0.5
-  hopSquash: 0.1
-  randomStart: 1
-  previewInEditor: 0

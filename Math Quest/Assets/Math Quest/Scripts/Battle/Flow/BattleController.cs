@@ -22,9 +22,9 @@ namespace MathQuest.Battle.Flow
         [SerializeField] private LevelResource level;
         [Tooltip("The act the level belongs to. Its background layers and ambience are shown in the battle.")]
         [SerializeField] private ActResource act;
-        [Tooltip("The Images under BattleCanvas > Environement.")]
+        [Tooltip("The Images under BattleCanvas > Environment.")]
         [SerializeField] private BattleBackgroundLayers backgroundLayers = new();
-        [Tooltip("Environement > AmbienceHolder.")]
+        [Tooltip("Environment > AmbienceHolder.")]
         [SerializeField] private RectTransform ambienceHolder;
         [Tooltip("Shows the player and the level's enemy (names, hearts, pictures).")]
         [SerializeField] private CharacterAssetConfig characters;
@@ -229,9 +229,33 @@ namespace MathQuest.Battle.Flow
             {
                 Debug.LogError("BattleController needs the Question And Answer CanvasGroup assigned.", this);
             }
-            else
+
+            HideOverlaysForStart();
+        }
+
+        // The battle starts with only the battlefield showing, whatever was left switched on in the scene while
+        // editing. Each overlay switches itself on when it is needed.
+        private void HideOverlaysForStart()
+        {
+            if (questionAndAnswer != null)
             {
-                baseAlpha = questionAndAnswer.alpha;
+                SetGroup(0f, false);
+                questionAndAnswer.gameObject.SetActive(false);
+            }
+
+            if (guideStage != null)
+            {
+                guideStage.gameObject.SetActive(false);
+            }
+
+            if (cutscene != null)
+            {
+                cutscene.gameObject.SetActive(false);
+            }
+
+            if (tutorial != null)
+            {
+                tutorial.gameObject.SetActive(false);
             }
         }
 

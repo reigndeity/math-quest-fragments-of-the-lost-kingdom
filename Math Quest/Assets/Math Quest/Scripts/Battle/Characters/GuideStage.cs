@@ -7,8 +7,9 @@ using UnityEngine.UI;
 namespace MathQuest.Battle.Characters
 {
     /// <summary>
-    /// The guide book's part of the screen (GuideBookHolder): the book and its speech bubble. It stays switched off
-    /// until the guide has something to say.
+    /// The guide book's part of the screen (GuideBookHolder): the book and its speech bubble. The BattleController
+    /// switches it off when the battle starts and Show switches it on, so it works whether it was left on or off in the
+    /// scene.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class GuideStage : MonoBehaviour
@@ -39,10 +40,10 @@ namespace MathQuest.Battle.Characters
         private CanvasGroup group;
         private CanvasGroup bubbleGroup;
 
+        // Only gets ready: switching itself off here would undo Show when Show is what woke it.
         private void Awake()
         {
             EnsureReferences();
-            gameObject.SetActive(false);
         }
 
         private void EnsureReferences()
